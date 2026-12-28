@@ -70,5 +70,7 @@
 ## 10. Vadovo trečias ratas (2026-12-28, 15:30 ir vėliau)
 - [x] U33–U39: antras žingsnis be senų terminų, krizės frazės, tikslūs terminai raštuose, lapas neišlenda, skundas dėl įstaigos
 - [x] U40: „Sodros“ išlaikymo išmoka iki 185 eurų, saugus kelias bijančiam, skyrybos be mokesčio
-- [ ] Nepriklausomas patikrinimas: raštai, planai ir naršyklė dar kartą iš šalies
-- [ ] Planų kopija: išsaugoti į failą ir įkelti kitame įrenginyje
+- [x] Nepriklausomas patikrinimas: raštai, planai ir naršyklė dar kartą iš šalies
+- [x] Planų kopija: išsaugoti į failą ir įkelti kitame įrenginyje
+- [x] U41–U48 ir U50: mediacija, teismo įsakymas, įstaigos atsisakymas, sugrupuota pradžia, užliejimas
+- [ ] U49 tęsti nebaigtus atsakymus, U51 trumpesnis spaudinys, U52 laukų patikra

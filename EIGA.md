@@ -42,6 +42,15 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | U38 | padaryta | Įstaigai atsisakius: skundas komisijai arba „Sodros“ valdybai su tikru terminu. |
 | U39 | padaryta | Pildant už kitą aiškiai parašyta, kas pasirašo. |
 | U40 | padaryta | Išmoka iki 185 eurų, data, nuo kada galima prašyti, skaičiuoklė, saugus kelias bijančiam. Skyrybų taisykles matėme tik teisininkų svetainėse. |
+| U41 | padaryta | Prieš ieškinį dėl išlaikymo ir skyrybų: prašymas skirti mediatorių, laukimo data, pažyma. Skola prašoma ne daugiau kaip už 3 metus. Bijančiam mediacijos žingsnio nėra. |
+| U42 | padaryta | Naujos pavojaus ir vienatvės frazės. Nauja, 19-a situacija „Įstaiga atsisakė arba tyli“ su įstaigos pasirinkimu. Migracijos sprendimams termino nerodome: jo nepatvirtinome, todėl siunčiame pas teisininką. |
+| U43 | padaryta | Pareiškime visi 8 punktai, mokesčio skaičiuoklė, klausimas dėl skolininko adreso. Tas pats depozito pareiškime. |
+| U44 | padaryta | Geltona žyma nebededama prie kitos pusės. Pirmuose trijuose darbuose žymų sumažėjo nuo 165 iki 53. |
+| U45 | padaryta | Šešios grupės, 19 skirtingų ikonų, telefone ne aukščiau kaip 1 900 taškų. |
+| U46 | padaryta | Pirmam ekranui kraunami tik paieškos žodžiai, situacijos atkeliauja dalimis. |
+| U47 | iš dalies | „Atgal“ atsakymų nebetrina. `atleido`, `pardavejas`, `skyrybos` ir `kaimynas` kai kuriuose keliuose turi 6 klausimus. |
+| U48 | iš dalies | Dalis teiginių gavo tikslias citatas. Likusieji pažymėti „pasitikrink“ arba be datos. |
+| U50 | padaryta | Klausiama, kas nutiko viršuje. Pretenzija ir antras raštas remiasi atsakomybe be kaltės. Biuletenio patys neatvėrėme, todėl „pasitikrink“. |
 
 ## Užduotys iš 15:30 žinutės
 
@@ -50,13 +59,13 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | Paieškos riba | padaryta | 40 savų ir 30 svetimų sakinių tikrinami tame pačiame paleidime. |
 | Šešios naujos situacijos | padaryta | Skrydis, skyrybos, išlaikymas, skola tarp žmonių, dokumentai, netekus darbo. |
 | Bylos eiga | padaryta | „Atsisakė“, „tyli“, „siūlo pusę“ yra ten, kur toks atsakymas įmanomas. Kitur klausimas kitoks, pavyzdžiui, ką atsakė įstaiga. |
-| Įrodymų sąrašas | padaryta | Visose 18 situacijų. |
+| Įrodymų sąrašas | padaryta | Visose 19 situacijų. |
 | Pagalbininko režimas | padaryta | Raštas kito žmogaus vardu, planas vienu lapu didelėmis raidėmis. |
 | Teisininko akis | padaryta | Lentelė „silpna vieta ir pataisymas“ yra SPRENDIMAI.md. Tikras teisininkas raštų neskaitė. |
 
 ## Veikia ir patikrinta testais
 
-- 18 situacijų nuo klausimo iki dokumento. Kiekvienas medžio kelias baigiasi planu, kuriame yra veiksmų šiandien, telefono scenarijus, klaidos ir patarimas dėl teisininko.
+- 19 situacijų nuo klausimo iki dokumento. Kiekvienas medžio kelias baigiasi planu, kuriame yra veiksmų šiandien, telefono scenarijus, klaidos ir patarimas dėl teisininko.
 - Terminų skaičiuoklė: darbo dienos, šventės, Velykos, mėnesio pabaiga. `.ics` failas su priminimais.
 - Dokumentai į `.docx` ir PDF. Failus atidariau ir peržiūrėjau akimis.
 - Paieška be nosinių ir su klaidomis.

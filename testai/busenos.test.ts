@@ -344,9 +344,10 @@ describe('U22, U23, U28: suskaičiuota įrašoma, praėję žingsniai slepiami',
 });
 
 describe('U33: atsakius kitai pusei pirmo žingsnio terminas nebegąsdina', () => {
-  it('visi antro žingsnio planai: tik savi arba tebegaliojantys terminai', () => {
-    let kiek = 0;
-    for (const s of duomenys.situacijos) for (const data of ['2025-06-01', '2026-10-05', '2026-12-10']) for (const a of visiKeliai(s, data)) {
+  // Kiekviena situacija atskirai: visos kartu perkrautoje mašinoje nebetelpa į laiko limitą.
+  let kiek = 0;
+  it.each(duomenys.situacijos.map((s) => [s.id, s] as const))('%s: antro žingsnio planuose tik savi arba tebegaliojantys terminai', (_, s) => {
+    for (const data of ['2025-06-01', '2026-10-05', '2026-12-10']) for (const a of visiKeliai(s, data)) {
       const p = plan(s.id, a);
       if (!p.situacija.pabaigos[p.pabaigosId]!.etapas) continue;
       kiek++;
@@ -357,8 +358,8 @@ describe('U33: atsakius kitai pusei pirmo žingsnio terminas nebegąsdina', () =
       }
       if (/praėj|praeiti|baigiasi/.test(p.antraste)) expect(p.terminai.some((t) => p.padetis.pabaiga.terminas?.includes(t.aprasas.id)), `${kur}: ${p.antraste}`).toBe(true);
     }
-    expect(kiek).toBeGreaterThan(300);
   });
+  it('antro žingsnio planų patikrinta daug', () => expect(kiek).toBeGreaterThan(300));
   it('draudikas tyli: rodomas tik metų terminas', () => {
     const a = visiKeliai(duomenys.situacijos.find((s) => s.id === 'eismo-ivykis')!, '2026-12-01').find((x) => plan('eismo-ivykis', x).pabaigosId === 'pranesk')!;
     const p = plan('eismo-ivykis', { ...a, atsakas: 'tyli', atsakas_data: '2026-12-10' });

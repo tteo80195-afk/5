@@ -96,6 +96,12 @@ describe('U43: teismo įsakymas dėl skolos', () => {
     for (const id of ['asmens_kodas', 'skolininko_gimimas']) expect(x.laukai.find((l) => l.id === id)!.nesaugoti).toBe(true);
     expect(x.kaip_pateikti.join(' ')).toContain('nepridėk');
   });
+  it.each([['zmogus', /gimimo data arba asmens kodas: 1990-01-01/], ['imone', /įmonės kodas: 000000000/]])('depozito pareiškime taip pat visi duomenys: %s', (nuomotojas, kas) => {
+    const p = plan('depozitas', { issikraustei: 'taip', nuomotojas, priezastis: 'zala', rasei: 'taip', reikalavimo_data: '2026-12-01' });
+    const { tekstas } = dok(p, 'duomenys-teismui', { asmens_kodas: '00000000000', nuomotojo_gimimas: '1990-01-01', nuomotojo_kodas: '000000000' });
+    expect(tekstas).toMatch(kas);
+    for (const y of ['ne iš vartojimo kredito', '431 straipsnio 2 dalis', 'Sumokėto žyminio mokesčio įrodymas']) expect(tekstas).toContain(y);
+  });
   it('nežinant adreso ar gyvenant užsienyje siūlomas ieškinys su teisininku', () => {
     const p = plan('skola', { ...a, vieta: 'ne' });
     expect(p.antraste).toContain('Reikia ieškinio');
