@@ -138,8 +138,8 @@ eiga:
   - kai: {pabaiga: [susitare]}
     klausimas: Ar pinigai atėjo sutartą dieną?
     atsakymai:
-      - {id: atsisake, tekstas: "Ne, nesumokėjo", diena: "Kurią dieną turėjo sumokėti?", i: teismas, dokumentas: santrauka-teisininkui}
-  - kai: {pabaiga: [teismas]}
+      - {id: atsisake, tekstas: "Ne, nesumokėjo", diena: "Kurią dieną turėjo sumokėti?", i: teismas_sutartis, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [teismas, teismas_sutartis]}
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: "Laimėjau, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau, dokumentas: prasymas-vykdyti}
@@ -197,6 +197,22 @@ sablonai:
     termino_teiginiai: [kaimynas-zala-senatis, depozitas-ieskinys-kaina, depozitas-ieskinys-nedidelis-5000]
     kodel_pvz: "Gruodžio 10 d. iš 9 buto vonios užliejo virtuvę. Yra administratoriaus aktas ir 600 eurų sąmata."
     atsake_pvz: "Sako, kad vamzdis trūko savaime ir jis nekaltas."
+    prasau_pvz: "Atgauti 600 eurų už remontą."
+  teismas_sutartis:
+    sablonas: teismas
+    terminas: [senatis]
+    laukas: *kam
+    lauko_id: kam
+    paantraste: DĖL UŽLIEJIMO ŽALOS ATLYGINIMO
+    antraste: "Sutarė ir nesumokėjo? Žalą gali priteisti teismas"
+    santrauka: "Pasiimk aktą, sąmatą ir nuotraukas. Teisininkas pasakys, ar tau tinka paprastesnis kelias dėl nedidelės sumos."
+    sprendimo_etikete: Kurią dieną turėjo sumokėti
+    atsakymo_sakinys: "Susitarėme raštu, sumokėti turėjo iki {{atsakas_data}}, bet nesumokėjo. Susitarimą pridedu. Kaip kita pusė tai aiškina: {{ka_atsake}}"
+    padaryta: "Kita pusė sutiko atlyginti užliejimo žalą, bet pinigų nesumokėjo."
+    termino_veiksmas: "Paklausk, kiek kainuos teismas ir ar bylą galės nagrinėti paprasčiau. Taip gali būti, kai suma iki 5000 eurų."
+    termino_teiginiai: [kaimynas-zala-senatis, depozitas-ieskinys-kaina, depozitas-ieskinys-nedidelis-5000]
+    kodel_pvz: "Gruodžio 10 d. iš 9 buto vonios užliejo virtuvę. Yra administratoriaus aktas ir 600 eurų sąmata."
+    atsake_pvz: "Žada sumokėti vėliau, bet dienos nesako."
     prasau_pvz: "Atgauti 600 eurų už remontą."
   laimejau:
     inst: kaimynas
@@ -413,7 +429,7 @@ veiksmai:
   - {id: lt-policija, kai: {pabaiga: [laimejau_triuksmas]}, kada: veliau, tekstas: "Vakare ir naktį vis tiek kviesk policiją. Pasakyk, kad yra ir teismo sprendimas.", kur: "112", teiginiai: [kaimynas-kviesti-policija]}
 terminai:
   - {id: prokuroras, kai: {pabaiga: [pavojus_policija], atsakas: [atsisake]}, pavadinimas: Skundas prokurorui, nuo: atsakas_data, teiginys: bendra-prokuroras-terminas, neperkelti: true, istaigoje: true, praleidus: "Skundą vis tiek paduok šiandien. Paprašyk atnaujinti terminą ir nurodyk svarbią priežastį."}
-  - {id: senatis, lieka: [uzliejo], kai: {pabaiga: [uzliejo, susitare, teismas]}, pavadinimas: Vėliausia diena kreiptis į teismą dėl žalos, nuo: uzliejimo_data, teiginys: kaimynas-zala-senatis, praleidus: "Pasitark su teisininku, ar terminą dar galima atnaujinti."}
+  - {id: senatis, lieka: [uzliejo], kai: {pabaiga: [uzliejo, susitare, teismas, teismas_sutartis]}, pavadinimas: Vėliausia diena kreiptis į teismą dėl žalos, nuo: uzliejimo_data, teiginys: kaimynas-zala-senatis, praleidus: "Pasitark su teisininku, ar terminą dar galima atnaujinti."}
 dokumentai:
   - id: pranesimas-policijai
     kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat, pavojus]}

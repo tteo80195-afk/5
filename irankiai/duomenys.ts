@@ -37,6 +37,11 @@ function isplesk(s: Mazgas, sablonai: Record<string, Mazgas>): Mazgas {
     /** `praleisk: [trukumai]` – šablono veiksmai, kurie šiai situacijai netinka. */
     const praleista = new Set((v.praleisk ?? []).map((y: string) => `${id}-${y}`));
     const x = irasyk({ pabaiga, ...dalys }, { ...numatyta, ...v }, `${s.id}/${id}`) as Mazgas;
+    // Ne kiekvieną sprendimą skundžia pagal civilinės bylos taisykles: tada etapas savo termino neturi.
+    if (v.skundo_terminas?.length === 0 || (numatyta.skundo_terminas && praleista.has(`${id}-terminas`))) {
+      for (const k of ['terminas', 'skubu', 'skubu_pirmas', 'praejo', 'praejo_pirmas']) delete x.pabaiga[k];
+      delete x.terminai;
+    }
     if (!x.pabaiga.terminas?.length) delete x.pabaiga.terminas;
     r.pabaigos = { ...r.pabaigos, [id]: { ...x.pabaiga, etapas: true } };
     // Su kuriais atsakymais į šį etapą patenkama: kitiems skirtos eilutės šioje situacijoje nereikalingos.

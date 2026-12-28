@@ -18,3 +18,43 @@
   citata: null
   terminas: null
   pastaba: Matyta tik teismo puslapio ištrauka paieškoje, pats puslapis atsakė 403. Mažiausia suma gali būti indeksuota, todėl paklausk teismo.
+- id: teismas-nutartis-skundas
+  teiginys: Teismo nutartį (ne sprendimą) paprastai gali skųsti tik per 7 dienas. Rašytinėje byloje jos skaičiuojamos nuo kopijos įteikimo.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 335 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=bd0945dd-d533-4986-9458-b055b0176299
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: per septynias dienas nuo nutarties patvirtintos kopijos įteikimo dienos
+  terminas: {kiek: 7, vienetas: dienos}
+  pastaba: Taisyklė perskaityta 2018 ir 2022 m. teismų nutartyse. Dabartinės kodekso redakcijos neatsidarėme.
+- id: teismas-isakymas-vykdomasis
+  teiginys: Įsiteisėjęs teismo įsakymas pats tinka antstoliui. Atskiro vykdomojo rašto nereikia.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 587 str. 1 d. 2 p.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=f76b1231-e5ff-4fef-8f6e-9b890e4e533c
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: teismo įsakymui vykdyti nereikia išduoti vykdomojo rašto, nes pats teismo įsakymas yra vykdomasis dokumentas
+  terminas: null
+  pastaba: Perskaityta 2007 m. LAT nutartyje, 2020 m. nutartis patvirtina, kad vykdomas tik įsiteisėjęs įsakymas. Dabartinės kodekso redakcijos neatsidarėme.
+- id: teismas-admin-apeliacija
+  teiginys: Administracinio teismo sprendimą gali skųsti per 30 kalendorinių dienų nuo jo paskelbimo.
+  aktas: Administracinių bylų teisenos įstatymas
+  straipsnis: 132 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=14f3c784-595c-42c3-8f0c-15dff3153b74
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Sprendimas per 30 (trisdešimt) kalendorinių dienų nuo jo paskelbimo dienos gali būti skundžiamas apeliaciniu skundu
+  terminas: {kiek: 30, vienetas: dienos}
+  pastaba: Perskaityta 2026 m. teismo sprendime. Paties įstatymo teksto neatsidarėme.
+- id: teismas-admin-mokestis
+  teiginys: Skundas administraciniam teismui kainuoja 30 eurų, apeliacinis skundas 15 eurų. Yra atvejų, kai mokėti nereikia.
+  aktas: Administracinių bylų teisenos įstatymas
+  straipsnis: 35 str.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=3000bdee-f6da-4225-b4a4-0aeeb0fc4e7c
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: mokamas 30 Eur žyminis mokestis, išskyrus išimtis, nurodytas šio įstatymo 36 ir 37 straipsniuose
+  terminas: null
+  pastaba: 30 eurų perskaityta 2026 m. nutartyje, 15 eurų – 2024 m. nutartyje. Paties įstatymo teksto neatsidarėme.
