@@ -134,6 +134,10 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .atlikta .veiksmo-terminas { display: none; }
 .lapas .dok-skyrius { margin-bottom: .2rem; }
 
+/* Žodis pasirodo tik tada, kai tikrai tenka laukti. */
+.kraunama { animation: pasirodyk 0s .4s both; }
+@keyframes pasirodyk { from { opacity: 0; } }
+
 /* Klausimai */
 .kelrodis { margin: 0 0 .5rem; }
 .kelrodis a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 700; }
@@ -163,7 +167,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .krize ul { list-style: none; margin: 1.2rem 0; padding: 0; display: grid; gap: .9rem; }
 .krize small { display: block; margin-top: .2rem; }
 .skambutis { display: flex; align-items: center; gap: .8rem; min-height: 3.5rem; padding: .5rem 1.1rem; background: var(--zalia); color: var(--ant-zalios); border-radius: var(--kampas); text-decoration: none; max-width: 30rem; }
-.skambutis strong { display: block; white-space: nowrap; font-size: 1.35rem; line-height: 1.2; }
+.skambutis strong { display: block; font-size: 1.35rem; line-height: 1.2; }
 .krize-dabar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .krize-dabar p { flex-basis: 100%; margin: 0; }
 .krize .tekstinis { margin-top: 1rem; }
@@ -325,8 +329,9 @@ blockquote { margin: .5rem 0; padding: .7rem 1rem; background: var(--plotas); bo
 }
 /* Didžiausias tekstas siaurame telefone (`data-plotis` nustato `matuokPloti`): atsisakome puošmenų, kad žodžiai nelūžtų per pusę. */
 @media screen {
-  :root[data-plotis] main { padding-inline: .6rem; hyphens: auto; }
+  :root[data-plotis] main { padding-inline: .6rem; }
   :root[data-plotis] h1 { font-size: min(2rem, 9.5vw); }
+  :root[data-plotis] :is(h2:not(.grupes h2, summary h2)) { font-size: min(1.2rem, 8.4vw); }
   :root[data-plotis] .didele { font-size: min(2.3rem, 12vw); }
   :root[data-plotis] :is(.lenta, .lenta.grupes) { padding: .5rem .6rem; box-shadow: none; }
   :root[data-plotis] .lenta > ul { padding: 0; border: 0; }
