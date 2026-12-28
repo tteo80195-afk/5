@@ -52,6 +52,12 @@ Didelis žingsnis: planas telefone sutrumpėjo daugiau nei tris kartus, atsirado
 - **Kaip tikrinsiu:** 3 situacijos su režimu ir be jo.
 - **Svarba:** vidutinė. **Būsena:** nauja
 
+### U40. Šešios naujos situacijos (def04fd): pirma tikslumas, paskui kiekis
+- **Kodėl:** skrydis, skyrybos, išlaikymas, skola, nedarbas ir dokumentai naudingi, bet jų beveik visi teiginiai yra tik iš ištraukų, o svarbiausi atsakymai pažymėti „neradome“. Situacijų daugiau **nebepridėk**, kol neatliktos U33–U38 ir U25–U27.
+- **Ką padaryti:** pagal `DUOMENYS/06-naujos-situacijos.md`: „Sodros“ išlaikymo išmoka iki 185 Eur ir kreipimasis praėjus mėnesiui nuo antstolio; „Sodros“ sprendimo skundas per 20 darbo dienų; skyrybos bendru sutikimu – kada teismas nukreips pas notarą. Skyrybų ir išlaikymo kelyje pirmame ekrane tyli eilutė „Bijai sutuoktinio? Pirma pasirūpink saugumu“ su pagalbos kortele; tokiu atveju nesiūlyti derėtis akis į akį.
+- **Kaip tikrinsiu:** 150 → 150 Eur, 300 → 185 Eur; 6 situacijų dokumentus perskaitysiu 4 rate; visi antro žingsnio keliai pagal U33.
+- **Svarba:** aukšta. **Būsena:** nauja
+
 ## 2 ratas, 14:41, šaka b2c1677: NAUJOS UŽDUOTYS (imk iš čia)
 
 Puikus darbas: 451 + 60 testų praeina, mano nepriklausomas perėjimas per 10 584 planus skubių darbų ne vietoje neberado. Toliau ne kiekis, o tikslumas.
