@@ -20,7 +20,7 @@ test('dingus internetui veikia viskas, net ir PDF', async ({ page, context }) =>
 
 test('niekas nesiunčiama į kitus serverius', async ({ page }) => {
   const svetimi: string[] = [];
-  page.on('request', (r) => { if (!r.url().startsWith('http://localhost:4173') && !/^(blob|data):/.test(r.url())) svetimi.push(r.url()); });
+  page.on('request', (r) => { if (!/^http:\/\/localhost:\d+\//.test(r.url()) && !/^(blob|data):/.test(r.url())) svetimi.push(r.url()); });
   await suBusena(page, { bylos: [ATLEIDO] });
   for (const e of ['', '#/byla/t0', '#/byla/t0/dok/dgk-prasymas', '#/pagalba', '#/saltiniai']) await page.goto('/' + e);
   expect(svetimi).toEqual([]);
