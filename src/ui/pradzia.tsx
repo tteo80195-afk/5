@@ -8,6 +8,7 @@ import { Antraste, InstitucijaKortele } from './bendra.tsx';
 import { KrizesKortele } from './krize.tsx';
 import { Ikona } from './ikonos.tsx';
 import { artimiausi, TerminoEilute } from './bylos.tsx';
+import { Testi } from './testi.tsx';
 
 const ieskok = sukurkPaieska(duomenys.situacijos, duomenys.kitosTemos);
 const ieskokKitaip = sukurkKalbuPaieska(duomenys.situacijos, duomenys.kalbos);
@@ -72,6 +73,7 @@ export function Pradzia() {
           <p>Jei su kuo nors ginčijiesi, <a href="#/pagalba">nemokamai pasikonsultuok su teisininku</a>.</p>
         </section>
       )}
+      {!ieskoma && !krize && <Testi />}
       {!ieskoma && skubus.length > 0 && (
         <section class="priminimai" aria-labelledby="art-h">
           <h2 id="art-h">Tavo artimiausi terminai</h2>

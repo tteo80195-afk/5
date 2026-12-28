@@ -1,6 +1,7 @@
 import { render } from 'preact';
 import '@fontsource-variable/atkinson-hyperlegible-next';
 import './stilius.css';
+import './papildai.css';
 import { gauk } from './saugykla.ts';
 import { Programa } from './ui/programa.tsx';
 

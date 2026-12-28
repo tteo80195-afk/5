@@ -35,7 +35,7 @@ export function AtleidimoSkaiciuokle({ atsakymai }: { atsakymai: Atsakymai }) {
           <p>Priklauso {vdu}.</p>
           <label for="sk-alga">Vidutinis mėnesio atlyginimas prieš mokesčius <small>(nebūtina)</small></label>
           <input id="sk-alga" inputMode="decimal" autocomplete="off" value={alga} placeholder="1500" onInput={(e) => setAlga(e.currentTarget.value)} />
-          <p class="smulku">Sumos neišsaugome.</p>
+          <p class="smulku tik-ekranui">Sumos neišsaugome.</p>
           <p class="isvada" role="status">{iseitine && `Išeitinė ${valia ? 'bent' : 'apie'} ${iseitine} prieš mokesčius`}</p>
           <p class="smulku">Tikslų vidurkį skaičiuoja darbdavys pagal paskutinius mėnesius.</p>
           <Saltiniai ids={[valia ? 'atleido-59-iseitine' : 'atleido-57-iseitine']} />

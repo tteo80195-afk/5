@@ -71,5 +71,10 @@ export async function kaipPdf(p: ParuostasDokumentas, sriftai: Sriftai): Promise
   if (p.priedai.length) { kartu(EILUTE + p.priedai.reduce((a, y) => a + eiluciu(y, 28) * EILUTE + 5, 10)); rasyk('PRIDEDAMA:', { po: 3 }); sarasas(p.priedai); }
   vieta(PARASAS); y -= 30;
   rasyk(`${p.parasas}        ______________________ (parašas)`);
+  const lapai = pdf.getPages();
+  if (lapai.length > 1) lapai.forEach((l, i) => {
+    const t = `${i + 1} iš ${lapai.length}`;
+    l.drawText(t, { x: (A4[0] - r.widthOfTextAtSize(t, 10)) / 2, y: 30, size: 10, font: r });
+  });
   return pdf.save();
 }

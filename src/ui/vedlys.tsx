@@ -78,7 +78,7 @@ export function Vedlys({ id }: { id: string; zingsnis: number | undefined }) {
           <ul class="atsakymai">
             {k.atsakymai!.map((a) => (
               <li key={a.id}>
-                <button type="button" class={juodrastis.atsakymai[klId] === a.id ? 'pasirinktas' : undefined} onClick={() => atsakyk(a.id)}>
+                <button type="button" class={juodrastis.atsakymai[klId] === a.id ? 'pasirinktas' : undefined} aria-pressed={juodrastis.atsakymai[klId] === undefined ? undefined : juodrastis.atsakymai[klId] === a.id} onClick={() => atsakyk(a.id)}>
                   <span><strong>{a.tekstas}</strong>{a.paaiskinimas && <small>{a.paaiskinimas}</small>}
                     {juodrastis.atsakymai[klId] === a.id && <small>Tai pasirinkai anksčiau.</small>}</span>
                   <Ikona v="rodykle" />
