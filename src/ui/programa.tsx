@@ -1,5 +1,5 @@
 import { Component, type ComponentChildren } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 import { arSaugo, useBusena } from '../saugykla.ts';
 import { Pradzia } from './pradzia.tsx';
 import { Vedlys } from './vedlys.tsx';
@@ -56,6 +56,13 @@ export const NeraEkrano = () => (
   </div>
 );
 
+/** Kiek raidžių telpa eilutėje, priklauso ir nuo ekrano, ir nuo teksto dydžio, todėl `@media` čia neužtenka. */
+function matuokPloti() {
+  const e = document.documentElement, raidziu = e.clientWidth / parseFloat(getComputedStyle(e).fontSize);
+  if (raidziu >= 17) delete e.dataset.plotis;
+  else e.dataset.plotis = raidziu < 12.5 ? 'labai-siauras' : 'siauras';
+}
+
 export function Programa() {
   const [k, setK] = useState(kelias);
   const { nustatymai, bylos } = useBusena();
@@ -73,9 +80,12 @@ export function Programa() {
     addEventListener('afterprint', po);
     return () => { removeEventListener('beforeprint', pries); removeEventListener('afterprint', po); };
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.tekstas = nustatymai.tekstas;
     document.documentElement.dataset.tema = nustatymai.tema;
+    matuokPloti();
+    addEventListener('resize', matuokPloti);
+    return () => removeEventListener('resize', matuokPloti);
   }, [nustatymai]);
   const dabar = (x: string) => (k[0] === x ? 'page' as const : undefined);
   return (

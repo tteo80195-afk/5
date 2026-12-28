@@ -271,7 +271,11 @@ export interface Kalba {
 /** Tema, kuriai plano neturime, bet žinome, kas padės. */
 export interface KitaTema { id: string; tema: string; institucija: string; raktai?: string[]; paieska: string[] }
 
+/** Pradžios ekrano grupė, pavyzdžiui, „Darbas“. */
+export interface Grupe { id: string; pavadinimas: string; situacijos: string[] }
+
 export interface Duomenys {
+  grupes: Grupe[];
   kitosTemos: KitaTema[];
   kalbos: Kalba[];
   krizes: Krize[];

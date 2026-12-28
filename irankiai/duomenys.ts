@@ -2,11 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { load } from 'js-yaml';
 import type { ZodType } from 'zod';
-import type { Duomenys, Institucija, Kalba, KitaTema, Krize, Situacija, Teiginys } from '../src/variklis/tipai.ts';
-import { institucijosSchema, kalbosSchema, kitosTemosSchema, krizesSchema, situacijaSchema, teiginiaiSchema } from './schema.ts';
+import type { Duomenys, Grupe, Institucija, Kalba, KitaTema, Krize, Situacija, Teiginys } from '../src/variklis/tipai.ts';
+import { grupesSchema, institucijosSchema, kalbosSchema, kitosTemosSchema, krizesSchema, situacijaSchema, teiginiaiSchema } from './schema.ts';
 
 export const APLANKAS = join(import.meta.dirname, '..', 'duomenys');
-/** Tvarka pirmame ekrane. */
+/** Tvarka paieškoje ir šaltinių puslapyje. Pradžios ekrano tvarka – `pradzia.yaml`. */
 const TVARKA = ['atleido', 'nesumokejo', 'pardavejas', 'bauda', 'depozitas', 'kaimynas', 'eismo-ivykis', 'mirtis', 'gime', 'sukciai', 'saskaita', 'antstolis', 'nedarbas', 'dokumentai', 'skrydis', 'skyrybos', 'islaikymas', 'skola', 'istaiga'];
 
 type Mazgas = Record<string, any>;
@@ -68,5 +68,8 @@ export function ikelkDuomenis(): Duomenys {
   const krizes = skaityk<Krize[]>(join(APLANKAS, 'krize.yaml'), krizesSchema);
   const kalbos = skaityk<Kalba[]>(join(APLANKAS, 'kalbos.yaml'), kalbosSchema);
   const kitosTemos = skaityk<KitaTema[]>(join(APLANKAS, 'kitos-temos.yaml'), kitosTemosSchema);
-  return { kitosTemos, kalbos, krizes, situacijos, teiginiai, institucijos: Object.fromEntries(inst.map((i) => [i.id, i])) };
+  const grupes = skaityk<Grupe[]>(join(APLANKAS, 'pradzia.yaml'), grupesSchema);
+  const sugrupuotos = grupes.flatMap((g) => g.situacijos).sort().join();
+  if (sugrupuotos !== situacijos.map((s) => s.id).sort().join()) throw new Error(`pradzia.yaml: kiekviena situacija turi būti lygiai vienoje grupėje (dabar: ${sugrupuotos})`);
+  return { grupes, kitosTemos, kalbos, krizes, situacijos, teiginiai, institucijos: Object.fromEntries(inst.map((i) => [i.id, i])) };
 }
