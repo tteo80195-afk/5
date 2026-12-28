@@ -585,8 +585,16 @@ veiksmai:
     kada: siandien
     tekstas: "Patikrink sutartyje, ar bandomasis laikotarpis dar nepasibaigęs ir ar įspėjo raštu prieš 3 darbo dienas."
     teiginiai: [atleido-36-isbandymas, atleido-36-isbandymo-trukme]
+  - id: dgk-ir-pinigai
+    iki: [dgk-pinigai]
+    kai: {pabaiga: [gincyk]}
+    kada: savaite
+    tekstas: "Jei sumokėjo ne viską, tame pačiame prašyme komisijai paprašyk ir nesumokėtų pinigų."
+    dokumentas: dgk-prasymas
+    kur: dgk
+    teiginiai: [atleido-dgk-terminas-kiti]
   - id: dgk
-    iki: [dgk, dgk-pinigai]
+    iki: [dgk]
     kai: {pabaiga: [gincyk]}
     kada: savaite
     tekstas: "Pateik prašymą darbo ginčų komisijai {t:atleido-dgk-terminas} nuo atleidimo."
