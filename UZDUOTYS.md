@@ -54,7 +54,7 @@ Didelis žingsnis: planas telefone sutrumpėjo daugiau nei tris kartus, atsirado
 
 ### U40. Šešios naujos situacijos (def04fd): pirma tikslumas, paskui kiekis
 - **Kodėl:** skrydis, skyrybos, išlaikymas, skola, nedarbas ir dokumentai naudingi, bet jų beveik visi teiginiai yra tik iš ištraukų, o svarbiausi atsakymai pažymėti „neradome“. Situacijų daugiau **nebepridėk**, kol neatliktos U33–U38 ir U25–U27.
-- **Ką padaryti:** pagal `DUOMENYS/06-naujos-situacijos.md`: „Sodros“ išlaikymo išmoka iki 185 Eur ir kreipimasis praėjus mėnesiui nuo antstolio; „Sodros“ sprendimo skundas per 20 darbo dienų; skyrybos bendru sutikimu – kada teismas nukreips pas notarą. Skyrybų ir išlaikymo kelyje pirmame ekrane tyli eilutė „Bijai sutuoktinio? Pirma pasirūpink saugumu“ su pagalbos kortele; tokiu atveju nesiūlyti derėtis akis į akį.
+- **Ką padaryti:** pagal `DUOMENYS/06-naujos-situacijos.md`: „Sodros“ išlaikymo išmoka iki 185 Eur ir kreipimasis praėjus mėnesiui nuo antstolio; „Sodros“ sprendimo skundas per 20 darbo dienų; skyrybos bendru sutikimu – kada teismas nukreips pas notarą. Skyrybose klausimas apie smurtą jau yra, ir tai puiku. Išlaikymo kelyje padaryk tą patį: jei žmogus bijo kito tėvo, nesiūlyti susitikti ar derėtis akis į akį.
 - **Kaip tikrinsiu:** 150 → 150 Eur, 300 → 185 Eur; 6 situacijų dokumentus perskaitysiu 4 rate; visi antro žingsnio keliai pagal U33.
 - **Svarba:** aukšta. **Būsena:** nauja
 
