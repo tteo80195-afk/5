@@ -187,6 +187,8 @@ sablonai:
     kiti_keliai: "Jei policija ras apgavikus, žalos atlyginimo galėsi prašyti iš jų. Paklausk tyrėjo, kaip pareikšti ieškinį."
   policija_nutrauke:
     sablonas: pralaimejau
+    praleisk: [terminas]
+    kainos_teiginiai: []
     laukas: {id: policija, etikete: Kuri policijos įstaiga nutraukė tyrimą, pvz: Kauno policijos komisariatas}
     lauko_id: policija
     antraste: "Policija nutraukė? Šiandien pažiūrėk, iki kada gali skųsti"
@@ -252,6 +254,7 @@ irodymai:
   - {id: skambuciai, tekstas: "Nufotografuok skambučių sąrašą telefone su laiku."}
   - {id: laikas, tekstas: "Užsirašyk minutėmis: kada paskambino, kada mokėjai, kada pranešei bankui.", kodel: "Bankui svarbu, kaip greitai pranešei."}
 veiksmai:
+  - {id: nutrauke-terminas, kai: {pabaiga: [policija_nutrauke]}, kada: siandien, tekstas: "Policijos sprendimo gale surask, kam ir iki kada jį skųsti. Pažymėk tą dieną kalendoriuje.", kaip: ["Jei to neparašyta, šiandien paskambink tyrėjui ir paklausk.", "Laikas gali būti trumpas, todėl nelauk Lietuvos banko sprendimo."], kur: policija}
   - {id: gr-suma, kai: {pabaiga: [grazino]}, kada: siandien, tekstas: "Palygink grąžintą sumą su prarasta. Paklausk ir apie mokesčius, kuriuos bankas nuskaičiavo už tuos mokėjimus.", kur: bankas}
   - {id: gr-rastas, kai: {pabaiga: [grazino]}, kada: siandien, tekstas: "Paprašyk banko raštu patvirtinti, kad pinigai grąžinti galutinai.", kaip: ["Jei bankas vėliau pareikalautų pinigų atgal, nemokėk iškart. Paprašyk įrodymų raštu."], dokumentas: patvirtinimas-banko, kur: bankas, teiginiai: [sukciai-didelis-neatsargumas]}
   - {id: gr-pranesk, kai: {pabaiga: [grazino]}, kada: savaite, tekstas: "Jei kreipeisi į Lietuvos banką ar policiją, parašyk jiems, kad pinigus gavai. Policijai pareiškimo dėl to atsiimti nereikia.", kur: lietuvos-bankas}

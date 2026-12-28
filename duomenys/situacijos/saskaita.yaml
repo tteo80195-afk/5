@@ -269,6 +269,9 @@ sablonai:
     toliau: "prašysiu sprendimą vykdyti priverstinai"
   pralaimejau_lagk:
     sablonas: pralaimejau
+    praleisk: [terminas]
+    kainos: ["Paklausk teisininko, koks mokestis už skundą teismui ir ar gali jo nemokėti.", "Paklausk, ar pralaimėjimo atveju reikėtų ką nors mokėti savivaldybei.", "Palygink su kompensacijos suma."]
+    kainos_teiginiai: []
     laukas: {id: savivaldybe, etikete: Savivaldybės pavadinimas, pvz: Kauno miesto savivaldybė}
     lauko_id: savivaldybe
     antraste: "Komisija nepadėjo? Sužinok, ar verta į teismą"
@@ -354,6 +357,7 @@ irodymai:
   - {id: mokejimai, tekstas: "Atsisiųsk banko išrašą su visais mokėjimais šiai įmonei."}
   - {id: pokalbiai, tekstas: "Užsirašyk kiekvieno skambučio dieną, laiką ir darbuotojo vardą."}
 veiksmai:
+  - {id: lagk-terminas, kai: {pabaiga: [pralaimejau_lagk]}, kada: siandien, tekstas: "Komisijos sprendimo gale surask, kuriam teismui ir iki kada gali skųsti. Pažymėk tą dieną kalendoriuje.", kaip: ["Jei to neparašyta, šiandien paskambink komisijai ir paklausk."], kur: lagk}
   - {id: vert-antstolis, kai: {pabaiga: [laimejau_vert]}, kada: savaite, tekstas: "Kai VERT patvirtins, kad sprendimą galima vykdyti priverstinai, paduok prašymą antstoliui.", kaip: ["Kaip pateikti dokumentą, paklausk Antstolių rūmų: +370 5 275 0068.", "Paklausk, ar reikia ką nors mokėti iš anksto."], dokumentas: prasymas-vykdyti, kur: antstolis}
   - {id: su-rastas, kai: {pabaiga: [sutarta]}, kada: siandien, tekstas: "Išsiųsk įmonei laišką: kiek, kada ir kad iki tol neatjungs.", dokumentas: susitarimas, kur: tiekejas}
   - {id: su-pirma, kai: {pabaiga: [sutarta]}, kada: siandien, tekstas: "Pirmą dalį sumokėk laiku ir pasilik mokėjimo kvitą.", kaip: ["Banke įsijunk automatinį mokėjimą sutartai dienai."]}

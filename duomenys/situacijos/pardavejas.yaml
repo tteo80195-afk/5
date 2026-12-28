@@ -402,6 +402,8 @@ sablonai:
     kodel_pvz: "Siuntos numeris netikras."
   administratorius_ne:
     sablonas: pralaimejau
+    praleisk: [terminas]
+    kainos_teiginiai: []
     laukas: {id: administratorius, etikete: Bankrutuojanti įmonė ir jos nemokumo administratorius, pvz: "UAB „Parduotuvė“, administratorius Vardenis Pavardenis"}
     lauko_id: administratorius
     antraste: "Reikalavimo nepripažino? Šiandien paklausk, iki kada ginčyti"
@@ -512,6 +514,11 @@ irodymai:
   - {id: brokas, kai: {pabaiga: [brokas, gincas, privatus, toli, parduotuvei]}, tekstas: "Nufilmuok, kas prekei negerai. Nufotografuok pakuotę ir gamyklinį numerį.", kodel: "Atidavus prekę taisyti, to nebepadarysi."}
   - {id: pakuote, tekstas: "Neišmesk pakuotės ir visų dalių, kol ginčas nebaigtas."}
 veiksmai:
+  - id: administratorius-terminas
+    kai: {pabaiga: [administratorius_ne]}
+    kada: siandien
+    tekstas: "Atsakyme surask, kodėl nepripažino ir iki kada gali ginčyti. Pažymėk tą dieną kalendoriuje."
+    kaip: ["Jei to neparašyta, šiandien paklausk administratoriaus raštu.", "Jei trūko tik dokumento, iš karto jį nusiųsk."]
   - id: bankas-lb
     kai: {pabaiga: [bankas_ne]}
     kada: siandien
