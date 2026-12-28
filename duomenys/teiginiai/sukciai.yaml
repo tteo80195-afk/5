@@ -104,7 +104,7 @@
   nuoroda: https://www.lb.lt/lt/spreskite-nesutarima-su-finansiniu-paslaugu-teikeju
   busena: is_istraukos
   data: *id001
-  citata: null
+  citata: per 15 darbo dienų negavote jokio atsakymo į pretenziją
   terminas:
     kiek: 15
     vienetas: darbo_dienos
