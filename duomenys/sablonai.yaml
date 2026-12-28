@@ -91,6 +91,8 @@ paskutinis:
     toliau_iki: []
     toliau_teiginiai: []
     prasau_pvz: "Sumokėti 500 eurų į mano sąskaitą."
+    antro_pavadinimas: "Antras, griežtesnis raštas"
+    antro_paaiskinimas: "Paskutinis prašymas prieš kreipiantis toliau."
     rasyk: "Išsiųsk antrą raštą. Jame paaiškink, su kuo nesutinki, ir nurodyk paskutinę dieną."
     rasyk_tyli: "Išsiųsk antrą raštą. Primink, ko prašei, ir nurodyk paskutinę dieną."
     atsakymo_prasymas: "Prašau atsakyti raštu. Jei nesutiksite, nurodykite tikslią priežastį ir pridėkite ją patvirtinančius dokumentus."
@@ -139,8 +141,8 @@ paskutinis:
       teiginiai: "[[toliau_teiginiai]]"
   dokumentai:
     - id: antras-rastas
-      pavadinimas: "Antras, griežtesnis raštas"
-      paaiskinimas: "Paskutinis prašymas prieš kreipiantis toliau."
+      pavadinimas: "[[antro_pavadinimas]]"
+      paaiskinimas: "[[antro_paaiskinimas]]"
       laukai:
         - "[[laukas]]"
         - {id: pirmas_rastas, etikete: Kada išsiuntei pirmą raštą, tipas: data}

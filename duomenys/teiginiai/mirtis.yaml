@@ -17,27 +17,23 @@
   citata: Kai randamas žmogaus lavonas; Kai vartojamas smurtas ar prievarta prieš asmenį
   pastaba: „Nieko nelieskite“ – bendras patarimas, šaltinyje jo nėra.
 - id: mirtis-namuose-kam-skambinti
-  teiginys: Jei žmogus mirė namuose po ligos ir smurto neįtari, skambink greitajai (112) arba jo šeimos gydytojo įstaigai. Mirtį turi patvirtinti medikas.
-  aktas: Žmogaus mirties nustatymo ir kritinių būklių įstatymas
+  teiginys: Jei žmogus mirė namuose, skambink 112. Mirtį patvirtina medikai, o liudijimą rašo šeimos gydytojas, savaitgaliais ir per šventes budintis poliklinikos gydytojas.
+  aktas: null
   straipsnis: null
-  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAP/b0b25790e6d111e6be918a531b2126ab/
-  busena: nepatikrinta
+  nuoroda: https://danguje.lt/mirties-liudijimas/
+  busena: is_istraukos
   data: *id001
-  citata: informuojama greitosios medicinos pagalbos įstaiga ir (ar) pirminės asmens sveikatos priežiūros įstaiga,
-    prie kurios asmuo buvo
-  pastaba: 'Ištraukos iš įstatymo projektų ir 2016 m. Vilkaviškio r. savivaldybės tvarkos. Galiojančios redakcijos
-    nepatvirtinau. Praktinis patarimas saugus: 112 operatorius nukreips.'
+  citata: Mirus namuose liudijimą išrašo šeimos gydytojas, o savaitgaliais ir švenčių dienomis budintis poliklinikos gydytojas
+  pastaba: Neoficiali svetainė. Tvarka gyvenvietėse gali skirtis, 112 operatorius nukreips.
 - id: mirtis-policija-atvejai
-  teiginys: Policijai pranešama, kai įtariama smurtinė mirtis, žmogus mirė viešoje vietoje arba nežinoma, kas jis.
-    Tai padaro mirtį patvirtinęs medikas.
-  aktas: Žmogaus mirties nustatymo ir kritinių būklių įstatymas
+  teiginys: Jei mirties aplinkybės neaiškios arba žmogus mirė viešoje vietoje, atvyksta ir policija. Tai įprasta tvarka, ne įtarimas artimiesiems.
+  aktas: null
   straipsnis: null
-  nuoroda: https://e-seimas.lrs.lt/portal/legalActPrint/lt?jfwid=32wf948v&documentId=c31473c06fb511e6a421ea2bde782b94&category=TAD
-  busena: nepatikrinta
+  nuoroda: https://700vilnius.lt/vilnius-ir-paskutine-kelione-praktinis-gidas-seimoms-kurios-susiduria-su-netektimi-sostineje/
+  busena: is_istraukos
   data: *id001
-  citata: nustatyta arba įtariama smurtinė mirtis; 5.2. mirtis įvyko viešoje vietoje; 5.3. nenustatyta mirusiojo
-    asmenybė
-  pastaba: 2016 m. savivaldybės tvarka; galiojančios įstatymo redakcijos neperskaičiau.
+  citata: bus iškviesta policija (tai standartinė procedūra, ne įtarimas)
+  pastaba: Neoficiali svetainė, galiojančio įstatymo teksto neskaičiau.
 - id: mirtis-medicininis-liudijimas
   teiginys: Medicininį mirties liudijimą išduoda gydytojas ar gydymo įstaiga. Be jo mirties įregistruoti negalima.
   aktas: null
@@ -439,15 +435,14 @@
     vienetas: metai
   pastaba: 3 metai – nuo teisės į išmoką atsiradimo dienos. Dalį sumų moka tik su paveldėjimo teisės liudijimu.
 - id: mirtis-pinigai-banke
-  teiginys: Sužinojęs apie mirtį bankas sąskaitą ir korteles užblokuoja. Pinigus išmoka įpėdiniams pagal notaro dokumentus. Nesinaudok mirusiojo kortele.
+  teiginys: Mirusio žmogaus pinigais gali naudotis tik įpėdiniai, kai turi notaro išduotą paveldėjimo dokumentą. Notaras gali sužinoti, kuriuose bankuose buvo sąskaitos.
   aktas: null
   straipsnis: null
-  nuoroda: null
-  busena: nepatikrinta
+  nuoroda: https://www.lrt.lt/naujienos/verslas/4/2521734/palikimo-rupesciai-mirus-artimajam-moteris-turejo-ieskoti-ar-bankuose-buvo-jo-saskaitu
+  busena: is_istraukos
   data: *id001
-  citata: null
-  pastaba: Rastas tik žiniasklaidos straipsnis, oficialaus šaltinio nėra. Taisyklės ir pažymų kainos kiekviename
-    banke skiriasi. Ar bankas leis iš sąskaitos apmokėti laidotuves, klauskite banko ir notaro.
+  citata: notarai jau gali gauti informaciją apie tai, kokiose kredito įstaigose mirusysis turėjo sąskaitų
+  pastaba: Notarų rūmų prezidento žodžiai LRT straipsnyje, ne įstatymo tekstas. Ar bankas leis iš sąskaitos apmokėti laidotuves, šaltiniai nesutaria, todėl reikia klausti banko.
 - id: mirtis-automobilio-draudimas
   teiginys: Mirus automobilio draudėjui, privalomasis draudimas nenutrūksta. Kas toliau naudoja automobilį, per
     15 dienų turi pranešti draudikui.

@@ -46,9 +46,20 @@ pabaigos:
     skubu: "Prašyk nedarbo išmokos dabar, laikas baigiasi"
     praejo: "Laikas prašyti išmokos galėjo praeiti. Skambink „Sodrai“"
     santrauka: "Išmokos dienos skaičiuojamos nuo registracijos, ne nuo atleidimo. Todėl kiekviena laukimo diena kainuoja."
+    kitaip:
+      - kai: {registruota: [ne], kliutis: [taip]}
+        antraste: "Pirma paklausk „Sodros“, kada registruotis"
+        santrauka: "Kol gauni kitą išmoką, nedarbo išmokos nemokės. „Sodra“ pasakys, kurią dieną tau geriausia registruotis."
+      - kai: {registruota: [taip], ne: {bukle: [skubu, praejo]}}
+        antraste: "Pateik prašymą dėl nedarbo išmokos"
+        santrauka: "Statusą jau turi. Dabar reikia atskiro prašymo: be jo pinigų nemokės."
   be_stazo:
     antraste: "Registruokis vis tiek ir paklausk apie kitą paramą"
     santrauka: "Nedarbo išmokai stažo gali neužtekti. Bet gali gauti pagalbą ieškant darbo ir savivaldybės paramą."
+    kitaip:
+      - kai: {registruota: [taip]}
+        antraste: "Pasitikrink stažą ir paklausk apie kitą paramą"
+        santrauka: "Nedarbo išmokai stažo gali neužtekti. Bet gali gauti pagalbą ieškant darbo ir savivaldybės paramą."
 eiga:
   - kai: {pabaiga: [prasyk, be_stazo]}
     klausimas: Ką atsakė „Sodra“ ar Užimtumo tarnyba?
@@ -105,15 +116,16 @@ irodymai:
   - {id: registracija, tekstas: "Padaryk registracijos patvirtinimo ekrano nuotrauką su data.", kodel: "Nuo šios dienos skaičiuojama išmoka."}
   - {id: stazas, tekstas: "Išsaugok „Sodros“ paskyroje rodomą savo stažą. Jei trūksta mėnesių, tai matysi iškart."}
 veiksmai:
-  - {id: registruokis, kai: {registruota: [ne]}, kada: siandien, tekstas: "Užsiregistruok Užimtumo tarnyboje. Galima internetu per uzt.lt arba nuėjus.", kaip: ["Prisijungsi per banką arba elektroninį parašą.", "Jei internetu nemoki, nueik į skyrių su asmens dokumentu.", "Paklausk, kokios yra tavo pareigos. Praleidus susitikimą statusą gali panaikinti."], kur: uzt, teiginiai: [atleido-nedarbo-nuo-kada]}
+  - {id: registruokis, kai: {registruota: [ne], ne: {kliutis: [taip]}}, kada: siandien, tekstas: "Užsiregistruok Užimtumo tarnyboje. Galima internetu per uzt.lt arba nuėjus.", kaip: ["Prisijungsi per banką arba elektroninį parašą.", "Jei internetu nemoki, nueik į skyrių su asmens dokumentu.", "Paklausk, kokios yra tavo pareigos. Praleidus susitikimą statusą gali panaikinti."], kur: uzt, teiginiai: [atleido-nedarbo-nuo-kada]}
+  - {id: registruokis-veliau, kai: {registruota: [ne], kliutis: [taip]}, kada: savaite, tekstas: "Sužinok dieną, kada registruotis. Tą dieną užsiregistruok Užimtumo tarnyboje ir iškart pateik prašymą dėl išmokos.", kaip: ["Galima internetu per uzt.lt arba nuėjus su asmens dokumentu."], dokumentas: prasymas-ismokai, kur: uzt, teiginiai: [atleido-nedarbo-nuo-kada, atleido-nedarbo-prasymas]}
   - {id: tikrink-statusa, kai: {registruota: [taip]}, kada: siandien, tekstas: "Pasitikrink, ar pateiktas ir prašymas dėl išmokos. Registracija ir prašymas yra du skirtingi dalykai.", kur: uzt, teiginiai: [atleido-nedarbo-prasymas]}
-  - {id: prasymas, iki: [prasymas], praejus: "Metai nuo statuso praėjo. Paskambink „Sodrai“ ir paklausk, ar dar priims prašymą.", kai: {pabaiga: [prasyk]}, kada: siandien, tekstas: "Pateik prašymą dėl nedarbo išmokos. Tai gali padaryti Užimtumo tarnyboje arba „Sodros“ paskyroje.", dokumentas: prasymas-ismokai, kur: sodra, teiginiai: [atleido-nedarbo-prasymas, atleido-nedarbo-nuo-kada]}
+  - {id: prasymas, iki: [prasymas], praejus: "Metai nuo statuso praėjo. Paskambink „Sodrai“ ir paklausk, ar dar priims prašymą.", kai: {pabaiga: [prasyk], ne: {registruota: [ne], kliutis: [taip]}}, kada: siandien, tekstas: "Pateik prašymą dėl nedarbo išmokos. Tai gali padaryti Užimtumo tarnyboje arba „Sodros“ paskyroje.", dokumentas: prasymas-ismokai, kur: sodra, teiginiai: [atleido-nedarbo-prasymas, atleido-nedarbo-nuo-kada]}
   - {id: stazas, kai: {pabaiga: [prasyk, be_stazo]}, kada: siandien, tekstas: "Prisijunk prie „Sodros“ paskyros ir pažiūrėk savo stažą. Reikia 12 mėnesių per paskutinius 24 mėnesius.", kaip: ["Jei darbdavys neįrašė kurio nors mėnesio, paprašyk pažymos."], kur: sodra, teiginiai: [atleido-nedarbo-stazas]}
   - {id: pazyma, kai: {pabaiga: [prasyk, be_stazo], kaip: [darbdavys, pats, baigesi, kalte]}, kada: savaite, tekstas: "Jei stažas ar atleidimo priežastis įrašyti neteisingai, paprašyk darbdavio pažymos.", dokumentas: prasymas-darbdaviui, kur: darbdavys}
-  - {id: kalte, kai: {kaip: [kalte], pabaiga: [prasyk]}, kada: siandien, tekstas: "Pasiruošk laukti: atleidus dėl kaltės, išmoka prasideda po 3 mėnesių nuo registracijos. Registruokis vis tiek dabar.", teiginiai: [atleido-nedarbo-kalte]}
+  - {id: kalte, kai: {kaip: [kalte], pabaiga: [prasyk]}, kada: siandien, tekstas: "Suplanuok bent 4 mėnesius be išmokos. Atleidus dėl kaltės, ji prasideda tik po 3 mėnesių nuo registracijos.", kaip: ["Pinigus už pirmą mėnesį perveda tik kitą mėnesį, ne anksčiau kaip 20 dieną.", "Paklausk savivaldybės, kokia parama galima, kol lauki."], kur: savivaldybe, teiginiai: [atleido-nedarbo-kalte, nedarbas-kada-moka]}
   - {id: gincyk, kai: {kaip: [darbdavys, kalte]}, kada: siandien, tekstas: "Jei manai, kad atleido neteisėtai, į darbo ginčų komisiją kreipkis {t:atleido-dgk-terminas} nuo atleidimo.", kaip: ["Šioje svetainėje atidaryk situaciją „Atleido iš darbo“."], kur: dgk, teiginiai: [atleido-dgk-terminas]}
   - {id: serga, kai: {kliutis: [taip]}, kada: siandien, tekstas: "Paklausk „Sodros“, kada geriausia registruotis. Kol gauni kitą išmoką, nedarbo išmokos nemokės.", kur: sodra, teiginiai: [nedarbas-ligos]}
-  - {id: biudzetas, kai: {pabaiga: [prasyk]}, kada: savaite, tekstas: "Suplanuok pirmą mėnesį be pajamų. Pinigus perveda tik kitą mėnesį, ne anksčiau kaip 20 dieną.", kaip: ["Išmoka yra nuo 370 iki 1618 eurų per mėnesį. Tikslią sumą pasakys „Sodra“.", "Jei turi paskolą, bankui parašyk anksčiau, nei praleisi įmoką."], teiginiai: [nedarbas-kada-moka, atleido-nedarbo-dydis]}
+  - {id: biudzetas, kai: {pabaiga: [prasyk], ne: {kaip: [kalte]}}, kada: savaite, tekstas: "Suplanuok pirmą mėnesį be pajamų. Pinigus perveda tik kitą mėnesį, ne anksčiau kaip 20 dieną.", kaip: ["Išmoka yra nuo 370 iki 1618 eurų per mėnesį. Tikslią sumą pasakys „Sodra“.", "Jei turi paskolą, bankui parašyk anksčiau, nei praleisi įmoką."], teiginiai: [nedarbas-kada-moka, atleido-nedarbo-dydis]}
   - {id: savivaldybe, kai: {pabaiga: [be_stazo]}, kada: siandien, tekstas: "Paklausk savivaldybės apie socialinę pašalpą, šildymo kompensaciją ir maisto paramą.", kaip: ["Paprašyk įvertinti visos šeimos pajamas.", "Prašymą gali pateikti per spis.lt."], dokumentas: prasymas-savivaldybei, kur: savivaldybe}
   - {id: draudimas, kada: savaite, tekstas: "Pasitikrink, ar turi sveikatos draudimą. Paklausk, ar jį duoda registracija Užimtumo tarnyboje.", kur: ligoniu-kasa}
   - {id: mokymai, kada: veliau, tekstas: "Paklausk Užimtumo tarnybos konsultanto apie mokymus ir paramą pradedantiems dirbti sau.", kur: uzt}
@@ -182,8 +194,8 @@ dokumentai:
       - "Prašau raštu pranešti, kokių dokumentų trūksta ir kada bus priimtas sprendimas."
     kaip_pateikti: ["Pildyk per spis.lt arba nunešk į savivaldybę ar seniūniją.", "Pasiimk asmens dokumentą ir banko išrašą."]
 telefonai:
-  - {id: uzt, kai: {pabaiga: [prasyk, be_stazo]}, kam: uzt, tikslas: Skambutis Užimtumo tarnybai, sakyk: ["Laba diena. Netekau darbo, noriu registruotis ir gauti nedarbo išmoką."], klausk: ["Kokių dokumentų reikia?", "Ar prašymą dėl išmokos galiu pateikti iškart?", "Kada turiu ateiti į pirmą susitikimą?"], uzsirasyk: [Registracijos diena, Susitikimo diena ir laikas]}
-  - {id: sodra, kai: {pabaiga: [prasyk]}, kam: sodra, tikslas: Skambutis „Sodrai“, sakyk: ["Laba diena. Noriu pasitikslinti dėl nedarbo išmokos."], klausk: ["Ar man užtenka stažo?", "Kiek maždaug gausiu ir kada bus pirmas mokėjimas?", "Ar jau matote mano prašymą?"], uzsirasyk: [Stažas mėnesiais, Pirmo mokėjimo data]}
+  - {id: uzt, kai: {pabaiga: [prasyk, be_stazo], registruota: [ne], ne: {kliutis: [taip]}}, kam: uzt, tikslas: Skambutis Užimtumo tarnybai, sakyk: ["Laba diena. Netekau darbo, noriu registruotis ir gauti nedarbo išmoką."], klausk: ["Kokių dokumentų reikia?", "Ar prašymą dėl išmokos galiu pateikti iškart?", "Kada turiu ateiti į pirmą susitikimą?"], uzsirasyk: [Registracijos diena, Susitikimo diena ir laikas]}
+  - {id: sodra, kai: {pabaiga: [prasyk, be_stazo]}, kam: sodra, tikslas: Skambutis „Sodrai“, sakyk: ["Laba diena. Noriu pasitikslinti dėl nedarbo išmokos."], klausk: ["Ar man užtenka stažo?", "Kiek maždaug gausiu ir kada bus pirmas mokėjimas?", "Kokių dokumentų dar trūksta?"], uzsirasyk: [Stažas mėnesiais, Pirmo mokėjimo data]}
 klaidos:
   - {tekstas: "Laukti, kol baigsis išeitinės pinigai. Išeitinė nedarbo išmokos neatideda.", teiginiai: [nedarbas-iseitine]}
   - {tekstas: "Praleisti susitikimą su konsultantu ir nepranešti. Dėl to gali netekti statuso."}
