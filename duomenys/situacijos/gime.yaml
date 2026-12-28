@@ -101,8 +101,9 @@ eiga:
       - {id: atsisake, tekstas: Atsisakė išleisti atostogų, diena: "Kurią dieną atsisakė?", i: paskutinis, dokumentas: antras-rastas}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei raštą?", i: paskutinis, dokumentas: antras-rastas}
   - kai: {pabaiga: [istaiga]}
-    klausimas: Ką įstaiga atsakė į pakartotinį prašymą?
+    klausimas: Kas nutiko toliau?
     atsakymai:
+      - {id: laimejau, tekstas: Skundą dėl tylėjimo patenkino, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
       - {id: atsisake, tekstas: "Atsisakė savivaldybė ar kita įstaiga", diena: "Kurią dieną gavai atsisakymą?", i: skundas_lagk, dokumentas: skundas-istaigai}
       - {id: sodra, tekstas: "Atsisakė „Sodra“", diena: "Kurią dieną gavai atsisakymą?", i: skundas_sodra, dokumentas: skundas-istaigai}
       - {id: tyli, tekstas: Vis dar tyli, diena: "Kurią dieną pateikei pirmą prašymą?", i: tyli_toliau, dokumentas: skundas-del-tylejimo, laukia: {terminas: atsako-iki, antraste: "Įstaigos laikas dar nesibaigė. Paruošk skundą, bet dar nesiųsk", santrauka: "Per anksti išsiųstas skundas nepadės. Paskambink ir sužinok tikslią atsakymo dieną.", pirmas: n-paruosk}}

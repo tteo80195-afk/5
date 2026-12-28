@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ikelkDuomenis } from '../irankiai/duomenys.ts';
 import { visiKeliai } from '../src/variklis/medis.ts';
-import { sudarykPlana, type Planas } from '../src/variklis/planas.ts';
+import { pirmiDarbai, sudarykPlana, type Planas } from '../src/variklis/planas.ts';
 import { kaipTekstas, uzpildyk } from '../src/variklis/dokumentas.ts';
 
 const D = ikelkDuomenis(), N = '2026-12-28';
@@ -60,4 +60,26 @@ describe('įstaiga tyli: raštas neteigia to, ko nėra', () => {
 it('be sutarties: 3 minimalios algos prašomos vietoj sumos, ne greta jos', () => {
   const p = plan('nesumokejo', { padetis: 'be_sutarties', diena: '2026-12-01', prasei: 'atsisake' });
   expect(tekstas(p, 'dgk-prasymas')).toContain('vietoj jos priteisti 3 minimalias');
+});
+
+describe('bandytojų radiniai: terminas nedingsta', () => {
+  const N1 = { registruota: 'taip', statuso_data: '2026-11-01', kaip: 'darbdavys', stazas: 'taip', kliutis: 'ne' };
+  const G1 = { ar_gime: 'taip', gimimo_data: '2026-10-15', uzregistruotas: 'taip', santuoka: 'taip', kas_tu: 'mama', darbas: 'taip' };
+  it.each([['nedarbas', N1], ['gime', G1]] as const)('%s tyli: skundo laikas matomas, o per anksti skųsti neliepia', (id, a) => {
+    const velu = plan(id, { ...a, atsakas: 'tyli', atsakas_data: '2026-11-02' }), anksti = plan(id, { ...a, atsakas: 'tyli', atsakas_data: '2026-12-27' });
+    expect(velu.terminai.map((t) => t.aprasas.id)).toEqual(expect.arrayContaining(['tyli-sodra', 'tyli-lagk']));
+    expect(pirmiDarbai(velu, []).slice(0, 2)).toEqual(['n-skundas-s', 'n-skundas-l']);
+    expect(anksti.bukle).toBe('laukia');
+    expect(pirmiDarbai(anksti, [])).not.toContain('n-skundas-s');
+  });
+  it.each([['savivaldybe', 'gauta', 'skundas_lagk'], ['sodra', 'gauta_sodra', 'skundas_sodra']])('laimėjus prieš %s ir vėl gavus atsisakymą, skundo laikas skaičiuojamas iš naujo', (kas, diena, pab) => {
+    const p = plan('istaiga', { kas, ka: 'atsisake', ka_sodra: 'atsisake', [diena]: '2026-11-10', atsakas: 'laimejau', atsakas_data: '2026-12-01', atsakas2: 'atsisake', atsakas2_data: '2026-12-21' });
+    expect([p.pabaigosId, p.terminai[0]!.nuo, p.terminai[0]!.rezultatas?.data]).toEqual([pab, '2026-12-21', '2027-01-21']);
+  });
+  it('gimus vaikui darbdavys neišleidžia: raštas, tada darbo ginčų komisija', () => {
+    const a = { ...G1, atsakas: 'puse', atsakas_data: '2026-12-10' };
+    expect(plan('gime', a).dokumentai[0]!.id).toBe('antras-rastas');
+    const p = plan('gime', { ...a, atsakas2: 'atsisake', atsakas2_data: '2026-12-20' });
+    expect(Object.values(p.veiksmai).flat().find((v) => v.id === pirmiDarbai(p, [])[0])).toMatchObject({ kur: 'dgk', dokumentas: 'dgk-atostogos' });
+  });
 });
