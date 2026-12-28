@@ -1,0 +1,20 @@
+- id: teismas-apeliacija
+  teiginys: Teismo sprendimą civilinėje byloje gali skųsti per 30 dienų nuo jo priėmimo dienos, ne nuo gavimo.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 307 str.
+  nuoroda: https://e-justice.europa.eu/topics/court-procedures/civil-cases/time-limits-procedures/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: gali būti paduodamas per 30 dienų nuo pirmosios instancijos teismo sprendimo priėmimo dienos
+  terminas: {kiek: 30, vienetas: dienos}
+  pastaba: Perskaityta ES e. teisingumo portale, bet puslapis atnaujintas 2019 m. Dabartinės kodekso redakcijos neatsidarėme (e-seimas 403).
+- id: teismas-mokestis
+  teiginys: Kai ieškinio suma iki 30 000 eurų, teismo mokestis yra 3 procentai sumos, bet ne mažiau kaip 20 eurų. Teikiant tik elektroniniu būdu moki 75 procentus.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 80 str.
+  nuoroda: https://utenos.teismai.lt/teismo-lankytojams/mokesciai-ir-baudos/21
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Matyta tik teismo puslapio ištrauka paieškoje, pats puslapis atsakė 403. Mažiausia suma gali būti indeksuota, todėl paklausk teismo.

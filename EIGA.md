@@ -55,6 +55,8 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | U51 | padaryta | Atleidimo planas buvo 7 lapai, dabar 4. Kitų situacijų lapų skaičiaus nematavome. |
 | U52 | padaryta | Švelnus įspėjimas dėl sąskaitos, asmens ir įmonės kodo, telefono, el. pašto. Atsisiųsti netrukdo. Word faile ir vieno lapo rašte apačioje rašo „1 iš 1“. |
 | U53 | padaryta | „Geriau būčiau miręs“ ir panašios frazės visada rodo pagalbos numerius, niekada ne laidojimo pašalpą. Išgėrus vaistų pirmas 112. Rašančiam apie artimą žmogų kiti žodžiai. Įstaigos atsisakymas veda į skundo kelią, dingę pinigai į sukčius. Depozito pareiškime tie patys 8 punktai. |
+| U54 | padaryta | Šeimos žodis be mirties žodžio mirties plano neberodo. Smurtas prieš bet kurį šeimos žmogų rodo pagalbos numerius. „Neatsibunda“, „nekvėpuoja“ iškart rodo 112. Miręs gyvūnas ne mirties planas. |
+| U55 | padaryta | `paleisti/ka-daryti-kai.html`: vienas failas, atsidaro dukart spustelėjus, be interneto. Tikrinta tik Chromium, ne tikrame telefone. „iPhone“ gali neveikti. |
 
 ## Užduotys iš 15:30 žinutės
 

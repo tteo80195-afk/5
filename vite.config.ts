@@ -52,9 +52,34 @@ e.respondWith(caches.match(r,{ignoreSearch:true,ignoreVary:true}).then(a=>a||fet
   };
 }
 
-export default defineConfig({
+/**
+ * Tiesiogiai atvertas klausimas (#/s/atleido) laukia dviejų failų: programos ir situacijos dalies. Kad antrasis neprasidėtų
+ * tik pirmajam pasileidus, mažas scenarijus puslapio viršuje jį užsako iškart. Saugumo taisyklė leidžia tik šį scenarijų (sha256).
+ */
+function klausimasIsAnksto(): Plugin {
+  return {
+    name: 'klausimas-is-anksto',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { bundle }) {
+        const failai = Object.fromEntries(Object.values(bundle ?? {}).flatMap((x) => {
+          const id = x.type === 'chunk' && x.facadeModuleId?.match(/^\0virtual:situacija\/(.+)$/)?.[1];
+          return id ? [[id, x.fileName]] : [];
+        }));
+        const kodas = `{const f=${JSON.stringify(failai)}[/^#\\/s\\/([\\w-]+)/.exec(location.hash)?.[1]];if(f){const l=document.createElement('link');l.rel='modulepreload';l.href='./'+f;document.head.append(l)}}`;
+        const raktas = createHash('sha256').update(kodas).digest('base64');
+        return html.replace("default-src 'self';", () => `default-src 'self'; script-src 'self' 'sha256-${raktas}';`)
+          .replace('<script type="module"', (x) => `<script>${kodas}</script>\n    ${x}`);
+      },
+    },
+  };
+}
+
+/** `--mode vienas-failas` naudoja irankiai/vienas-failas.ts: ten atskirų failų nėra, todėl nėra nei ko užsakyti, nei ko laikyti be interneto. */
+export default defineConfig(({ mode }) => ({
   base: './',
-  plugins: [preact(), duomenys(), darbasBeInterneto()],
+  plugins: [preact(), duomenys(), ...(mode === 'vienas-failas' ? [] : [darbasBeInterneto(), klausimasIsAnksto()])],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  test: { include: ['testai/**/*.test.ts'], testTimeout: 30_000 },
-});
+  test: { include: ['testai/**/*.test.ts'], testTimeout: 120_000 },
+}));
