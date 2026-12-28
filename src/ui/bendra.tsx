@@ -4,7 +4,7 @@ import duomenys from 'virtual:duomenys';
 import type { Busena, Institucija, Teiginys } from '../variklis/tipai.ts';
 import { dataZodziais, siandien } from '../variklis/datos.ts';
 import { arDirba, vilniausMinutes } from '../variklis/darbolaikas.ts';
-import { arSenas, busenaDabar, nebegalioja, terminoBukle } from '../variklis/terminai.ts';
+import { arSenas, busenaDabar, nebegalioja, terminoBukle, verta } from '../variklis/terminai.ts';
 import type { Planas } from '../variklis/planas.ts';
 import type { Byla } from '../saugykla.ts';
 import { Ikona } from './ikonos.tsx';
@@ -25,6 +25,9 @@ export function Antraste({ children, pavadinimas, klase }: { children: Component
   }, [pavadinimas]);
   return <h1 ref={r} tabIndex={-1} class={klase}>{children}</h1>;
 }
+
+/** Pakeitus tą patį ekraną paspaustas mygtukas dingsta. Kad fokusas nenukristų į puslapio pradžią, jis pereina į antraštę. */
+export const fokusasAntrastei = () => setTimeout(() => { if (!document.activeElement || document.activeElement === document.body) document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }, 50);
 
 /** Data ekranui: skaičius neatskiriamas nuo „m.“ ir „d.“ eilutės lūžyje. */
 export const dataEkranui = (d: string) => dataZodziais(d).replace(/ (?=m\.|d\.|\d)/g, '\u00a0');
@@ -52,17 +55,25 @@ export const TeiginioTekstas = ({ t }: { t: Teiginys }) => (
 );
 
 const RIMTUMAS: Busena[] = ['patikrinta', 'is_istraukos', 'nepatikrinta'];
-export function Saltiniai({ ids, i }: { ids: string[] | undefined; i?: Institucija | undefined }) {
+/** `tekstas` – prie ko rodoma: jei jame nėra nei skaičiaus, nei teisės, žyma lieka tik viduje, prie paties teiginio. */
+export function Saltiniai({ ids, i, tekstas }: { ids: string[] | undefined; i?: Institucija | undefined; tekstas?: string }) {
   const t = (ids ?? []).map((id) => duomenys.teiginiai[id]!).filter(Boolean);
   if (!t.length && !i) return null;
   const blogiausia = RIMTUMAS[Math.max(...t.map((x) => RIMTUMAS.indexOf(busenaDabar(x, siandien()))))];
+  const zyma = blogiausia && blogiausia !== 'patikrinta' && (tekstas === undefined || verta(tekstas)) ? <Zyma b={blogiausia} /> : null;
+  const kuo = t.length > 0 && <ul>{t.map((x) => <li key={x.id}><TeiginioTekstas t={x} /></li>)}</ul>;
+  // Prie „Kur kreiptis: Skolininkas“ tikrinti nėra ko: žyma stovi prie teiginio, o prie įstaigos – tik jei nepatikrinti jos kontaktai.
+  const atskirai = !!i && i.busena === 'patikrinta' && !!zyma;
   return (
-    <details class="saltinis">
-      <summary>{i ? `Kur kreiptis: ${i.pavadinimas}` : 'Kuo remiamės'}{blogiausia && blogiausia !== 'patikrinta' && <Zyma b={blogiausia} />}</summary>
-      {i && <InstitucijaKortele i={i} />}
-      {i && t.length > 0 && <p><strong>Kuo remiamės</strong></p>}
-      {t.length > 0 && <ul>{t.map((x) => <li key={x.id}><TeiginioTekstas t={x} /></li>)}</ul>}
-    </details>
+    <>
+      <details class="saltinis">
+        <summary>{i ? `Kur kreiptis: ${i.pavadinimas}` : 'Kuo remiamės'}{!atskirai && zyma}</summary>
+        {i && <InstitucijaKortele i={i} />}
+        {i && !atskirai && t.length > 0 && <p><strong>Kuo remiamės</strong></p>}
+        {!atskirai && kuo}
+      </details>
+      {atskirai && <details class="saltinis"><summary>Kuo remiamės{zyma}</summary>{kuo}</details>}
+    </>
   );
 }
 
@@ -83,7 +94,7 @@ function DarboLaikas({ l }: { l: NonNullable<Institucija['darbo_laikas']> }) {
 export function InstitucijaKortele({ i }: { i: Institucija }) {
   return (
     <div class="institucija">
-      <p><strong>{i.pavadinimas}</strong><br />{i.ka_daro}</p>
+      <p><strong>{i.pavadinimas}</strong>{i.busena !== 'patikrinta' && i.telefonas && <Zyma b={i.busena} />}<br />{i.ka_daro}</p>
       <KontaktasSpaudai i={i} />
       {i.telefonas && i.darbo_laikas && <DarboLaikas l={i.darbo_laikas} />}
       <div class="mygtukai">

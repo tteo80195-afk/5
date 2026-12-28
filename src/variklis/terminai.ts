@@ -74,3 +74,9 @@ export const busenaDabar = (t: Teiginys, dabar: string): Teiginys['busena'] => (
 
 /** Datą rodome tik tada, kai terminą perskaitėme oficialiame puslapyje arba matėme pažodinę jo ištrauką. */
 export const arRodytiData = (t: Teiginys) => !!t.terminas && (t.busena === 'patikrinta' || (t.busena === 'is_istraukos' && !!t.citata));
+
+/**
+ * Ar prie darbo verta rodyti „pasitikrink“. Tik ten, kur žmogus gali pasikliauti skaičiumi, terminu ar teise:
+ * kai žyma prie kiekvienos eilutės, jos nebemato ten, kur ji svarbi.
+ */
+export const verta = (tekstas: string) => /\d|tikslaus termino|priklaus|turi teis|teisę|privalo|negalima|draudžiama/i.test(tekstas.replace(/\b112\b/g, ''));

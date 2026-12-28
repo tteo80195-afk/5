@@ -58,9 +58,18 @@ export async function kaipPdf(p: ParuostasDokumentas, sriftai: Sriftai): Promise
   rasyk(p.antraste, { f: b, centras: true });
   rasyk(p.paantraste, { f: b, centras: true, po: 6 });
   rasyk(p.data, { centras: true, po: 16 });
-  for (const x of p.turinys) if (x.tipas === 'skyrius') { vieta(EILUTE * 3); rasyk(x.tekstas, { f: b, po: 3 }); } else x.tipas === 'pastraipa' ? rasyk(x.tekstas, { po: 8 }) : sarasas(x.eilutes);
-  if (p.priedai.length) { vieta(EILUTE * 2); rasyk('PRIDEDAMA:', { po: 3 }); sarasas(p.priedai); }
-  vieta(60); y -= 30;
+  const eiluciu = (t: string, itr = 0) => lauzyk(t, A4[0] - KAIRE - DESINE - itr).length;
+  /** Vien parašas paskutiniame lape atrodo kaip iš kito rašto, todėl su juo keliauja ir paskutinė rašto dalis. */
+  const PARASAS = 60, kartu = (h: number) => vieta(Math.min(h + PARASAS, A4[1] / 2));
+  p.turinys.forEach((x, i) => {
+    if (i === p.turinys.length - 1 && !p.priedai.length && x.tipas !== 'skyrius') {
+      const e = x.tipas === 'pastraipa' ? [x.tekstas] : x.eilutes;
+      kartu(e.reduce((a, y) => a + eiluciu(y, x.tipas === 'pastraipa' ? 0 : 28) * EILUTE + 10, 0));
+    }
+    if (x.tipas === 'skyrius') { vieta(EILUTE * 3); rasyk(x.tekstas, { f: b, po: 3 }); } else x.tipas === 'pastraipa' ? rasyk(x.tekstas, { po: 8 }) : sarasas(x.eilutes);
+  });
+  if (p.priedai.length) { kartu(EILUTE + p.priedai.reduce((a, y) => a + eiluciu(y, 28) * EILUTE + 5, 10)); rasyk('PRIDEDAMA:', { po: 3 }); sarasas(p.priedai); }
+  vieta(PARASAS); y -= 30;
   rasyk(`${p.parasas}        ______________________ (parašas)`);
   return pdf.save();
 }

@@ -105,6 +105,9 @@ export function padetis(s: Situacija, atsakymai: Atsakymai): Padetis | undefined
   }
 }
 
+/** Ar klausta, kada rašei ar kreipeisi (o ne kada gavai atsakymą). */
+export const arSiuntimoDiena = (z: EigosZingsnis) => z.atsakas.id === 'tyli' || /raštą|rašei|pretenziją\?$/.test(z.atsakas.diena);
+
 /** Atsakymai be paskutinių kitos pusės atsakymų: lieka `kiek` pirmųjų. */
 export const beAtsakymu = (atsakymai: Atsakymai, kiek: number): Atsakymai => Object.fromEntries(Object.entries(atsakymai).filter(([k]) => {
   const m = /^atsakas(\d*)(_data)?$/.exec(k);

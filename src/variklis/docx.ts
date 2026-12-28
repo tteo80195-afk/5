@@ -5,8 +5,8 @@ export async function kaipDocx(p: ParuostasDokumentas): Promise<Blob> {
   const eil = (tekstas: string, o: { stora?: boolean; po?: number; lyg?: (typeof AlignmentType)[keyof typeof AlignmentType]; kartu?: boolean } = {}) =>
     new Paragraph({ alignment: o.lyg, keepNext: o.kartu, spacing: { after: o.po ?? 0 }, children: [new TextRun({ text: tekstas, bold: o.stora })] });
   const grupe = (eilutes: string[]) => eilutes.map((e, i) => eil(e, { po: i === eilutes.length - 1 ? 280 : 0 }));
-  const saraso = (eilutes: string[], nr: number) => eilutes.map((e) =>
-    new Paragraph({ numbering: { reference: 'nr', level: 0, instance: nr }, spacing: { after: 80 }, children: [new TextRun(e)] }));
+  const saraso = (eilutes: string[], nr: number, kartu = false) => eilutes.map((e) =>
+    new Paragraph({ keepNext: kartu, numbering: { reference: 'nr', level: 0, instance: nr }, spacing: { after: 80 }, children: [new TextRun(e)] }));
   const C = AlignmentType.CENTER;
   const doc = new Document({
     creator: '', title: `${p.antraste} ${p.paantraste}`,
@@ -18,8 +18,8 @@ export async function kaipDocx(p: ParuostasDokumentas): Promise<Blob> {
         ...grupe(p.siuntejas), ...grupe(p.gavejas),
         eil(p.antraste, { stora: true, lyg: C, kartu: true }), eil(p.paantraste, { stora: true, lyg: C, po: 120, kartu: true }),
         eil(p.data, { lyg: C, po: 280 }),
-        ...p.turinys.flatMap((b, i) => (b.tipas === 'skyrius' ? [eil(b.tekstas, { stora: true, po: 80, kartu: true })] : b.tipas === 'pastraipa' ? [eil(b.tekstas, { po: 160 })] : saraso(b.eilutes, i + 1))),
-        ...(p.priedai.length ? [eil('PRIDEDAMA:', { po: 80, kartu: true }), ...saraso(p.priedai, 999)] : []),
+        ...p.turinys.flatMap((b, i) => (b.tipas === 'skyrius' ? [eil(b.tekstas, { stora: true, po: 80, kartu: true })] : b.tipas === 'pastraipa' ? [eil(b.tekstas, { po: 160, kartu: !p.priedai.length && i === p.turinys.length - 1 })] : saraso(b.eilutes, i + 1, !p.priedai.length && i === p.turinys.length - 1))),
+        ...(p.priedai.length ? [eil('PRIDEDAMA:', { po: 80, kartu: true }), ...saraso(p.priedai, 999, true)] : []),
         new Paragraph({ spacing: { before: 560 }, children: [new TextRun(`${p.parasas}        ______________________ (parašas)`)] }),
       ],
     }],

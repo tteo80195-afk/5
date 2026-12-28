@@ -12,7 +12,7 @@ const saknis = (z: string) => {
 };
 const NESVARBUS = new Set('ir is as man mane mano ka kai kaip kad su be ar del nuo iki per po uz ant pas tai jis ji jie bet nes jau dar cia tik buvo yra esu reikia daryti noriu gal the savo labai kur меня мне мене мені мои моя мое моі мі нас вас я он она він вона не нет ні на в с з за и и і та у от від по до из із что що как як это это mnie mi moj moja moje nie na w z za i sie sa jest do od po co jak my me i the a an is was are to of for in on at with and not no it he she did does has have'.split(' '));
 
-const UZPILDAS = new Set('noriu noreciau galiu galima turiu gauti gavau kada kiek kuris kokia koks'.split(' '));
+const UZPILDAS = new Set('noriu noreciau galiu galima turiu gauti gavau rytoj siandien vakar kada kiek kuris kokia koks'.split(' '));
 /** Damerau-Levenshtein atstumas, nutraukiamas viršijus ribą. */
 export function atstumas(a: string, b: string, riba: number): number {
   if (Math.abs(a.length - b.length) > riba) return riba + 1;

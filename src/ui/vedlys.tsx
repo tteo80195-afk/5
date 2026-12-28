@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { eik, likoDaugiausia, NEZINAU, pasirinkti } from '../variklis/medis.ts';
+import { eik, likoDaugiausia, NEZINAU, pasirinkti, tikKelio } from '../variklis/medis.ts';
 import { arData, dataZodziais, pridekDienu, siandien } from '../variklis/datos.ts';
 import type { Atsakymai, Klausimas } from '../variklis/tipai.ts';
 import { gauk, keisk, type Byla } from '../saugykla.ts';
@@ -10,33 +10,53 @@ import { NeraEkrano } from './programa.tsx';
 
 const naujasId = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('');
 
-export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number | undefined }) {
+type Juodrastis = { atsakymai: Atsakymai; byla?: string | undefined; uz?: Record<string, string> | undefined };
+
+export function Vedlys({ id }: { id: string; zingsnis: number | undefined }) {
   const s = situacija(id);
   if (!s) return <NeraEkrano />;
-  // Atėjus iš pradžios (be žingsnio numerio), kai ankstesnis planas jau sudarytas, pradedama nauja byla.
-  const saugomas = gauk().juodrasciai[id];
-  const juodrastis = saugomas && !(norimas === undefined && saugomas.byla) ? saugomas : { atsakymai: {} as Atsakymai, byla: undefined, uz: undefined };
+  const { bylos, juodrasciai } = gauk();
+  const saugomas = juodrasciai[id];
+  // Adrese yra ir bylos numeris: grįžus naršyklės mygtuku atsiveria ta byla, o ne vėliausia tos pačios rūšies.
+  const [, , , adresoZingsnis, adresoByla] = location.hash.split('/');
+  const norimas = adresoZingsnis === undefined ? undefined : Number(adresoZingsnis) || 0;
+  const baigta = (b: string | undefined) => bylos.find((x) => x.id === b);
+  const juodrastis: Juodrastis = (() => {
+    if (adresoByla) {
+      const b = baigta(adresoByla);
+      return saugomas?.byla === adresoByla ? saugomas : { atsakymai: b?.atsakymai ?? {}, byla: adresoByla, uz: b?.uz };
+    }
+    // Atėjus iš pradžios baigtas planas ar pusiau pildytas kito žmogaus klausimynas netęsiamas: pradedama iš naujo.
+    if (saugomas && (norimas !== undefined || !(baigta(saugomas.byla) || saugomas.uz))) return saugomas;
+    return { atsakymai: {} };
+  })();
   const { kelias, dabar } = eik(s, juodrastis.atsakymai);
   const n = Math.min(norimas ?? 0, dabar.tipas === 'klausimas' ? kelias.length : kelias.length - 1);
   const klId = kelias[n] ?? dabar.id;
   const k = s.klausimai[klId]!;
 
+  /** Nuo pirmo paspaudimo klausimynas turi savo numerį, ir jis lieka naršyklės istorijoje. */
+  const rasyk = (x: Partial<Juodrastis>): string => {
+    const byla = juodrastis.byla ?? naujasId();
+    if (adresoByla !== byla) history.replaceState(null, '', `#/s/${id}/${n}/${byla}`);
+    keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: { ...juodrastis, ...x, byla } } }));
+    return byla;
+  };
   const atsakyk = (reiksme: string) => {
-    // Pakeitus atsakymą, tolesni klausimai užduodami iš naujo.
-    const iki = Object.fromEntries(kelias.slice(0, n).map((x) => [x, juodrastis.atsakymai[x]!]));
-    const atsakymai = juodrastis.atsakymai[klId] === reiksme ? juodrastis.atsakymai : { ...iki, [klId]: reiksme };
-    const e = eik(s, atsakymai);
+    // Pakeitus atsakymą, tolesni klausimai užduodami iš naujo, bet ankstesni pasirinkimai lieka pažymėti.
+    const visi = { ...juodrastis.atsakymai, [klId]: reiksme };
+    const e = eik(s, visi);
     if (e.dabar.tipas === 'klausimas' || e.kelias.length > n + 1) {
-      keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: { atsakymai, byla: juodrastis.byla, uz: juodrastis.uz } } }));
-      location.hash = `#/s/${id}/${n + 1}`;
+      location.hash = `#/s/${id}/${n + 1}/${rasyk({ atsakymai: visi })}`;
       return;
     }
-    const sena = gauk().bylos.find((b) => b.id === juodrastis.byla);
-    const byla: Byla = sena ? { ...sena, atsakymai, uz: juodrastis.uz, sukurta: JSON.stringify(sena.atsakymai) === JSON.stringify(atsakymai) ? sena.sukurta : siandien() } : { id: naujasId(), situacija: id, atsakymai, sukurta: siandien(), atlikta: [], dokumentai: {}, priminimai: [], uz: juodrastis.uz };
-    keisk((b) => ({
-      bylos: sena ? b.bylos.map((x) => (x.id === byla.id ? byla : x)) : [byla, ...b.bylos],
-      juodrasciai: { ...b.juodrasciai, [id]: { atsakymai, byla: byla.id, uz: juodrastis.uz } },
-    }));
+    const sena = baigta(juodrastis.byla), tik = tikKelio(s, visi);
+    // Niekas nepasikeitė: lieka ir tai, ką atsakė kita pusė.
+    const tas = !!sena && JSON.stringify(tikKelio(s, sena.atsakymai)) === JSON.stringify(tik);
+    const atsakymai = tas ? sena.atsakymai : tik;
+    const bylosId = rasyk({ atsakymai });
+    const byla: Byla = sena ? { ...sena, atsakymai, uz: juodrastis.uz, sukurta: tas ? sena.sukurta : siandien() } : { id: bylosId, situacija: id, atsakymai, sukurta: siandien(), atlikta: [], dokumentai: {}, priminimai: [], uz: juodrastis.uz };
+    keisk((b) => ({ bylos: sena ? b.bylos.map((x) => (x.id === byla.id ? byla : x)) : [byla, ...b.bylos] }));
     location.hash = `#/byla/${byla.id}`;
   };
 
@@ -44,7 +64,7 @@ export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number
   return (
     <div class="siauras vedlys">
       <p class="kelrodis">
-        <a href={n ? `#/s/${id}/${n - 1}` : '#/'}><Ikona v="atgal" />{n ? 'Ankstesnis klausimas' : 'Visos situacijos'}</a>
+        <a href={n ? `#/s/${id}/${n - 1}${juodrastis.byla ? `/${juodrastis.byla}` : ''}` : '#/'}><Ikona v="atgal" />{n ? 'Ankstesnis klausimas' : 'Visos situacijos'}</a>
       </p>
       {n === 0 && s.pavojus && <p class="pavojus"><Ikona v="ispejimas" /><span>{s.pavojus} <a href="tel:112"><strong>Skambinti 112</strong></a></span></p>}
       <p class="tema">{s.pavadinimas}</p>
@@ -67,7 +87,7 @@ export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number
             ))}
           </ul>
         )}
-      {n === 0 && <UzKita mirtis={id === 'mirtis'} uz={juodrastis.uz} keisti={(uz) => keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: { atsakymai: juodrastis.atsakymai, byla: juodrastis.byla, uz } } }))} />}
+      {n === 0 && <UzKita mirtis={id === 'mirtis'} uz={juodrastis.uz} keisti={(uz) => rasyk({ uz })} />}
       <p class="pazanga">{liko === 1 ? 'Tai paskutinis klausimas.' : `Liko daugiausia ${liko} ${liko < 10 ? 'klausimai' : 'klausimų'}.`}</p>
     </div>
   );
@@ -89,7 +109,7 @@ function KeliuKlausimas({ k, pradine, atsakyk }: { k: Klausimas; pradine: string
   );
 }
 
-export function DatosKlausimas({ k, pradine, atsakyk }: { k: Pick<Klausimas, 'riba' | 'nezinau'>; pradine: string | undefined; atsakyk: (d: string) => void }) {
+export function DatosKlausimas({ k, pradine, atsakyk }: { k: Pick<Klausimas, 'riba' | 'nezinau'> & { nuo?: string | undefined }; pradine: string | undefined; atsakyk: (d: string) => void }) {
   const sand = siandien();
   const [v, setV] = useState(pradine && arData(pradine) ? pradine : '');
   const [klaida, setKlaida] = useState('');
@@ -98,6 +118,7 @@ export function DatosKlausimas({ k, pradine, atsakyk }: { k: Pick<Klausimas, 'ri
     if (!arData(d)) return 'Pasirink dieną kalendoriuje arba įrašyk visą datą.';
     if (d < '1990-01-01' || d > '2100-01-01') return 'Patikrink metus.';
     if (k.riba === 'praeitis' && d > sand) return `Ši data dar neatėjo. Šiandien ${dataZodziais(sand)}`;
+    if (k.nuo && d < k.nuo) return `Ši diena per ankstyva. Jau nurodei, kad ${dataZodziais(k.nuo).replace(/\.$/, '')}. kažkas įvyko anksčiau. Patikrink datą.`;
     if (k.riba === 'ateitis' && d < sand) return `Ši data jau praėjo. Šiandien ${dataZodziais(sand)}`;
     return '';
   };
