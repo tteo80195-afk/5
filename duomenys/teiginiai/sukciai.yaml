@@ -75,7 +75,8 @@
   busena: is_istraukos
   data: *id001
   citata: neturi imperatyvios pareigos grąžinti mokėtojui jos sumos
-  pastaba: Galiojanti praktika. Svarstomos pataisos, žr. sukciai-pataisos-kompensacija.
+  pastaba: "Dviejų šaltinių neradome: Lietuvos banko sprendimą matėme tik ištraukoje, o tv3.lt ir 15min.lt (perskaityta) tik rašo, kad pareiga grąžinti yra dėl mokėjimų be žmogaus sutikimo. Todėl rodome „pasitikslink su teisininku“. Svarstomos pataisos, žr. sukciai-pataisos-kompensacija."
+  teisininkas_siandien: true
 - id: sukciai-pataisos-kompensacija
   teiginys: Svarstomos taisyklės, pagal kurias bankai turėtų atlyginti nuostolius, jei sukčiai apsimetė tavo banku. Jos dar negalioja.
   aktas: Mokėjimų įstatymas
@@ -275,8 +276,8 @@
   teiginys: Bankas negali atsisakyti grąžinti nepatvirtinto mokėjimo vien todėl, kad buvai labai neatsargus. Pirma jis turi grąžinti pinigus, o dėl neatsargumo ginčytis vėliau.
   aktas: Europos Sąjungos Teisingumo Teismo 2026 m. spalio 15 d. sprendimas byloje C-70/25
   straipsnis: null
-  nuoroda: https://www.dlapiper.com/en/insights/publications/2026/10/the-duty-to-immediately-refund-unauthorised-payment-transactions
-  busena: is_istraukos
+  nuoroda: "https://curia.europa.eu/site/upload/docs/application/pdf/2026-10/cp260147en.pdf"
+  busena: "patikrinta"
   data: 2026-12-28
-  citata: null
-  pastaba: Projekto vadovas perskaitė teisės firmos santrauką, paties sprendimo neskaitėme. Bankas gali palaukti tik tada, jei pagrįstai įtaria tavo sukčiavimą ir apie tai raštu praneša priežiūros įstaigai. Netaikoma, kai pavedimą patvirtini pats.
+  citata: "gross negligence on the part of the customer does not exempt the payment service provider from the obligation to immediately refund"
+  pastaba: "Perskaitytas teismo pranešimas spaudai Nr. 147/26 (2026-10-15, anglų kalba). Bankas gali palaukti tik tada, jei pagrįstai įtaria tavo sukčiavimą ir apie tai praneša priežiūros įstaigai. Netaikoma, kai pavedimą patvirtini pats."

@@ -234,11 +234,11 @@
   skaityta: infolex.lt
   data: 2026-12-28
   galioja_iki: 2026-12-31
-  citata: null
+  citata: "pasiūlymą priimanti šalis turi įstatymu suteiktą penkių dienų apsisprendimo teisę"
   terminas:
     kiek: 5
     vienetas: darbo_dienos
-  pastaba: 'Pasirašius atsiimti sutikimo įstatymas nenumato. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
+  pastaba: "Pasirašius atsiimti sutikimo įstatymas nenumato. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01). Citata iš Lietuvos Aukščiausiojo Teismo 2019-10-29 nutarties (liteko). Tą patį rašo Lietuvos profesinių sąjungų konfederacija (lpsk.lt, perskaityta 2026-12-28)."
 - id: atleido-54-iseitine
   teiginys: Išeinant šalių susitarimu, įstatymas išeitinės dydžio nenustato – dėl jos deriesi pats ir įsirašai į susitarimą.
   aktas: Darbo kodeksas

@@ -83,7 +83,7 @@ eiga:
   - kai: {pabaiga: [pavojus]}
     klausimas: Ką atsakė policija?
     atsakymai:
-      - {id: atsisake, tekstas: Atsisakė tirti, diena: "Kurią dieną gavai atsakymą?", i: pavojus_policija, dokumentas: prasymas-perziureti}
+      - {id: atsisake, tekstas: Atsisakė tirti, diena: "Kurią dieną gavai atsakymą?", i: pavojus_policija, dokumentas: skundas-prokurorui}
       - {id: tyli, tekstas: Nieko nepranešė, diena: "Kurią dieną pranešei policijai?", i: pavojus_policija, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [triuksmas_nuolat, triuksmas_dabar]}
     klausimas: Ką atsakė policija?
@@ -165,9 +165,9 @@ sablonai:
     toliau_teiginiai: [kaimynas-nuolatinis-triuksmas, kaimynas-triuksmas-diena]
   pavojus_policija:
     sablonas: istaiga
-    praleisk: [trukumai]
-    antraste: "Policija atsisakė? Pirma saugumas, tada skundas"
-    santrauka: "Jei vėl grasina ar muša, kaskart skambink 112. Skundas nesaugo, todėl vienas ar viena nelik."
+    praleisk: [trukumai, rasyk, konsultacija]
+    antraste: "Policija atsisakė? Pirma saugumas, tada skundas prokurorui"
+    santrauka: "Jei vėl grasina ar muša, kaskart skambink 112. Skundui laikas labai trumpas, todėl rašyk jį šiandien."
     antraste_tyli: "Policija tyli? Pirma saugumas, tada antras raštas"
     santrauka_tyli: "Jei vėl grasina ar muša, kaskart skambink 112. Raštu paklausk, kas vyksta su tavo pareiškimu."
     inst: policija
@@ -202,6 +202,17 @@ veiksmai:
   - {id: skambink-112, kai: {pabaiga: [pavojus, pavojus_policija]}, kada: dabar, tekstas: "Jei pavojus gresia dabar, skambink 112. Pasakyk adresą ir kas vyksta.", telefonas: "112", kur: "112", teiginiai: [kaimynas-112-smurtas, bendra-112-kaip]}
   - {id: saugi-vieta, kai: {pabaiga: [pavojus, pavojus_policija]}, kada: dabar, tekstas: "Užsirakink arba išeik į saugią vietą. Durų neatidaryk."}
   - {id: pareiskimas-gras, kai: {pabaiga: [pavojus]}, kada: siandien, tekstas: "Parašyk pareiškimą policijai. Išsaugok žinutes, įrašus, liudytojų vardus.", dokumentas: pranesimas-policijai, kur: epolicija}
+  - id: skundas-prokurorui
+    iki: [prokuroras]
+    praejus: "Skundą prokurorui vis tiek paduok. Terminas praėjo, todėl paprašyk jį atnaujinti ir paaiškink, kodėl nespėjai."
+    kai: {pabaiga: [pavojus_policija], atsakas: [atsisake]}
+    kada: siandien
+    tekstas: "Paduok skundą prokurorui {t:bendra-prokuroras-terminas} nuo tada, kai gavai policijos nutarimą."
+    kaip: ["Jei atsisakė tik žodžiu, šiandien paprašyk nutarimo raštu.", "Nutarime turi būti parašyta, kuriai prokuratūrai ir iki kada skųsti. Laikykis tos datos.", "Prašymas policijai persigalvoti skundo nepakeičia."]
+    dokumentas: skundas-prokurorui
+    kur: prokuratura
+    teiginiai: [bendra-prokuroras-terminas]
+  - {id: prokuroras-toliau, kai: {pabaiga: [pavojus_policija], atsakas: [atsisake]}, kada: veliau, tekstas: "Jei ir prokuroras atsisakys, skundą gali teikti teismui, ikiteisminio tyrimo teisėjui. Laikas vėl labai trumpas.", teiginiai: [bendra-prokuroras-teisejas]}
   - {id: spc, kai: {pabaiga: [pavojus, pavojus_policija]}, kada: siandien, tekstas: "Jei smurtauja tavo šeimos ar namų žmogus, skambink pagalbos centrui. Pagalba nemokama ir slapta.", kaip: ["Centras dirba darbo dienomis nuo 8 iki 17 val. Kitu laiku, jei pavojinga, skambink 112."], kur: spc, teiginiai: [kaimynas-inst-spc, kaimynas-smurtas-orderis]}
   - {id: sveikata, kai: {pabaiga: [pavojus]}, kada: siandien, tekstas: "Jei tave sužalojo, kreipkis į gydytoją ir paprašyk tai užrašyti."}
   - {id: paprasyk, kai: {pabaiga: [triuksmas_dabar]}, kada: dabar, tekstas: "Jei jautiesi saugiai, ramiai paprašyk kaimyno nutilti. Jei jis girtas ar piktas, neik."}
@@ -238,6 +249,7 @@ veiksmai:
   - {id: draudiko-gincas, kai: {pabaiga: [uzliejo], draustas: [taip, nezinau]}, kada: veliau, tekstas: "Jei tavo draudikas moka per mažai, rašyk jam skundą. Po to gali kreiptis į Lietuvos banką {t:kaimynas-lb-terminas} nuo tavo skundo draudikui.", kur: lietuvos-bankas, teiginiai: [kaimynas-draudiko-atsakymas]}
   - {id: teismas, iki: [senatis], praejus: "Laikas kreiptis į teismą galėjo praeiti. Pasitark su teisininku, ar jį dar galima atnaujinti.", kai: {pabaiga: [uzliejo]}, kada: veliau, tekstas: "Jei kaltininkas nemoka, kreipkis į teismą {t:kaimynas-zala-senatis} nuo dienos, kai sužinojai apie žalą. Pirma pasitark su teisininku.", kur: teisine-pagalba}
 terminai:
+  - {id: prokuroras, kai: {pabaiga: [pavojus_policija], atsakas: [atsisake]}, pavadinimas: Skundas prokurorui, nuo: atsakas_data, teiginys: bendra-prokuroras-terminas, neperkelti: true, istaigoje: true, praleidus: "Skundą vis tiek paduok šiandien. Paprašyk atnaujinti terminą ir nurodyk svarbią priežastį."}
   - {id: senatis, lieka: [uzliejo], kai: {pabaiga: [uzliejo]}, pavadinimas: Vėliausia diena kreiptis į teismą dėl žalos, nuo: uzliejimo_data, teiginys: kaimynas-zala-senatis, praleidus: "Pasitark su teisininku, ar terminą dar galima atnaujinti."}
 dokumentai:
   - id: pranesimas-policijai
@@ -336,6 +348,37 @@ dokumentai:
       - "Jei nesusitarsime, dėl žalos atlyginimo kreipsiuosi į teismą."
     priedai: [Užliejimo aktas, Nuotraukos, Remonto sąmata]
     kaip_pateikti: ["Siųsk registruotu laišku arba įteik su parašu.", "Pasilik visų dokumentų kopijas."]
+  - id: skundas-prokurorui
+    kai: {pabaiga: [pavojus_policija], atsakas: [atsisake]}
+    pavadinimas: Skundas prokurorui
+    paaiskinimas: "Raštas, kai policija atsisako tirti. Prašai panaikinti jos nutarimą ir pradėti tyrimą."
+    siuntejo_vaidmuo: Pareiškėjas (-a)
+    laukai:
+      - {id: prokuratura, etikete: Prokuratūra, pvz: Kauno apygardos prokuratūra, pagalba: "Kuriai prokuratūrai skųsti, turi būti parašyta policijos nutarime."}
+      - {id: komisariatas, etikete: Kas atsisakė tirti, pvz: Kauno apskrities vyriausiasis policijos komisariatas}
+      - {id: nutarimo_diena, etikete: Policijos nutarimo data, tipas: data}
+      - {id: numeris, etikete: Nutarimo numeris, pvz: "Nr. 10-1234", neprivalomas: true}
+      - {id: gavau, etikete: Kada gavai nutarimą, tipas: data, is: atsakas_data}
+      - {id: priezastis, etikete: Kokią priežastį nurodė policija, tipas: ilgas, pvz: "Nusikaltimo požymių nenustatė."}
+      - {id: kodel_nesutinku, etikete: Kodėl nesutinki, tipas: ilgas, pvz: "Grasino mane sužaloti. Turiu žinutes ir liudytoją, bet jo policija neapklausė."}
+      - {id: velavimas, etikete: "Jei vėluoji, kodėl nespėjai laiku", tipas: ilgas, pvz: "Gulėjau ligoninėje, pridedu išrašą.", neprivalomas: true}
+    gavejas: ["{{prokuratura}}"]
+    antraste: SKUNDAS
+    paantraste: DĖL ATSISAKYMO PRADĖTI IKITEISMINĮ TYRIMĄ
+    pastraipos:
+      - "Skundžiu {{nutarimo_diena}} nutarimą, kuriuo atsisakyta pradėti ikiteisminį tyrimą pagal mano pareiškimą. Nutarimą priėmė: {{komisariatas}}."
+      - {jei: numeris, tekstas: "Nutarimo numeris: {{numeris}}."}
+      - "Nutarimą gavau {{gavau}}."
+      - "Nurodyta priežastis: {{priezastis}}"
+      - "Su nutarimu nesutinku: {{kodel_nesutinku}}"
+      - {jei: velavimas, tekstas: "Prašau atnaujinti skundo terminą, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
+      - "Prašau:"
+      - sarasas:
+          - "Panaikinti šį nutarimą."
+          - "Pradėti ikiteisminį tyrimą."
+          - "Sprendimą atsiųsti raštu ir nurodyti, kam ir iki kada jį galiu skųsti."
+    priedai: [Policijos nutarimo kopija, Mano pareiškimo policijai kopija, Įrodymai]
+    kaip_pateikti: ["Pateik taip, kaip parašyta policijos nutarime.", "Pasilik įrodymą, kurią dieną skundą išsiuntei ar atnešei.", "Laikas labai trumpas. Jei abejoji, šiandien paklausk teisininko."]
 telefonai:
   - {id: t112-pavojus, kai: {pabaiga: [pavojus, pavojus_policija]}, kam: "112", tikslas: Skambutis 112, sakyk: ["Man grasina arba mane muša.", "Pasakyk savo adresą, aukštą ir vardą.", "Pasakyk, ar kas sužeistas, ar yra ginklas ir ar tas žmogus dar šalia."], klausk: ["Kada atvyks pareigūnai?", "Ką man daryti, kol laukiu?"], uzsirasyk: [Skambučio laikas, Pareigūnų vardai]}
   - {id: t112, kai: {pabaiga: [triuksmas_dabar]}, kam: "112", tikslas: Skambutis 112, sakyk: ["Laba diena. Kaimynas triukšmauja ir nenutyla. Mano adresas toks, aukštas toks.", "Pasakyk, koks triukšmas ir kiek laiko trunka."], klausk: ["Kada atvyks pareigūnai?", "Ką man daryti, kol laukiu?"], uzsirasyk: [Skambučio laikas, Pareigūnų vardai]}
@@ -352,6 +395,7 @@ klaidos:
   - {kai: {pabaiga: [uzliejo], draustas: [taip, nezinau]}, tekstas: "Pranešti draudikui po kelių savaičių. Vėluojant išmoką gali sumažinti arba visai nemokėti.", teiginiai: [kaimynas-uzliejimas-pranesti-draudikui]}
   - {kai: {pabaiga: [uzliejo], draustas: [ne]}, tekstas: "Susitarti tik žodžiu. Sumą ir mokėjimo dieną užrašykite ir abu pasirašykite."}
 teisininkas:
+  - {kai: {pabaiga: [pavojus_policija], atsakas: [atsisake]}, tekstas: "Policija atsisakė tirti. Skundui prokurorui laikas labai trumpas, todėl teisininko klausk šiandien.", teiginiai: [bendra-prokuroras-terminas]}
   - {kai: {pabaiga: [uzliejo]}, tekstas: "Žala didelė, o kaimynas ar administratorius neigia kaltę."}
   - {kai: {pabaiga: [uzliejo]}, tekstas: "Neaišku, kas atsako už vamzdį ar stogą."}
   - {kai: {pabaiga: [triuksmas_nuolat, triuksmas_diena, triuksmas_dabar]}, tekstas: "Policijos iškvietimai nepadeda ir nori kreiptis į teismą."}

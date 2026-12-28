@@ -6,9 +6,9 @@
   nuoroda: https://lagk.lrv.lt/lt/naudinga-informacija/kaip-pateikti-skunda-prasyma/
   busena: patikrinta
   data: 2026-12-28
-  citata: null
+  citata: "per 1 mėnesį nuo skundžiamo akto paskelbimo ar gavimo dienos"
   terminas: {kiek: 1, vienetas: menesiai}
-  pastaba: Komisijos puslapį perskaitė projekto vadovas (DUOMENYS/05). Yra projektas terminą pailginti, bet kad jis priimtas, neradome. Todėl skaičiuojame 1 mėnesį.
+  pastaba: "Komisijos puslapį perskaitė projekto vadovas (DUOMENYS/05), citata iš paieškos ištraukos. Terminą cituoja ir 2016-04-26 teismo nutartis (liteko). Planuojama nuo 2027-01-01 pailginti iki 2 mėnesių, bet kad pakeitimas priimtas, neradome. Todėl skaičiuojame 1 mėnesį."
 - id: lagk-tyli
   teiginys: Jei įstaiga laiku neatsakė, dėl jos tylėjimo gali skųstis komisijai per 2 mėnesius nuo dienos, kai baigėsi laikas atsakyti.
   aktas: null
