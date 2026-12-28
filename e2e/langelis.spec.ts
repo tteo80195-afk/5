@@ -22,7 +22,7 @@ test('„Einu į įstaigą“: ką pasiimti, ką pasakyti, užrašai lieka, o sp
   await k.getByLabel('Registracijos numeris').fill('AB-15');
   await k.getByLabel('Ką pažadėjo ir iki kada').fill('Atsakyti iki sausio 15 d.');
   await foto(page, 'langelis');
-  expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+  expect((await new AxeBuilder({ page: page as never }).analyze()).violations.map((v) => v.id)).toEqual([]);
   for (const b of await k.locator('button, input, summary, .radijai label, .pasiimk a').all()) if (await b.isVisible() && (await b.getAttribute('type')) !== 'radio') expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
   // Kita įstaiga turi savo užrašus.
   await k.getByText('Į Užimtumo tarnybą').click();
@@ -65,7 +65,7 @@ test('„Gal nutiko ir tai?“: duomenys persikelia, matosi ir keičiasi, o term
   await expect(perkelta).toContainText('gruodžio 15 d.');
   await expect(perkelta).toContainText('UAB „Bandymas“');
   await foto(page, 'perkelta');
-  expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+  expect((await new AxeBuilder({ page: page as never }).analyze()).violations.map((v) => v.id)).toEqual([]);
   await perkelta.getByRole('link', { name: /Kurią dieną turėjai gauti/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kurią dieną turėjai gauti pinigus?');
   await page.getByLabel('Arba pasirink dieną').fill('2026-12-16');

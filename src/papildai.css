@@ -32,7 +32,7 @@
 
 /* „Einu į įstaigą“, „Gal nutiko ir tai?“ ir kas perkelta iš kito plano. */
 .langelis h3 { margin-top: .5rem; }
-.langelis h4 { margin: 1.1rem 0 .3rem; }
+.langelis h4 { margin: 1.3rem 0 .5rem; }
 .langelis blockquote { margin: .4rem 0; }
 .langelis .pasiimk > li { margin-bottom: .4rem; }
 .langelis .pasiimk > li > a { display: inline-block; padding: .6rem 0; }
