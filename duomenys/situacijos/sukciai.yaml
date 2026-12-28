@@ -164,7 +164,7 @@ eiga:
       - {id: sodra, tekstas: Bankas pats grąžino visus pinigus, diena: "Kurią dieną gavai pinigus?", i: grazino, dokumentas: patvirtinimas-banko}
       - {id: laimejau, tekstas: "Lietuvos bankas mano pusėje, bet pinigų dar nėra", diena: "Kurią dieną gavai sprendimą?", i: lb_vykdyti, dokumentas: prasymas-ivykdyti}
       - {id: atsisake, tekstas: "Nusprendė ne mano naudai", diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: atmete, tekstas: "Dar laukiu, bet policija nutraukė tyrimą", diena: "Kurią dieną gavai policijos sprendimą?", i: policija_nutrauke, dokumentas: santrauka-skundui}
+      - {id: atmete, tekstas: "Dar laukiu, bet policija nutraukė tyrimą", diena: "Kurią dieną gavai policijos sprendimą?", i: policija_nutrauke, pirmas: nutrauke-terminas, dokumentas: santrauka-skundui}
       - {id: puse, tekstas: Bankas siūlo grąžinti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_lb, dokumentas: atsakymas-i-pasiulyma}
   - kai: {pabaiga: [derybos_lb, policija_nutrauke]}
     klausimas: Kuo baigėsi ginčas Lietuvos banke?
@@ -239,9 +239,8 @@ sablonai:
   policija_nutrauke:
     sablonas: pralaimejau
     praleisk: [terminas, verta, kaina]
-    skundo_terminas: []
-    skusti_sakinys: "Kam ir iki kada skųsti, turi būti parašyta policijos sprendime."
-    pirmas: policija_nutrauke-terminas
+    apie_ka: DĖL POLICIJOS SPRENDIMO APSKUNDIMO
+    kieno_islaidos: "Skųsti tą patį be naujo argumento. Parašyk, ko policija nepatikrino."
     kainos_teiginiai: []
     laukas: {id: policija, etikete: Kuri policijos įstaiga nutraukė tyrimą, pvz: Kauno policijos komisariatas}
     lauko_id: policija
@@ -310,7 +309,7 @@ irodymai:
 veiksmai:
   - {id: kr-rastas, kai: {pabaiga: [kreditas]}, kada: siandien, tekstas: "Išsiųsk kredito davėjui raštą: kredito neėmei, sutartį ginčiji ir prašai sustabdyti išieškojimą.", kaip: ["Davėjo pavadinimą rasi laiške ar kredito istorijoje.", "Nemokėk net mažos dalies, kol nepasitarei su teisininku."], dokumentas: kredito-gincijimas}
   - {id: kr-teisininkas, kai: {pabaiga: [kreditas]}, kada: savaite, tekstas: "Pasitark su teisininku nemokamoje konsultacijoje savivaldybėje.", kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]}
-  - {id: policija_nutrauke-terminas, kai: {pabaiga: [policija_nutrauke]}, kada: siandien, tekstas: "Policijos sprendimo gale surask, kam ir iki kada jį skųsti. Pažymėk tą dieną kalendoriuje.", kaip: ["Jei to neparašyta, šiandien paskambink tyrėjui ir paklausk.", "Laikas trumpas. Jei policija atsisakė pradėti tyrimą, prokurorui skųsk {t:bendra-prokuroras-terminas} nuo nutarimo gavimo.", "Lietuvos banko sprendimo nelauk: tai atskiras ginčas."], kur: policija, teiginiai: [bendra-prokuroras-terminas]}
+  - {id: nutrauke-terminas, kai: {pabaiga: [policija_nutrauke]}, kada: siandien, tekstas: "Policijos sprendimo gale surask, kam ir iki kada jį skųsti. Pažymėk tą dieną kalendoriuje.", kaip: ["Jei to neparašyta, šiandien paskambink tyrėjui ir paklausk.", "Laikas trumpas. Jei policija atsisakė pradėti tyrimą, prokurorui skųsk {t:bendra-prokuroras-terminas} nuo nutarimo gavimo.", "Lietuvos banko sprendimo nelauk: tai atskiras ginčas."], kur: policija, teiginiai: [bendra-prokuroras-terminas]}
   - {id: gr-suma, kai: {pabaiga: [grazino]}, kada: siandien, tekstas: "Palygink grąžintą sumą su prarasta. Paklausk ir apie mokesčius, kuriuos bankas nuskaičiavo už tuos mokėjimus.", kur: bankas}
   - {id: gr-rastas, kai: {pabaiga: [grazino]}, kada: siandien, tekstas: "Paprašyk banko raštu patvirtinti, kad pinigai grąžinti galutinai.", kaip: ["Jei bankas vėliau pareikalautų pinigų atgal, nemokėk iškart. Paprašyk įrodymų raštu."], dokumentas: patvirtinimas-banko, kur: bankas, teiginiai: [sukciai-didelis-neatsargumas]}
   - {id: gr-pranesk, kai: {pabaiga: [grazino]}, kada: savaite, tekstas: "Jei kreipeisi į Lietuvos banką ar policiją, parašyk jiems, kad pinigus gavai. Policijai pareiškimo dėl to atsiimti nereikia.", kur: lietuvos-bankas}
