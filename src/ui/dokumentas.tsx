@@ -4,6 +4,7 @@ import { siandien } from '../variklis/datos.ts';
 import { datosKlaida, kaipTekstas, rastoReiksmes, SIUNTEJAS, siuntejoLaukai, trukstami, uzpildyk, type ParuostasDokumentas } from '../variklis/dokumentas.ts';
 import { laukoPastaba } from '../variklis/laukai.ts';
 import { dokumentoPlanas } from '../variklis/planas.ts';
+import { tinka } from '../variklis/medis.ts';
 import type { Laukas } from '../variklis/tipai.ts';
 import { keisk, keiskByla, useBusena } from '../saugykla.ts';
 import { Antraste, atsisiusk, situacija } from './bendra.tsx';
@@ -34,14 +35,16 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
   const b = bylos.find((x) => x.id === bylosId);
   const planas = useMemo(() => b && bylosPlanas(b), [b]);
   const p = useMemo(() => dokumentoPlanas(planas, dokId), [planas, dokId]);
-  const d = p?.dokumentai.find((x) => x.id === dokId);
-  if (!b || !planas || !p || !d) return <NeraEkrano />;
+  const visas = p?.dokumentai.find((x) => x.id === dokId);
+  if (!b || !planas || !p || !visas) return <NeraEkrano />;
 
   // Kas jau parašyta kitame šios bylos rašte (gavėjas, suma, sąskaita), antrą kartą nerašoma.
   const zmogus = b.uz ?? siuntejas;
-  const reiksmes = { ...rastoReiksmes(d, [...planas.dokumentai, ...planas.ankstesni], b, p.padetis, zmogus), ...jautrus };
+  const reiksmes = { ...rastoReiksmes(visas, [...planas.dokumentai, ...planas.ankstesni], b, p.padetis, zmogus), ...jautrus };
+  // Pasirinkus „sutinku dalimis“ ar „neatiduoda turto“, lieka tik tam pasirinkimui reikalingi laukai.
+  const d = { ...visas, laukai: visas.laukai.filter((l) => tinka(l.kai, { ...reiksmes, ...p.atsakymai }, p.pabaigosId)) };
   const perkelta = d.laukai.filter((l) => b.perkelta?.laukai[l.id] && reiksmes[l.id] === b.perkelta.laukai[l.id]);
-  const paruostas = uzpildyk(d, reiksmes, p.atsakymai, p.pabaigosId, duomenys.teiginiai, siandien());
+  const paruostas = uzpildyk(visas, reiksmes, p.atsakymai, p.pabaigosId, duomenys.teiginiai, siandien());
   const truksta = trukstami(d, reiksmes);
   const blogos = d.laukai.filter((l) => datosKlaida(l, reiksmes[l.id], siandien()));
   // Kol žmogus rašo, netrukdome: patikriname tik išėjus iš lauko.

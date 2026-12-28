@@ -191,8 +191,10 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   const klaidos = tekstai(s.klaidos);
   const teisininkas = tekstai(s.teisininkas);
 
+  /** Laukas, kurį įjungia kito to paties rašto lauko pasirinkimas: ar jį rodyti, sprendžia rašto ekranas. */
+  const priklauso = (l: Dokumentas['laukai'][number], dok: Dokumentas) => Object.keys(l.kai ?? {}).some((k) => dok.laukai.some((x) => x.id === k));
   const paruosk = (dok: Dokumentas): Dokumentas => ({
-    ...dok, ...(typeof dok.slepti === 'object' ? { slepti: tinka(dok.slepti, atsakymai, p.id) } : {}), laukai: dok.laukai.filter(ar).map((l) => ({ ...l, neprivalomas: typeof l.neprivalomas === 'object' ? tinka(l.neprivalomas, atsakymai, p.id) : l.neprivalomas })),
+    ...dok, ...(typeof dok.slepti === 'object' ? { slepti: tinka(dok.slepti, atsakymai, p.id) } : {}), laukai: dok.laukai.filter((l) => ar(l) || priklauso(l, dok)).map((l) => ({ ...l, neprivalomas: typeof l.neprivalomas === 'object' ? tinka(l.neprivalomas, atsakymai, p.id) : l.neprivalomas })),
   });
   const pirmasRastas = (x: Dokumentas) => (x.id === pad.zingsniai.at(-1)?.atsakas.dokumentas ? 0 : 1);
   const dokumentai = s.dokumentai.filter(savas).map(paruosk).sort((a, b) => pirmasRastas(a) - pirmasRastas(b));

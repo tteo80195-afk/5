@@ -918,9 +918,9 @@ laimejau:
     sprendimas: Teismo sprendimas
     sprendimo_ko: teismo sprendimą
     kas_prieme: teismas
-    kaip_gauti: ["Teismo raštinėje ar svetainėje e.teismas.lt paprašyk vykdomojo rašto. Jo reikia antstoliui.", "Paklausk, kurią dieną sprendimas įsigaliojo."]
+    kaip_gauti: ["Teismo raštinėje ar svetainėje e.teismas.lt paprašyk vykdomojo rašto. Jo reikia antstoliui.", "Jei turi teismo įsakymą, vykdomojo rašto nereikia: antstoliui tinka pats įsiteisėjęs įsakymas.", "Paklausk, kurią dieną sprendimas įsigaliojo."]
     kur_gauti: teismas
-    vykdyti_teiginiai: [antstolis-vykdomojo-senatis]
+    vykdyti_teiginiai: [antstolis-vykdomojo-senatis, teismas-isakymas-vykdomasis]
     laimejus_primink: "Raštu paprašyk kitos pusės sumokėti pačiai. Nurodyk sumą, sąskaitą ir dieną, po kurios kreipsiesi į antstolį."
     paantraste: DĖL SPRENDIMO VYKDYMO
   pabaiga:
