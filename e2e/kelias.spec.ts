@@ -48,7 +48,7 @@ test('nuo paieškos iki atsisiųsto dokumento', async ({ page }) => {
 test('mygtukas „atgal“ grąžina į ankstesnį klausimą su atsakymu', async ({ page }) => {
   await page.goto('/#/s/kaimynas');
   await page.getByRole('button', { name: /Užliejo mano butą/ }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Iš kur atbėgo vanduo?');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ar vanduo dar bėga?');
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kas nutiko?');
   await expect(page.getByRole('button', { name: /Užliejo mano butą/ })).toContainText('Tai pasirinkai anksčiau');
@@ -251,7 +251,7 @@ test('metų sandūra: išsaugotas planas sausį lieka teisingas (U27)', async ({
   await suBusena(page, { bylos: [
     { situacija: 'mirtis', atsakymai: { kada: 'anksciau', mirties_data: '2026-12-30', rupestis: 'laidotuves' } },
     { situacija: 'antstolis', atsakymai: { kas: 'saskaita', ar_data: '2026-12-28' } },
-    { situacija: 'gime', atsakymai: { ar_gime: 'taip', gimimo_data: '2027-01-02', santuoka: 'taip', kas_tu: 'mama', darbas: 'taip' } },
+    { situacija: 'gime', atsakymai: { ar_gime: 'taip', gimimo_data: '2027-01-02', uzregistruotas: 'ne', santuoka: 'taip', kas_tu: 'mama', darbas: 'taip' } },
     ATLEIDO,
   ] });
   const planas = page.locator('.planas');
@@ -298,7 +298,7 @@ test('bijant kito tėvo vedama į pagalbos centrą ir teismą (U40)', async ({ p
   await page.clock.setFixedTime(new Date('2026-12-28T10:00:00+02:00'));
   await page.goto('/#/s/islaikymas');
   for (const x of [/pinigų negaunu/, /^Ne$/, /bijau arba jau buvo smurto/, /^Taip$/]) await page.getByRole('button', { name: x }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Nesiderėk');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Pirma saugumas');
   await expect(page.locator('main')).toContainText('skambink 112');
 });
 

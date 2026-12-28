@@ -103,7 +103,7 @@ pabaigos:
   kreditas:
     antraste: "Parašyk kredito davėjui, kad šio kredito neėmei"
     pirmas: kr-rastas
-    santrauka: "Nemokėk ir nieko nepasirašyk, kol neaišku. Mokėjimas gali atrodyti taip, lyg skolą pripažintum."
+    santrauka: "Nemokėk ir nieko nepasirašyk, kol neaišku. Pirma pasitark su teisininku."
   grazino:
     etapas: true
     antraste: "Pinigai grįžo. Pasitikrink sumą ir gauk patvirtinimą raštu"

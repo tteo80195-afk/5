@@ -57,6 +57,9 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | U53 | padaryta | „Geriau būčiau miręs“ ir panašios frazės visada rodo pagalbos numerius, niekada ne laidojimo pašalpą. Išgėrus vaistų pirmas 112. Rašančiam apie artimą žmogų kiti žodžiai. Įstaigos atsisakymas veda į skundo kelią, dingę pinigai į sukčius. Depozito pareiškime tie patys 8 punktai. |
 | U54 | padaryta | Šeimos žodis be mirties žodžio mirties plano neberodo. Smurtas prieš bet kurį šeimos žmogų rodo pagalbos numerius. „Neatsibunda“, „nekvėpuoja“ iškart rodo 112. Miręs gyvūnas ne mirties planas. |
 | U55 | padaryta | `paleisti/ka-daryti-kai.html`: vienas failas, atsidaro dukart spustelėjus, be interneto. Tikrinta tik Chromium, ne tikrame telefone. „iPhone“ gali neveikti. |
+| U56 | padaryta | Data skaitoma iš paties lauko, todėl greitai paspaudus nedingsta. |
+| U57 | padaryta | Pavojaus frazės atpažįstamos pagal žodžių šaknis. Po „Neatpažinome“ visada rodoma „116 123 arba 112“. |
+| U58 | padaryta | Atskiras failas turi kodo ir duomenų kontrolinę sumą. Jei failas pasenęs, testas griūva. |
 
 ## Užduotys iš 15:30 žinutės
 
@@ -68,6 +71,27 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | Įrodymų sąrašas | padaryta | Visose 19 situacijų. |
 | Pagalbininko režimas | padaryta | Raštas kito žmogaus vardu, planas vienu lapu didelėmis raidėmis. |
 | Teisininko akis | padaryta | Lentelė „silpna vieta ir pataisymas“ yra SPRENDIMAI.md. Tikras teisininkas raštų neskaitė. |
+
+## Užduotys iš 16:55 žinutės
+
+| Kas | Būsena | Pastaba |
+|---|---|---|
+| „Kuo baigėsi?“ iki galo | padaryta | Visose 19 situacijų yra kelias po laimėjimo ir po pralaimėjimo: antstolis, vykdomasis dokumentas, ar verta skųsti, iki kada ir kiek tai kainuotų. Išimtys: vaiko atostogų ginčas po darbo ginčų komisijos nebeklausia, kuo baigėsi. |
+| Du dalykai iš karto | padaryta | „Gal nutiko ir tai?“ siūlo susijusią situaciją ir perkelia jau įrašytus duomenis. Terminai abiejose bylose vienoje juostoje. |
+| „Einu į įstaigą“ | padaryta | Ką pasiimti, pirmas sakinys, ko prašyti raštu, vieta darbuotojo vardui ir datai. |
+| 10 brangiausių klaidų | iš dalies | 8 patvirtintos dviem šaltiniais. 2 nepatvirtintos: kai sukčiams pervesta savo ranka ir 7 dienos skundui prokurorui. Ten planas liepia šiandien pasitikslinti su teisininku. |
+| Antraštė lygi pirmam žingsniui | padaryta | Tikrina testas visiems keliams. |
+| Nepriklausomi bandytojai | iš dalies | 19 programinių bandytojų, ne žmonės. Pavojingi radiniai pataisyti, likę išvardyti žemiau. |
+| Pirmas vaizdas iki 1,5 s | padaryta | Matuota imituojant lėtą telefoną ir tinklą, ne tikrame telefone. |
+
+Kas iš bandytojų radinių liko:
+
+- Praėjus tėvystės atostogų laikui, plano mygtukas vis dar atidaro tėvystės atostogų raštą, nors tekstas siūlo vaiko priežiūros atostogas.
+- „Paskyrė per mažai“ veda į skundą, kuriame parašyta „mano prašymo netenkino“.
+- Skolos byloje „siūlo dalį“ ir „siūlo dalimis“ yra vienas atsakymas. Skirtumas pasirenkamas tik rašte.
+- Ar praėjo 90 dienų nuo antstolio veiksmo, neskaičiuojame, tik įspėjame.
+- Įstaigos atsakymo laikas (20 darbo dienų) neturi tikslios citatos, o nuo jo skaičiuojami tylėjimo terminai.
+- Avarija su gyvūnu ir dingęs bagažas: savo kelio nėra. Bagažo paieška parodo, kur kreiptis.
 
 ## Veikia ir patikrinta testais
 
