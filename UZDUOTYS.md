@@ -13,20 +13,26 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 - **Kodėl:** programa duoda paruoštą ieškinį, o apie mediaciją tik „paklausk teisininko, ar privaloma“. Ji privaloma nuo 2020 m. Žmogus nuneš ieškinį ir gaus atsisakymą. Be to, ieškinyje prašoma mokėti tik „nuo kreipimosi į teismą“, nors galima prašyti skolos **iki 3 metų atgal** (CK 3.200 str.). Tai gali būti tūkstančiai eurų vaikui.
 - **Ką padaryti** (DUOMENYS/07, 1–2 skyriai): (a) naujas žingsnis prieš ieškinį „Pateik prašymą dėl mediacijos“ su dokumentu tarnybai, 14 dienų laukimo data ir paaiškinimu, kad kitai pusei tylint pažymą vis tiek gausi; (b) klausimas „Ar jau turi mediacijos pažymą?“; (c) ieškinio prieduose pažyma; (d) klausimas „Nuo kada negauni?“ ir ieškinyje atskiras reikalavimas dėl įsiskolinimo, ne daugiau kaip 3 metai; (e) bijančiam: mediacijos nereikia, jei yra orderis, tyrimas ar pagalbos centro pažyma, ir kaip tą pažymą gauti; (f) antras kelias – teismo įsakymas išlaikymui, kai kitas tėvas gyvena Lietuvoje ir jo adresas ar darbovietė žinomi; (g) tas pats mediacijos žingsnis skyryboms, kai nesutariama.
 - **Kaip tikrinsiu:** prašymas 2026-12-28; negauna nuo 2022-06-01, ieškinys 2027-02-01 → prašoma nuo 2024-02-01, ne anksčiau; smurto kelyje mediacijos žingsnio nėra.
-- **Svarba:** kritinė. **Būsena:** nauja
+- **Svarba:** kritinė. **Būsena:** atlikta (patikrinta 16:45, b6e93fd: mediacijos prašymas, pažyma prieduose, skola nuo 2024-01-11 prašant 2027-01-11, smurto kelias atskiras, skyrybos taip pat)
 
 ### U42. Paieška: likusios spragos
 - **Kodėl:** „noriu užmigti ir neatsibusti“ pagalbos nerodo. „Sodra atsisakė mokėti išmoką“ siunčia į mokesčių inspekciją, „savivaldybė atsisakė kompensacijos“ pirmiausia siūlo skrydį. „Nebeturiu su kuo pasikalbėti“, „niekas manęs nesupranta“, „perdegiau darbe“ neatpažįstama.
 - **Ką padaryti:** (a) neatsibusti, nepabusti, užmigti amžinai → krizės kortelė; (b) vienatvės ir pervargimo frazės → švelnioji kortelė; (c) „{įstaiga} atsisakė / nedavė / tyli“ (Sodra, savivaldybė, Užimtumo tarnyba, migracija) → tiesiai į skundo kelią su įstaigos pasirinkimu.
 - **Kaip tikrinsiu:** 25 naujos frazės.
-- **Svarba:** kritinė (a), kita aukšta. **Būsena:** nauja
+- **Svarba:** kritinė (a), kita aukšta. **Būsena:** atlikta iš dalies (patikrinta 16:45, b6e93fd: 8 iš 10 pavojaus frazių; įstaigų frazės neveikia, žr. U53)
 
 ### U43. Teismo įsakymo pareiškimas dėl skolos: trūksta privalomų duomenų
 - **Kodėl:** nėra tavo asmens kodo, skolininko gimimo datos ar asmens kodo, darbovietės, patvirtinimo, kad nėra kliūčių (CPK 431 str. 2 d.), įrašo dėl vartojimo kredito ir priedų sąrašo. LAT 2026 m. apžvalgoje tai tarp dažnų atsisakymo priežasčių.
 - **Ką padaryti:** pagal DUOMENYS/07, 3 skyrių. Skolininko duomenys neišsaugomi (kaip bauda → vairavo kitas). Pasakyti: skolos įrodymus išvardyk, bet nepridėk; pridėk mokesčio įrodymą. Mokesčio skaičiuoklė su „pasitikrink“. Klausimas „Ar skolininkas gyvena Lietuvoje ir žinai jo adresą arba darbovietę?“ – jei ne, siūlyti ieškinį ir teisininką.
 - Tas pats trūksta ir **depozito** teismo įsakymo pareiškime (`depozitas/duomenys-teismui`): padaryk bendrą šabloną abiem.
 - **Kaip tikrinsiu:** dokumente visi 8 punktai; 500 → 10 / 7,50 Eur, 2 000 → 15 / 11,25, 5 000 → 37,50 / 28,13.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta iš dalies (patikrinta 16:45, b6e93fd: skolos pareiškime visi 8 punktai; **depozito pareiškime dar trūksta**, žr. U53)
+
+### U53. Paieškos ir depozito likučiai (IMK PIRMĄ)
+- **Kodėl:** (1) „Geriau būčiau miręs“ atveria **„Mirė artimas žmogus – laidojimo pašalpa“**. Tai blogiausia įmanoma klaida. „Nebenoriu nieko, tik išnykti“ neatpažįstama. (2) „Išnyko pinigai iš sąskaitos“ siūlo „Pamečiau dokumentus“, nors tai sukčiavimas, kur svarbi kiekviena minutė. (3) „Sodra atsisakė mokėti išmoką“ vis dar siunčia į mokesčių inspekciją, „savivaldybė atsisakė kompensacijos“ – į skrydžius, „savivaldybė neatsako į prašymą“ ir „negavau vaiko pinigų“ neatpažįstama. (4) „Noriu pasitraukti iš darbo“ nerodo atleidimo. (5) „Negaliu užmigti iš nerimo“ veda pas negalios agentūrą. (6) Depozito teismo įsakymo pareiškime trūksta tų pačių laukų, kurie jau pridėti skolai.
+- **Ką padaryti:** (1) mirtis pirmuoju asmeniu ar tariamąja nuosaka (būčiau miręs, mirusi, kad numirčiau, išnykti) → krizės kortelė, niekada ne mirties situacija; (2) dingo, išnyko, nuskaitė, nurašė + pinigai, sąskaita → apgavo internete; (3) įstaiga + atsisakė, neskyrė, atmetė, neatsako, nepriklauso → vienas aiškus rezultatas „Įstaiga atsisakė arba tyli“, kuris veda tiesiai į skundą su įstaigos pasirinkimu (Sodra / kita); (6) bendras teismo įsakymo šablonas.
+- **Kaip tikrinsiu:** 30 naujų frazių; depozito dokumente visi 8 DUOMENYS/07 punktai.
+- **Svarba:** kritinė. **Būsena:** nauja
 
 ### U44. Geltona „pasitikrink“ ten, kur nėra ko tikrinti
 - **Kodėl:** žyma rodoma prie „Kur kreiptis: Skolininkas“, „Oro linija“, „Tavo bankas“, „Kitas vaiko tėvas ar mama“. Žmogus jau žino, kas jo skolininkas. Kai geltona visur, jos nebemato ten, kur tikrai svarbu.
