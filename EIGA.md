@@ -51,6 +51,7 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | U47 | iš dalies | „Atgal“ atsakymų nebetrina. `atleido`, `pardavejas`, `skyrybos` ir `kaimynas` kai kuriuose keliuose turi 6 klausimus. |
 | U48 | iš dalies | Dalis teiginių gavo tikslias citatas. Likusieji pažymėti „pasitikrink“ arba be datos. |
 | U50 | padaryta | Klausiama, kas nutiko viršuje. Pretenzija ir antras raštas remiasi atsakomybe be kaltės. Biuletenio patys neatvėrėme, todėl „pasitikrink“. |
+| U53 | padaryta | „Geriau būčiau miręs“ ir panašios frazės visada rodo pagalbos numerius, niekada ne laidojimo pašalpą. Išgėrus vaistų pirmas 112. Rašančiam apie artimą žmogų kiti žodžiai. Įstaigos atsisakymas veda į skundo kelią, dingę pinigai į sukčius. Depozito pareiškime tie patys 8 punktai. |
 
 ## Užduotys iš 15:30 žinutės
 
