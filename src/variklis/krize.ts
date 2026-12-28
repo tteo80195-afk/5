@@ -87,7 +87,7 @@ const MUSTYNES_NAMIE = /\b(girt\w*|isger\w*|prisiger\w*)\b.*\b(siauteja|siaucia|
 
 function smurtas(t: string, zodziai: string[]): boolean {
   // „Tėvai daužo kiaušinius“, „užmušė vabalą“: tai ne smurtas prieš žmogų.
-  if (/\b(dauz\w*|muse|musa|uzmus\w*) (\w+ )?(kiausin\w*|vabal\w*|uod\w*|muse)\b/.test(t)) return false;
+  if (/\b(dauz\w*|muse|musa|uzmus\w*|sumus\w*) (\w+ )?(kiausin\w*|vabal\w*|uod\w*|muse|rekord\w*)\b/.test(t)) return false;
   if (LYTINIS.test(t)) return true;
   if (SMURTAUJA.test(t) && !NE_SMURTAS.test(t)) return true;
   if (/\b(liecia|liete|paliete) (mane|man)\b|\bmane (liecia|liete|paliete)\b/.test(t) && !APIE_TAISYKLE.test(t)) return true;
