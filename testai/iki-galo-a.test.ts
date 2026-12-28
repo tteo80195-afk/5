@@ -27,16 +27,10 @@ describe.each(['nesumokejo', 'atleido', 'nedarbas', 'istaiga', 'gime'])('%s: kel
     for (const p of planai.filter((x) => x.padetis.zingsniai.length)) {
       const zada = p.padetis.zingsniai.at(-1)!.atsakas.dokumentas;
       expect(p.dokumentai.map((x) => x.id), p.pabaigosId).toContain(zada);
-<<<<<<< HEAD
       const pirmas = Object.values(p.veiksmai).flat().find((v) => v.id === pirmiDarbai(p, [])[0]);
       // Kai pirmas darbas nurodytas duomenyse (jį tikrina antraste.test.ts), raštas turi likti tarp plano darbų.
       if (p.pirmas) expect(Object.values(p.veiksmai).flat().map((v) => v.dokumentas), p.pabaigosId).toContain(zada);
       else expect(pirmas?.dokumentas, p.pabaigosId).toBe(zada);
-=======
-      // Kartais pirma reikia paskambinti ar surasti terminą, todėl raštas gali būti antras ar trečias darbas.
-      const pirmi = Object.values(p.veiksmai).flat().filter((v) => pirmiDarbai(p, []).slice(0, 3).includes(v.id) || (p.bukle === 'laukia' && v.palauk));
-      expect(pirmi.map((v) => v.dokumentas), p.pabaigosId).toContain(zada);
->>>>>>> worktree-agent-a498befc84447f001
     }
   });
 });
