@@ -5,7 +5,7 @@ import { sudarykPlana } from '../src/variklis/planas.ts';
 
 const d = ikelkDuomenis();
 /** Etapai, po kurių tikrai nebėra ko klausti: byla baigta arba liko tik teisininkas. */
-const PABAIGA = /^(laimejau|pralaimejau|bankas_ne$|administratorius_ne$|grazino$|sutarta$|tyla$)/;
+const PABAIGA = /^(laimejau|pralaimejau|bankas_ne$|administratorius_ne$|grazino$|sutarta$|tyla$|kreditas_ginca$)/;
 
 describe.each(['pardavejas', 'depozitas', 'saskaita', 'skrydis', 'sukciai'].map((id) => [id, d.situacijos.find((s) => s.id === id)!] as const))('%s: kelias iki galo', (_, s) => {
   const planai = visiKeliai(s, '2026-12-01').map((a) => [a, padetis(s, a)!] as const);

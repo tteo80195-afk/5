@@ -10,10 +10,11 @@ klausimai:
     klausimas: Kas nutiko?
     pagalba: Jei sukčius dar skambina ar rašo, baik pokalbį dabar.
     atsakymai:
-      - {id: ne_as, tekstas: Dingo pinigai, paaiskinimas: "Mačiau mokėjimą, kurio nepatvirtinau", i: kada_ne_as}
-      - {id: pats, tekstas: Pinigus pervedžiau savo ranka, paaiskinimas: "Mane įtikino, kad reikia pervesti", i: kada_pats}
-      - {id: kodai, tekstas: Atidaviau kodus ar duomenis, paaiskinimas: "Pinigai dar vietoje, bet bijau, kad dings", i: dokumentas}
+      - {id: ne_as, tekstas: "Pinigai dingo, nors pats ar pati jų nepervedžiau", paaiskinimas: "Rinkis tai net tada, kai suvedei „Smart-ID“ ar kitus kodus", i: kada_ne_as}
+      - {id: pats, tekstas: "Pats ar pati įvedžiau gavėją ir sumą ir išsiunčiau", paaiskinimas: "Mane įtikino, kad reikia pervesti", i: kada_pats}
+      - {id: kodai, tekstas: "Atidaviau kodus ar duomenis, bet pinigai dar vietoje", paaiskinimas: "Bijau, kad dings", i: dokumentas}
       - {id: parduotuve, tekstas: "Sumokėjau, bet prekės negavau", paaiskinimas: Parduotuvė ar pardavėjas dingo, i: kaip_mokejai}
+      - {id: kreditas, tekstas: Kažkas mano vardu paėmė kreditą, paaiskinimas: "Gavai sutartį, skolos laišką ar matai įrašą kredito istorijoje", i: "pabaiga:kreditas"}
   kada_ne_as:
     klausimas: Kurią dieną dingo pinigai?
     pagalba: Datą rasi banko programėlėje, sąskaitos išraše.
@@ -84,6 +85,7 @@ pabaigos:
     praejo: "Lietuvos banko laikas galėjo praeiti. Paskambink ir paklausk"
     santrauka: Banko „ne“ dar ne pabaiga. Lietuvos bankas gali patikrinti, ar atsisakyta teisingai.
     kitaip:
+      - {kai: {skundo_data: [nezinau]}, antraste: "Pirma parašyk skundą bankui, tada Lietuvos bankui", pirmas: skundas-pries-lb, santrauka: "Skambučio neužtenka, reikia rašto. Jei jau rašei, surask to rašto dieną išsiųstuose laiškuose: nuo jos skaičiuojamas laikas."}
       - {kai: {atsakas: [tyli], ne: {bukle: [skubu, praejo]}}, antraste: "Bankas tyli? Kreipkis į Lietuvos banką, tai nemokama", pirmas: lb, santrauka: "Laikas bankui atsakyti baigėsi. Tylėjimas ginčo nesustabdo."}
     laukia: {terminas: banko-atsakymas, kai: {atsakas: [tyli]}, antraste: "Bankas dar turi laiko. Paklausk, ar gavo tavo raštą", pirmas: lb-paskambink, santrauka: "Jei iki tos dienos bankas tylės, kreipkis į Lietuvos banką. Raštą paruošk jau dabar."}
   gincas_pirma:
@@ -98,6 +100,10 @@ pabaigos:
     antraste: "Skambink bankui, pranešk policijai ir saugok įrodymus"
     pirmas: skambink-bankui
     santrauka: Jei mokėjai kortele, bankas gali bandyti susigrąžinti pinigus. Jei pavedimu, tai sunkiau, bet pabandyti verta.
+  kreditas:
+    antraste: "Parašyk kredito davėjui, kad šio kredito neėmei"
+    pirmas: kr-rastas
+    santrauka: "Nemokėk ir nieko nepasirašyk, kol neaišku. Mokėjimas gali atrodyti taip, lyg skolą pripažintum."
   grazino:
     etapas: true
     antraste: "Pinigai grįžo. Pasitikrink sumą ir gauk patvirtinimą raštu"
@@ -124,26 +130,47 @@ eiga:
       - {id: laimejau, tekstas: Grąžino visus pinigus, diena: "Kurią dieną gavai pinigus?", i: grazino, dokumentas: patvirtinimas-banko}
       - {id: atsisake, tekstas: Atsisakė grąžinti mokėjimą, diena: "Kurią dieną atsisakė?", i: paskutinis, dokumentas: antras-rastas}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei bankui?", i: paskutinis, dokumentas: antras-rastas}
+  - kai: {pabaiga: [duomenys], uzblokuota: [taip]}
+    klausimas: Ar vėliau dingo pinigų?
+    atsakymai:
+      - {id: atsisake, tekstas: "Pinigai vis tiek dingo, pats ar pati jų nepervedžiau", diena: "Kurią dieną dingo pinigai?", dienai: kada_ne_as, i: neautorizuota, irasyk: {kas: ne_as, bankas_ne_as: nesikreipiau}, dokumentas: pretenzija-bankui}
   - kai: {pabaiga: [duomenys]}
     klausimas: Kas nutiko toliau?
     atsakymai:
-      - {id: atsisake, tekstas: "Pinigai vis tiek dingo, mokėjimo nepatvirtinau", diena: "Kurią dieną dingo pinigai?", dienai: kada_ne_as, i: neautorizuota, irasyk: {kas: ne_as, bankas_ne_as: nesikreipiau}, dokumentas: pretenzija-bankui}
+      - {id: laimejau, tekstas: "Viskas užblokuota, pinigai vietoje", diena: "Kurią dieną užblokavo?", irasyk: {uzblokuota: taip}, antraste: "Pinigai vietoje. Dar pakeisk svarbių paskyrų slaptažodžius", pirmas: slaptazodziai, santrauka: "Svarbiausia padaryta laiku. Kelis mėnesius dažniau tikrink sąskaitą: duomenis gali bandyti panaudoti vėliau.", dokumentas: pareiskimas-policijai}
+      - {id: atsisake, tekstas: "Pinigai vis tiek dingo, pats ar pati jų nepervedžiau", diena: "Kurią dieną dingo pinigai?", dienai: kada_ne_as, i: neautorizuota, irasyk: {kas: ne_as, bankas_ne_as: nesikreipiau}, dokumentas: pretenzija-bankui}
+  - kai: {pabaiga: [kreditas]}
+    klausimas: Ką atsakė kredito davėjas?
+    atsakymai:
+      - {id: atsisake, tekstas: Vis tiek reikalauja mokėti, diena: "Kurią dieną gavai atsakymą?", i: kreditas_ginca, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei raštą?", i: kreditas_ginca, dokumentas: santrauka-teisininkui}
   - kai: {pabaiga: [derybos, paskutinis]}
     klausimas: Kuo baigėsi ginčas su banku?
     atsakymai:
+      - {id: puse, tekstas: "Sutarėme, sutartą dalį gavau", diena: "Kurią dieną gavai pinigus?", i: grazino, antraste: "Dalį gavai. Pasitikrink sumą ir gauk patvirtinimą raštu", pirmas: gr-suma, santrauka: "Paklausk raštu, ar tai galutinis sprendimas. Taip vėliau nekils ginčo, kiek sutarėte.", dokumentas: patvirtinimas-banko}
       - {id: laimejau, tekstas: Grąžino visus pinigus, diena: "Kurią dieną gavai pinigus?", i: grazino, dokumentas: patvirtinimas-banko}
       - {id: atsisake, tekstas: Bankas vis tiek nesutinka, diena: "Kurią dieną parašei pirmą skundą bankui?", dienai: skundo_data, i: gincas, dokumentas: kreipimasis-lb}
       - {id: tyli, tekstas: Bankas tyli, diena: "Kurią dieną parašei pirmą skundą bankui?", dienai: skundo_data, i: gincas, dokumentas: kreipimasis-lb}
-  - kai: {pabaiga: [gincas, gincas_pirma]}
+  # Rašto dienos nežino: pirma paklausiame, ką bankas atsakė į raštą. `klausta` – kad to paties neklaustume antrą kartą.
+  - kai: {pabaiga: [gincas, gincas_pirma], skundo_data: [nezinau], ne: {klausta: [taip]}}
+    klausimas: Ką bankas atsakė į rašytinį skundą?
+    atsakymai:
+      - {id: laimejau, tekstas: Grąžino visus pinigus, diena: "Kurią dieną gavai pinigus?", i: grazino, dokumentas: patvirtinimas-banko}
+      - {id: atsisake, tekstas: Atsisakė grąžinti pinigus, diena: "Kurią dieną parašei skundą bankui?", dienai: skundo_data, i: gincas, irasyk: {klausta: taip}, dokumentas: kreipimasis-lb}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei skundą bankui?", dienai: skundo_data, i: gincas, irasyk: {klausta: taip}, dokumentas: kreipimasis-lb}
+  - kai: {pabaiga: [gincas]}
     klausimas: Kuo baigėsi ginčas Lietuvos banke?
     atsakymai:
+      - {id: sodra, tekstas: Bankas pats grąžino visus pinigus, diena: "Kurią dieną gavai pinigus?", i: grazino, dokumentas: patvirtinimas-banko}
       - {id: laimejau, tekstas: "Lietuvos bankas mano pusėje, bet pinigų dar nėra", diena: "Kurią dieną gavai sprendimą?", i: lb_vykdyti, dokumentas: prasymas-ivykdyti}
       - {id: atsisake, tekstas: "Nusprendė ne mano naudai", diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: atmete, tekstas: "Dar laukiu, bet policija nutraukė tyrimą", diena: "Kurią dieną gavai policijos sprendimą?", i: policija_nutrauke, dokumentas: santrauka-skundui}
+      - {id: atmete, tekstas: "Dar laukiu, bet policija nutraukė tyrimą", diena: "Kurią dieną gavai policijos sprendimą?", i: policija_nutrauke, pirmas: nutrauke-terminas, dokumentas: santrauka-skundui}
       - {id: puse, tekstas: Bankas siūlo grąžinti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_lb, dokumentas: atsakymas-i-pasiulyma}
   - kai: {pabaiga: [derybos_lb, policija_nutrauke]}
     klausimas: Kuo baigėsi ginčas Lietuvos banke?
     atsakymai:
+      - {id: sodra, tekstas: Bankas pats grąžino visus pinigus, diena: "Kurią dieną gavai pinigus?", i: grazino, dokumentas: patvirtinimas-banko}
+      - {id: puse, tekstas: "Sutarėme, sutartą dalį gavau", diena: "Kurią dieną gavai pinigus?", i: grazino, antraste: "Dalį gavai. Pasitikrink sumą ir gauk patvirtinimą raštu", pirmas: gr-suma, santrauka: "Paklausk raštu, ar tai galutinis sprendimas. Taip vėliau nekils ginčo, kiek sutarėte.", dokumentas: patvirtinimas-banko}
       - {id: laimejau, tekstas: "Lietuvos bankas mano pusėje, bet pinigų dar nėra", diena: "Kurią dieną gavai sprendimą?", i: lb_vykdyti, dokumentas: prasymas-ivykdyti}
       - {id: atsisake, tekstas: "Nusprendė ne mano naudai", diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
   - kai: {pabaiga: [lb_vykdyti]}
@@ -155,8 +182,21 @@ eiga:
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: "Laimėjau, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau, dokumentas: prasymas-vykdyti}
-      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
 sablonai:
+  kreditas_ginca:
+    sablonas: teismas
+    laukas: {id: davejas, etikete: Kredito davėjas, pvz: "UAB „Kreditai“"}
+    lauko_id: davejas
+    paantraste: DĖL KREDITO, PAIMTO MANO VARDU
+    antraste: "Reikalauja mokėti? Užsirašyk pas teisininką"
+    santrauka: "Jei gausi teismo ar antstolio laišką, laiko prieštarauti bus mažai. Tą pačią dieną paklausk teisininko, iki kada."
+    sprendimo_etikete: Kada gavai atsakymą
+    padaryta: "Kredito davėjui raštu pranešiau, kad kredito neėmiau. Klausimas neišspręstas."
+    termino_veiksmas: "Paklausk teisininko, kaip ginčyti sutartį ir ką daryti, jei ateis teismo ar antstolio laiškas."
+    kodel_pvz: "Gavau laišką dėl 1500 eurų kredito, kurio neėmiau."
+    atsake_pvz: "Kredito davėjas rašo, kad sutartis pasirašyta mano prisijungimu."
+    prasau_pvz: "Kad sutartis būtų pripažinta negaliojančia ir iš manęs nieko nereikalautų."
   derybos_lb:
     sablonas: derybos
     inst: bankas
@@ -198,7 +238,9 @@ sablonai:
     kiti_keliai: "Jei policija ras apgavikus, žalos atlyginimo galėsi prašyti iš jų. Paklausk tyrėjo, kaip pareikšti ieškinį."
   policija_nutrauke:
     sablonas: pralaimejau
-    praleisk: [terminas]
+    praleisk: [terminas, verta, kaina]
+    apie_ka: DĖL POLICIJOS SPRENDIMO APSKUNDIMO
+    kieno_islaidos: "Skųsti tą patį be naujo argumento. Parašyk, ko policija nepatikrino."
     kainos_teiginiai: []
     laukas: {id: policija, etikete: Kuri policijos įstaiga nutraukė tyrimą, pvz: Kauno policijos komisariatas}
     lauko_id: policija
@@ -265,6 +307,8 @@ irodymai:
   - {id: skambuciai, tekstas: "Nufotografuok skambučių sąrašą telefone su laiku."}
   - {id: laikas, tekstas: "Užsirašyk minutėmis: kada paskambino, kada mokėjai, kada pranešei bankui.", kodel: "Bankui svarbu, kaip greitai pranešei."}
 veiksmai:
+  - {id: kr-rastas, kai: {pabaiga: [kreditas]}, kada: siandien, tekstas: "Išsiųsk kredito davėjui raštą: kredito neėmei, sutartį ginčiji ir prašai sustabdyti išieškojimą.", kaip: ["Davėjo pavadinimą rasi laiške ar kredito istorijoje.", "Nemokėk net mažos dalies, kol nepasitarei su teisininku."], dokumentas: kredito-gincijimas}
+  - {id: kr-teisininkas, kai: {pabaiga: [kreditas]}, kada: savaite, tekstas: "Pasitark su teisininku nemokamoje konsultacijoje savivaldybėje.", kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]}
   - {id: nutrauke-terminas, kai: {pabaiga: [policija_nutrauke]}, kada: siandien, tekstas: "Policijos sprendimo gale surask, kam ir iki kada jį skųsti. Pažymėk tą dieną kalendoriuje.", kaip: ["Jei to neparašyta, šiandien paskambink tyrėjui ir paklausk.", "Laikas trumpas. Jei policija atsisakė pradėti tyrimą, prokurorui skųsk {t:bendra-prokuroras-terminas} nuo nutarimo gavimo.", "Lietuvos banko sprendimo nelauk: tai atskiras ginčas."], kur: policija, teiginiai: [bendra-prokuroras-terminas]}
   - {id: gr-suma, kai: {pabaiga: [grazino]}, kada: siandien, tekstas: "Palygink grąžintą sumą su prarasta. Paklausk ir apie mokesčius, kuriuos bankas nuskaičiavo už tuos mokėjimus.", kur: bankas}
   - {id: gr-rastas, kai: {pabaiga: [grazino]}, kada: siandien, tekstas: "Paprašyk banko raštu patvirtinti, kad pinigai grąžinti galutinai.", kaip: ["Jei bankas vėliau pareikalautų pinigų atgal, nemokėk iškart. Paprašyk įrodymų raštu."], dokumentas: patvirtinimas-banko, kur: bankas, teiginiai: [sukciai-didelis-neatsargumas]}
@@ -272,7 +316,7 @@ veiksmai:
   - {id: gr-stebek, kai: {pabaiga: [grazino]}, kada: veliau, tekstas: "Kelis mėnesius tikrink sąskaitą. Neatsakyk tiems, kas siūlo „atgauti dar daugiau“ už mokestį.", teiginiai: [sukciai-nemoketi-dar]}
   - id: skambink-bankui
     iki: [pranesti-bankui]
-    kai: {pabaiga: [neautorizuota, pats_pervede, duomenys, netikra_parduotuve], ne: [{bankas_ne_as: [laukiu]}, {bankas_pats: [laukiu]}]}
+    kai: {pabaiga: [neautorizuota, pats_pervede, duomenys, netikra_parduotuve], ne: [{bankas_ne_as: [laukiu]}, {bankas_pats: [laukiu]}, {pabaiga: [duomenys], atsakas: [laimejau]}]}
     kada: dabar
     tekstas: "Skambink į savo banką. Numerį imk nuo kortelės, ne iš gautos žinutės."
     kaip: ["Paprašyk užblokuoti kortelę ir interneto banką.", "Paprašyk sustabdyti arba atšaukti mokėjimą.", "Užsirašyk skambučio laiką ir darbuotojo vardą."]
@@ -331,17 +375,19 @@ veiksmai:
     kai: {pabaiga: [neautorizuota], bankas_ne_as: [laukiu]}
     kada: siandien
     tekstas: "Jei bankui tik skambinai, šiandien nusiųsk ir raštą. Nuo rašto skaičiuojamas laikas kreiptis toliau."
+    kaip: ["Jei suvedei „Smart-ID“ ar kitus kodus, taip ir parašyk. Vien kodai dar nereiškia, kad sutikai mokėti."]
     dokumentas: pretenzija-bankui
     kur: bankas
-    teiginiai: [sukciai-bankas-grazina, sukciai-lb-gincas-terminas]
+    teiginiai: [sukciai-pin-nereiskia-sutikimo, sukciai-bankas-grazina, sukciai-lb-gincas-terminas]
   - id: skundas-bankui
     iki: [pranesti-bankui]
     kai: {pabaiga: [neautorizuota], ne: {bankas_ne_as: [laukiu]}}
     kada: siandien
     tekstas: "Nusiųsk bankui rašytinį prašymą grąžinti pinigus. Skambučio neužtenka, reikia rašto."
+    kaip: ["Jei suvedei „Smart-ID“ ar kitus kodus, taip ir parašyk. Vien kodai dar nereiškia, kad sutikai mokėti."]
     dokumentas: pretenzija-bankui
     kur: bankas
-    teiginiai: [sukciai-bankas-grazina, sukciai-pranesti-bankui]
+    teiginiai: [sukciai-pin-nereiskia-sutikimo, sukciai-bankas-grazina, sukciai-pranesti-bankui]
   - id: prasymas-stabdyti-laukiu
     kai: {pabaiga: [pats_pervede], bankas_pats: [laukiu]}
     kada: siandien
@@ -373,14 +419,14 @@ veiksmai:
     kur: bankas
     teiginiai: [sukciai-pats-pervede]
   - id: skundas-pries-lb
-    kai: {pabaiga: [gincas_pirma]}
+    kai: {pabaiga: [gincas, gincas_pirma], skundo_data: [nezinau]}
     kada: siandien
     tekstas: Pirma nusiųsk bankui rašytinį skundą. Be jo Lietuvos bankas ginčo gali nepriimti.
     dokumentas: pretenzija-bankui
     kur: bankas
     teiginiai: [sukciai-bankas-atsako]
   - id: lb-veliau
-    kai: {pabaiga: [gincas_pirma]}
+    kai: {pabaiga: [gincas, gincas_pirma], skundo_data: [nezinau]}
     kada: veliau
     tekstas: "Į Lietuvos banką kreipkis, kai bankas atsakys arba kai per 15 darbo dienų neatsakys."
     dokumentas: kreipimasis-lb
@@ -396,7 +442,7 @@ veiksmai:
     palauk: true
     iki: [lb-gincas]
     praejus: "Lietuvos banko laikas jau praėjo. Paskambink ir paklausk, ar prašymą dar priims, arba pasitark su teisininku."
-    kai: {pabaiga: [gincas]}
+    kai: {pabaiga: [gincas], ne: {skundo_data: [nezinau]}}
     kada: siandien
     tekstas: "Pateik prašymą Lietuvos bankui {t:sukciai-lb-gincas-terminas} nuo tada, kai parašei skundą bankui."
     kaip: ["Pridėk savo skundą, banko atsakymą, jei gavai, ir sąskaitos išrašą.", "Parašyk paprastai: kas nutiko, kada ir kiek prašai grąžinti."]
@@ -423,7 +469,7 @@ veiksmai:
     kur: bankas
     teiginiai: [sukciai-bankas-grazina, sukciai-teismas-c70]
   - id: stop-kreditams
-    kai: {pabaiga: [duomenys, neautorizuota, pats_pervede]}
+    kai: {pabaiga: [duomenys, neautorizuota, pats_pervede, kreditas]}
     kada: siandien
     tekstas: "Įsirašyk į sąrašą „STOP vartojimo kreditams“. Tada kredito davėjai neturėtų duoti kredito tavo vardu."
     kur: lietuvos-bankas
@@ -452,6 +498,30 @@ terminai:
   - {id: pranesti-bankui, kai: {pabaiga: [neautorizuota], bankas_ne_as: [nesikreipiau]}, pavadinimas: "Kraštutinė riba pranešti bankui (pranešk šiandien)", nuo: kada_ne_as, teiginys: sukciai-pranesti-bankui, neperkelti: true, praleidus: "Vis tiek parašyk bankui ir policijai. Dėl galimybių atgauti pinigus pasitark su teisininku."}
   - {id: lb-gincas, kai: {pabaiga: [gincas]}, pavadinimas: Kreiptis į Lietuvos banką, nuo: skundo_data, teiginys: sukciai-lb-gincas-terminas, praleidus: "Lietuvos bankas gali ginčo nebepriimti. Pasitark su teisininku dėl teismo."}
 dokumentai:
+  - id: kredito-gincijimas
+    kai: {pabaiga: [kreditas]}
+    pavadinimas: Pranešimas, kad kredito neėmei
+    paaiskinimas: "Raštas kredito davėjui, kai kreditą tavo vardu paėmė kažkas kitas."
+    laukai:
+      - {id: davejas, etikete: Kredito davėjas, pvz: "UAB „Kreditai“"}
+      - {id: sutartis, etikete: Sutarties numeris ir data, neprivalomas: true, pvz: "Nr. 000, 2026 m. gruodžio 3 d."}
+      - {id: suma, etikete: Kredito suma (eurais), tipas: suma, neprivalomas: true, pvz: "1500"}
+      - {id: suzinojau, etikete: Kaip ir kada apie kreditą sužinojai, tipas: ilgas, pvz: "Gruodžio 20 d. gavau laišką apie pradelstą įmoką."}
+      - {id: aplinkybes, etikete: Kaip galėjo nutekėti tavo duomenys, tipas: ilgas, neprivalomas: true, pvz: "Gruodžio 2 d. netikroje svetainėje suvedžiau prisijungimo kodus."}
+    gavejas: ["{{davejas}}"]
+    antraste: PRETENZIJA
+    paantraste: DĖL MANO VARDU PAIMTO KREDITO
+    pastraipos:
+      - "Kredito iš jūsų neėmiau ir niekam neleidau jo imti mano vardu."
+      - {jei: sutartis, tekstas: "Ginčijama sutartis: {{sutartis}}."}
+      - {jei: suma, tekstas: "Kredito suma: {{suma}}."}
+      - "Kaip apie tai sužinojau: {{suzinojau}}"
+      - {jei: aplinkybes, tekstas: "Kaip galėjo būti panaudoti mano duomenys: {{aplinkybes}}"}
+      - "Prašau:"
+      - sarasas: ["Sustabdyti išieškojimą, kol ginčas neišspręstas.", "Atsiųsti sutarties kopiją ir paaiškinti, kaip nustatėte asmens tapatybę.", "Nurodyti, kam ir į kokią sąskaitą pervedėte pinigus.", "Pripažinti, kad šios skolos neturiu, ir ištaisyti įrašus kredito istorijoje.", "Atsakyti raštu."]
+      - "Šis raštas nėra skolos pripažinimas."
+    priedai: [Gautas laiškas ar pranešimas apie kreditą]
+    kaip_pateikti: ["Siųsk registruotu laišku arba el. paštu ir pasilik įrodymą.", "Kai pateiksi pareiškimą policijai, nusiųsk davėjui jo numerį."]
   - id: patvirtinimas-banko
     kai: {pabaiga: [grazino]}
     pavadinimas: Prašymas bankui patvirtinti, kad pinigai grąžinti
@@ -482,14 +552,16 @@ dokumentai:
       - {id: gavejas, etikete: Kam nuėjo pinigai, pvz: "Pavadinimas iš sąskaitos išrašo", neprivalomas: true}
       - {id: aplinkybes, etikete: Kaip tai nutiko, tipas: ilgas, pvz: "Gavau žinutę apie siuntą, atidariau nuorodą...", pagalba: "Rašyk tik tai, kas tikrai buvo."}
       - {id: pranesiau, neprivalomas: true, etikete: Kada apie tai pranešei bankui, pvz: "gruodžio 20 d. 14.30 val. telefonu", pagalba: "Bankas gali sakyti, kad pranešei per vėlai. Todėl nurodyk ir valandą."}
+      - {id: kodai, kai: {kas: [ne_as]}, etikete: "Ar suvedei „Smart-ID“, PIN ar kitus kodus?", tipas: pasirinkimas, neprivalomas: true, pagalba: "Rašyk tiesą. Kodų suvedimas dar nereiškia, kad sutikai mokėti.", variantai: [{id: ne, tekstas: Ne arba nežinau}, {id: taip, tekstas: "Taip, bet nežinojau, kad taip tvirtinu mokėjimą"}]}
     gavejas: ["{{bankas}}"]
     antraste: PRETENZIJA
     paantraste: DĖL PINIGŲ GRĄŽINIMO
     pastraipos:
       - "{{data}} iš mano sąskaitos {{saskaita}} nurašyta {{suma}}."
-      - {kai: {kas: [pats]}, tekstas: "Pavedimą patvirtinau, nes mane apgavo sukčiai."}
+      - {kai: {kas: [pats]}, tekstas: "Pavedimą išsiunčiau, nes mane apgavo sukčiai."}
       - {jei: gavejas, tekstas: "Pinigų gavėjas: {{gavejas}}."}
-      - {kai: {kas: [ne_as]}, tekstas: "Šio mokėjimo aš nepatvirtinau ir sutikimo jam nedaviau."}
+      - {kai: {kas: [ne_as]}, tekstas: "Sutikimo šiam mokėjimui nedaviau. Gavėjo ir sumos aš neįvedžiau."}
+      - {kai: {kas: [ne_as], kodai: [taip]}, tekstas: "Kodus suvedžiau, nes mane apgavo. Nežinojau, kad taip tvirtinamas mokėjimas."}
       - "Kaip tai įvyko: {{aplinkybes}}"
       - {jei: pranesiau, tekstas: "Bankui apie tai pranešiau: {{pranesiau}}."}
       - "Prašau:"
@@ -562,9 +634,9 @@ dokumentai:
       - "Skundą bankui pateikiau {{skundas}}."
       - {kai: {ne: {atsakas: [tyli]}}, tekstas: "Banko atsakymas: {{atsakymas}}"}
       - {kai: {atsakas: [tyli]}, tekstas: "Bankas man iki šiol neatsakė."}
-      - {kai: {kas: [ne_as]}, tekstas: "Mokėjimo aš nepatvirtinau. Remiuosi Europos Sąjungos Teisingumo Teismo 2026 m. spalio 15 d. sprendimu byloje C-70/25. Pagal jį bankas negali atsisakyti grąžinti pinigų vien teigdamas, kad mokėtojas buvo labai neatsargus."}
+      - {kai: {kas: [ne_as]}, tekstas: "Sutikimo šiam mokėjimui nedaviau. Remiuosi Europos Sąjungos Teisingumo Teismo 2026 m. spalio 15 d. sprendimu byloje C-70/25. Pagal jį bankas negali atsisakyti grąžinti pinigų vien teigdamas, kad mokėtojas buvo labai neatsargus."}
       - {kai: {kas: [ne_as]}, tekstas: "Prašau paprašyti banko įrodymų: kaip, kada ir kokiu įrenginiu buvo patvirtintas mokėjimas ir ką bankas darė gavęs mano pranešimą."}
-      - {kai: {kas: [pats]}, tekstas: "Pavedimą patvirtinau, nes mane apgavo sukčiai. Prašau patikrinti, ką ir kurią valandą bankas darė, kai pranešiau: ar stabdė pavedimą ir ar kreipėsi į gavėjo banką."}
+      - {kai: {kas: [pats]}, tekstas: "Pavedimą išsiunčiau, nes mane apgavo sukčiai. Prašau patikrinti, ką ir kurią valandą bankas darė, kai pranešiau: ar stabdė pavedimą ir ar kreipėsi į gavėjo banką."}
       - {kai: {kas: [pats]}, tekstas: "Taip pat prašau įvertinti, ar bankas turėjo pastebėti, kad mokėjimas neįprastas, ir mane įspėti."}
       - {kai: {ne: {atsakas: [tyli]}}, tekstas: "Su atsakymu nesutinku. Prašau rekomenduoti bankui grąžinti man {{suma}}."}
       - {kai: {atsakas: [tyli]}, tekstas: "Prašau rekomenduoti bankui grąžinti man {{suma}}."}
@@ -602,6 +674,7 @@ dokumentai:
     priedai: [Policijos nutarimo kopija, Mano pareiškimo policijai kopija, Įrodymai]
     kaip_pateikti: ["Pateik taip, kaip parašyta policijos nutarime.", "Pasilik įrodymą, kurią dieną skundą išsiuntei ar atnešei.", "Laikas labai trumpas. Jei abejoji, šiandien paklausk teisininko."]
 telefonai:
+  - {id: kreditas, kai: {pabaiga: [kreditas]}, kam: lietuvos-bankas, tikslas: Klausimas Lietuvos bankui dėl svetimo kredito, sakyk: ["Laba diena. Kažkas mano vardu paėmė kreditą. Noriu sužinoti, ką daryti."], klausk: ["Ar galite nagrinėti mano ginčą su kredito davėju?", "Kaip įsirašyti į sąrašą „STOP vartojimo kreditams“?"], uzsirasyk: [Darbuotojo vardas, Ką patarė]}
   - {id: grazino, kai: {pabaiga: [grazino]}, kam: bankas, tikslas: Klausimas dėl grąžintų pinigų, sakyk: ["Laba diena. Gavau grąžintus pinigus po sukčių apgaulės. Noriu įsitikinti, kad tai galutinis sprendimas."], klausk: ["Ar pinigai grąžinti galutinai?", "Ar mano kortelė ir prisijungimas jau pakeisti?"], uzsirasyk: [Skambučio laikas, Darbuotojo vardas]}
   - id: bankui-laukiu
     kai: {pabaiga: [neautorizuota, pats_pervede], ne: [{bankas_ne_as: [nesikreipiau]}, {bankas_pats: [nesikreipiau]}]}
@@ -611,7 +684,7 @@ telefonai:
     klausk: ["Ar mano kortelė ir interneto bankas užblokuoti?", "Kada grąžinsite pinigus arba raštu atsakysite?", "Koks mano kreipimosi numeris?"]
     uzsirasyk: [Skambučio laikas, Darbuotojo vardas, Kreipimosi numeris]
   - id: bankui
-    kai: {ne: [{pabaiga: [gincas, gincas_pirma, duomenys]}, {bankas_ne_as: [laukiu]}, {bankas_pats: [laukiu]}]}
+    kai: {ne: [{pabaiga: [gincas, gincas_pirma, duomenys, kreditas]}, {bankas_ne_as: [laukiu]}, {bankas_pats: [laukiu]}]}
     kam: bankas
     tikslas: Skambutis bankui
     sakyk: ["Laba diena. Mane apgavo sukčiai. Prašau tuoj pat užblokuoti mano kortelę ir interneto banką.", "Prašau sustabdyti mokėjimą. Pasakysiu datą, sumą ir gavėją."]
@@ -632,6 +705,7 @@ telefonai:
     klausk: ["Kokių dokumentų reikia mano atveju?", "Iki kada galiu pateikti prašymą?", "Ar galiu papildyti prašymą vėliau?"]
     uzsirasyk: [Kokių dokumentų reikia, Paskutinė diena prašymui]
 klaidos:
+  - {kai: {ne: {pabaiga: [grazino, kreditas]}}, tekstas: "Bankui meluoti arba rašyti, kad pats ar pati dėl visko kalti. Rašyk tik faktus."}
   - {kai: {pabaiga: [grazino]}, tekstas: "Ištrinti raštus ir žinutes, nes pinigai jau grįžo. Bankas dar gali grįžti prie šio klausimo."}
   - {kai: {pabaiga: [grazino]}, tekstas: "Mokėti tam, kas žada atgauti dar daugiau. Tai tie patys sukčiai.", teiginiai: [sukciai-nemoketi-dar]}
   - {kai: {pabaiga: [grazino]}, tekstas: "Toliau naudoti senus slaptažodžius ir kortelę, kurių duomenis matė apgavikai."}
