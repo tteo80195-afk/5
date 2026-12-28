@@ -1,0 +1,31 @@
+/* Nebaigti klausimai pradžioje, švelni laukų patikra ir spausdintas planas. */
+.testi ul { list-style: none; margin: 0 0 2rem; padding: 0; }
+.testi li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin: 0 0 .75rem; }
+.testi .mygtukas small { display: block; color: inherit; }
+.testi .tekstinis { min-height: 2.75rem; }
+.patikrink { margin: .4rem 0 0; padding-left: .7rem; border-left: .3rem solid var(--geltona); font-weight: 600; }
+.patikrink:empty { display: none; }
+/* Tai priminimas, ne klaida: raudona lieka tikroms klaidoms. */
+.laukas input[aria-invalid='true']:has(~ .patikrink:not(:empty)) { border-color: var(--linija); }
+.su-saltiniais { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; margin: .5rem 0; }
+
+@media print {
+  /* Popieriuje nieko nepaspausi ir nieko neįrašysi. */
+  .planas button, .planas .mygtukai, .planas .tik-ekranui, .planas .kaip:has(a), .planas input:placeholder-shown, .planas label:has(+ input:placeholder-shown),
+  #netesybos:has(#nt-v:placeholder-shown, #nt-s:placeholder-shown), #islaikymas-sk:has(#isl-p:placeholder-shown) { display: none !important; }
+  .su-saltiniais, .planas:not(.spausdinti-saltinius) #saltiniai { display: none; }
+  .planas { font-size: 10pt; line-height: 1.35; }
+  .planas h1 { font-size: 17pt; }
+  .planas h2 { font-size: 12.5pt; margin-bottom: .3rem; }
+  .planas h3 { font-size: 10.5pt; }
+  .planas h4 { font-size: 10pt; margin: .4rem 0 .15rem; }
+  .planas .smulku, .planas small { font-size: 9pt; }
+  .planas p { margin: .2rem 0; }
+  .planas li { margin: .1rem 0; }
+  .planas ul, .planas ol { margin: .2rem 0; }
+  .planas section { margin-top: .5rem; }
+  .planas .kaip-daryti > summary { list-style: none; }
+  .planas .scenarijus { padding: .3rem 0; }
+  .planas blockquote { margin: .2rem 0; }
+  .planas .darbai > li, .planas .klaidos li, .planas .korteles li a { padding-top: .2rem; padding-bottom: .2rem; }
+}

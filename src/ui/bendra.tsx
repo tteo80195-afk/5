@@ -94,7 +94,7 @@ function DarboLaikas({ l }: { l: NonNullable<Institucija['darbo_laikas']> }) {
 export function InstitucijaKortele({ i }: { i: Institucija }) {
   return (
     <div class="institucija">
-      <p><strong>{i.pavadinimas}</strong>{i.busena !== 'patikrinta' && i.telefonas && <Zyma b={i.busena} />}<br />{i.ka_daro}</p>
+      <p><strong>{i.pavadinimas}</strong>{i.busena !== 'patikrinta' && i.telefonas && <> <Zyma b={i.busena} /></>}<br />{i.ka_daro}</p>
       <KontaktasSpaudai i={i} />
       {i.telefonas && i.darbo_laikas && <DarboLaikas l={i.darbo_laikas} />}
       <div class="mygtukai">

@@ -89,6 +89,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
   // Pažymėjus vieną iš trijų, sąrašas nešokinėja: kiti trys pasirodo tik tada, kai šie padaryti.
   const planoRaktas = visiDarbai.map((v) => v.id).join();
   const [ratas, setRatas] = useState(0);
+  const [suSaltiniais, setSuSaltiniais] = useState(false);
   const pirmi = useMemo(() => {
     return p ? pirmiDarbai(p, b!.atlikta) : [];
   }, [planoRaktas, ratas]);
@@ -114,7 +115,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
   const surinkta = p.irodymai.filter((x) => b.atlikta.includes(`i:${x.id}`)).length;
   const dgk = [...p.dokumentai, ...p.ankstesni].some((x) => x.id === 'dgk-prasymas');
   return (
-    <article class="planas">
+    <article class={`planas ${suSaltiniais ? 'spausdinti-saltinius' : ''}`}>
       <p class="kelrodis">
         <a href={`#/s/${s.id}/${klausimu - 1}/${b.id}`} onClick={() => redaguok(b)}><Ikona v="atgal" />Keisti atsakymus</a>
       </p>
@@ -219,10 +220,12 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
         </Skyrius>
 
         <Skyrius id="saltiniai" pavadinimas="Šaltiniai" kiek={p.teiginiai.length} klase="visi-saltiniai">
+          <label class="su-saltiniais"><input type="checkbox" checked={suSaltiniais} onChange={(e) => setSuSaltiniais(e.currentTarget.checked)} /><span>Spausdinti ir šaltinių sąrašą</span></label>
           <ul>{p.teiginiai.map((t) => <li key={t.id}><TeiginioTekstas t={t} /></li>)}</ul>
         </Skyrius>
       </div>
 
+      {!suSaltiniais && <p class="tik-spaudai">Šaltiniai: programoje.</p>}
       <div class="plano-galas">
         <p class="smulku tikrinta">{tikrinta && `Šio plano taisykles tikrinome ${dataZodziais(tikrinta)} `}Tai ne teisininko konsultacija.</p>
         <div class="mygtukai">
