@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { build } from 'vite';
+import { atspaudas } from './atspaudas.ts';
 
 // Iš testų paleistas procesas paveldi NODE_ENV=test, o failas visada turi būti toks pat kaip žmonėms.
 process.env.NODE_ENV = 'production';
@@ -41,7 +42,7 @@ html = pakeisk(html, /(?<=http-equiv="Content-Security-Policy" content=")[^"]*/,
 html = pakeisk(html, /\n *<link rel="manifest"[^>]*>/, '');
 html = pakeisk(html, /\n *<link rel="apple-touch-icon"[^>]*>/, '');
 html = pakeisk(html, /(?<=<link rel="icon" href=")[^"]*/, `data:image/svg+xml;base64,${b64('ikona.svg')}`);
-html = pakeisk(html, /(?=\n *<\/head>)/, `\n    <style>${stilius}</style>`);
+html = pakeisk(html, /(?=\n *<\/head>)/, `\n    <meta name="atspaudas" content="${atspaudas()}" />\n    <style>${stilius}</style>`);
 html = pakeisk(html, /<script type="module" src="\/src\/main.tsx"><\/script>/, `${['Regular', 'Bold'].map((v) => `<script type="text/plain" id="sriftas-${v}">${b64(`sriftai/dokumentas-${v}.ttf`)}</script>`).join('\n    ')}\n    <script type="module">${kodas}</script>`);
 
 const dydis = Buffer.byteLength(html);
