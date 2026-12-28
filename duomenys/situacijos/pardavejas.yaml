@@ -1,0 +1,341 @@
+id: pardavejas
+pavadinimas: Pardavėjas negrąžina pinigų
+trumpai: "Prekė sugedo, negavai jos arba persigalvojai"
+ikona: krepsys
+paieska: [pardavėjas negrąžina pinigų, grąžinti prekę, prekė sugedo, brokuota prekė, sugedo telefonas, garantija, garantinis remontas, negavau siuntos, neatėjo siunta, internetinė parduotuvė, parduotuvė nepriima prekės, netiko dydis, persigalvojau pirkti, grąžinimas per 14 dienų, čekis, pretenzija pardavėjui, vartotojų teisės, skelbiu pirkau blogą daiktą, vinted, pirkau naudotą, aliexpress temu]
+pradzia: kur
+klausimai:
+  kur:
+    klausimas: Kur pirkai?
+    atsakymai:
+      - {id: internetu, tekstas: Internetu iš Lietuvos parduotuvės, i: kas_internetu}
+      - {id: es, tekstas: Internetu iš kitos ES šalies parduotuvės, i: kas_internetu}
+      - {id: parduotuveje, tekstas: Paprastoje parduotuvėje, i: kas_parduotuveje}
+      - {id: privatus, tekstas: Iš privataus žmogaus, paaiskinimas: "Per skelbimą, „Vinted“, turguje", i: "pabaiga:privatus"}
+  kas_internetu:
+    klausimas: Kas negerai?
+    atsakymai:
+      - {id: negavau, tekstas: Prekės negavau, i: uzsakymo_data}
+      - {id: persigalvojau, tekstas: "Persigalvojau, noriu grąžinti", paaiskinimas: "Prekė gera, bet netinka", i: gavimo_data}
+      - {id: brokas, tekstas: Prekė sugedusi arba ne tokia, i: rasei_brokas}
+  kas_parduotuveje:
+    klausimas: Kas negerai?
+    atsakymai:
+      - {id: persigalvojau, tekstas: "Persigalvojau, noriu grąžinti", paaiskinimas: "Prekė gera, bet netinka", i: pirkimo_data}
+      - {id: brokas, tekstas: Prekė sugedusi arba ne tokia, i: rasei_brokas}
+  uzsakymo_data:
+    klausimas: Kurią dieną užsakei prekę?
+    tipas: data
+    riba: praeitis
+    i: rasei_negavau
+    nezinau: rasei_negavau
+  gavimo_data:
+    klausimas: Kurią dieną gavai prekę?
+    tipas: data
+    riba: praeitis
+    i: rasei_atsisakymas
+    nezinau: rasei_atsisakymas
+  pirkimo_data:
+    klausimas: Kurią dieną pirkai?
+    pagalba: Data yra čekyje.
+    tipas: data
+    riba: praeitis
+    i: rasei_parduotuvei
+    nezinau: rasei_parduotuvei
+  rasei_negavau:
+    klausimas: Ar jau rašei pardavėjui?
+    atsakymai:
+      - {id: ne, tekstas: Dar ne, i: "pabaiga:nepristatyta"}
+      - {id: taip, tekstas: "Taip, bet nepadėjo", i: rasymo_data}
+  rasei_atsisakymas:
+    klausimas: Ar jau pranešei pardavėjui raštu?
+    atsakymai:
+      - {id: ne, tekstas: Dar ne, i: "pabaiga:atsisakymas"}
+      - {id: taip, tekstas: "Taip, bet pinigų negrąžina", i: rasymo_data}
+  rasei_parduotuvei:
+    klausimas: Ar jau prašei parduotuvės priimti prekę?
+    atsakymai:
+      - {id: ne, tekstas: Dar ne, i: "pabaiga:parduotuvei"}
+      - {id: taip, tekstas: "Taip, raštu, bet atsisakė", i: rasymo_data}
+      - {id: zodziu, tekstas: "Taip, bet tik žodžiu", i: "pabaiga:parduotuvei"}
+  rasei_brokas:
+    klausimas: Ar jau rašei pardavėjui apie gedimą?
+    atsakymai:
+      - {id: ne, tekstas: "Dar ne arba tik žodžiu", i: "pabaiga:brokas"}
+      - {id: taip, tekstas: "Taip, raštu, bet nepadėjo", i: rasymo_data}
+  rasymo_data:
+    klausimas: Kurią dieną parašei pardavėjui?
+    pagalba: Rašyk pirmo laiško datą.
+    tipas: data
+    riba: praeitis
+    i: "pabaiga:gincas"
+    nezinau: "pabaiga:gincas"
+pabaigos:
+  nepristatyta:
+    antraste: "Parašyk pardavėjui ir duok paskutinę dieną pristatyti"
+    santrauka: Jei ir tada nepristatys, galėsi nutraukti pirkimą ir prašyti visų pinigų atgal.
+  atsisakymas:
+    antraste: Pranešk pardavėjui raštu, kad grąžini prekę
+    santrauka: "Pirkai internetu, todėl priežasties sakyti nereikia. Pranešti reikia {t:pardavejas-internetu-14d} nuo prekės gavimo."
+  parduotuvei:
+    antraste: Nunešk prekę su čekiu ir paprašyk pinigų
+    santrauka: "Gerą, nenaudotą prekę dažniausiai gali grąžinti {t:pardavejas-parduotuveje-14d}. Kai kurių prekių parduotuvė gali nepriimti."
+  brokas:
+    antraste: Parašyk pretenziją. Pardavėjas turi pataisyti arba pakeisti
+    santrauka: "Už gedimą atsako pardavėjas, o ne gamintojas. Tai galioja, net jei parduotuvės garantija trumpesnė."
+  gincas:
+    antraste: Kreipkis į vartotojų teisių tarnybą
+    santrauka: "Pardavėjui jau parašei, todėl gali nemokamai kreiptis pagalbos."
+  privatus:
+    antraste: Tarkis su pardavėju raštu ir saugok įrodymus
+    santrauka: "Perkant iš privataus žmogaus vartotojų taisyklės negalioja. Bet jei tave apgavo, gali kreiptis į policiją arba teismą."
+veiksmai:
+  - id: irodymai
+    kada: siandien
+    tekstas: "Surink įrodymus: čekį ar banko išrašą, užsakymo laišką, skelbimo ir prekės nuotraukas."
+  - id: ragink
+    kai: {pabaiga: [nepristatyta]}
+    kada: siandien
+    tekstas: Nusiųsk pardavėjui raginimą pristatyti prekę iki tavo nurodytos dienos.
+    kaip: ["Patikrink siuntos numerį ir ar siunta nelaukia paštomate.", "Išsiųsk raštą el. paštu, kad liktų įrodymas."]
+    dokumentas: pretenzija
+    kur: pardavejas
+    teiginiai: [pardavejas-nepristatyta-30d, pardavejas-nepristatyta-nutraukti]
+  - id: atsisakyk
+    kai: {pabaiga: [atsisakymas]}
+    kada: siandien
+    tekstas: "Nusiųsk pardavėjui pranešimą, kad atsisakai pirkinio. Užtenka el. laiško."
+    kaip: ["Pažiūrėk, ar parduotuvės puslapyje yra mygtukas sutarčiai atsisakyti.", "Patikrink, ar tavo prekė ne išimtis: bilietai, maistas, prekės pagal tavo užsakymą, atplėšta kosmetika."]
+    dokumentas: atsisakymas
+    kur: pardavejas
+    teiginiai: [pardavejas-internetu-kaip-pranesti, pardavejas-internetu-isimtys, pardavejas-internetu-higiena, pardavejas-internetu-atsisakymo-mygtukas]
+  - id: issiusk
+    kai: {pabaiga: [atsisakymas]}
+    kada: savaite
+    tekstas: Išsiųsk prekę atgal ir pasilik siuntimo kvitą. Pardavėjas pinigus gali sulaikyti, kol jo nepamatys.
+    kaip: ["Siuntimą atgal dažniausiai moki tu.", "Prekę išbandyk tik tiek, kiek būtina. Už sudėvėtą gali grąžinti mažiau."]
+    teiginiai: [pardavejas-internetu-issiusti-preke, pardavejas-internetu-pinigu-sulaikymas, pardavejas-internetu-grazinimo-siuntimas, pardavejas-internetu-vertes-sumazejimas]
+  - id: pinigai-atgal
+    kai: {pabaiga: [atsisakymas]}
+    kada: veliau
+    tekstas: "Patikrink, ar grąžino visą sumą. Turi grąžinti ir už pirminį pristatymą."
+    teiginiai: [pardavejas-internetu-pinigai-14d, pardavejas-internetu-pristatymo-islaidos]
+  - id: neinformavo
+    kai: {pabaiga: [atsisakymas]}
+    kada: savaite
+    tekstas: "Jei terminas jau praėjo, patikrink užsakymo laiške, ar tave informavo apie teisę grąžinti. Jei ne, laiko turi daug daugiau."
+    teiginiai: [pardavejas-internetu-neinformavo-12men]
+  - id: nunesk
+    kai: {pabaiga: [parduotuvei]}
+    kada: siandien
+    tekstas: "Nunešk prekę į parduotuvę su čekiu. Ji turi būti nenaudota ir nesugadinta."
+    kaip: ["Paprašyk grąžinti pinigus arba pakeisti prekę.", "Jei atsisako, paprašyk paaiškinti raštu."]
+    kur: pardavejas
+    teiginiai: [pardavejas-parduotuveje-14d, pardavejas-parduotuveje-negrazinamos]
+  - id: prasymas-parduotuvei
+    kai: {pabaiga: [parduotuvei]}
+    kada: siandien
+    tekstas: "Turėk su savimi prašymą raštu. Tada bus įrodymas, kada kreipeisi."
+    dokumentas: pretenzija
+  - id: pretenzija-brokas
+    kai: {pabaiga: [brokas]}
+    kada: siandien
+    tekstas: "Nusiųsk pardavėjui pretenziją. Rinkis: pataisyti arba pakeisti."
+    kaip: ["Nufotografuok arba nufilmuok gedimą.", "Nustok naudotis preke, jei tai gali pabloginti gedimą.", "Pardavėjas atsako 2 metus nuo prekės gavimo."]
+    dokumentas: pretenzija
+    kur: pardavejas
+    teiginiai: [pardavejas-garantija-2m, pardavejas-trukumas-taisyti-keisti]
+  - id: irodineja-pardavejas
+    kai: {pabaiga: [brokas]}
+    kada: savaite
+    tekstas: "Jei sako „pats sugadinai“, paprašyk įrodyti. Per pirmus metus tai turi įrodyti pardavėjas."
+    teiginiai: [pardavejas-garantija-prezumpcija-1m]
+  - id: nepataise
+    kai: {pabaiga: [brokas]}
+    kada: veliau
+    tekstas: "Jei per protingą laiką nepataisė ir nepakeitė, prašyk pinigų atgal arba mažesnės kainos."
+    teiginiai: [pardavejas-trukumas-kaina-nutraukti, pardavejas-trukumas-grazinimo-islaidos, pardavejas-taisymas-plius-1m]
+  - id: patikrink-atsakyma
+    kai: {pabaiga: [gincas]}
+    kada: siandien
+    tekstas: "Patikrink paštą, ar pardavėjas atsakė. Atsakyti jis turi {t:pardavejas-atsakymas-14d}."
+    teiginiai: [pardavejas-rasyti-pirmiausia]
+  - id: vvtat
+    kai: {pabaiga: [gincas], ne: {kur: [es]}}
+    kada: savaite
+    tekstas: "Pateik prašymą vartotojų teisių apsaugos tarnybai {t:pardavejas-vvtat-1m} nuo pirmo laiško pardavėjui."
+    kaip: ["Patogiausia internetu per vtis.lt.", "Pridėk laišką pardavėjui, jo atsakymą, čekį ir nuotraukas.", "Mokėti nereikia."]
+    dokumentas: prasymas-vvtat
+    kur: vvtat
+    teiginiai: [pardavejas-vvtat-nemokamai, pardavejas-inst-vtis, pardavejas-vvtat-20eur]
+  - id: ecc
+    kai: {pabaiga: [gincas], kur: [es]}
+    kada: savaite
+    tekstas: "Parašyk Europos vartotojų centrui Lietuvoje. Jis nemokamai padeda, kai pardavėjas kitoje ES šalyje."
+    dokumentas: prasymas-vvtat
+    kur: ecc
+    teiginiai: [pardavejas-kita-es-salis]
+  - id: laukimas
+    kai: {pabaiga: [gincas], ne: {kur: [es]}}
+    kada: veliau
+    tekstas: "Lauk sprendimo. Paprastai jį priima {t:pardavejas-vvtat-90d}, kartais ilgiau."
+    teiginiai: [pardavejas-vvtat-sprendimas-30d]
+  - id: laukimas-es
+    kai: {pabaiga: [gincas], kur: [es]}
+    kada: veliau
+    tekstas: "Atsakyk į centro klausimus ir siųsk viską, ko prašo. Centras susisieks su kolegomis pardavėjo šalyje."
+  - id: chargeback
+    kai: {kas_internetu: [negavau]}
+    kada: savaite
+    tekstas: "Jei mokėjai kortele, paklausk banko apie pinigų grąžinimą. Iki kada galima prašyti, pasakys bankas."
+    kur: bankas
+    teiginiai: [pardavejas-chargeback, pardavejas-chargeback-terminas]
+  - id: atsakymo-laukimas
+    kai: {pabaiga: [nepristatyta, brokas, parduotuvei]}
+    kada: veliau
+    tekstas: "Jei neatsako {t:pardavejas-atsakymas-14d} arba atsisako, kreipkis į vartotojų teisių apsaugos tarnybą. Tai nemokama."
+    kur: vvtat
+    teiginiai: [pardavejas-vvtat-nemokamai]
+  - id: privatus-rasyk
+    kai: {pabaiga: [privatus]}
+    kada: siandien
+    tekstas: "Parašyk pardavėjui: kas negerai, ko prašai ir iki kada lauksi."
+    dokumentas: pretenzija
+    kur: pardavejas
+    teiginiai: [pardavejas-privatus-14d-negalioja]
+  - id: privatus-policija
+    kai: {pabaiga: [privatus]}
+    kada: savaite
+    tekstas: "Jei pardavėjas dingo, užblokavo tave arba prekės išvis nebuvo, pranešk policijai ir savo bankui."
+    kur: policija
+    teiginiai: [sukciai-policija]
+  - id: privatus-platforma
+    kai: {pabaiga: [privatus]}
+    kada: siandien
+    tekstas: "Jei pirkai per programėlę su pirkėjo apsauga, iškart pranešk ten. Nespausk, kad prekę gavai ir viskas gerai."
+  - id: privatus-teismas
+    kai: {pabaiga: [privatus]}
+    kada: veliau
+    tekstas: "Jei nesusitarsite, lieka teismas. Prieš tai gauk nemokamą teisininko konsultaciją savivaldybėje."
+    kur: teisine-pagalba
+    teiginiai: [pardavejas-privatus-vvtat, bendra-tp-pirmine-kas]
+terminai:
+  - {id: atsisakyti, kai: {pabaiga: [atsisakymas]}, pavadinimas: Pranešti pardavėjui, nuo: gavimo_data, teiginys: pardavejas-internetu-14d, praleidus: "Pasitikrink užsakymo laiške, ar tave informavo apie teisę grąžinti. Jei ne, dar gali spėti. Jei prekė sugedusi, terminas daug ilgesnis."}
+  - {id: grazinti-parduotuvei, kai: {pabaiga: [parduotuvei]}, pavadinimas: Grąžinti prekę į parduotuvę, nuo: pirkimo_data, teiginys: pardavejas-parduotuveje-14d, praleidus: "Paklausk parduotuvės, gal jos tvarka leidžia ilgiau. Daug parduotuvių duoda daugiau laiko."}
+  - {id: pristatyti, kito: true, kai: {pabaiga: [nepristatyta]}, pavadinimas: Pardavėjas turi pristatyti prekę, nuo: uzsakymo_data, teiginys: pardavejas-nepristatyta-30d, praleidus: "Jei prekės nėra ir nesutarėte kitaip, siųsk raginimą šiandien."}
+  - {id: atsakyti, kito: true, kai: {pabaiga: [gincas]}, pavadinimas: Pardavėjas turi atsakyti, nuo: rasymo_data, teiginys: pardavejas-atsakymas-14d, praleidus: "Jei neatsakė, jau gali kreiptis pagalbos."}
+  - {id: vvtat, kai: {pabaiga: [gincas], ne: {kur: [es]}}, pavadinimas: Kreiptis į vartotojų teisių tarnybą, nuo: rasymo_data, teiginys: pardavejas-vvtat-1m, praleidus: "Tarnyba gali prašymo nebepriimti. Paklausk jos telefonu ir pasitark su teisininku dėl teismo."}
+dokumentai:
+  - id: atsisakymas
+    kai: {pabaiga: [atsisakymas]}
+    pavadinimas: Pranešimas apie sutarties atsisakymą
+    paaiskinimas: "Trumpas raštas, kad grąžini internetu pirktą prekę."
+    laukai:
+      - {id: pardavejas, etikete: Pardavėjo pavadinimas, pvz: "UAB „Parduotuvė“"}
+      - {id: preke, etikete: Ką pirkai, pvz: Bėgimo batai}
+      - {id: uzsakymas, etikete: Užsakymo numeris, pvz: "12345", neprivalomas: true}
+      - {id: gavau, etikete: Kada gavai prekę, tipas: data, is: gavimo_data}
+      - {id: suma, etikete: Kiek sumokėjai su pristatymu (eurais), tipas: suma, pvz: "59,90"}
+      - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000, neprivalomas: true}
+    gavejas: ["{{pardavejas}}"]
+    antraste: PRANEŠIMAS
+    paantraste: DĖL SUTARTIES ATSISAKYMO
+    pastraipos:
+      - "Pranešu, kad atsisakau sutarties dėl šios prekės: {{preke}} {{str:pardavejas-internetu-14d}}."
+      - {jei: uzsakymas, tekstas: "Užsakymo numeris: {{uzsakymas}}."}
+      - "Prekę gavau {{gavau}}."
+      - "Prašau grąžinti visą mano sumokėtą sumą, įskaitant pristatymą: {{suma}} {{str:pardavejas-internetu-pinigai-14d}}."
+      - {jei: saskaita, tekstas: "Pinigus prašau pervesti į sąskaitą {{saskaita}}."}
+      - "Prašau parašyti, kokiu adresu išsiųsti prekę."
+    kaip_pateikti: ["Siųsk el. paštu arba per parduotuvės grąžinimo formą.", "Pasidaryk išsiųsto laiško ar formos nuotrauką.", "Prekę siųsk su siuntos numeriu."]
+  - id: pretenzija
+    kai: {pabaiga: [nepristatyta, brokas, parduotuvei, privatus]}
+    pavadinimas: Pretenzija pardavėjui
+    paaiskinimas: "Raštas pardavėjui: kas negerai, ko prašai ir iki kada."
+    laukai:
+      - {id: pardavejas, etikete: Pardavėjo pavadinimas ar vardas, pvz: "UAB „Parduotuvė“"}
+      - {id: preke, etikete: Ką pirkai, pvz: Skalbimo mašina}
+      - {id: pirkau, etikete: Kada pirkai, tipas: data, is: uzsakymo_data}
+      - {id: suma, etikete: Kiek sumokėjai (eurais), tipas: suma, pvz: "349"}
+      - {id: problema, etikete: Kas negerai, tipas: ilgas, pvz: "Po mėnesio nustojo suktis būgnas."}
+      - {id: iki, etikete: Iki kurios dienos lauki, tipas: data, pagalba: "Tai tavo pasirinkta diena. Dažnai duodama viena arba dvi savaitės."}
+      - id: noras
+        etikete: Ko prašai
+        tipas: pasirinkimas
+        variantai:
+          - {id: grazinti, tekstas: Grąžinti pinigus}
+          - {id: pataisyti, tekstas: Nemokamai pataisyti prekę}
+          - {id: pakeisti, tekstas: Pakeisti prekę kita}
+          - {id: pristatyti, tekstas: Pristatyti prekę}
+    gavejas: ["{{pardavejas}}"]
+    antraste: PRETENZIJA
+    paantraste: DĖL PIRKINIO
+    pastraipos:
+      - "{{pirkau}} iš jūsų pirkau prekę: {{preke}}. Sumokėjau {{suma}}."
+      - "Kas negerai: {{problema}}"
+      - {kai: {pabaiga: [brokas]}, tekstas: "Pardavėjas atsako už prekės trūkumus {{str:pardavejas-garantija-2m}}."}
+      - {kai: {pabaiga: [nepristatyta]}, tekstas: "Duodu papildomą laiką pristatyti prekę. Jei iki nurodytos dienos jos negausiu, sutartį nutrauksiu ir prašysiu grąžinti visą sumą."}
+      - "Mano prašymas: {{noras}}."
+      - "Prašau tai padaryti iki {{iki}} ir atsakyti man raštu."
+      - {kai: {ne: {pabaiga: [privatus]}}, tekstas: "Jei nesusitarsime, kreipsiuosi į Valstybinę vartotojų teisių apsaugos tarnybą."}
+      - {kai: {pabaiga: [privatus]}, tekstas: "Jei nesusitarsime, dėl savo teisių kreipsiuosi į teismą."}
+    priedai: [Pirkimo dokumento kopija, Prekės nuotraukos]
+    kaip_pateikti: ["Siųsk el. paštu arba registruotu laišku. Žodžiu neužtenka.", "Pasilik išsiuntimo įrodymą. Jo reikės, jei teks kreiptis pagalbos."]
+  - id: prasymas-vvtat
+    kai: {pabaiga: [gincas]}
+    pavadinimas: Prašymas išspręsti ginčą su pardavėju
+    paaiskinimas: "Tinka vartotojų teisių apsaugos tarnybai arba Europos vartotojų centrui. Tekstą gali įklijuoti į formą internete."
+    laukai:
+      - {id: pardavejas, etikete: Pardavėjo pavadinimas, pvz: "UAB „Parduotuvė“"}
+      - {id: kontaktai, etikete: Pardavėjo adresas ar svetainė, pvz: www.parduotuve.lt}
+      - {id: preke, etikete: Ką pirkai, pvz: Skalbimo mašina}
+      - {id: pirkau, etikete: Kada pirkai, tipas: data}
+      - {id: suma, etikete: Kiek sumokėjai (eurais), tipas: suma, pvz: "349"}
+      - {id: problema, etikete: Kas nutiko, tipas: ilgas, pvz: "Trumpai ir iš eilės"}
+      - {id: rasiau, etikete: Kada parašei pardavėjui, tipas: data, is: rasymo_data}
+      - {id: atsakymas, etikete: Ką atsakė pardavėjas, tipas: ilgas, pvz: Neatsakė}
+      - {id: noras, etikete: Ko prašai, pvz: Grąžinti pinigus}
+    gavejas: [Vartotojų ginčus nagrinėjančiai institucijai]
+    antraste: PRAŠYMAS
+    paantraste: DĖL VARTOTOJO GINČO SU PARDAVĖJU
+    pastraipos:
+      - "Prašau išnagrinėti mano ginčą su pardavėju. Pardavėjas: {{pardavejas}}, {{kontaktai}}."
+      - "{{pirkau}} pirkau: {{preke}}. Sumokėjau {{suma}}."
+      - "Kas nutiko: {{problema}}"
+      - "Pardavėjui raštu parašiau {{rasiau}}. Jo atsakymas: {{atsakymas}}"
+      - "Mano prašymas: {{noras}}."
+    priedai: [Laiško pardavėjui kopija, Pardavėjo atsakymas, Pirkimo dokumentas, Prekės nuotraukos]
+    kaip_pateikti: ["Jei pardavėjas Lietuvoje, pateik per vtis.lt.", "Jei pardavėjas kitoje ES šalyje, siųsk Europos vartotojų centrui (ecc.lt).", "Būtinai pridėk įrodymą, kad pirma rašei pardavėjui."]
+telefonai:
+  - id: pardavejui
+    kai: {ne: {pabaiga: [gincas]}}
+    kam: pardavejas
+    tikslas: Skambutis pardavėjui
+    sakyk: ["Laba diena. Pirkau iš jūsų prekę ir turiu problemą. Pasakysiu užsakymo numerį arba pirkimo datą.", "Šiandien atsiunčiau jums raštą. Prašau patvirtinti, kad gavote."]
+    klausk: ["Kas spręs mano prašymą?", "Kurią dieną gausiu atsakymą raštu?", "Kur atnešti arba išsiųsti prekę?"]
+    uzsirasyk: [Darbuotojo vardas, Skambučio data ir laikas, Ką pažadėjo]
+  - id: vvtat
+    kai: {pabaiga: [gincas], ne: {kur: [es]}}
+    kam: vvtat
+    tikslas: Klausimas vartotojų teisių tarnybai
+    sakyk: ["Laba diena. Pardavėjas negrąžina pinigų. Raštu jam rašiau, bet nepadėjo. Noriu pateikti prašymą."]
+    klausk: ["Ar mano atvejis jums tinka?", "Kokius dokumentus pridėti?", "Iki kada galiu pateikti prašymą?"]
+    uzsirasyk: [Kokių dokumentų reikia, Paskutinė diena prašymui]
+  - id: ecc
+    kai: {pabaiga: [gincas], kur: [es]}
+    kam: ecc
+    tikslas: Klausimas Europos vartotojų centrui
+    sakyk: ["Laba diena. Pirkau iš kitos ES šalies parduotuvės ir ji negrąžina pinigų. Noriu jūsų pagalbos."]
+    klausk: ["Kokius dokumentus atsiųsti?", "Ar tinka lietuviškai?", "Kiek laiko užtruks?"]
+    uzsirasyk: [El. pašto adresas dokumentams, Kokių dokumentų reikia]
+klaidos:
+  - {tekstas: "Kalbėtis tik telefonu. Be rašto neįrodysi, kad kreipeisi."}
+  - {tekstas: "Išmesti čekį. Jei jo neturi, tinka banko išrašas ar užsakymo laiškas."}
+  - {kai: {ne: {pabaiga: [privatus]}}, tekstas: "Patikėti, kad dėl gedimo reikia kreiptis į gamintoją. Atsako parduotuvė, kurioje pirkai.", teiginiai: [pardavejas-garantija-2m]}
+  - {kai: {pabaiga: [atsisakymas]}, tekstas: "Išsiųsti prekę atgal be jokio laiško. Pirma pranešk, kad atsisakai pirkinio.", teiginiai: [pardavejas-internetu-kaip-pranesti]}
+  - {kai: {pabaiga: [privatus]}, tekstas: "Mokėti iš anksto nepažįstamam žmogui už daiktą, kurio nematei."}
+  - {tekstas: "Grasinti ar įžeidinėti. Toks laiškas vėliau pakenks tau."}
+teisininkas:
+  - {tekstas: "Prekė labai brangi, pavyzdžiui, automobilis ar baldai pagal užsakymą."}
+  - {tekstas: "Dėl prekės kas nors susižalojo arba sudegė turtas."}
+  - {kai: {pabaiga: [gincas, privatus]}, tekstas: "Pardavėjas nevykdo sprendimo arba reikia eiti į teismą."}

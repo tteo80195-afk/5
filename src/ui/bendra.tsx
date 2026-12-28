@@ -63,7 +63,7 @@ export function InstitucijaKortele({ i }: { i: Institucija }) {
         {i.telefonas && <a class="mygtukas antrinis" href={telHref(i.telefonas)}><Ikona v="ragelis" />{i.telefonas}</a>}
         {i.nuoroda && <Isorine klase="mygtukas antrinis" href={i.nuoroda}>Atidaryti puslapį</Isorine>}
       </div>
-      {i.busena !== 'patikrinta' && <p class="smulku">Kontaktų {i.busena === 'nepatikrinta' ? 'nepatikrinome' : 'pačiame puslapyje neperžiūrėjome'}. Jei neatsiliepia, numerio ieškok įstaigos svetainėje.</p>}
+      {i.busena !== 'patikrinta' && <p class="smulku">{i.busena === 'nepatikrinta' ? 'Kontaktų nepatikrinome.' : 'Kontaktus radome paieškoje, pačios svetainės atidaryti nepavyko.'} Jei nepavyksta susisiekti, ieškok įstaigos svetainėje.</p>}
     </div>
   );
 }

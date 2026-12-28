@@ -29,8 +29,8 @@ function ivykiai(b: Byla, p: Planas): IcsIvykis[] {
   const pastaba = (t: PlanoTerminas) => (t.teiginys.busena === 'patikrinta' ? '' : '\nDėmesio: terminą matėme tik oficialaus šaltinio ištraukoje, pasitikrink.');
   return [
     ...p.terminai.filter((t) => t.tipas === 'data').map((t) => ({
-      uid: `${b.id}-${t.aprasas.id}`, data: t.rezultatas!.data, pavadinimas: `Paskutinė diena: ${t.aprasas.pavadinimas}`,
-      aprasymas: `${t.teiginys.teiginys}${pastaba(t)}${t.teiginys.nuoroda ? `\n${t.teiginys.nuoroda}` : ''}`, priminti: [7, 1, 0],
+      uid: `${b.id}-${t.aprasas.id}`, data: t.rezultatas!.data, pavadinimas: `${t.aprasas.kito ? 'Pasitikrink' : 'Paskutinė diena'}: ${t.aprasas.pavadinimas}`,
+      aprasymas: `${t.teiginys.teiginys}${pastaba(t)}${t.teiginys.nuoroda ? `\n${t.teiginys.nuoroda}` : ''}`, priminti: t.aprasas.kito ? [0] : [7, 1, 0],
     })),
     ...b.priminimai.map((x) => ({ uid: `${b.id}-${x.id}`, data: x.data, pavadinimas: x.tekstas, aprasymas: p.situacija.pavadinimas, priminti: [0] })),
   ].filter((i) => i.data >= siandien());
@@ -51,6 +51,7 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
   );
   const s = p.situacija;
   const visi = ivykiai(b, p);
+  const artimiausias = p.terminai.find((t) => t.tipas === 'data' && !t.aprasas.kito && !b.atlikta.includes(`t:${t.aprasas.id}`));
   const skyriai: [string, string][] = [['terminai', 'Terminai'], ['dokumentai', 'Dokumentai'], ['telefonu', 'Ką sakyti telefonu'], ['klaidos', 'Dažnos klaidos'], ['teisininkas', 'Ar reikia teisininko'], ['saltiniai', 'Šaltiniai']];
   return (
     <article class="planas">
@@ -61,6 +62,13 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
         <p class="tema">{s.pavadinimas}</p>
         <Antraste pavadinimas={p.antraste}>{p.antraste}</Antraste>
         <p>{p.santrauka}</p>
+        {artimiausias && (
+          <a class="artimiausias" href={`#/byla/${b.id}`} onClick={slink('terminai')}>
+            <span>{artimiausias.aprasas.pavadinimas}</span>
+            <strong>Iki {dataZodziais(artimiausias.rezultatas!.data)}</strong>
+            <span>{likoZodziais(terminoBukle(artimiausias.rezultatas!.data, siandien()).liko)}{artimiausias.teiginys.busena !== 'patikrinta' && '. Preliminari data, pasitikrink'}</span>
+          </a>
+        )}
       </header>
       {s.pavojus && <p class="pavojus"><Ikona v="ispejimas" /><span>{s.pavojus} <a href="tel:112"><strong>Skambinti 112</strong></a></span></p>}
       <nav class="skyriai" aria-label="Plano dalys">
@@ -182,10 +190,11 @@ function TerminoKortele({ t, b }: { t: PlanoTerminas; b: Byla }) {
   const raktas = `t:${aprasas.id}`;
   const atlikta = b.atlikta.includes(raktas);
   return (
-    <li class={`terminas ${atlikta ? 'padarytas' : bukle}`}>
+    <li class={`terminas ${atlikta || aprasas.kito ? 'padarytas' : bukle}`}>
       <h3>{aprasas.pavadinimas}</h3>
       <p class="data"><time dateTime={r.data}>{dataZodziais(r.data)}</time> <span>{dienosPavadinimas(r.data)}</span></p>
-      <p class="liko">{atlikta ? 'Padaryta' : likoZodziais(liko)}</p>
+      <p class="liko">{atlikta ? 'Padaryta' : aprasas.kito && liko === 0 ? 'Tai šiandien' : likoZodziais(liko)}</p>
+      {aprasas.kito && <p class="smulku">Tai terminas kitai pusei. Tau reikia tik pasitikrinti.</p>}
       {teiginys.busena === 'is_istraukos' && <p class="smulku"><strong>Preliminari data.</strong> Visas šaltinis neperskaitytas, todėl pasitikrink ir nelauk paskutinės dienos.</p>}
       {r.perkelta && <p class="smulku">Terminas baigtųsi {dataZodziais(r.pradine)} ({r.priezastis}), todėl nukėlėme į kitą darbo dieną.</p>}
       {bukle === 'praejo' && !atlikta && <p>{aprasas.praleidus}</p>}

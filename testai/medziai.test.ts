@@ -110,7 +110,8 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
   it('dokumentai užsipildo iki galo', () => {
     const bandyk = (dok: Dokumentas, a: Record<string, string>, pab: string) => {
       const r = Object.fromEntries([...SIUNTEJAS, ...dok.laukai].map((l) => [l.id, l.tipas === 'data' ? '2026-12-01' : l.tipas === 'suma' ? '850' : l.tipas === 'pasirinkimas' ? l.variantai![0]!.id : `Reikšmė ${l.id}`]));
-      const t = kaipTekstas(uzpildyk(dok, r, a, pab, d.teiginiai, SIANDIEN));
+      // Kitos pusės parašo vieta tyčia lieka tuščia.
+      const t = kaipTekstas(uzpildyk(dok, r, a, pab, d.teiginiai, SIANDIEN)).replace(/parašas: _+/, 'parašas');
       expect(t, dok.id).not.toMatch(/\{\{|undefined|____|\s\.|\s,|\(\)|\{t:/);
       expect(t.length).toBeGreaterThan(300);
       uzpildyk(dok, {}, a, pab, d.teiginiai, SIANDIEN);

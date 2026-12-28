@@ -87,6 +87,8 @@ export interface TerminoAprasas {
   praleidus: string;
   /** Teisės normos terminas, kuriam netaikomas perkėlimas į darbo dieną. */
   neperkelti?: boolean;
+  /** Terminas kitai pusei (pvz., pardavėjui atsakyti): žmogus tik laukia ir pasitikrina. */
+  kito?: boolean;
 }
 
 export interface Laukas {

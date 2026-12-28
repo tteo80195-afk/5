@@ -9,6 +9,7 @@ import { Saltiniu } from './apie.tsx';
 import { NustatymuEkranas } from './nustatymai.tsx';
 import { Bylos } from './bylos.tsx';
 import { Antraste } from './bendra.tsx';
+import { Ikona } from './ikonos.tsx';
 
 const kelias = () => decodeURI(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean);
 
@@ -51,7 +52,7 @@ export function Programa() {
       <a class="praleisti" href="#turinys" onClick={(e) => { e.preventDefault(); document.getElementById('turinys')?.focus(); }}>Pereiti prie turinio</a>
       <header class="virsus">
         <nav aria-label="Pagrindinis">
-          <a class="namo" href="#/" aria-current={k.length ? undefined : 'page'}>Ką daryti, kai...</a>
+          <a class="namo" href="#/" aria-current={k.length ? undefined : 'page'} aria-label="Ką daryti, kai... Pradžia"><Ikona v="namas" /><span>Ką daryti, kai...</span></a>
           <a href="#/bylos" aria-current={dabar('bylos')}>Mano bylos{bylos.length ? ` (${bylos.length})` : ''}</a>
           <a href="#/pagalba" aria-current={dabar('pagalba')}>Teisininkas</a>
           <a href="#/nustatymai" aria-current={dabar('nustatymai')}>Nustatymai</a>

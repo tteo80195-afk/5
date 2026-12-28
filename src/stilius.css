@@ -52,6 +52,7 @@ a { color: var(--nuoroda); text-underline-offset: .18em; }
 .virsus nav a:hover { text-decoration: underline; }
 .virsus nav a[aria-current] { box-shadow: inset 0 -4px var(--zalia); }
 .virsus .namo { font-weight: 750; }
+.virsus .namo .ikona { display: none; }
 .sos { display: flex; gap: .4rem; align-items: center; justify-content: center; min-height: 3rem; padding: .25rem 1rem; background: var(--raudona); color: #fff; text-decoration: none; }
 .sos strong { text-decoration: underline; text-underline-offset: .18em; }
 
@@ -84,8 +85,9 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .paieskos-laukas .ikona { position: absolute; left: .9rem; top: 50%; translate: 0 -50%; }
 .paieskos-laukas input { padding-left: 3.2rem; min-height: 3.75rem; border-color: var(--nuoroda); font-size: 1.1rem; }
 .lenta { background: var(--zalia); color: var(--ant-zalios); border-radius: 1rem; padding: .5rem; }
-.lenta ul { list-style: none; margin: 0; padding: .35rem 1rem; border: 3px solid var(--ant-zalios); border-radius: .7rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); column-gap: 2.5rem; }
-.lenta li { margin: 0; border-bottom: 1px solid rgb(255 255 255 / .38); display: flex; }
+.lenta ul { list-style: none; margin: 0; padding: 0 1rem; border: 3px solid var(--ant-zalios); border-radius: .7rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); column-gap: 2.5rem; }
+.lenta ul { overflow: clip; }
+.lenta li { margin: 0 0 -1px; border-bottom: 1px solid rgb(255 255 255 / .38); display: flex; }
 .lenta a { flex: 1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem; min-height: 4.5rem; padding: .7rem 0; color: inherit; text-decoration: none; }
 .lenta strong { display: block; font-size: 1.15rem; line-height: 1.25; }
 .lenta small { display: block; color: inherit; line-height: 1.35; margin-top: .15rem; }
@@ -123,6 +125,10 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 /* Planas */
 .skydas { background: var(--zalia); color: var(--ant-zalios); border-radius: 1rem; padding: 1.5rem; box-shadow: inset 0 0 0 .4rem var(--zalia), inset 0 0 0 calc(.4rem + 3px) var(--ant-zalios); }
 .skydas .tema { color: inherit; }
+.artimiausias { display: grid; gap: .1rem; width: fit-content; margin-top: 1.1rem; padding: .8rem 1.1rem; background: var(--geltona); color: var(--ant-geltonos); border-radius: var(--kampas); text-decoration: none; }
+.artimiausias strong { font-size: 1.3rem; line-height: 1.2; }
+.artimiausias:hover strong { text-decoration: underline; }
+.skydas :focus-visible { outline-color: #fff; }
 .skydas p { max-width: 60ch; }
 .skyriai { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 1rem 0 2rem; }
 .skyriai a, .skyriai button { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; font: inherit; color: var(--nuoroda); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
@@ -200,12 +206,14 @@ blockquote { margin: .5rem 0; padding: .7rem 1rem; background: var(--plotas); bo
 .bylu-sarasas small { display: block; }
 .zymos { list-style: none; padding: 0; }
 .apacia { border-top: 1px solid var(--linija); padding: 1rem max(1rem, env(safe-area-inset-left)) 2rem; font-size: .9rem; color: var(--svelnus); }
-.apacia p { max-width: 72rem; margin: .4rem auto; padding: 0 1rem; }
+.apacia p { max-width: 70rem; margin: .4rem auto; }
 
 @media (max-width: 40rem) {
   .virsus { flex-direction: column-reverse; }
   .virsus nav { padding: 0 .25rem; justify-content: space-between; }
-  .virsus .namo { display: none; }
+  .virsus .namo span { display: none; }
+  .virsus .namo .ikona { display: block; }
+  .skyriai { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 1.5rem; }
   .planas .mygtukas, .dok-puse .mygtukas { width: 100%; }
   .savi li .mygtukas { width: auto !important; }
   .veiksmo-kunas { padding-left: 0; }

@@ -47,6 +47,7 @@ export function suma(r: string): string {
 export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsakymai: Atsakymai, pabaigosId: string,
   teiginiai: Record<string, Teiginys>, siandiena: string): ParuostasDokumentas {
   const laukai = new Map([...SIUNTEJAS, ...d.laukai].map((l) => [l.id, l]));
+  /** Data („5 d.“) ar žmogaus sakinys jau baigiasi tašku, tad šablono taškas būtų antras. */
   const t = (tekstas: string) => tekstas.replace(/\s?\{\{([^}]+)\}\}/g, (visas, raktas: string) => {
     const tarpas = /^\s/.test(visas) ? visas[0]! : '';
     if (raktas.startsWith('str:')) {
@@ -58,7 +59,7 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
     const laukas = laukai.get(raktas);
     if (!laukas) throw new Error(`${d.id}: nėra lauko „${raktas}“`);
     return tarpas + suformatuok(laukas, reiksmes[raktas]);
-  });
+  }).replace(/(?<!\.)([.!?])\.(?!\.)/g, '$1');
   const turinys: ParuostasDokumentas['turinys'] = [];
   for (const p of d.pastraipos) {
     if (typeof p === 'string') { turinys.push({ tipas: 'pastraipa', tekstas: t(p) }); continue; }

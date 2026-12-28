@@ -33,7 +33,7 @@ export const situacijaSchema = z.strictObject({
     id, kai: salyga.optional(), kada: z.enum(['dabar', 'siandien', 'savaite', 'veliau']), tekstas,
     kaip: z.array(tekstas).optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
   })),
-  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: id, teiginys: id, praleidus: tekstas, neperkelti: z.boolean().optional() })),
+  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: id, teiginys: id, praleidus: tekstas, neperkelti: z.boolean().optional(), kito: z.boolean().optional() })),
   dokumentai: z.array(z.strictObject({
     id, kai: salyga.optional(), pavadinimas: tekstas, paaiskinimas: tekstas,
     laukai: z.array(z.strictObject({

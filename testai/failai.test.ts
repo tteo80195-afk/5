@@ -36,6 +36,13 @@ describe('dokumento šablonas', () => {
     expect(t).not.toMatch(/undefined|\{\{/);
     expect(trukstami(dok, {}).map((l) => l.id)).toEqual(['vardas', 'adresas', 'kam', 'kiek', 'kada']);
   });
+  it('sakinio gale nelieka dviejų taškų, daugtaškis nepaliečiamas', () => {
+    const d2 = { ...dok, pastraipos: ['Mokėjau {{kada}}.', 'Kas nutiko: {{kam}}.', 'Laukiu...'] };
+    const t = kaipTekstas(uzpildyk(d2, { kada: '2026-12-01', kam: 'Nesumokėjo!' }, {}, 'x', teiginiai, '2026-12-28'));
+    expect(t).toContain('Mokėjau 2026 m. gruodžio 1 d.\n');
+    expect(t).toContain('Kas nutiko: Nesumokėjo!\n');
+    expect(t).toContain('Laukiu...');
+  });
   it('sumos', () => {
     expect(['850', '850 Eur', '1 200,40 €', '0'].map(suma)).toEqual(['850,00\u00a0Eur', '850,00\u00a0Eur', '1\u00a0200,40\u00a0Eur', '0,00\u00a0Eur']);
     expect(suma('apie šimtą')).toBe('apie šimtą');

@@ -1,0 +1,280 @@
+id: depozitas
+pavadinimas: Nuomotojas negrąžina depozito
+trumpai: "Išsikraustei, o užstato pinigų nėra"
+ikona: raktas
+paieska: [nuomotojas negrąžina depozito, negrąžina užstato, užstatas, depozitas už butą, nuoma, išsikrausčiau iš buto, buto šeimininkas negrąžina pinigų, sako kad sugadinau butą, nuomos sutartis, nuomininkas, išsinuomavau, šeimininkė pasiliko depozitą, bendrabutis depozitas, nutraukti nuomos sutartį]
+pradzia: issikraustei
+klausimai:
+  issikraustei:
+    klausimas: Ar jau išsikraustei ir atidavei raktus?
+    atsakymai:
+      - {id: taip, tekstas: Taip, i: nuomotojas}
+      - {id: ne, tekstas: "Dar ne, bet ruošiuosi", i: "pabaiga:pasiruosk"}
+  nuomotojas:
+    klausimas: Kas tau nuomojo būstą?
+    atsakymai:
+      - {id: zmogus, tekstas: Privatus žmogus, i: priezastis}
+      - {id: imone, tekstas: Įmonė ar verslininkas, i: priezastis}
+  priezastis:
+    klausimas: Ką sako nuomotojas?
+    atsakymai:
+      - {id: tyli, tekstas: Nieko arba vis žada, i: rasei}
+      - {id: zala, tekstas: "Sako, kad kažką sugadinau", i: rasei}
+      - {id: anksti, tekstas: "Sako, kad išsikrausčiau per anksti", i: rasei}
+      - {id: mokesciai, tekstas: "Sako, kad liko nesumokėtų sąskaitų", i: rasei}
+  rasei:
+    klausimas: Ar jau prašei depozito raštu?
+    atsakymai:
+      - {id: ne, tekstas: "Ne, tik žodžiu", i: "pabaiga:pareikalauk"}
+      - {id: taip, tekstas: Taip, i: reikalavimo_data}
+  reikalavimo_data:
+    klausimas: Kurią dieną paprašei raštu?
+    tipas: data
+    riba: praeitis
+    i: "pabaiga:toliau"
+    nezinau: "pabaiga:toliau"
+pabaigos:
+  pasiruosk:
+    antraste: "Pasiruošk dabar, kad depozitas grįžtų"
+    santrauka: "Dauguma ginčų kyla, nes nėra įrodymų, koks buvo butas. Nuotraukos ir pasirašytas aktas tai išsprendžia."
+  pareikalauk:
+    antraste: Pareikalauk pinigų raštu
+    santrauka: "Pirma pažiūrėk, kas parašyta sutartyje. Jei apie depozitą nieko, pareikalauk raštu, tada nuomotojas turi sumokėti {t:depozitas-7d}."
+  toliau:
+    antraste: "Raštas nepadėjo? Laikas kreiptis toliau"
+    santrauka: "Dabar gali kreiptis į vartotojų teisių tarnybą arba teismą. Tai priklauso nuo to, kas tau nuomojo."
+veiksmai:
+  - id: sutartis
+    kada: siandien
+    tekstas: "Susirask nuomos sutartį ir perskaityk, kas parašyta apie depozitą: kada grąžina ir kada gali negrąžinti."
+    teiginiai: [depozitas-grazinimo-terminas, depozitas-iskraustymas-pries-laika]
+  - id: ispek
+    kai: {pabaiga: [pasiruosk]}
+    kada: siandien
+    tekstas: "Įspėk nuomotoją raštu, kad išsikraustai. Žodžiu neužtenka."
+    kaip: ["Kiek iš anksto įspėti, žiūrėk sutartyje.", "Jei sutartyje nėra, saugiausia įspėti bent prieš 1 mėnesį."]
+    dokumentas: ispejimas
+    kur: nuomotojas
+    teiginiai: [depozitas-nuomininkas-1men]
+  - id: foto
+    kai: {pabaiga: [pasiruosk]}
+    kada: savaite
+    tekstas: "Nufotografuok visą butą, baldus ir skaitiklius. Geriausia dienos šviesoje, su data."
+  - id: aktas
+    kai: {pabaiga: [pasiruosk]}
+    kada: veliau
+    tekstas: "Atiduodamas raktus pasirašykite buto grąžinimo aktą. Jame turi būti skaitiklių rodmenys ir depozito suma."
+    dokumentas: aktas
+    kur: nuomotojas
+    teiginiai: [depozitas-nusidevejimas]
+  - id: susirink
+    kai: {pabaiga: [pareikalauk, toliau]}
+    kada: siandien
+    tekstas: "Surink įrodymus: kad sumokėjai depozitą ir koks buvo butas išsikraustant."
+    kaip: ["Banko išrašas arba pakvitavimas.", "Nuotraukos, žinutės, raktų perdavimo aktas.", "Paskutinių komunalinių sąskaitų apmokėjimas."]
+    teiginiai: [depozitas-irodymai-pavedimas]
+  - id: reikalavimas
+    kai: {pabaiga: [pareikalauk]}
+    kada: siandien
+    tekstas: Išsiųsk nuomotojui reikalavimą grąžinti depozitą.
+    dokumentas: reikalavimas
+    kur: nuomotojas
+    teiginiai: [depozitas-7d, depozitas-palukanos-5]
+  - id: zala
+    kai: {priezastis: [zala]}
+    kada: siandien
+    tekstas: "Paprašyk parodyti, kas sugadinta ir kiek kainavo taisyti: nuotraukų, sąskaitų, čekių. Už įprastą nusidėvėjimą mokėti neturi."
+    teiginiai: [depozitas-nusidevejimas, depozitas-zalos-irodymas]
+  - id: anksti
+    kai: {priezastis: [anksti]}
+    kada: siandien
+    tekstas: "Patikrink sutartį: ar tikrai buvo parašyta, kad išsikrausčius anksčiau depozitas negrąžinamas. Pažiūrėk, kada ir kaip įspėjai."
+    teiginiai: [depozitas-iskraustymas-pries-laika, depozitas-nuomininkas-1men, depozitas-neaiskios-salygos]
+  - id: mokesciai
+    kai: {priezastis: [mokesciai]}
+    kada: siandien
+    tekstas: "Paprašyk sąskaitų kopijų. Jei skola tikra, siūlyk ją atimti iš depozito ir grąžinti likutį."
+  - id: vvtat
+    kai: {pabaiga: [toliau], nuomotojas: [imone]}
+    kada: savaite
+    tekstas: "Pateik prašymą vartotojų teisių apsaugos tarnybai. Ji padeda, kai nuomotojas yra verslininkas."
+    kaip: ["Pateik internetu per vtis.lt.", "Pridėk sutartį, reikalavimą ir susirašinėjimą."]
+    dokumentas: prasymas-vvtat
+    kur: vvtat
+    teiginiai: [depozitas-vvtat-verslininkas, depozitas-vvtat-pirmiausia-14d, pardavejas-vvtat-nemokamai]
+  - id: isakymas
+    kai: {pabaiga: [toliau]}
+    kada: savaite
+    tekstas: "Pasiruošk prašyti teismo įsakymo. Tai pigesnis ir greitesnis kelias, dažniausiai be posėdžio."
+    kaip: ["Formą užpildyk e.teismas.lt arba nunešk į apylinkės teismą.", "Reikės žinoti nuomotojo vardą, pavardę ir adresą.", "Teks sumokėti nedidelį teismo mokestį. Tikslią sumą pasakys teismo raštinė."]
+    dokumentas: duomenys-teismui
+    kur: teismas
+    teiginiai: [depozitas-isakymas-kas, depozitas-isakymas-kur, depozitas-isakymas-kaina]
+  - id: priestarauja
+    kai: {pabaiga: [toliau]}
+    kada: veliau
+    tekstas: "Jei nuomotojas paprieštaraus, reikės pateikti ieškinį. Terminą rasi teismo laiške, jis trumpas."
+    teiginiai: [depozitas-isakymas-20d, depozitas-isakymas-priestarauja-14d, depozitas-ieskinys-kaina, depozitas-ieskinys-nedidelis-5000]
+  - id: teisininkas
+    kai: {pabaiga: [toliau, pareikalauk]}
+    kada: savaite
+    tekstas: "Gauk nemokamą teisininko konsultaciją savo savivaldybėje. Atsinešk sutartį ir laiškus."
+    kur: teisine-pagalba
+    teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]
+  - id: jei-nesumokes
+    kai: {pabaiga: [pareikalauk]}
+    kada: veliau
+    tekstas: "Jei nesumokės iki tavo nurodytos dienos, grįžk čia ir paspausk „Keisti atsakymus“. Parodysime, kur kreiptis."
+  - id: nelauk
+    kai: {pabaiga: [toliau]}
+    kada: veliau
+    tekstas: "Nelauk metų metus. Įstatymas laiko duoda daug, bet įrodymai dingsta greitai."
+    teiginiai: [depozitas-senatis-10m]
+  - id: patikrink-saskaitas
+    kai: {pabaiga: [pasiruosk]}
+    kada: veliau
+    tekstas: "Sumokėk visas sąskaitas iki išsikraustymo dienos ir pasilik kvitus."
+terminai:
+  - {id: sumoketi, kito: true, kai: {pabaiga: [toliau]}, pavadinimas: Nuomotojas turėjo sumokėti, nuo: reikalavimo_data, teiginys: depozitas-7d, praleidus: "Jei sutartyje kito termino nėra, nuomotojas jau vėluoja. Gali kreiptis toliau."}
+dokumentai:
+  - id: reikalavimas
+    kai: {pabaiga: [pareikalauk, toliau]}
+    pavadinimas: Reikalavimas grąžinti depozitą
+    paaiskinimas: "Raštas nuomotojui: kiek, už ką ir iki kada turi grąžinti."
+    laukai:
+      - {id: nuomotojas, etikete: Nuomotojo vardas ar pavadinimas, pvz: Vardenis Pavardenis}
+      - {id: butas, etikete: Nuomoto būsto adresas, pvz: "Gatvės g. 1-2, Miestas"}
+      - {id: sutartis, etikete: Nuomos sutarties data, tipas: data}
+      - {id: iskelei, etikete: Kada išsikraustei ir atidavei raktus, tipas: data}
+      - {id: suma, etikete: Depozito suma (eurais), tipas: suma, pvz: "500"}
+      - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+      - {id: pastabos, etikete: "Ką dar svarbu pasakyti", tipas: ilgas, pvz: "Raktus perdaviau jums, pastabų dėl buto neturėjote.", neprivalomas: true}
+    gavejas: ["{{nuomotojas}}"]
+    antraste: REIKALAVIMAS
+    paantraste: DĖL DEPOZITO GRĄŽINIMO
+    pastraipos:
+      - "Iš jūsų nuomojausi būstą adresu {{butas}}. Nuomos sutarties data: {{sutartis}}. Išsikrausčiau ir raktus grąžinau {{iskelei}}."
+      - "Sudarant sutartį sumokėjau depozitą: {{suma}}. Jis man negrąžintas."
+      - {jei: pastabos, tekstas: "{{pastabos}}"}
+      - {kai: {priezastis: [zala]}, tekstas: "Jei teigiate, kad kažkas sugadinta, prašau atsiųsti nuotraukas ir taisymo sąskaitas. Už normalų nusidėvėjimą nuomininkas nemoka {{str:depozitas-nusidevejimas}}."}
+      - {kai: {priezastis: [anksti]}, tekstas: "Prašau nurodyti, kuriuo sutarties punktu remdamiesi pasiliekate depozitą."}
+      - {kai: {priezastis: [mokesciai]}, tekstas: "Prašau atsiųsti neapmokėtų sąskaitų kopijas. Jei skola pagrįsta, sutinku, kad ją atimtumėte iš depozito, o likutį grąžintumėte."}
+      - "Prašau per 7 dienas nuo šio rašto gavimo pervesti {{suma}} į sąskaitą {{saskaita}} {{str:depozitas-7d}}."
+      - "Jei pinigų negausiu, kreipsiuosi į teismą arba kitą ginčus sprendžiančią įstaigą. Prašysiu ir palūkanų {{str:depozitas-palukanos-5}}."
+    priedai: [Nuomos sutarties kopija, Depozito sumokėjimo įrodymas]
+    kaip_pateikti: ["Jei sutartyje nurodyta kita grąžinimo diena, pirma palauk jos.", "Siųsk registruotu laišku ir dar el. paštu ar žinute.", "Pasilik išsiuntimo įrodymą."]
+  - id: ispejimas
+    kai: {pabaiga: [pasiruosk]}
+    pavadinimas: Įspėjimas apie išsikraustymą
+    paaiskinimas: "Raštas nuomotojui, kad nutrauki nuomos sutartį."
+    laukai:
+      - {id: nuomotojas, etikete: Nuomotojo vardas ar pavadinimas, pvz: Vardenis Pavardenis}
+      - {id: butas, etikete: Nuomojamo būsto adresas, pvz: "Gatvės g. 1-2, Miestas"}
+      - {id: sutartis, etikete: Nuomos sutarties data, tipas: data}
+      - {id: iskelsi, etikete: Kada išsikraustysi, tipas: data, pagalba: "Patikrink sutartyje, prieš kiek laiko turi įspėti."}
+      - {id: suma, etikete: Depozito suma (eurais), tipas: suma, pvz: "500"}
+      - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+    gavejas: ["{{nuomotojas}}"]
+    antraste: PRANEŠIMAS
+    paantraste: DĖL NUOMOS SUTARTIES NUTRAUKIMO
+    pastraipos:
+      - "Nuomojuosi iš jūsų būstą adresu {{butas}}. Nuomos sutarties data: {{sutartis}}."
+      - "Pranešu, kad sutartį nutraukiu ir išsikraustau {{iskelsi}}."
+      - "Prašau tą dieną:"
+      - {sarasas: ["Kartu apžiūrėti būstą ir pasirašyti grąžinimo aktą.", "Priimti raktus ir užrašyti skaitiklių rodmenis.", "Grąžinti depozitą {{suma}} į sąskaitą {{saskaita}}."]}
+      - "Prašau patvirtinti, kad šį pranešimą gavote."
+    kaip_pateikti: ["Siųsk taip, kaip numatyta sutartyje. Jei nenumatyta, siųsk registruotu laišku ir el. paštu."]
+  - id: aktas
+    kai: {pabaiga: [pasiruosk]}
+    pavadinimas: Būsto grąžinimo aktas
+    paaiskinimas: "Lapas, kurį abu pasirašote atiduodami ir priimdami raktus."
+    laukai:
+      - {id: nuomotojas, etikete: Nuomotojo vardas ar pavadinimas, pvz: Vardenis Pavardenis}
+      - {id: butas, etikete: Būsto adresas, pvz: "Gatvės g. 1-2, Miestas"}
+      - {id: skaitikliai, etikete: Skaitiklių rodmenys, tipas: ilgas, pvz: "Elektra 12345, šaltas vanduo 678, karštas 432"}
+      - {id: bukle, etikete: Buto būklė ir pastabos, tipas: ilgas, pvz: "Būklė gera, pastabų nėra"}
+      - {id: raktai, etikete: Kiek raktų grąžini, pvz: 2 komplektai}
+      - {id: suma, etikete: Grąžintinas depozitas (eurais), tipas: suma, pvz: "500"}
+      - {id: iki, etikete: Iki kada grąžins, tipas: data}
+    gavejas: ["Nuomotojas: {{nuomotojas}}"]
+    antraste: AKTAS
+    paantraste: DĖL NUOMOTO BŪSTO GRĄŽINIMO
+    pastraipos:
+      - "Nuomininkas grąžina, o nuomotojas priima būstą adresu {{butas}}."
+      - "Skaitiklių rodmenys: {{skaitikliai}}."
+      - "Būsto būklė: {{bukle}}."
+      - "Grąžinti raktai: {{raktai}}."
+      - "Nuomotojas grąžins depozitą {{suma}} iki {{iki}}."
+      - "Aktas surašytas dviem egzemplioriais, po vieną kiekvienai pusei."
+      - "Nuomotojo parašas: ______________________"
+    priedai: [Būsto nuotraukos]
+    kaip_pateikti: ["Atsispausdink du egzempliorius.", "Užpildykite kartu bute ir abu pasirašykite."]
+  - id: duomenys-teismui
+    kai: {pabaiga: [toliau]}
+    pavadinimas: Paruoštukas teismo įsakymui
+    paaiskinimas: "Trumpas skolos aprašymas. Jį perrašysi į teismo formą. Pati forma yra e.teismas.lt."
+    laukai:
+      - {id: teismas, etikete: Apylinkės teismo pavadinimas, pvz: Kauno apylinkės teismas, pagalba: "Kuriam teismui teikti, paklausk teismo raštinės."}
+      - {id: nuomotojas, etikete: Nuomotojo vardas ar pavadinimas, pvz: Vardenis Pavardenis}
+      - {id: nuomotojo_adresas, etikete: Nuomotojo adresas, pvz: "Gatvės g. 5, Miestas"}
+      - {id: butas, etikete: Nuomoto būsto adresas, pvz: "Gatvės g. 1-2, Miestas"}
+      - {id: sutartis, etikete: Nuomos sutarties data, tipas: data}
+      - {id: iskelei, etikete: Kada išsikraustei, tipas: data}
+      - {id: reikalavau, etikete: Kada pareikalavai pinigų raštu, tipas: data, is: reikalavimo_data}
+      - {id: suma, etikete: Negrąžinta suma (eurais), tipas: suma, pvz: "500"}
+    gavejas: ["{{teismas}}", "Skolininkas: {{nuomotojas}}, {{nuomotojo_adresas}}"]
+    antraste: PAREIŠKIMAS
+    paantraste: DĖL TEISMO ĮSAKYMO IŠDAVIMO
+    pastraipos:
+      - "Pagal nuomos sutartį (data: {{sutartis}}) nuomojausi būstą adresu {{butas}}. Sumokėjau depozitą {{suma}}."
+      - "Išsikrausčiau {{iskelei}}. Skolininkas depozito negrąžino."
+      - "Raštu grąžinti pinigus pareikalavau {{reikalavau}}. Skola nesumokėta."
+      - "Prašau išduoti teismo įsakymą ir priteisti iš skolininko:"
+      - {sarasas: ["Negrąžintą depozitą: {{suma}}.", "Palūkanas iki sprendimo įvykdymo {{str:depozitas-palukanos-procesines}}.", "Sumokėtą žyminį mokestį."]}
+    kaip_pateikti: ["Atidaryk e.teismas.lt, prisijunk ir perrašyk duomenis į formą.", "Teismo formoje gali prašyti papildomų duomenų, pavyzdžiui, asmens kodo. Čia jo nerašyk.", "Prieš siųsdamas parodyk teisininkui. Pirma konsultacija savivaldybėje nemokama."]
+  - id: prasymas-vvtat
+    kai: {pabaiga: [toliau], nuomotojas: [imone]}
+    pavadinimas: Prašymas vartotojų teisių tarnybai
+    paaiskinimas: "Tinka, kai būstą nuomojo įmonė ar verslininkas."
+    laukai:
+      - {id: nuomotojas, etikete: Nuomotojo pavadinimas, pvz: "UAB „Nuoma“"}
+      - {id: butas, etikete: Nuomoto būsto adresas, pvz: "Gatvės g. 1-2, Miestas"}
+      - {id: suma, etikete: Negrąžinta suma (eurais), tipas: suma, pvz: "500"}
+      - {id: aplinkybes, etikete: Kas nutiko, tipas: ilgas, pvz: "Trumpai ir iš eilės"}
+      - {id: reikalavau, etikete: Kada pareikalavai pinigų raštu, tipas: data, is: reikalavimo_data}
+      - {id: atsakymas, etikete: Ką atsakė nuomotojas, tipas: ilgas, pvz: Neatsakė}
+    gavejas: [Valstybinei vartotojų teisių apsaugos tarnybai]
+    antraste: PRAŠYMAS
+    paantraste: DĖL VARTOTOJO GINČO SU NUOMOTOJU
+    pastraipos:
+      - "Iš {{nuomotojas}} nuomojausi būstą adresu {{butas}}. Nuomotojas negrąžina depozito: {{suma}}."
+      - "Kas nutiko: {{aplinkybes}}"
+      - "Raštu kreipiausi {{reikalavau}}. Atsakymas: {{atsakymas}}"
+      - "Prašau įpareigoti nuomotoją grąžinti {{suma}}."
+    priedai: [Nuomos sutartis, Mano reikalavimas ir atsakymas, Sumokėjimo įrodymas, Būsto nuotraukos]
+    kaip_pateikti: ["Pateik internetu per vtis.lt.", "Pridėk įrodymą, kad pirma rašei nuomotojui."]
+telefonai:
+  - id: nuomotojui
+    kai: {ne: {pabaiga: [toliau]}}
+    kam: nuomotojas
+    tikslas: Pokalbis su nuomotoju
+    sakyk: ["Laba diena. Skambinu dėl depozito. Noriu ramiai susitarti, kada jį grąžinsite.", "Šiandien atsiųsiu ir raštu, kad abu turėtume tą patį."]
+    klausk: ["Kurią dieną pervesite pinigus?", "Ar turite pastabų dėl buto? Prašau atsiųsti nuotraukas ir sąskaitas."]
+    uzsirasyk: [Pažadėta diena ir suma, Kokias pastabas pasakė]
+  - id: teismo-rastine
+    kai: {pabaiga: [toliau]}
+    kam: teismas
+    tikslas: Klausimas teismo raštinei
+    sakyk: ["Laba diena. Noriu prašyti teismo įsakymo, nes nuomotojas negrąžina depozito."]
+    klausk: ["Ar man kreiptis į jūsų teismą?", "Kiek tiksliai kainuoja ir kur mokėti?", "Ar galiu pateikti internetu?"]
+    uzsirasyk: [Teismo pavadinimas, Mokesčio suma ir sąskaita]
+klaidos:
+  - {tekstas: "Nemokėti paskutinio mėnesio nuomos „už depozitą“ nesusitarus raštu. Tada skolingas tampi tu."}
+  - {tekstas: "Atiduoti raktus be nuotraukų ir akto. Vėliau bus sunku įrodyti, koks buvo butas."}
+  - {tekstas: "Susitarti tik žodžiu. Po pokalbio parašyk žinutę: „Kaip sutarėme, grąžinsite iki...“"}
+  - {kai: {priezastis: [zala]}, tekstas: "Sutikti mokėti už įprastą nusidėvėjimą, pavyzdžiui, nublukusias sienas.", teiginiai: [depozitas-nusidevejimas]}
+  - {kai: {nuomotojas: [zmogus]}, tekstas: "Rašyti vartotojų teisių tarnybai dėl privataus žmogaus. Tokių ginčų ji nesprendžia.", teiginiai: [depozitas-vvtat-fizinis]}
+teisininkas:
+  - {tekstas: "Nuomotojas reikalauja daugiau pinigų, nei buvo depozitas."}
+  - {tekstas: "Sutartyje yra didelė bauda už išsikraustymą anksčiau."}
+  - {kai: {pabaiga: [toliau]}, tekstas: "Nuomotojas paprieštaravo teismo įsakymui ir reikia rašyti ieškinį."}
