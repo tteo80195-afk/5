@@ -121,23 +121,28 @@ klausimai:
 pabaigos:
   nepristatyta:
     antraste: "Parašyk pardavėjui ir duok paskutinę dieną pristatyti"
+    pirmas: ragink
     santrauka: Jei ir tada nepristatys, galėsi nutraukti pirkimą ir prašyti visų pinigų atgal.
     kitaip:
-      - {kai: {zadejo_data_jau: [ne]}, antraste: "Žadėta pristatymo diena dar nepraėjo. Pasiruošk raštą", santrauka: "Kol diena nepraėjo, pardavėjas dar nevėluoja. Raštą paruošk dabar, o išsiųsk, jei prekės laiku nebus."}
+      - {kai: {zadejo_data_jau: [ne]}, antraste: "Žadėta pristatymo diena dar nepraėjo. Pasiruošk raštą", pirmas: ragink-paruosk, santrauka: "Kol diena nepraėjo, pardavėjas dar nevėluoja. Raštą paruošk dabar, o išsiųsk, jei prekės laiku nebus."}
   atsisakymas:
     antraste: Pranešk pardavėjui raštu, kad grąžini prekę
+    pirmas: atsisakyk
+    praejo_pirmas: neinformavo
     terminas: [atsisakyti]
     skubu: "Pranešk pardavėjui dabar, laikas baigiasi"
     praejo: "Laikas grąžinti praėjo, bet pasitikrink, ar tikrai"
     santrauka: "Pirkai internetu, todėl priežasties sakyti nereikia. Pranešti reikia {t:pardavejas-internetu-14d} nuo prekės gavimo."
   parduotuvei:
     antraste: Nunešk prekę su čekiu ir paprašyk pinigų
+    pirmas: nunesk
     terminas: [grazinti-parduotuvei]
     skubu: "Nunešk prekę dabar, laikas baigiasi"
     praejo: "Laikas grąžinti praėjo, bet paklausk parduotuvės"
     santrauka: "Gerą, nenaudotą prekę dažniausiai gali grąžinti, bet laiko mažai. Nunešk ją šiandien. Kai kurių prekių parduotuvė gali nepriimti."
   brokas:
     antraste: Parašyk pretenziją. Pardavėjas turi pataisyti arba pakeisti
+    pirmas: pretenzija-brokas
     terminas: [pranesti]
     skubu: "Parašyk pretenziją dabar: laikas pranešti baigiasi"
     praejo: "Parašyk pretenziją šiandien, nors laikas praėjo"
@@ -147,11 +152,15 @@ pabaigos:
         santrauka: "Pardavėjas dar atsako. Bet nuo gavimo praėjo daugiau nei metai, todėl gali tekti įrodyti, kad trūkumas buvo nuo pradžių."
       - kai: {garantija: [baigesi]}
         antraste: "Įstatymo garantija baigėsi. Ieškok gamintojo garantijos"
+        pirmas: garantija-gamintojo
         santrauka: "Pardavėjas atsako už gedimus, kurie paaiškėjo {t:pardavejas-garantija-2m} nuo gavimo. Gamintojas ar parduotuvė galėjo pažadėti ilgesnę garantiją."
       - kai: {garantija: [nezinoma]}
         santrauka: "Pardavėjas atsako už gedimus, kurie paaiškėjo {t:pardavejas-garantija-2m} nuo gavimo. Susirask čekį ar užsakymo laišką ir pasitikrink datą."
   gincas:
     antraste: Kreipkis nemokamos pagalbos dėl ginčo
+    pirmas: [vvtat-iskart, vvtat, ecc]
+    skubu_pirmas: [vvtat-iskart, vvtat]
+    praejo_pirmas: [vvtat-iskart, vvtat]
     terminas: [vvtat]
     skubu: "Kreipkis pagalbos dabar, laikas baigiasi"
     praejo: "Tarnybos laikas galėjo praeiti. Paskambink ir paklausk"
@@ -160,24 +169,30 @@ pabaigos:
       terminas: atsakyti
       kai: {atsake: [tyli, pazadejo]}
       antraste: "Palauk atsakymo iki {data}"
+      pirmas: patikrink-atsakyma
       santrauka: "Pardavėjas dar turi laiko atsakyti. Jei kreipsiesi pagalbos anksčiau, prašymo gali nepriimti. Prašymą gali pasiruošti jau dabar."
   atsisakymas_p:
     antraste: "Pranešk įmonei raštu, kad paslaugos atsisakai"
+    pirmas: atsisakyk-paslaugos
     terminas: [atsisakyti-paslaugos]
     skubu: "Pranešk įmonei dabar, laikas baigiasi"
-    praejo: "Laikas atsisakyti praėjo, bet pasitikrink, ar tikrai"
+    praejo: "Laikas atsisakyti praėjo, bet vis tiek parašyk įmonei"
     santrauka: "Užsakytos internetu arba telefonu paslaugos gali atsisakyti be priežasties. Pranešti reikia {t:pardavejas-paslauga-internetu-14d} nuo užsakymo."
   paslauga:
     antraste: "Parašyk įmonei, kas negerai ir ko prašai"
+    pirmas: paslauga-rasyk
     santrauka: "Rašyk trumpai ir aiškiai. Jei neatsakys arba atsisakys, galėsi kreiptis nemokamos pagalbos."
   dingo:
     antraste: "Patikrink, ar įmonė bankrutuoja, ir paklausk banko"
+    pirmas: dingo-patikrink
     santrauka: "Jei įmonė bankrutuoja, tarnyba ginčo nenagrinės. Pinigų tada prašyk iš nemokumo administratoriaus. Jei mokėjai kortele, gali padėti bankas."
   toli:
     antraste: "Rašyk pardavėjui ir platformai, tada savo bankui"
+    pirmas: toli-rasyk
     santrauka: "Lietuvos ir ES tarnybos prieš tokį pardavėją dažniausiai nepadės. Greičiausias kelias yra platformos pirkėjo apsauga ir bankas."
   privatus:
     antraste: Tarkis su pardavėju raštu ir saugok įrodymus
+    pirmas: privatus-rasyk
     santrauka: "Perkant iš privataus žmogaus vartotojų taisyklės negalioja. Bet jei tave apgavo, gali kreiptis į policiją arba teismą."
 eiga:
   - kai: {pabaiga: [nepristatyta, brokas, parduotuvei, atsisakymas, atsisakymas_p, paslauga], kur: [es]}
@@ -759,7 +774,7 @@ veiksmai:
     tekstas: "Jei per protingą laiką nepataisė ir nepakeitė, prašyk pinigų atgal arba mažesnės kainos."
     teiginiai: [pardavejas-trukumas-kaina-nutraukti, pardavejas-trukumas-grazinimo-islaidos, pardavejas-taisymas-plius-1m]
   - id: patikrink-atsakyma
-    kai: {pabaiga: [gincas], atsake: [tyli]}
+    kai: {pabaiga: [gincas], atsake: [tyli, pazadejo]}
     kada: siandien
     tekstas: "Patikrink paštą ir šlamšto aplanką, ar pardavėjas neatsakė. Atsakyti jis turi {t:pardavejas-atsakymas-14d}."
     teiginiai: [pardavejas-rasyti-pirmiausia]
@@ -768,6 +783,7 @@ veiksmai:
     kai: {pabaiga: [gincas], atsake: [atsisake, kuponas], ne: {kur: [es]}}
     kada: siandien
     tekstas: "Laukti nebereikia. Pateik prašymą vartotojų teisių apsaugos tarnybai."
+    praejus: "Paskambink vartotojų teisių apsaugos tarnybai ir paklausk, ar dar priims prašymą. Įprastas laikas jau praėjo."
     kaip: ["Kreiptis gali {t:pardavejas-vvtat-1m} nuo pirmo laiško pardavėjui.", "Patogiausia internetu per vtis.lt. Vilniuje atneštų dokumentų nepriima.", "Pridėk laišką pardavėjui, jo atsakymą, čekį ir nuotraukas.", "Mokėti nereikia. Jei suma mažesnė nei 20 eurų, tarnyba gali ginčo nenagrinėti."]
     dokumentas: prasymas-vvtat
     kur: vvtat
@@ -778,6 +794,7 @@ veiksmai:
     kai: {pabaiga: [gincas], atsake: [tyli, pazadejo], ne: {kur: [es]}}
     kada: savaite
     tekstas: "Jei pardavėjas neatsakė {t:pardavejas-atsakymas-14d} arba atsakymas netinka, pateik prašymą vartotojų teisių apsaugos tarnybai."
+    praejus: "Paskambink vartotojų teisių apsaugos tarnybai ir paklausk, ar dar priims prašymą. Įprastas laikas jau praėjo."
     kaip: ["Kreiptis gali {t:pardavejas-vvtat-1m} nuo pirmo laiško pardavėjui.", "Patogiausia internetu per vtis.lt. Vilniuje atneštų dokumentų nepriima.", "Pridėk laišką pardavėjui, čekį ir nuotraukas.", "Mokėti nereikia. Jei suma mažesnė nei 20 eurų, tarnyba gali ginčo nenagrinėti."]
     dokumentas: prasymas-vvtat
     kur: vvtat

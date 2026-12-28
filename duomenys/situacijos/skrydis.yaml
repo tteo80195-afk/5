@@ -36,22 +36,27 @@ klausimai:
 pabaigos:
   oro_uoste:
     antraste: "Neišeik be rašto. Paklausk oro linijos, kas toliau"
+    pirmas: rupinimasis
     santrauka: "Oro linija turi tavimi pasirūpinti, kol lauki. Šiandien svarbiausia surinkti įrodymus."
   kompensacija:
     antraste: "Prašyk kompensacijos raštu"
+    pirmas: rasyk
     santrauka: "Rašyk oro linijai, ne bilietų pardavėjui. Jei ji nenori mokėti, pati turi įrodyti, kodėl."
   tik_pinigai:
-    antraste: "Kompensacijos greičiausiai nebus, bet pinigai už bilietą priklauso"
+    antraste: "Kompensacijos greičiausiai nebus. Prašyk pinigų už bilietą"
+    pirmas: rasyk-pinigai
     santrauka: "Apie pakeitimą pranešė iš anksto. Vis tiek pats ar pati renkiesi: pinigai atgal arba kitas skrydis."
   kitos_taisykles:
     antraste: "ES taisyklės čia negalioja. Prašyk pagal bilieto sąlygas"
+    pirmas: rasyk-pinigai
     santrauka: "Pinigų už neįvykusį skrydį vis tiek gali prašyti. Padėti gali ir kelionės draudimas."
   skundas:
     antraste: "Oro linija nesutinka? Skųskis priežiūros įstaigai"
+    pirmas: s-skundas
     santrauka: "Skundas įstaigai nieko nekainuoja. Ji patikrina, ar oro linija tikrai turėjo rimtą priežastį."
     kitaip:
-      - {kai: {atsakas: [tyli]}, antraste: "Oro linija neatsako? Skųskis priežiūros įstaigai", santrauka: "Skundas įstaigai nieko nekainuoja. Ji pareikalaus, kad oro linija pasiaiškintų."}
-    laukia: {terminas: atsakymas, kai: {atsakas: [tyli]}, antraste: "Oro linija dar turi laiko atsakyti. Pasiruošk skundą", santrauka: "Jei ir toliau tylės, siųsk skundą. Paruošk jį jau dabar."}
+      - {kai: {atsakas: [tyli]}, antraste: "Oro linija neatsako? Skųskis priežiūros įstaigai", pirmas: s-skundas, santrauka: "Skundas įstaigai nieko nekainuoja. Ji pareikalaus, kad oro linija pasiaiškintų."}
+    laukia: {terminas: atsakymas, kai: {atsakas: [tyli]}, antraste: "Oro linija dar turi laiko. Pasitikrink, ar gavo prašymą", pirmas: s-gavo, santrauka: "Jei ir toliau tylės, siųsk skundą. Paruošk jį jau dabar."}
 eiga:
   - kai: {pabaiga: [oro_uoste, kompensacija, tik_pinigai]}
     klausimas: Ką atsakė oro linija?

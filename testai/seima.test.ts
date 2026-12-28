@@ -104,7 +104,7 @@ describe('U43: teismo įsakymas dėl skolos', () => {
   });
   it('nežinant adreso ar gyvenant užsienyje siūlomas ieškinys su teisininku', () => {
     const p = plan('skola', { ...a, vieta: 'ne' });
-    expect(p.antraste).toContain('Reikia ieškinio');
+    expect(p.antraste).toContain('Pasitark dėl ieškinio');
     expect(p.dokumentai.map((x) => x.id)).toEqual(['santrauka-teisininkui']);
   });
 });

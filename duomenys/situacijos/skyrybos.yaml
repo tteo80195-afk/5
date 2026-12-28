@@ -43,33 +43,41 @@ klausimai:
 pabaigos:
   nesaugu:
     antraste: "Pirma saugumas, skyrybos palauks"
+    pirmas: n-saugumas
     santrauka: "Pagalbos centras nemokamai padės susidėlioti planą. Skirtis galėsi ir be kito sutikimo."
   kartu:
     antraste: "Susitarkite raštu, tada eikite į teismą"
+    pirmas: k-juodrastis
     santrauka: "Greičiausia, kai abu sutariate dėl visko. Pradėkite nuo susitarimo juodraščio."
     kitaip:
       - {kai: {metai: [ne]}, antraste: "Susitarėte? Surašykite viską ir palaukite, kol praeis metai", santrauka: "Bendras prašymas priimamas tik tada, kai nuo santuokos praėjo daugiau nei metai. Susitarimo juodraštį paruoškite jau dabar."}
-      - {kai: {vaikai: [ne], skyrium: [taip]}, antraste: "Susitarkite raštu, tada eikite pas notarą", santrauka: "Greičiausia, kai abu sutariate dėl visko. Pradėkite nuo susitarimo juodraščio."}
+      - {kai: {vaikai: [ne], skyrium: [taip]}, antraste: "Susitarkite raštu, tada eikite pas notarą", pirmas: k-juodrastis, santrauka: "Greičiausia, kai abu sutariate dėl visko. Pradėkite nuo susitarimo juodraščio."}
   vienas:
-    antraste: "Skirtis gali ir be kito sutikimo, tam reikia teismo"
+    antraste: "Skirtis gali ir be kito sutikimo. Pasitark su teisininku"
+    pirmas: v-konsultacija
     santrauka: "Pirma surink dokumentus ir pasitark su teisininku. Nemokama konsultacija priklauso visiems."
   anksti:
-    antraste: "Kol nepraėjo metai, taikus kelias dar neatviras"
+    antraste: "Metai dar nepraėjo. Pasitark su teisininku, ką gali dabar"
+    pirmas: v-konsultacija
     santrauka: "Dabar gali susitarti, kaip gyvensite ir kas už ką moka. Jei laukti negali, klausk teisininko."
     kitaip:
       - {kai: {vaikai: [taip]}, santrauka: "Dabar gali susitarti, kaip gyvensite, ir pasirūpinti vaikais bei pinigais. Jei laukti negali, klausk teisininko."}
   nesutinka:
     antraste: "Kitas nesutinka? Prašyk mediacijos, tada eik į teismą"
+    pirmas: med-pradek
     santrauka: "Kito sutuoktinio „ne“ skyrybų nesustabdo. Bet prieš teismą mediacija privaloma, todėl prašymą pateik jau dabar."
   mediacija_laukiu:
     antraste: "Paklausk, ar mediacijos pažyma jau paruošta"
+    pirmas: med-pazyma
     santrauka: "Sutuoktinis nesutiko arba tylėjo? Reikalavimas įvykdytas. Su pažyma ir teisininku ruošk ieškinį."
     laukia:
       terminas: mediacija
       antraste: "Dėl mediacijos turi paaiškėti iki {data}"
+      pirmas: med-pasitik
       santrauka: "Tylėjimas tavęs nesustabdo. Kol lauki, su teisininku ruošk ieškinį."
   ieskinys:
     antraste: "Pažymą turi. Dabar su teisininku ruošk ieškinį"
+    pirmas: v-konsultacija
     santrauka: "Skyrybų ieškinį geriausia rašyti su teisininku. Prie jo pridėk mediacijos pažymą."
     kitaip:
       - {kai: {saugu: [ne]}, antraste: "Turi dokumentą dėl smurto? Su teisininku ruošk ieškinį", santrauka: "Mediacijos tau nereikia. Savo adresą teisme gali prašyti paslėpti. Pats ar pati su tuo žmogumi nesitark."}
@@ -195,6 +203,7 @@ veiksmai:
   - {id: p-pasiruosk, kai: {pabaiga: [nesutinka, mediacija_laukiu, ieskinys]}, kada: siandien, tekstas: "Surašyk, ko prašysi teismo: skyrybų, turto dalies, o jei yra vaikų, su kuo jie gyvens ir kiek jiems skirti."}
   - {id: med-pradek, kai: {pabaiga: [nesutinka]}, kada: siandien, tekstas: "Pateik prašymą dėl mediacijos. Mediatorių nemokamai paskirs tarnyba.", kaip: ["Sutuoktinis turės 14 dienų sutikti. Jei tylės ar atsisakys, gausi pažymą teismui.", "Galima pateikti internetu per teisis.lt."], dokumentas: prasymas-mediacijai, kur: teisine-pagalba, teiginiai: [mediacija-privaloma, mediacija-atsakymas, mediacija-prasymas, mediacija-kaina]}
   - {id: med-vienas, kai: {pabaiga: [vienas]}, kada: savaite, tekstas: "Jei per kelias dienas nesusitarsite, pateik prašymą dėl mediacijos. Be jos teismas ieškinio nepriims.", dokumentas: prasymas-mediacijai, kur: teisine-pagalba, teiginiai: [mediacija-privaloma, mediacija-atsakymas, mediacija-kaina]}
+  - {id: med-pasitik, kai: {pabaiga: [mediacija_laukiu], bukle: [laukia]}, kada: siandien, tekstas: "Paskambink tarnybai ir paklausk, kas paskirtas mediatoriumi ir kada jis pranešė kitai pusei.", kur: teisine-pagalba, teiginiai: [mediacija-atsakymas]}
   - {id: med-pazyma, palauk: true, kai: {pabaiga: [mediacija_laukiu]}, kada: siandien, tekstas: "Paprašyk pažymos, kad sutuoktinis nesutiko arba neatsakė.", kaip: ["Ją išduoda tarnyba arba mediatorius."], kur: teisine-pagalba, teiginiai: [mediacija-pazyma, mediacija-atsakymas]}
   - {id: b-pridek, kai: {pabaiga: [ieskinys], saugu: [ne]}, kada: siandien, tekstas: "Dokumentą dėl smurto nunešk teisininkui. Su juo mediacijos nereikia.", kaip: ["Paklausk, kaip teisme neatskleisti savo naujo adreso.", "Prašyk ir laikino išlaikymo, jei yra vaikų."], kur: teisine-pagalba, teiginiai: [mediacija-smurtas, skyrybos-isl-nemokamai]}
   - {id: b-centras, kai: {pabaiga: [ieskinys, isskyre, laimejau, pralaimejau], saugu: [ne]}, kada: dabar, tekstas: "Jei vėl grasina, skambink 112. Pagalbos centras padės ir toliau: nemokamai ir slaptai.", kur: spc, teiginiai: [bendra-krize-skpc, bendra-112-kada]}

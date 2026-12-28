@@ -62,40 +62,50 @@ klausimai:
 pabaigos:
   prasyk:
     antraste: "Paprašyk raštu ir pradėk mediaciją"
+    pirmas: reikalavimas
     santrauka: "Mediacija yra nemokamas susitikimas su taikintoju. Be jos teismas ieškinio dėl išlaikymo nepriims, todėl nelauk."
   mediacija:
     antraste: "Prieš teismą reikia mediacijos. Prašyk jos šiandien"
+    pirmas: med-pradek
     santrauka: "Tai nemokamas susitikimas su taikintoju. Jei kitas tėvas ar mama tylės, vis tiek gausi pažymą ir galėsi eiti į teismą."
     kitaip:
-      - {kai: {mediacija: [pateikta]}, antraste: "Paklausk, ar mediacijos pažyma jau paruošta", santrauka: "Kita pusė nesutiko arba tylėjo? Tada reikalavimas įvykdytas. Su pažyma gali kreiptis į teismą."}
+      - {kai: {mediacija: [pateikta]}, antraste: "Paklausk, ar mediacijos pažyma jau paruošta", pirmas: med-pazyma, santrauka: "Kita pusė nesutiko arba tylėjo? Tada reikalavimas įvykdytas. Su pažyma gali kreiptis į teismą."}
     laukia:
       terminas: mediacija
       kai: {mediacija: [pateikta]}
       antraste: "Dėl mediacijos turi paaiškėti iki {data}"
+      pirmas: med-pasitik
       santrauka: "Tylėjimas tavęs nesustabdo. Jei kitas tėvas ar mama neatsakys, paprašyk pažymos ir kreipkis į teismą."
   tevyste:
     antraste: "Pirma reikia nustatyti tėvystę"
+    pirmas: tevyste
     santrauka: "Išlaikymo galima prašyti iš žmogaus, kuris teisiškai yra vaiko tėvas ar mama. Abu dalykus teismas gali spręsti kartu."
     kitaip:
       - kai: {saugu: [ne]}
         antraste: "Pirma saugumas. Tėvystę ir išlaikymą spręs teismas"
+        pirmas: b-centras
         santrauka: "Pats ar pati su tuo žmogumi nesitark. Abu dalykus teismas gali spręsti kartu, o pagalbos centras padės pasiruošti."
   antstoliui:
     antraste: "Nunešk teismo sprendimą antstoliui"
+    pirmas: antstolis
     santrauka: "Pats teismo sprendimas pinigų neperveda. Antstolis juos nuskaito iš algos ar sąskaitos."
   sodra:
     antraste: "Prašyk „Sodros“ išmokos vaikui"
+    pirmas: sodra
     santrauka: "Kai skolininkas nemoka, dalį pinigų gali mokėti valstybė. Vėliau ji pati juos išsireikalaus."
     laukia:
       terminas: sodrai-galima
-      antraste: "„Sodros“ išmokos galėsi prašyti nuo {data}"
+      antraste: "Surašyk skolą. „Sodros“ išmokos galėsi prašyti nuo {data}"
+      pirmas: skola-sk
       santrauka: "Kreiptis galima praėjus mėnesiui nuo kreipimosi į antstolį. Dokumentus pasiruošk jau dabar."
   ieskinys:
     antraste: "Pažymą turi? Prašyk teismo išlaikymo vaikui"
+    pirmas: ieskinys
     santrauka: "Už tokį prašymą teismui mokėti nereikia. Prašyk ir laikino išlaikymo, ir pinigų už praėjusį laiką."
     kitaip:
       - kai: {saugu: [ne]}
-        antraste: "Nesiderėk. Išlaikymo vaikui prašyk teismo"
+        antraste: "Pirma saugumas. Išlaikymą vaikui spręs teismas"
+        pirmas: b-centras
         santrauka: "Mediacijos nereikia, jei buvo smurto ir turi pagalbos centro pažymą. Paprašyk jos šiandien. Pats ar pati su tuo žmogumi nesitark."
   antstolis_ne:
     antraste: "Antstolis atsisakė? Paduok jam skundą"
@@ -105,6 +115,7 @@ pabaigos:
     santrauka: "Skundas nemokamas. Pirma jį gauna pats antstolis. Jei jis nenusileis, skundą perduos teismui."
   mazinti:
     antraste: "Mokėk, kiek gali, ir prašyk teismo sumažinti"
+    pirmas: m-moketi
     santrauka: "Pats ar pati sumos pakeisti negali, skola toliau augs. Veik dabar, ne kai ateis antstolis."
   susitarta:
     etapas: true
@@ -130,7 +141,7 @@ eiga:
     atsakymai:
       - {id: atsisake, tekstas: Atsisakė mokėti, diena: "Kurią dieną atsisakė?", i: mediacija, dokumentas: prasymas-mediacijai}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei?", i: mediacija, dokumentas: prasymas-mediacijai}
-      - {id: puse, tekstas: "Siūlo mažiau, nei vaikui reikia", diena: "Kurią dieną pasiūlė?", antraste: "Siūlo per mažai? Parašyk, kiek vaikui reikia", santrauka: "Mažesnius pinigus imti gali. Raštu parašyk, kad tai tik dalis. Jei nepadės, prašyk mediacijos, tik tada teismo.", i: paskutinis, dokumentas: antras-rastas}
+      - {id: puse, tekstas: "Siūlo mažiau, nei vaikui reikia", diena: "Kurią dieną pasiūlė?", antraste: "Siūlo per mažai? Parašyk, kiek vaikui reikia", pirmas: paskutinis-rasyk, santrauka: "Mažesnius pinigus imti gali. Raštu parašyk, kad tai tik dalis. Jei nepadės, prašyk mediacijos, tik tada teismo.", i: paskutinis, dokumentas: antras-rastas}
       - {id: laimejau, tekstas: "Sutiko mokėti tiek, kiek reikia", diena: "Kurią dieną sutiko?", i: susitarta, dokumentas: susitarimas-islaikymui}
   - kai: {pabaiga: [paskutinis]}
     klausimas: Ką atsakė į antrą raštą?
@@ -165,7 +176,7 @@ eiga:
     atsakymai:
       - {id: laimejau, tekstas: Pinigai ateina, diena: "Kurią dieną gavai pinigus?", i: moka, dokumentas: vel-nemoka}
       - {id: sodra, tekstas: "Praėjo mėnuo, pinigų nėra", diena: "Kurią dieną kreipeisi į antstolį?", dienai: antstolio_data, i: sodra, dokumentas: prasymas-sodrai}
-      - {id: tyli, tekstas: Antstolis tyli, diena: "Kurią dieną kreipeisi?", dienai: antstolio_data, i: antstolis_tyli, dokumentas: prasymas-perziureti}
+      - {id: tyli, tekstas: Antstolis tyli, diena: "Kurią dieną kreipeisi?", dienai: antstolio_data, i: antstolis_tyli, pirmas: antstolis_tyli-rasyk-tyli, dokumentas: prasymas-perziureti}
       - {id: atsisake, tekstas: Antstolis atsisakė, diena: "Kurią dieną sužinojai, kad atsisakė?", i: antstolis_ne, dokumentas: skundas-antstoliui}
   - kai: {pabaiga: [sodra], ratas: [antras]}
     klausimas: Ką atsakė „Sodra“?

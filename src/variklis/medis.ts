@@ -97,7 +97,8 @@ export function padetis(s: Situacija, atsakymai: Atsakymai): Padetis | undefined
       pabaiga: {
         ...nauja, ...(nauja.kartu ? { terminas: nauja.terminas ?? sena.pabaiga.terminas } : {}),
         // Sava antraštė nustelbia ir „laikas baigiasi“ variantus: tai pasakys pats terminas.
-        ...(atsakas.antraste ? { antraste: atsakas.antraste, skubu: undefined, praejo: undefined, laukia: undefined, kitaip: undefined } : {}),
+        ...(atsakas.antraste ? { antraste: atsakas.antraste, skubu: undefined, praejo: undefined, laukia: undefined, kitaip: undefined, pirmas: undefined } : {}),
+        ...(atsakas.pirmas ? { pirmas: atsakas.pirmas, ...(!atsakas.antraste && nauja.kitaip ? { kitaip: nauja.kitaip.map((x) => ({ ...x, pirmas: atsakas.pirmas! })) } : {}) } : {}),
         ...(atsakas.santrauka ? { santrauka: atsakas.santrauka } : {}),
         ...(atsakas.laukia ? { laukia: atsakas.laukia } : {}),
       },

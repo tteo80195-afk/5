@@ -80,12 +80,15 @@ klausimai:
 pabaigos:
   gincyk:
     antraste: "Atleidimą gali ginčyti. Paruošk prašymą dabar"
+    pirmas: dgk
+    skubu_pirmas: dgk
     terminas: [dgk]
     skubu: "Ginčyti atleidimą dar gali, bet laiko mažai"
     praejo: "Laikas ginčyti praėjo, bet paprašyk jį atnaujinti"
     santrauka: "Kreipkis į darbo ginčų komisiją {t:atleido-dgk-terminas} nuo atleidimo. Tai nemokama, advokatas nebūtinas."
   atsiskaitymas:
     antraste: "Patikrink, ar sumokėjo viską, ir registruokis Užimtumo tarnyboje"
+    pirmas: [patikrink-pinigus-jau, patikrink-pinigus]
     terminas: [dgk-pinigai]
     skubu: "Jei sumokėjo ne viską, kreipkis dabar: laikas baigiasi"
     praejo: "Laikas dėl pinigų praėjo, bet paprašyk jį atnaujinti"
@@ -94,15 +97,18 @@ pabaigos:
       - {kai: {kaip: [kalte, isbandymas]}, santrauka: "Tau priklauso alga ir pinigai už nepanaudotas atostogas. Jei ko nors nesumoka, gali kreiptis į darbo ginčų komisiją."}
   nepasirasyk:
     antraste: Nieko nepasirašyk šiandien
+    pirmas: nepasirasyk
     santrauka: Pasirašyti neprivalai. Paprašyk pasiūlymo raštu ir ramiai pagalvok namuose.
   atsiimk:
     antraste: "Galbūt prašymą dar gali atsiimti. Skubėk"
+    pirmas: atsiimk
     terminas: [atsiimti]
     skubu: "Prašymą dar gali atsiimti. Parašyk šiandien"
     praejo: "Atsiimti prašymą vėlu, nebent darbdavys sutiks"
     santrauka: "Jei persigalvojai arba tave spaudė, atsiimk prašymą raštu. Daryk tai šiandien."
   susitarimas:
-    antraste: Pasirašyto susitarimo atšaukti beveik neįmanoma
+    antraste: "Perskaityk susitarimą. Atšaukti jo beveik neįmanoma"
+    pirmas: susitarimo-kopija
     terminas: [dgk-susitarimas]
     skubu: "Jei pagal susitarimą sumokėjo ne viską, kreipkis dabar"
     praejo: "Laikas dėl pinigų praėjo, bet paprašyk jį atnaujinti"
@@ -164,7 +170,7 @@ eiga:
   - kai: {pabaiga: [nepasirasyk]}
     klausimas: Kas nutiko toliau?
     atsakymai:
-      - {id: atsisake, tekstas: Pasiūlymo raštu neduoda ir toliau spaudžia, diena: "Kurią dieną spaudė paskutinį kartą?", irasyk: {zingsnis: spaudzia}, antraste: "Toliau spaudžia? Parašyk, kad išeiti nesutinki", santrauka: "Kol nieko nepasirašei, tu dirbi. Eik į darbą kaip visada ir viską rašyk raštu.", dokumentas: nesutinku-iseiti}
+      - {id: atsisake, tekstas: Pasiūlymo raštu neduoda ir toliau spaudžia, diena: "Kurią dieną spaudė paskutinį kartą?", irasyk: {zingsnis: spaudzia}, antraste: "Toliau spaudžia? Parašyk, kad išeiti nesutinki", pirmas: atsisake-iseiti, santrauka: "Kol nieko nepasirašei, tu dirbi. Eik į darbą kaip visada ir viską rašyk raštu.", dokumentas: nesutinku-iseiti}
       - {id: puse, tekstas: Siūlo per mažą išmoką, diena: "Kurią dieną gavai pasiūlymą?", irasyk: {zingsnis: spaudzia}, antraste: "Siūlo per mažai? Nepasirašyk ir parašyk savo sumą", santrauka: "Išeiti neprivalai, todėl gali derėtis. Kol susitarimo nepasirašei, darbas tęsiasi.", dokumentas: atsakymas-i-iseitine}
   - kai: {pabaiga: [vykdyti]}
     klausimas: Kas nutiko toliau?
@@ -262,7 +268,7 @@ sablonai:
     laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
     lauko_id: darbdavys
     paantraste: DĖL NETEISĖTO ATLEIDIMO IŠ DARBO
-    antraste: "Komisija nepadėjo? Dar gali kreiptis į teismą"
+    antraste: "Komisija nepadėjo? Pasitark su teisininku dėl teismo"
     santrauka: "Laikas skaičiuojamas nuo sprendimo priėmimo dienos. Pasitark su teisininku jau dabar."
     sprendimo_etikete: Kada komisija priėmė sprendimą
     padaryta: "Kreipiausi į darbo ginčų komisiją. Jos sprendimas man netinka."

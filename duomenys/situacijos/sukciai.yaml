@@ -59,34 +59,44 @@ klausimai:
 pabaigos:
   neautorizuota:
     antraste: Skambink bankui dabar ir raštu prašyk grąžinti pinigus
+    pirmas: skambink-bankui
+    skubu_pirmas: skambink-bankui
+    praejo_pirmas: skambink-bankui
     kitaip:
-      - {kai: {bankas_ne_as: [laukiu]}, antraste: "Paklausk banko, kada grąžins pinigus", santrauka: "Pranešei, tai gerai. Dabar svarbu, kad prašymas būtų ir raštu. Vien dėl tavo neatsargumo atsisakyti bankas negali."}
+      - {kai: {bankas_ne_as: [laukiu]}, antraste: "Pasitikrink, ar kortelė užblokuota, ir paklausk dėl pinigų", pirmas: pasitikrink-ne-as, santrauka: "Pranešei, tai gerai. Dabar svarbu, kad prašymas būtų ir raštu. Vien dėl tavo neatsargumo atsisakyti bankas negali."}
     terminas: [pranesti-bankui]
     skubu: "Skambink bankui dabar, laikas pranešti baigiasi"
     praejo: "Pranešk bankui šiandien, nors laikas jau praėjo"
     santrauka: Mokėjimo nepatvirtinai, todėl bankas turi grąžinti pinigus iškart. Vien dėl tavo neatsargumo atsisakyti jis negali. Kuo greičiau praneši, tuo geriau.
   pats_pervede:
     antraste: Skambink bankui dabar, gal dar pavyks sustabdyti
+    pirmas: skambink-bankui
     kitaip:
-      - {kai: {bankas_pats: [laukiu]}, antraste: "Paklausk banko, ar pavyko sustabdyti pavedimą", santrauka: "Pranešei, tai gerai. Dabar to paties paprašyk ir raštu. Bankas grąžinti pinigų paprastai neprivalo, bet turi pabandyti."}
+      - {kai: {bankas_pats: [laukiu]}, antraste: "Paklausk banko, ar pavyko sustabdyti pavedimą", pirmas: pasitikrink-pats, santrauka: "Pranešei, tai gerai. Dabar to paties paprašyk ir raštu. Bankas grąžinti pinigų paprastai neprivalo, bet turi pabandyti."}
     santrauka: Kai pinigus pervedi savo ranka, bankas paprastai neprivalo jų grąžinti. Bet kartais pavedimą dar galima sustabdyti, todėl svarbi kiekviena minutė.
   gincas:
     antraste: Kreipkis į Lietuvos banką, tai nemokama
+    pirmas: lb
+    skubu_pirmas: lb
+    praejo_pirmas: lb
     terminas: [lb-gincas]
     skubu: "Kreipkis į Lietuvos banką dabar, laikas baigiasi"
-    praejo: "Lietuvos banko laikas galėjo praeiti. Pasitark su teisininku"
+    praejo: "Lietuvos banko laikas galėjo praeiti. Paskambink ir paklausk"
     santrauka: Banko „ne“ dar ne pabaiga. Lietuvos bankas gali patikrinti, ar atsisakyta teisingai.
     kitaip:
-      - {kai: {atsakas: [tyli], ne: {bukle: [skubu, praejo]}}, antraste: "Bankas tyli? Kreipkis į Lietuvos banką, tai nemokama", santrauka: "Laikas bankui atsakyti baigėsi. Tylėjimas ginčo nesustabdo."}
-    laukia: {terminas: banko-atsakymas, kai: {atsakas: [tyli]}, antraste: "Bankas dar turi laiko atsakyti. Pasiruošk kitą raštą", santrauka: "Jei iki tos dienos bankas tylės, kreipkis į Lietuvos banką. Raštą paruošk jau dabar."}
+      - {kai: {atsakas: [tyli], ne: {bukle: [skubu, praejo]}}, antraste: "Bankas tyli? Kreipkis į Lietuvos banką, tai nemokama", pirmas: lb, santrauka: "Laikas bankui atsakyti baigėsi. Tylėjimas ginčo nesustabdo."}
+    laukia: {terminas: banko-atsakymas, kai: {atsakas: [tyli]}, antraste: "Bankas dar turi laiko. Paklausk, ar gavo tavo raštą", pirmas: lb-paskambink, santrauka: "Jei iki tos dienos bankas tylės, kreipkis į Lietuvos banką. Raštą paruošk jau dabar."}
   gincas_pirma:
     antraste: "Pirma parašyk skundą bankui, tada Lietuvos bankui"
+    pirmas: skundas-pries-lb
     santrauka: "Skambučio neužtenka, reikia rašto. Kai bankas atsisakys arba neatsakys, Lietuvos bankas ginčą nagrinės nemokamai."
   duomenys:
-    antraste: Blokuok viską dabar, kol pinigai vietoje
+    antraste: "Skambink bankui ir blokuok viską, kol pinigai vietoje"
+    pirmas: skambink-bankui
     santrauka: Jei suspėsi užblokuoti kortelę ir prisijungimą, pinigų gali ir neprarasti.
   netikra_parduotuve:
-    antraste: Pranešk bankui ir policijai, išsaugok įrodymus
+    antraste: "Skambink bankui, pranešk policijai ir saugok įrodymus"
+    pirmas: skambink-bankui
     santrauka: Jei mokėjai kortele, bankas gali bandyti susigrąžinti pinigus. Jei pavedimu, tai sunkiau, bet pabandyti verta.
   grazino:
     etapas: true

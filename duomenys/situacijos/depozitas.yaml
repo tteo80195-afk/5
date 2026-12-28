@@ -36,13 +36,18 @@ klausimai:
     nezinau: "pabaiga:toliau"
 pabaigos:
   pasiruosk:
-    antraste: "Pasiruošk dabar, kad depozitas grįžtų"
+    antraste: "Perskaityk nuomos sutartį ir rink įrodymus, kad depozitas grįžtų"
+    pirmas: sutartis
     santrauka: "Dauguma ginčų kyla, nes nėra įrodymų, koks buvo butas. Nuotraukos ir pasirašytas aktas tai išsprendžia."
   pareikalauk:
     antraste: Pareikalauk pinigų raštu
+    pirmas: reikalavimas
     santrauka: "Pirma pažiūrėk, kas parašyta sutartyje. Jei apie depozitą nieko neparašyta, pareikalauk raštu. Tada nuomotojas turi sumokėti {t:depozitas-7d}."
   toliau:
     antraste: "Raštas nepadėjo? Laikas kreiptis toliau"
+    pirmas: [vvtat, isakymas]
+    skubu_pirmas: vvtat
+    praejo_pirmas: teisininkas
     terminas: [vvtat]
     skubu: "Kreipkis į vartotojų teisių tarnybą dabar, laikas baigiasi"
     praejo: "Tarnybos laikas galėjo praeiti. Pasitark dėl teismo"
@@ -54,6 +59,7 @@ pabaigos:
       terminas: [sumoketi, atsakyti]
       kai: {priezastis: [tyli], ne: {atsakas: [atsisake]}}
       antraste: "Palauk iki {data}"
+      pirmas: palauk-nuomotojo
       santrauka: "Nuomotojas dar turi laiko sumokėti arba atsakyti. Dokumentus gali pasiruošti jau dabar."
 eiga:
   - kai: {pabaiga: [pasiruosk], raginta: [taip]}
@@ -65,7 +71,7 @@ eiga:
   - kai: {pabaiga: [pasiruosk]}
     klausimas: Kaip sekėsi atiduoti butą?
     atsakymai:
-      - {id: atsisake, tekstas: Nuomotojas nepasirašo akto arba neima raktų, diena: "Kurią dieną atsisakė?", antraste: "Nepasirašo? Užfiksuok viską be jo", santrauka: "Akto parašas nėra vienintelis įrodymas. Nufilmuok butą ir tą pačią dieną išsiųsk pranešimą.", irasyk: {raginta: taip}, dokumentas: pranesimas-apie-buta}
+      - {id: atsisake, tekstas: Nuomotojas nepasirašo akto arba neima raktų, diena: "Kurią dieną atsisakė?", antraste: "Nepasirašo? Užfiksuok viską be jo", pirmas: be-akto, santrauka: "Akto parašas nėra vienintelis įrodymas. Nufilmuok butą ir tą pačią dieną išsiųsk pranešimą.", irasyk: {raginta: taip}, dokumentas: pranesimas-apie-buta}
       - {id: puse, tekstas: "Sako, kad grąžins tik dalį depozito", diena: "Kurią dieną tai pasakė?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
   - kai: {pabaiga: [derybos]}
     klausimas: Kuo baigėsi derybos?
@@ -259,7 +265,7 @@ sablonai:
     laukas: {id: nuomotojas, etikete: Nuomotojo vardas ar pavadinimas, pvz: Vardenis Pavardenis}
     lauko_id: nuomotojas
     paantraste: DĖL NEGRĄŽINTO DEPOZITO
-    antraste: "Paprieštaravo? Dabar reikia ieškinio, laiko mažai"
+    antraste: "Paprieštaravo? Pasitark dėl ieškinio, laiko mažai"
     santrauka: "Nuomotojo prieštaravimas nereiškia, kad pralaimėjai. Bet laiku nepateikus ieškinio teismo įsakymas nustos galioti."
     sprendimo_etikete: Kada gavai teismo laišką
     padaryta: "Raštu pareikalavau depozito ir prašiau teismo įsakymo. Nuomotojas pateikė prieštaravimus."
@@ -344,6 +350,7 @@ veiksmai:
     kai: {priezastis: [mokesciai]}
     kada: siandien
     tekstas: "Paprašyk sąskaitų kopijų. Jei skola tikra, siūlyk ją atimti iš depozito ir grąžinti likutį."
+  - {id: palauk-nuomotojo, kai: {pabaiga: [toliau], bukle: [laukia]}, kada: siandien, tekstas: "Įsidėk priminimą į kalendorių. Tą dieną pasitikrink sąskaitą ir el. paštą, ar nuomotojas sumokėjo arba atsakė."}
   - id: vvtat
     palauk: true
     iki: [vvtat]

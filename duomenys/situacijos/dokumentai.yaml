@@ -25,18 +25,25 @@ klausimai:
 pabaigos:
   lietuvoje:
     antraste: "Pranešk dabar, kad niekas nepasinaudotų tavo vardu"
+    pirmas: [asmens, teises]
     santrauka: "Pranešus dokumentas nustoja galioti. Tada užsisakysi naują."
     kitaip:
-      - {kai: {ka: [pinigine]}, antraste: "Užblokuok korteles ir pranešk, kad dokumentai dingo", santrauka: "Pirma apsaugok pinigus. Tada pranešk apie dokumentus, kad niekas nepasinaudotų tavo vardu."}
+      - kai: {ka: [pinigine]}
+        antraste: "Užblokuok korteles ir pranešk, kad dokumentai dingo"
+        pirmas: korteles
+        santrauka: "Pirma apsaugok pinigus. Tada pranešk apie dokumentus, kad niekas nepasinaudotų tavo vardu."
   uzsienyje:
     antraste: "Pranešk vietos policijai ir Lietuvos ambasadai"
+    pirmas: u-policija
     santrauka: "Ambasada arba konsulatas pasakys, su kuo galėsi grįžti namo."
     kitaip:
       - kai: {ka: [teises]}
         antraste: "Pranešk vietos policijai, o grįžus „Regitrai“"
+        pirmas: u-policija
         santrauka: "Namo grįši su pasu ar asmens kortele. Nevairuok, kol nepaklausei, ar be pažymėjimo gali."
       - kai: {ka: [pinigine]}
         antraste: "Užblokuok korteles, tada pranešk policijai ir ambasadai"
+        pirmas: korteles
         santrauka: "Pirma apsaugok pinigus. Ambasada arba konsulatas pasakys, su kuo galėsi grįžti namo."
   gavau:
     etapas: true
@@ -54,7 +61,7 @@ eiga:
     atsakymai:
       - {id: laimejau, tekstas: "Naują dokumentą gavau", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
       - {id: atsisake, tekstas: "Atsisakė išduoti ar priimti prašymą", diena: "Kurią dieną atsisakė?", i: istaiga_ambasada, dokumentas: prasymas-perziureti}
-      - {id: tyli, tekstas: "Tyli arba vėluoja", diena: "Kurią dieną pateikei prašymą?", i: istaiga_ambasada, dokumentas: prasymas-perziureti}
+      - {id: tyli, tekstas: "Tyli arba vėluoja", diena: "Kurią dieną pateikei prašymą?", i: istaiga_ambasada, pirmas: istaiga_ambasada-klausk, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [lietuvoje]}
     klausimas: Ką atsakė įstaiga dėl naujo dokumento?
     atsakymai:

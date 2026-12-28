@@ -57,39 +57,51 @@ klausimai:
 pabaigos:
   dalimis:
     antraste: Skambink antstoliui ir siūlyk mokėti dalimis
+    pirmas: dalimis
+    skubu_pirmas: dalimis
+    praejo_pirmas: dalimis
     terminas: [raginimas]
     skubu: "Skambink antstoliui šiandien ir siūlyk mokėti dalimis"
     praejo: "Raginimo laikas baigėsi. Skambink antstoliui šiandien"
     santrauka: "Išlaidos nepadidės, jei visą sumą sumokėsi iki raginime nurodytos dienos. Jei neturi iš ko, kuo greičiau tarkis mokėti dalimis."
   nesutinku:
     antraste: "Išsiaiškink, iš kur skola, ir paduok skundą"
+    pirmas: perziurek
+    skubu_pirmas: skundas
+    praejo_pirmas: skundas
     terminas: [skundas-r]
     skubu: "Paduok skundą antstoliui, laikas baigiasi"
     praejo: "Skundo laikas praėjo, bet dar prašyk jį atnaujinti"
     santrauka: "Pirma pažiūrėk savo bylą portale antstoliai.lt. Skundą paduok {t:antstolis-skundas-terminas} nuo dienos, kai sužinojai."
   saskaita:
     antraste: "Susigrąžink neliečiamus pinigus: siųsk išrašą antstoliui"
+    pirmas: israsas
     terminas: [skundas-s]
-    skubu: "Siųsk antstoliui išrašą dabar, skundo laikas baigiasi"
-    praejo: "Siųsk antstoliui išrašą šiandien, nors skundo laikas praėjo"
+    skubu: "Paduok antstoliui skundą dabar, laikas baigiasi"
+    praejo: "Skundo laikas praėjo, bet paduok jį šiandien"
     santrauka: "Dalis pinigų sąskaitoje turi likti tau. Antstolis nemato, iš kur pinigai, todėl jam reikia parodyti."
   alga:
     antraste: "Patikrink, ar išskaito teisingai"
+    pirmas: patikrink-alga
     santrauka: "Iš algos dalies iki minimalios algos paprastai išskaito 10 procentų. Jei išlaikai vaikus, galima prašyti mažiau išskaityti iš dalies, kuri viršija minimalią algą."
   isakymas:
     antraste: "Parašyk teismui, kad nesutinki"
+    pirmas: priestaravimai
     terminas: [isakymas]
     skubu: "Parašyk teismui, kad nesutinki. Laikas baigiasi"
-    praejo: "Laikas nesutikti praėjo. Skambink teisininkui šiandien"
+    praejo: "Laikas nesutikti praėjo, bet parašyk teismui šiandien"
     santrauka: "Tai padaryk {t:antstolis-teismo-isakymas-terminas} nuo įteikimo. Nieko nedarant, skolą galės išieškoti antstolis."
   isakymas_sutinku:
     antraste: "Patikrink, ar skola ne per sena, tada siūlyk susitarimą"
+    pirmas: ar-sena
     santrauka: "Įsakymas įsigalios, jei {t:antstolis-teismo-isakymas-terminas} nuo įteikimo nepareikši prieštaravimų. Tada skolą galės išieškoti antstolis, todėl susitark kuo greičiau."
   imone:
     antraste: Skolų įmonė nėra antstolis. Reikalauk įrodymų
+    pirmas: irodymai
     santrauka: "Ji negali areštuoti sąskaitos ar ateiti atimti daiktų. Bet laiškų neignoruok."
   imone_moku:
     antraste: "Patikrink, ar skola ne per sena, tada siūlyk mokėti dalimis"
+    pirmas: ar-sena
     santrauka: "Skolų įmonė nėra antstolis ir negali atimti daiktų. Bet delsiant skola gali patekti į teismą."
   sutarta:
     antraste: "Sutiko? Gauk susitarimą raštu ir mokėk laiku"
@@ -138,7 +150,7 @@ eiga:
     atsakymai:
       - {id: laimejau, tekstas: Sutiko, diena: "Kurią dieną sutiko?", i: sutarta, dokumentas: susitarimas}
       - {id: atsisake, tekstas: Nesutiko dėl mokėjimo dalimis, diena: "Kurią dieną atsisakė?", antraste: "Nesutiko? Pasiūlyk kitą planą ir mokėk, kiek gali", santrauka: "Skolą pripažįsti, todėl svarbiausia parodyti, kad moki. Naujame rašte įrašyk sumą ir mėnesio dieną.", i: antras_antstoliui, dokumentas: antras-rastas}
-      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei prašymą?", antraste: "Tyli? Paskambink ir iškart sumokėk pirmą įmoką", santrauka: "Skolą pripažįsti, todėl svarbiausia parodyti, kad moki. Naujame rašte įrašyk sumą ir mėnesio dieną.", i: antras_antstoliui, dokumentas: antras-rastas}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei prašymą?", antraste: "Tyli? Paskambink ir iškart sumokėk pirmą įmoką", pirmas: antras_antstoliui-gavo, santrauka: "Skolą pripažįsti, todėl svarbiausia parodyti, kad moki. Naujame rašte įrašyk sumą ir mėnesio dieną.", i: antras_antstoliui, dokumentas: antras-rastas}
   - kai: {pabaiga: [nesutinku]}
     klausimas: Ką antstolis atsakė į skundą?
     atsakymai:
@@ -161,12 +173,12 @@ eiga:
     atsakymai:
       - {id: laimejau, tekstas: Sutiko, diena: "Kurią dieną sutiko?", i: sutarta, dokumentas: susitarimas}
       - {id: atsisake, tekstas: Nesutiko, diena: "Kurią dieną atsisakė?", antraste: "Nesutiko? Pasiūlyk kitą planą ir mokėk, kiek gali", santrauka: "Skolą pripažįsti, todėl svarbiausia parodyti, kad moki. Naujame rašte įrašyk sumą ir mėnesio dieną.", i: antras_planas, dokumentas: antras-rastas}
-      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei pasiūlymą?", antraste: "Tyli? Paskambink ir iškart sumokėk pirmą įmoką", santrauka: "Skolą pripažįsti, todėl svarbiausia parodyti, kad moki. Naujame rašte įrašyk sumą ir mėnesio dieną.", i: antras_planas, dokumentas: antras-rastas}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei pasiūlymą?", antraste: "Tyli? Paskambink ir iškart sumokėk pirmą įmoką", pirmas: antras_planas-gavo, santrauka: "Skolą pripažįsti, todėl svarbiausia parodyti, kad moki. Naujame rašte įrašyk sumą ir mėnesio dieną.", i: antras_planas, dokumentas: antras-rastas}
   - kai: {pabaiga: [antras_antstoliui, antras_planas]}
     klausimas: Ką atsakė į naują pasiūlymą?
     atsakymai:
       - {id: laimejau, tekstas: Sutiko, diena: "Kurią dieną sutiko?", i: sutarta, dokumentas: susitarimas}
-      - {id: atsisake, tekstas: Vėl nesutiko, diena: "Kurią dieną atsisakė?", antraste: "Vėl nesutiko? Teisininkas padės prašyti teismo", santrauka: "Mokėk tiek, kiek gali, ir saugok kvitus. Su teisininku nuspręsk, ar prašyti teismo leisti mokėti dalimis.", i: teismas_dalimis, dokumentas: santrauka-teisininkui}
+      - {id: atsisake, tekstas: Vėl nesutiko, diena: "Kurią dieną atsisakė?", antraste: "Vėl nesutiko? Teisininkas padės prašyti teismo", pirmas: teismas_dalimis-konsultacija, santrauka: "Mokėk tiek, kiek gali, ir saugok kvitus. Su teisininku nuspręsk, ar prašyti teismo leisti mokėti dalimis.", i: teismas_dalimis, dokumentas: santrauka-teisininkui}
   - kai: {pabaiga: [imone]}
     klausimas: Ką atsakė skolų įmonė?
     atsakymai:

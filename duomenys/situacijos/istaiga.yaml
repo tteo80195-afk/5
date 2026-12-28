@@ -40,6 +40,7 @@ klausimai:
 pabaigos:
   laukiu:
     antraste: "Paprašyk atsakymo raštu"
+    pirmas: l-rasyk
     santrauka: "Pirma sužinok, ar tavo prašymą užregistravo. Įstaiga turi atsakyti {t:bendra-institucija-atsakymas}."
   tyli:
     etapas: true
@@ -54,6 +55,7 @@ pabaigos:
       santrauka: "Per anksti išsiųstas skundas nepadės. Paskambink ir sužinok tikslią atsakymo dieną, o skundas tegul laukia paruoštas."
   migracija:
     antraste: "Pirma sužinok, kur ir iki kada skųsti šį sprendimą"
+    pirmas: m-sprendimas
     santrauka: "Migracijos sprendimams gali galioti kitos taisyklės ir trumpesnis laikas. Skambink teisininkui šiandien."
 eiga:
   - kai: {pabaiga: [laukiu], kas: [sodra]}

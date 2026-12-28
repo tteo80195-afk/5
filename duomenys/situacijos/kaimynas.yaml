@@ -46,21 +46,28 @@ klausimai:
 pabaigos:
   triuksmas_dabar:
     antraste: "Jei saugu, paprašyk nutilti. Jei ne, kviesk policiją"
+    pirmas: paprasyk
     santrauka: "Vakare ir naktį triukšmauti draudžiama net savo bute. Už tai gresia bauda."
   triuksmas_nuolat:
     antraste: Užsirašyk kiekvieną kartą ir pranešk policijai raštu
+    pirmas: uzrasai
     santrauka: "Kai triukšmas kartojasi, svarbiausia įrodymai: datos, laikai, liudytojai."
   triuksmas_diena:
-    antraste: "Pradėk nuo pokalbio, tada rašyk administratoriui"
+    antraste: "Parašyk kaimynui mandagų laišką, tada administratoriui"
+    pirmas: laiskas-kaimynui
     santrauka: "Dėl dieninio triukšmo pirmiausia padeda pokalbis ir aiškus raštas su siūlomu laiku."
   uzliejo:
-    antraste: "Sustabdyk vandenį, fotografuok viską ir reikalauk atlyginti žalą"
+    antraste: "Pirma saugokis elektros, tada stabdyk vandenį ir fotografuok"
+    pirmas: elektra
+    skubu_pirmas: teismas
+    praejo_pirmas: teismas
     terminas: [senatis]
     skubu: "Laikas kreiptis į teismą baigiasi. Skambink teisininkui"
     praejo: "Laikas kreiptis į teismą praėjo. Pasitark su teisininku"
     santrauka: "Žalą paprastai atlygina tas, iš kurio buto ar vamzdžio atbėgo vanduo. Tau reikia įrodymų."
   pavojus:
     antraste: "Pirmiausia saugumas: skambink 112"
+    pirmas: skambink-112
     santrauka: "Nesiaiškink su grasinančiu žmogumi. Užsirakink ir kviesk pagalbą."
   susitare:
     etapas: true
@@ -135,15 +142,15 @@ eiga:
   - kai: {pabaiga: [pavojus]}
     klausimas: Ką atsakė policija?
     atsakymai:
-      - {id: atsisake, tekstas: Atsisakė tirti, diena: "Kurią dieną gavai atsakymą?", i: pavojus_policija, dokumentas: skundas-prokurorui}
-      - {id: tyli, tekstas: Nieko nepranešė, diena: "Kurią dieną pranešei policijai?", i: pavojus_policija, dokumentas: prasymas-perziureti}
+      - {id: atsisake, tekstas: Atsisakė tirti, diena: "Kurią dieną gavai atsakymą?", i: pavojus_policija, pirmas: skambink-112, dokumentas: skundas-prokurorui}
+      - {id: tyli, tekstas: Nieko nepranešė, diena: "Kurią dieną pranešei policijai?", i: pavojus_policija, pirmas: skambink-112, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [triuksmas_nuolat, triuksmas_dabar]}
     klausimas: Ką padarė policija?
     atsakymai:
       - {id: laimejau, tekstas: Padėjo ir kaimynas nurimo, diena: "Kurią dieną nurimo?", i: nurimo, dokumentas: patvirtinimas-kaimynui}
       - {id: puse, tekstas: "Atvyko ar nubaudė, bet triukšmauja toliau", diena: "Kurią dieną policija buvo atvykusi?", i: triuksmas_adm, dokumentas: skundas-administratoriui}
       - {id: atsisake, tekstas: Atsisakė tirti, diena: "Kurią dieną gavai atsakymą?", i: istaiga, dokumentas: prasymas-perziureti}
-      - {id: tyli, tekstas: Nieko nepranešė, diena: "Kurią dieną pranešei policijai?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: tyli, tekstas: Nieko nepranešė, diena: "Kurią dieną pranešei policijai?", i: istaiga, pirmas: istaiga-klausk, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [istaiga]}
     klausimas: Kas pasikeitė po antro rašto policijai?
     atsakymai:

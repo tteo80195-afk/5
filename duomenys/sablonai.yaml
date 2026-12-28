@@ -12,9 +12,12 @@ derybos:
   pabaiga:
     kartu: true
     antraste: "Siūlo tik dalį. Neskubėk ir atsakyk raštu"
+    pirmas: "[[id]]-atsakyk"
+    skubu_pirmas: "[[id]]-atsakyk"
+    praejo_pirmas: "[[id]]-atsakyk"
     santrauka: "Siūlomus pinigus gali paimti ir likusios sumos neatsisakyti. Svarbiausia tai parašyti raštu."
-    skubu: "Siūlo dalį, bet laikas kreiptis toliau baigiasi"
-    praejo: "Siūlo dalį. Laikas kreiptis toliau praėjo, todėl pasverk pasiūlymą"
+    skubu: "Atsakyk raštu ir kreipkis toliau: laikas baigiasi"
+    praejo: "Atsakyk raštu į pasiūlymą: laikas kreiptis toliau praėjo"
   veiksmai:
     - id: "[[id]]-nepasirasyk"
       kada: siandien
@@ -109,6 +112,8 @@ paskutinis:
         santrauka: "Antras raštas primena, ko prašei, ir pasako, ką darysi toliau. Kartais jo visai užtenka."
     skubu: "Rašyk antrą raštą ir kreipkis toliau: laikas baigiasi"
     praejo: "Laikas kreiptis toliau jau praėjo. Rašyk šiandien ir pasitark"
+    skubu_pirmas: ["[[id]]-rasyk", "[[id]]-rasyk-tyli"]
+    praejo_pirmas: ["[[id]]-rasyk", "[[id]]-rasyk-tyli"]
   veiksmai:
     - id: "[[id]]-atsakymas"
       kai: {atsakas: [atsisake, puse]}
@@ -192,7 +197,8 @@ komisijoje:
     santrauka: "Sprendžia komisija, ne darbdavys. Tavo darbas yra parodyti, kas jo paaiškinime netiesa, ir atsiųsti įrodymus."
     kitaip:
       - kai: {atsakas: [tyli]}
-        antraste: "Darbdavys tyli? Sprendžia komisija, ne jis"
+        antraste: "Darbdavys tyli? Išsiųsk komisijai trumpą paaiškinimą"
+        pirmas: "[[id]]-rasyk-tyli"
         santrauka: "Atsiųsk komisijai trumpą paaiškinimą su įrodymais ir pasiruošk posėdžiui."
   veiksmai:
     - id: "[[id]]-gauk"
@@ -288,6 +294,9 @@ teismas:
   pabaiga:
     terminas: "[[terminas]]"
     antraste: "[[antraste]]"
+    pirmas: "[[id]]-konsultacija"
+    skubu_pirmas: "[[id]]-konsultacija"
+    praejo_pirmas: "[[id]]-konsultacija"
     santrauka: "[[santrauka]]"
     skubu: "Laikas kreiptis į teismą baigiasi. Skambink teisininkui dabar"
     praejo: "Laikas kreiptis į teismą galėjo praeiti. Skambink teisininkui dabar"
@@ -296,7 +305,7 @@ teismas:
       kada: siandien
       iki: "[[terminas]]"
       praejus: "Terminas greičiausiai praėjo. Skambink teisininkui dabar ir paklausk, ar jį galima atnaujinti."
-      tekstas: "Užsirašyk į nemokamą teisininko konsultaciją savo savivaldybėje. Ji priklauso visiems."
+      tekstas: "Paskambink ir užsirašyk į nemokamą teisininko konsultaciją savo savivaldybėje. Ji priklauso visiems."
       kaip: ["Paklausk, ar yra diena, iki kurios turi kreiptis į teismą."]
       kur: teisine-pagalba
       teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]
@@ -658,10 +667,12 @@ vykdyti:
   numatyta: {}
   pabaiga:
     antraste: "Komisija tavo pusėje, bet pinigų nėra? Kreipkis į antstolį"
+    pirmas: "[[id]]-antstolis"
     santrauka: "Įsigaliojęs komisijos sprendimas tinka antstoliui. Atskiro teismo dokumento nereikia."
     laukia:
       terminas: isigalioja
       antraste: "Sprendimas tavo naudai. Palauk iki {data}"
+      pirmas: "[[id]]-komisija"
       santrauka: "Iki tos dienos darbdavys dar gali kreiptis į teismą. Jei to nepadarys, sprendimas įsigalios ir galėsi eiti pas antstolį."
   veiksmai:
     - id: "[[id]]-komisija"
@@ -901,6 +912,7 @@ laimejau:
     paantraste: DĖL SPRENDIMO VYKDYMO
   pabaiga:
     antraste: "[[antraste]]"
+    pirmas: "[[id]]-isigaliojo"
     santrauka: "[[santrauka]]"
   veiksmai:
     - id: "[[id]]-isigaliojo"
@@ -975,6 +987,7 @@ pralaimejau:
     kiti_keliai: "Jei skųsti neverta, pasiūlyk kitai pusei susitarti: mokėti dalimis arba mažesnę sumą."
   pabaiga:
     antraste: "[[antraste]]"
+    pirmas: "[[id]]-terminas"
     santrauka: "[[santrauka]]"
   veiksmai:
     - id: "[[id]]-terminas"

@@ -3,7 +3,7 @@ import { arData, siandien } from '../variklis/datos.ts';
 import { arSiuntimoDiena, atsakoRaktas, beAtsakymu, NEZINAU } from '../variklis/medis.ts';
 import type { Planas } from '../variklis/planas.ts';
 import { keiskByla, type Byla } from '../saugykla.ts';
-import { dataEkranui, fokusasAntrastei } from './bendra.tsx';
+import { dataEkranui, fokusasAntrastei, slinkimas } from './bendra.tsx';
 import { Ikona } from './ikonos.tsx';
 import { DatosKlausimas } from './vedlys.tsx';
 
@@ -14,7 +14,8 @@ export function KitaPuse({ b, p, atverta }: { b: Byla; p: Planas; atverta: boole
   const a = eiga?.atsakymai.find((x) => x.id === id);
   const antraste = useRef<HTMLHeadingElement>(null), sarasas = useRef<HTMLUListElement>(null), buvo = useRef(false);
   // Paspaustas mygtukas dingsta, todėl fokusą perkeliame ten, kur žmogus tęsia.
-  useEffect(() => { if (id) antraste.current?.focus(); else if (buvo.current) sarasas.current?.querySelector('button')?.focus(); buvo.current = !!id; }, [id]);
+  // Naršyklė pati atsuktų tik tiek, kad matytųsi klausimo kraštas, o datos laukas liktų žemiau ekrano.
+  useEffect(() => { if (id) { antraste.current?.focus({ preventScroll: true }); antraste.current?.scrollIntoView({ behavior: slinkimas(), block: 'start' }); } else if (buvo.current) sarasas.current?.querySelector('button')?.focus(); buvo.current = !!id; }, [id]);
   // Atsakymas negali būti ankstesnis už tai, kas jau įvyko. Bet kai klausiame pirmo rašto dienos (`dienai`), ji visada ankstesnė už atsakymą į jį.
   const medzio = Object.entries(b.atsakymai).filter(([k]) => !k.startsWith('atsakas')).map(([, v]) => v);
   const ankstesnes = zingsniai.length && !a?.dienai ? [zingsniai.at(-1)!.diena] : medzio;
@@ -24,6 +25,8 @@ export function KitaPuse({ b, p, atverta }: { b: Byla; p: Planas; atverta: boole
     const raktas = atsakoRaktas(zingsniai.length + 1);
     setId(undefined);
     keiskByla(b.id, (x) => ({ atsakymai: { ...x.atsakymai, [raktas]: a!.id, [`${raktas}_data`]: diena } }));
+    // Nauja antraštė pati pakelia puslapį į viršų, bet planas gali likti ir su ta pačia.
+    scrollTo(0, 0);
   };
   return (
     <section id="atsakas" tabIndex={-1} class="kita-puse" aria-label="Ką atsakė kita pusė">
