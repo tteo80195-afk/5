@@ -108,3 +108,21 @@ describe('U42: pavojaus ir vienatvės žodžiai', () => {
   it.each(['nebeturiu su kuo pasikalbėti', 'niekas manęs nesupranta', 'perdegiau darbe', 'niekam nerūpiu', 'neturiu draugų', 'jaučiuosi pervargusi', 'niekas nesupranta manęs', 'pervargau'])('pokalbis: %s', (t) => expect(atpazinkKrize(t)).toBe('pokalbis'));
   it.each(['perdegė lemputė laiptinėje', 'perdegė naujas televizorius', 'niekas nesupranta šios sutarties', 'negaliu užmigti nes triukšmauja kaimynas'])('kortelės nerodo: %s', (t) => expect(atpazinkKrize(t)).toBeUndefined());
 });
+
+describe('U50: užliejimas ir atsakomybė be kaltės', () => {
+  const a = { kas: 'uzliejo', is_kur: 'butas', uzliejimo_data: '2026-12-10', draustas: 'ne' };
+  it.each([['iranga', /net tada, jei nesate/, /pagal bendras taisykles|atsuktas vanduo/], ['ciaupas', /atsuktas vanduo/, /6\.266/], ['nezinau', /6\.266[\s\S]*pagal bendras taisykles/, /atsuktas vanduo/]])('pretenzija: %s', (kas_virsuje, yra, nera) => {
+    const t = dok(plan('kaimynas', { ...a, kas_virsuje }), 'pretenzija').tekstas;
+    expect(t).toMatch(yra);
+    expect(t).not.toMatch(nera);
+  });
+  it('antras raštas atsako į „aš nekaltas“, tylinčiam šito nerašo', () => {
+    const t = (atsakas: string, kas_virsuje = 'iranga') => dok(plan('kaimynas', { ...a, kas_virsuje, atsakas, atsakas_data: '2026-12-20' }), 'antras-rastas').tekstas;
+    expect(t('atsisake')).toContain('buto savininkas atsako ir be kaltės (Civilinio kodekso 6.266 straipsnio 1 dalis)');
+    expect(t('atsisake', 'ciaupas')).toContain('Atsuktas čiaupas yra neatsargumas');
+    expect(t('tyli')).not.toContain('be kaltės');
+  });
+  it('sena byla be naujo atsakymo grįžta į klausimą, o ne lūžta', () => {
+    expect(sudarykPlana(d.situacijos.find((s) => s.id === 'kaimynas')!, a, d, DABAR)).toBeUndefined();
+  });
+});

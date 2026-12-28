@@ -17,7 +17,7 @@ const KELIAI: [string, object, RegExp, RegExp, RegExp, RegExp][] = [
   ['skola', { irodymas: 'pavedimas', diena: 'praejo', rasei: 'ne' }, /Atsisakė/, /teismo įsakymo/, /teismo įsakymo/i, /Paskolos diena/],
   ['dokumentai', { ka: 'pinigine', kaip: 'pavoge', kur: 'lietuvoje' }, /Atsisakė išduoti/, /./, /./, /prašau/i],
   ['nedarbas', { registruota: 'ne', kaip: 'darbdavys', stazas: 'taip', kliutis: 'ne' }, /„Sodra“ atsisakė/, /valdybai/, /Skundas „Sodros“ valdybai/, /Panaikinti šį sprendimą/],
-  ['kaimynas', { kas: 'uzliejo', is_kur: 'butas', uzliejimo_data: '2026-12-10', draustas: 'ne' }, /Atsisakė, sako, kad ne jo kaltė/, /antrą/, /Antras, griežtesnis raštas/, /Su tuo nesutinku/],
+  ['kaimynas', { kas: 'uzliejo', is_kur: 'butas', kas_virsuje: 'iranga', uzliejimo_data: '2026-12-10', draustas: 'ne' }, /Atsisakė, sako, kad ne jo kaltė/, /antrą/, /Antras, griežtesnis raštas/, /Su tuo nesutinku/],
 ];
 for (const [situacija, atsakymai, atsakas, antraste, rastas, tekstas] of KELIAI) {
   test(`${situacija}: kita pusė atsisakė, planas ir raštas pasikeičia`, async ({ page }) => {
