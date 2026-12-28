@@ -72,18 +72,22 @@ pabaigos:
   susitare:
     etapas: true
     antraste: "Sutiko atlyginti? Surašykite sumą ir dieną"
+    pirmas: ss-rastu
     santrauka: "Žodinis pažadas pinigų dar neduoda. Trumpas raštas su suma ir diena padės, jei vėliau persigalvos."
   nurimo:
     etapas: true
     antraste: "Nurimo? Patvirtink susitarimą trumpa žinute"
+    pirmas: nu-zinute
     santrauka: "Tikslas pasiektas. Triukšmo užrašus pasilik: jei viskas kartosis, pradėsi ne nuo nulio."
   triuksmas_adm:
     etapas: true
     antraste: "Pokalbis nepadėjo? Rašyk namo administratoriui"
+    pirmas: ta-rastas
     santrauka: "Jei triukšmauja ir vakare ar naktį, kaskart kviesk policiją. Kiekvienas iškvietimas yra įrodymas teismui."
   laimejau_triuksmas:
     etapas: true
-    antraste: "Teismas tavo pusėje. Pasirūpink, kad sprendimo laikytųsi"
+    antraste: "Teismas tavo pusėje. Gauk vykdomąjį raštą"
+    pirmas: lt-rastas
     santrauka: "Jei kaimynas sprendimo nevykdo pats, reikia vykdomojo rašto ir antstolio."
 eiga:
   - kai: {pabaiga: [uzliejo], is_kur: [bendras]}

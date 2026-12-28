@@ -83,7 +83,8 @@ pabaigos:
       - {kai: {saugu: [ne]}, antraste: "Turi dokumentą dėl smurto? Su teisininku ruošk ieškinį", santrauka: "Mediacijos tau nereikia. Savo adresą teisme gali prašyti paslėpti. Pats ar pati su tuo žmogumi nesitark."}
   isskyre:
     etapas: true
-    antraste: "Skyrybos baigtos. Dabar sutvarkyk dokumentus ir pinigus"
+    antraste: "Skyrybos baigtos. Sužinok, kada jos įsigalioja, ir gauk kopiją"
+    pirmas: is-isigalioja
     santrauka: "Pats sprendimas nei turto, nei pinigų neperveda. Pirma pasitikrink, ar jis jau įsigaliojo."
 eiga:
   - kai: {pabaiga: [kartu], ratas: [antras], metai: [taip]}
@@ -144,7 +145,7 @@ eiga:
       - {id: atsisake, tekstas: "Ne: nemoka arba neatiduoda turto", diena: "Kurią dieną priimtas sprendimas ar patvirtinta sutartis?", i: laimejau, dokumentas: prasymas-vykdyti}
 sablonai:
   laimejau:
-    antraste: "Nevykdo to, kas nuspręsta? Kreipkis į antstolį"
+    antraste: "Nevykdo to, kas nuspręsta? Gauk dokumentą antstoliui"
     santrauka: "Teismo sprendimą dėl pinigų ar turto vykdo antstolis. Tam reikia vykdomojo rašto."
     inst: antstolis
     lauko_id: sutuoktinis

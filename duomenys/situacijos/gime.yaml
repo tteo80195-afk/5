@@ -84,7 +84,7 @@ eiga:
     atsakymai:
       - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
       - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba iki {data} dar turi laiko. Pasiruošk iš anksto", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
+      - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba iki {data} dar turi laiko. Paruošk santrauką", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
   - kai: {pabaiga: [skundas_lagk]}
     klausimas: Kuo baigėsi skundas?
     atsakymai:
@@ -172,7 +172,7 @@ sablonai:
     laukas: {id: istaiga, etikete: Kokia įstaiga tyli, pvz: "Šiaulių miesto savivaldybė"}
     lauko_id: istaiga
     paantraste: DĖL IŠMOKOS GIMUS VAIKUI
-    antraste: "Vis dar tyli? Su teisininku paruošk skundą dėl tylėjimo"
+    antraste: "Vis dar tyli? Užsirašyk pas teisininką dėl skundo"
     santrauka: "Dėl tylėjimo gali skųstis, bet laikas ribotas. Dėl „Sodros“ skundas eina jos valdybai, dėl kitų įstaigų administracinių ginčų komisijai."
     padaryta: "Pateikiau prašymą, o negavus atsakymo kreipiausi dar kartą raštu."
     termino_veiksmas: "Susirask pirmo prašymo dieną. Nuo jos priklauso, kada baigėsi laikas atsakyti ir iki kada gali skųstis."

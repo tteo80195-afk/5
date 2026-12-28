@@ -47,7 +47,8 @@ pabaigos:
         santrauka: "Pirma apsaugok pinigus. Ambasada arba konsulatas pasakys, su kuo galėsi grįžti namo."
   gavau:
     etapas: true
-    antraste: "Turi naują dokumentą? Patikrink, ar senuoju niekas nepasinaudojo"
+    antraste: "Turi naują dokumentą? Peržiūrėk banko išrašą ir laiškus"
+    pirmas: gavau-tikrink
     santrauka: "Dažniausiai viskas gerai. Jei vis dėlto atsirado svetima paskola ar sutartis, ginčyk ją tuoj pat raštu."
 eiga:
   - kai: {pabaiga: [lietuvoje, uzsienyje], ka: [teises]}

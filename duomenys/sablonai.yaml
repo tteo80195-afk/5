@@ -111,7 +111,7 @@ paskutinis:
         antraste: "Neatsako? Išsiųsk antrą raštą su paskutine diena"
         santrauka: "Antras raštas primena, ko prašei, ir pasako, ką darysi toliau. Kartais jo visai užtenka."
     skubu: "Rašyk antrą raštą ir kreipkis toliau: laikas baigiasi"
-    praejo: "Laikas kreiptis toliau jau praėjo. Rašyk šiandien ir pasitark"
+    praejo: "Laikas kreiptis toliau jau praėjo. Išsiųsk raštą šiandien ir pasitark"
     skubu_pirmas: ["[[id]]-rasyk", "[[id]]-rasyk-tyli"]
     praejo_pirmas: ["[[id]]-rasyk", "[[id]]-rasyk-tyli"]
   veiksmai:
@@ -755,6 +755,7 @@ ivykdyk:
     ko_prasau: "Pervesti {{suma}} į sąskaitą {{saskaita}}."
   pabaiga:
     antraste: "[[antraste]]"
+    pirmas: "[[id]]-rasyk"
     santrauka: "[[santrauka]]"
   veiksmai:
     - id: "[[id]]-rasyk"
@@ -836,6 +837,7 @@ istaiga_vykdo:
     vykdymo_klausk: ["Ar sprendimą jau gavote? Ar jį skundžiate?", "Kurią dieną gausiu pinigus arba naują sprendimą?", "Ar trūksta kokio dokumento ar sąskaitos numerio?"]
   pabaiga:
     antraste: "[[antraste]]"
+    pirmas: "[[id]]-rasyk"
     santrauka: "[[santrauka]]"
   veiksmai:
     - id: "[[id]]-rasyk"

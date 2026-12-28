@@ -83,18 +83,22 @@ pabaigos:
     etapas: true
     kartu: true
     antraste: "Pašalpą skyrė. Patikrink, ar pinigai atėjo"
+    pirmas: pl-saskaita
     santrauka: "Jei pinigų nėra, paskambink savivaldybei. Palikimo laikas skaičiuojamas atskirai, todėl jo nepamiršk."
   paveldejau:
     etapas: true
-    antraste: "Paveldėjimo dokumentas gautas. Sutvarkyk turtą po vieną"
+    antraste: "Paveldėjimo dokumentas gautas. Pirma nunešk jį į banką"
+    pirmas: pv-bankas
     santrauka: "Skubėti nereikia. Pradėk nuo banko ir būsto, o visus dokumentus laikyk vienoje vietoje."
   atsisakiau:
     etapas: true
-    antraste: "Palikimo atsisakei. Pasilik tai įrodantį dokumentą"
+    antraste: "Palikimo atsisakei. Gauk tai įrodantį dokumentą"
+    pirmas: at-kopija
     santrauka: "Jei kas nors prašys mirusiojo skolų, rodyk šį dokumentą. Mirusiojo daiktais ir pinigais nesinaudok."
   teismo_pabaiga:
     etapas: true
-    antraste: "Teismas tavo pusėje. Su sprendimu eik pas notarą"
+    antraste: "Teismas tavo pusėje. Gauk sprendimo kopiją notarui"
+    pirmas: tp-isigaliojo
     santrauka: "Pirma sužinok, ar sprendimas jau įsigaliojo. Tada paklausk notaro, ką jis dabar gali užbaigti."
 eiga:
   - kai: {pabaiga: [uzsienyje]}

@@ -138,11 +138,13 @@ pabaigos:
     santrauka: "Atjungti be įspėjimo negali. Susitarti beveik visada lengviau iki atjungimo."
   sutarta:
     etapas: true
-    antraste: "Sutiko? Susitarimą gauk raštu ir mokėk pagal jį"
+    antraste: "Sutiko? Išsiųsk laišką su susitarimu ir mokėk pagal jį"
+    pirmas: su-rastas
     santrauka: "Žodinis „gerai“ neapsaugo nuo atjungimo. Išsiųsk trumpą laišką su sumomis ir dienomis ir paprašyk patvirtinti."
   socialine:
     etapas: true
     antraste: "Įmonė nesutinka dalimis? Prašyk savivaldybės pagalbos"
+    pirmas: so-rasyk
     santrauka: "Savivaldybė gali skirti pagalbą, kai pinigų trūksta būtiniausiems dalykams. Tuo pat metu mokėk įmonei tiek, kiek gali."
 eiga:
   - kai: {pabaiga: [klaida_pirma]}

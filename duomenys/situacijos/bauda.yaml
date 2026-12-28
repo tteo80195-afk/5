@@ -129,12 +129,15 @@ pabaigos:
       santrauka: "Įmonė dar turi laiko atsakyti. Jei neatsakys, kreipkis į vartotojų teisių tarnybą."
   panaikinta:
     antraste: "Baudą panaikino? Patikrink, ar ji dingo iš sistemos"
+    pirmas: panaikinta-tikrink
     santrauka: "Sprendimas tavo naudai dar turi atsirasti mokesčių inspekcijos duomenyse. Jei jau mokėjai, prašyk pinigus grąžinti."
   privati_laimejau:
     antraste: "Ginčas su aikštele baigtas? Paprašyk tai patvirtinti raštu"
+    pirmas: privati-patvirtink
     santrauka: "Raštas apsaugo, jei po metų skola atsirastų iš naujo. Jei jau mokėjai, tame pačiame rašte prašyk grąžinti pinigus."
   moku:
     antraste: "Skundas atmestas? Sumokėk arba prašyk dalimis"
+    pirmas: moku-moku
     terminas: [moketi-po]
     skubu: "Sumokėk baudą arba prašyk dalimis dabar, laikas baigiasi"
     praejo: "Mokėjimo laikas praėjo. Sumokėk arba skambink šiandien"

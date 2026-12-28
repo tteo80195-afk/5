@@ -109,6 +109,7 @@ pabaigos:
         santrauka: "Mediacijos nereikia, jei buvo smurto ir turi pagalbos centro pažymą. Paprašyk jos šiandien. Pats ar pati su tuo žmogumi nesitark."
   antstolis_ne:
     antraste: "Antstolis atsisakė? Paduok jam skundą"
+    pirmas: a-skundas
     terminas: [antstolio-skundas]
     skubu: "Paduok antstoliui skundą dabar, laikas baigiasi"
     praejo: "Skundo laikas praėjo, bet dar prašyk jį atnaujinti"
@@ -119,21 +120,25 @@ pabaigos:
     santrauka: "Pats ar pati sumos pakeisti negali, skola toliau augs. Veik dabar, ne kai ateis antstolis."
   susitarta:
     etapas: true
-    antraste: "Susitarėte? Paprašykite teismo tai patvirtinti"
+    antraste: "Susitarėte? Surašykite tai ir prašykite teismo patvirtinti"
+    pirmas: su-rastu
     santrauka: "Kol susitarimo nepatvirtino teismas, antstolis pagal jį pinigų neišieškos. Surašykite viską raštu."
     kitaip:
       - {kai: {kas: [moku]}, santrauka: "Kol naujos sumos nepatvirtino teismas, galioja senoji ir skola gali augti. Surašykite susitarimą raštu."}
   moka:
     etapas: true
-    antraste: "Pinigai ateina. Tikrink juos kas mėnesį"
+    antraste: "Pinigai ateina. Įsirašyk dieną ir tikrink juos kas mėnesį"
+    pirmas: mo-tikrink
     santrauka: "Tikslas pasiektas. Jei įmoka vėl neateis, iškart parašyk antstoliui, kad skola nesikauptų."
   sodra_moka:
     etapas: true
-    antraste: "„Sodra“ skyrė išmoką. Patikrink, ar pinigai atėjo"
+    antraste: "„Sodra“ skyrė išmoką. Sprendime rask sumą ir dieną"
+    pirmas: sm-patikrink
     santrauka: "Antstolis ir toliau turi ieškoti likusios sumos. Jei skolininkas pradės mokėti, pranešk „Sodrai“."
   sumazinta:
     etapas: true
-    antraste: "Suma sumažinta. Mokėk naują sumą ir pranešk antstoliui"
+    antraste: "Suma sumažinta. Paklausk teismo, nuo kada ji galioja"
+    pirmas: sz-diena
     santrauka: "Senoji skola pati nedingsta. Pasitikrink, nuo kurios dienos galioja nauja suma."
 eiga:
   - kai: {pabaiga: [prasyk]}

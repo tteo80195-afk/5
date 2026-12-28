@@ -90,15 +90,18 @@ pabaigos:
     santrauka: "Paprašyk skaičiavimo ir paaiškinimo raštu. Jei nepadės, kreipsiesi toliau."
   kaltininkas:
     antraste: Pranešk savo draudikui raštu
+    pirmas: kalt-pranesk
     terminas: [pranesti-kalt]
     skubu: "Pranešk savo draudikui dabar, laikas baigiasi"
     praejo: "Pranešk savo draudikui šiandien, nors laikas jau praėjo"
     santrauka: "Tai padaryk {t:eismo-ivykis-pranesti-kaltininkas} nuo įvykio, net jei neaišku, kas kaltas."
   sutiko:
     antraste: "Sutiko, bet nemoka? Raštu pareikalauk pinigų"
+    pirmas: sutiko-rasyk
     santrauka: "Sutikimas dar ne pinigai. Parašyk sumą, sąskaitą ir paskutinę dieną, iki kurios lauksi."
   reikalauja:
     antraste: "Iš tavęs reikalauja pinigų? Raštu pranešk savo draudikui"
+    pirmas: reikalauja-pranesk
     terminas: [man-pretenzija]
     skubu: "Pranešk savo draudikui dabar, laikas baigiasi"
     praejo: "Pranešk savo draudikui šiandien, nors laikas jau praėjo"

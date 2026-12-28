@@ -105,12 +105,15 @@ pabaigos:
     santrauka: "Skolų įmonė nėra antstolis ir negali atimti daiktų. Bet delsiant skola gali patekti į teismą."
   sutarta:
     antraste: "Sutiko? Gauk susitarimą raštu ir mokėk laiku"
+    pirmas: sutarta-rastu
     santrauka: "Žodinio „gerai“ neužtenka. Rašte turi būti sumos, dienos ir kas nutiks su areštu."
   baigta:
     antraste: "Skola sumokėta? Gauk patvirtinimą, kad byla baigta"
+    pirmas: baigta-rasyk
     santrauka: "Kartais pinigai jau pervesti, o areštas lieka. Todėl paprašyk patvirtinimo raštu ir pasitikrink."
   laimetas:
-    antraste: "Skundą patenkino? Patikrink, ar klaidą ištaisė"
+    antraste: "Skundą patenkino? Patikrink, ar grąžino pinigus"
+    pirmas: laimetas-klausk
     santrauka: "Sprendimas tavo naudai dar turi pasiekti sąskaitą. Paklausk, kada grąžins pinigus ir nuims areštą."
 eiga:
   - kai: {pabaiga: [sutarta]}
@@ -120,7 +123,7 @@ eiga:
   - kai: {pabaiga: [teismas_dalimis]}
     klausimas: Ką nusprendė teismas?
     atsakymai:
-      - {id: laimejau, tekstas: "Leido mokėti dalimis", diena: "Kurią dieną gavai nutartį?", i: sutarta, antraste: "Teismas leido? Nusiųsk nutartį ir gauk planą raštu", santrauka: "Nusiųsk nutartį antstoliui ar tam, kam esi skoloje. Praleidus įmoką jie gali vėl reikalauti visos sumos.", dokumentas: susitarimas}
+      - {id: laimejau, tekstas: "Leido mokėti dalimis", diena: "Kurią dieną gavai nutartį?", i: sutarta, antraste: "Teismas leido? Nusiųsk nutartį ir gauk susitarimą raštu", santrauka: "Nusiųsk nutartį antstoliui ar tam, kam esi skoloje. Praleidus įmoką jie gali vėl reikalauti visos sumos.", dokumentas: susitarimas}
       - {id: pralaimejau, tekstas: "Neleido, reikia mokėti viską", diena: "Kurią dieną gavai nutartį?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [teismas], kas: [raginimas, saskaita, alga]}
     klausimas: Ką nusprendė teismas?
@@ -160,7 +163,7 @@ eiga:
   - kai: {pabaiga: [saskaita, alga]}
     klausimas: Ką atsakė antstolis?
     atsakymai:
-      - {id: laimejau, tekstas: "Sutiko ištaisyti", diena: "Kurią dieną sutiko?", i: laimetas, antraste: "Sutiko? Patikrink, ar klaidą tikrai ištaisė", santrauka: "Pažadas turi virsti pinigais. Paklausk, kada grąžins, kas nuskaityta per daug.", dokumentas: ivykdyti-nutarti}
+      - {id: laimejau, tekstas: "Sutiko ištaisyti", diena: "Kurią dieną sutiko?", i: laimetas, antraste: "Sutiko? Patikrink, ar tikrai grąžino pinigus", santrauka: "Pažadas turi virsti pinigais. Paklausk, kada grąžins, kas nuskaityta per daug.", dokumentas: ivykdyti-nutarti}
       - {id: atsisake, tekstas: Nesutiko, diena: "Kurią dieną atsisakė?", antraste: "Nesutiko? Paduok antstoliui skundą", santrauka: "Skundas nemokamas. Jei antstolis ir jo nepatenkins, pats perduos teismui.", irasyk: {skundei: taip}, dokumentas: skundas}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei raštą?", antraste: "Tyli? Paduok antstoliui skundą", santrauka: "Skundas nemokamas. Skundo laikas bėga nuo tos dienos, kai sužinojai apie antstolio veiksmą, todėl ilgai nelauk.", irasyk: {skundei: taip}, dokumentas: skundas}
   - kai: {pabaiga: [isakymas]}

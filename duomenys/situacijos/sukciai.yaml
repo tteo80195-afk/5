@@ -101,6 +101,7 @@ pabaigos:
   grazino:
     etapas: true
     antraste: "Pinigai grįžo. Pasitikrink sumą ir gauk patvirtinimą raštu"
+    pirmas: gr-suma
     santrauka: "Bankas vėliau dar gali grįžti prie šio klausimo. Todėl paklausk raštu, ar tai galutinis sprendimas."
 eiga:
   - kai: {pabaiga: [neautorizuota]}
