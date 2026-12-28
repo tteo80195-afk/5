@@ -2,7 +2,8 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
 import type { Busena, Institucija, Teiginys } from '../variklis/tipai.ts';
-import { dataZodziais } from '../variklis/datos.ts';
+import { dataZodziais, siandien } from '../variklis/datos.ts';
+import { arSenas, busenaDabar } from '../variklis/terminai.ts';
 import { Ikona } from './ikonos.tsx';
 
 export const situacija = (id: string) => duomenys.situacijos.find((s) => s.id === id);
@@ -37,8 +38,8 @@ export const TeiginioTekstas = ({ t }: { t: Teiginys }) => (
     <p>{t.teiginys}</p>
     <p class="smulku">
       {t.nuoroda ? <Isorine href={t.nuoroda}>{[t.aktas, t.straipsnis].filter(Boolean).join(', ') || 'Oficialus puslapis'}</Isorine> : [t.aktas, t.straipsnis].filter(Boolean).join(', ')}
-      {' '}<Zyma b={t.busena} /><span class="tik-ekranui"><br />
-      {BUSENOS[t.busena].ilgai} ({dataZodziais(t.data)}).</span>
+      {' '}<Zyma b={busenaDabar(t, siandien())} /><span class="tik-ekranui"><br />
+      {BUSENOS[t.busena].ilgai} ({dataZodziais(t.data)}).{arSenas(t, siandien()) && ' Tai buvo seniai, todėl pasitikrink iš naujo.'}</span>
     </p>
   </>
 );
@@ -47,7 +48,7 @@ const RIMTUMAS: Busena[] = ['patikrinta', 'is_istraukos', 'nepatikrinta'];
 export function Saltiniai({ ids, i }: { ids: string[] | undefined; i?: Institucija | undefined }) {
   const t = (ids ?? []).map((id) => duomenys.teiginiai[id]!).filter(Boolean);
   if (!t.length && !i) return null;
-  const blogiausia = RIMTUMAS[Math.max(...t.map((x) => RIMTUMAS.indexOf(x.busena)))];
+  const blogiausia = RIMTUMAS[Math.max(...t.map((x) => RIMTUMAS.indexOf(busenaDabar(x, siandien()))))];
   return (
     <details class="saltinis">
       <summary>{i ? `Kur kreiptis: ${i.pavadinimas}` : 'Kuo remiamės'}{blogiausia && <Zyma b={blogiausia} />}</summary>

@@ -40,6 +40,7 @@ await Promise.all(darbai.map(async ([vardas, [hash, b = [], veiksmas, juodrascia
   await p.addInitScript((x) => localStorage.setItem('ka-daryti-kai:1', x), JSON.stringify({ bylos: b.map((k) => BYLOS[k]), juodrasciai, siuntejas: { vardas: 'Vardenė Pavardenytė' }, nustatymai: { tema: tema || 'sviesi', tekstas: 'iprastas' } }));
   await p.goto(U + hash);
   await veiksmas?.(p);
+  if (process.env.ATSAKYMAI) await p.getByText('Ką atsakei').click();
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(150);
   const plotis = await p.evaluate(() => document.documentElement.scrollWidth);

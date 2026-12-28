@@ -119,3 +119,25 @@ test('atspausdintame plane yra telefono numeriai', async ({ page }) => {
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.tik-spaudai', { hasText: 'tel. +370' }).first()).toBeVisible();
 });
+
+test('„Keisti atsakymus“ keičia būtent tą bylą, kuri atidaryta', async ({ page }) => {
+  await suBusena(page, { bylos: [ATLEIDO, { ...ATLEIDO, atsakymai: { kaip: 'pats', pasirasei: 'ne' } }] });
+  await page.goto('/#/byla/t1');
+  await page.getByText('Ką atsakei (2)').click();
+  await expect(page.locator('.tavo-atsakymai')).toContainText('Ne, dar nepasirašiau');
+  await page.goto('/#/byla/t0');
+  await page.getByRole('link', { name: 'Keisti atsakymus' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kaip tau atrodo?');
+  await page.getByRole('button', { name: /Sutinku išeiti/ }).click();
+  await expect(page).toHaveURL(/#\/byla\/t0$/);
+  await page.goto('/#/byla/t1');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nieko nepasirašyk šiandien');
+});
+
+test('po pusmečio programa pati prašo pasitikrinti iš naujo', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-08-01T10:00:00+03:00'));
+  await suBusena(page, { bylos: [ATLEIDO] });
+  await page.goto('/#/byla/t0');
+  await expect(page.getByText('Šio plano faktus tikrinome 2026 m. gruodžio 28 d.')).toBeVisible();
+  await expect(page.locator('.zyma-patikrinta')).toHaveCount(0);
+});

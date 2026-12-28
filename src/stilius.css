@@ -108,6 +108,10 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 /* Klausimai */
 .kelrodis { margin: 0 0 1.25rem; }
 .kelrodis a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 700; }
+.tavo-atsakymai ol { padding-left: 1.4rem; }
+.tavo-atsakymai li { margin: .4rem 0; }
+.tavo-atsakymai a { display: inline-block; padding: .55rem .4rem; }
+.senas { padding: .8rem 1.1rem; background: var(--geltona); color: var(--ant-geltonos); border-radius: var(--kampas); }
 .tema { margin: 0 0 .3rem; color: var(--svelnus); }
 .paaiskinimas { font-size: 1.05rem; }
 .atsakymai { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }

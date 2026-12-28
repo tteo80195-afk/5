@@ -64,5 +64,9 @@ export function likoZodziais(liko: number): string {
   return `Liko ${n} ${daugiskaita(n, ['diena', 'dienos', 'dienų'])}`;
 }
 
+/** Įstatymai keičiasi, todėl seniau nei prieš pusmetį tikrintas faktas nebevadinamas patikrintu. */
+export const arSenas = (t: Teiginys, dabar: string) => dienuSkirtumas(t.data, dabar) > 180;
+export const busenaDabar = (t: Teiginys, dabar: string): Teiginys['busena'] => (t.busena === 'patikrinta' && arSenas(t, dabar) ? 'is_istraukos' : t.busena);
+
 /** Datą rodome tik tada, kai terminą perskaitėme oficialiame puslapyje arba matėme pažodinę jo ištrauką. */
 export const arRodytiData = (t: Teiginys) => !!t.terminas && (t.busena === 'patikrinta' || (t.busena === 'is_istraukos' && !!t.citata));

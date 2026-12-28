@@ -1,11 +1,12 @@
 import { useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
-import { arData, dienosPavadinimas, siandien } from '../variklis/datos.ts';
+import { arData, dataZodziais, dienosPavadinimas, siandien } from '../variklis/datos.ts';
 import { icsKalendorius, type IcsIvykis } from '../variklis/ics.ts';
+import { atsakymaiZodziais } from '../variklis/medis.ts';
 import type { Planas, PlanoTerminas } from '../variklis/planas.ts';
-import { likoZodziais, terminoBukle, trukmeZodziais } from '../variklis/terminai.ts';
+import { arSenas, busenaDabar, likoZodziais, terminoBukle, trukmeZodziais } from '../variklis/terminai.ts';
 import type { Kada, Veiksmas } from '../variklis/tipai.ts';
-import { keiskByla, useBusena, type Byla } from '../saugykla.ts';
+import { keisk, keiskByla, useBusena, type Byla } from '../saugykla.ts';
 import { Antraste, atsisiusk, dataEkranui, InstitucijaKortele, KontaktasSpaudai, Saltiniai, TeiginioTekstas, telHref } from './bendra.tsx';
 import { bylosPlanas } from './bylos.tsx';
 import { Ikona } from './ikonos.tsx';
@@ -17,6 +18,9 @@ const perjunk = (b: Byla, raktas: string) => keiskByla(b.id, (x) => ({
   atlikta: x.atlikta.includes(raktas) ? x.atlikta.filter((r) => r !== raktas) : [...x.atlikta, raktas],
 }));
 
+/** Klausimai redaguoja juodraštį, o tos pačios rūšies bylų gali būti kelios, todėl nurodome, kuri. */
+const redaguok = (b: Byla) => keisk((x) => ({ juodrasciai: { ...x.juodrasciai, [b.situacija]: { atsakymai: b.atsakymai, byla: b.id } } }));
+
 /** Kiti puslapio skyriai pasiekiami slenkant, nes adreso `#` jau naudoja maršrutai. */
 const slink = (id: string) => (e: Event) => {
   e.preventDefault();
@@ -26,7 +30,7 @@ const slink = (id: string) => (e: Event) => {
 };
 
 function ivykiai(b: Byla, p: Planas): IcsIvykis[] {
-  const pastaba = (t: PlanoTerminas) => (t.teiginys.busena === 'patikrinta' ? '' : '\nDėmesio: terminą matėme tik oficialaus šaltinio ištraukoje, pasitikrink.');
+  const pastaba = (t: PlanoTerminas) => (busenaDabar(t.teiginys, siandien()) === 'patikrinta' ? '' : '\nDėmesio: data preliminari, pasitikrink įstaigoje.');
   return [
     ...p.terminai.filter((t) => t.tipas === 'data').map((t) => ({
       uid: `${b.id}-${t.aprasas.id}`, data: t.rezultatas!.data, pavadinimas: `${t.aprasas.kito ? 'Pasitikrink' : 'Paskutinė diena'}: ${t.aprasas.pavadinimas}`,
@@ -46,18 +50,19 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
     <div class="siauras">
       <Antraste pavadinimas="Planas pasikeitė">Šį planą reikia sudaryti iš naujo</Antraste>
       <p>Atnaujinome klausimus, todėl seni atsakymai nebetinka.</p>
-      <a class="mygtukas" href={`#/s/${b.situacija}/0`}>Atsakyti iš naujo</a>
+      <a class="mygtukas" href={`#/s/${b.situacija}/0`} onClick={() => redaguok(b)}>Atsakyti iš naujo</a>
     </div>
   );
   const s = p.situacija;
   const visi = ivykiai(b, p);
   /** Tolimas terminas (metai banko klaidai ginčyti) prie „skambink dabar“ tik klaidintų, kad laiko yra. */
   const artimiausias = p.terminai.find((t) => t.tipas === 'data' && !t.aprasas.kito && !b.atlikta.includes(`t:${t.aprasas.id}`) && terminoBukle(t.rezultatas!.data, siandien()).liko <= 100);
+  const seniausias = p.teiginiai.filter((t) => arSenas(t, siandien())).map((t) => t.data).sort()[0];
   const skyriai: [string, string][] = [['terminai', 'Terminai'], ['dokumentai', 'Dokumentai'], ['telefonu', 'Ką sakyti telefonu'], ['klaidos', 'Dažnos klaidos'], ['teisininkas', 'Ar reikia teisininko'], ['saltiniai', 'Šaltiniai']];
   return (
     <article class="planas">
       <p class="kelrodis">
-        <a href={`#/s/${s.id}/${Object.keys(b.atsakymai).length - 1}`}><Ikona v="atgal" />Keisti atsakymus</a>
+        <a href={`#/s/${s.id}/${Object.keys(b.atsakymai).length - 1}`} onClick={() => redaguok(b)}><Ikona v="atgal" />Keisti atsakymus</a>
       </p>
       <header class="skydas">
         <p class="tema">{s.pavadinimas}</p>
@@ -67,11 +72,18 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
           <a class="artimiausias" href={`#/byla/${b.id}`} onClick={slink('terminai')}>
             <span>{artimiausias.aprasas.pavadinimas}</span>
             <strong>Iki {dataEkranui(artimiausias.rezultatas!.data)}</strong>
-            <span>{likoZodziais(terminoBukle(artimiausias.rezultatas!.data, siandien()).liko)}{artimiausias.teiginys.busena !== 'patikrinta' && '. Preliminari data, pasitikrink'}</span>
+            <span>{likoZodziais(terminoBukle(artimiausias.rezultatas!.data, siandien()).liko)}{busenaDabar(artimiausias.teiginys, siandien()) !== 'patikrinta' && '. Preliminari data, pasitikrink'}</span>
           </a>
         )}
       </header>
+      {seniausias && <p class="senas">Šio plano faktus tikrinome {dataZodziais(seniausias)} Nuo tada taisyklės galėjo pasikeisti. Prieš rimtą žingsnį pasitikrink šaltinyje.</p>}
       {p.pavojus && <p class="pavojus"><Ikona v="ispejimas" /><span>{p.pavojus} <a href="tel:112"><strong>Skambinti 112</strong></a></span></p>}
+      <details class="tavo-atsakymai" data-spaudai>
+        <summary>Ką atsakei ({Object.keys(b.atsakymai).length})</summary>
+        <ol>{atsakymaiZodziais(s, b.atsakymai).map(([klausimas, atsakymas], n) => (
+          <li key={klausimas}>{klausimas} <strong>{atsakymas}</strong> <a class="tik-ekranui" href={`#/s/${s.id}/${n}`} onClick={() => redaguok(b)}>Keisti<span class="sr"> atsakymą: {klausimas}</span></a></li>
+        ))}</ol>
+      </details>
       <nav class="skyriai" aria-label="Plano dalys">
         {skyriai.map(([id, t]) => <a key={id} href={`#/byla/${b.id}`} onClick={slink(id)}>{t}</a>)}
         <button type="button" onClick={() => print()}><Ikona v="spausdinti" />Spausdinti</button>
@@ -202,7 +214,7 @@ function TerminoKortele({ t, b }: { t: PlanoTerminas; b: Byla }) {
       <p class="data"><time dateTime={r.data}>{dataEkranui(r.data)}</time> <span>{dienosPavadinimas(r.data)}</span></p>
       <p class="liko">{atlikta ? 'Padaryta' : aprasas.kito && liko === 0 ? 'Tai šiandien' : likoZodziais(liko)}</p>
       {aprasas.kito && <p class="smulku">Tai terminas kitai pusei. Tau reikia tik pasitikrinti.</p>}
-      {teiginys.busena === 'is_istraukos' && <p class="smulku"><strong>Preliminari data.</strong> Pasitikrink įstaigoje ir nelauk paskutinės dienos.</p>}
+      {busenaDabar(teiginys, siandien()) === 'is_istraukos' && <p class="smulku"><strong>Preliminari data.</strong> Pasitikrink įstaigoje ir nelauk paskutinės dienos.</p>}
       {r.perkelta && <p class="smulku">Terminas baigtųsi {dataEkranui(r.pradine)} ({r.priezastis}), todėl nukėlėme į kitą darbo dieną.</p>}
       {bukle === 'praejo' && !atlikta && <p>{aprasas.praleidus}</p>}
       <p class="smulku">Skaičiuota: {trukmeZodziais(teiginys.terminas!)} nuo {dataEkranui(t.nuo!)}</p>

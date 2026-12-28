@@ -1,3 +1,4 @@
+import { dataZodziais } from './datos.ts';
 import type { Atsakymai, Klausimas, Pabaiga, Salyga, Situacija } from './tipai.ts';
 
 export const NEZINAU = 'nezinau';
@@ -62,6 +63,12 @@ export function tinka(kai: Salyga | undefined, atsakymai: Atsakymai, pabaigosId:
     return tikra !== undefined && (reiksme as string[]).includes(tikra);
   });
 }
+
+/** Klausimai ir atsakymai žodžiais: žmogus mato, kuo remiasi planas, ir pastebi klaidą. */
+export const atsakymaiZodziais = (s: Situacija, atsakymai: Atsakymai): [string, string][] => eik(s, atsakymai).kelias.map((id) => {
+  const k = s.klausimai[id]!, a = atsakymai[id]!;
+  return [k.klausimas, k.tipas === 'data' ? (a === NEZINAU ? 'Tikslios dienos nežinau' : dataZodziais(a)) : k.atsakymai!.find((x) => x.id === a)!.tekstas];
+});
 
 /** Kiek daugiausia klausimų dar liko – sąžiningam pažangos rodikliui. */
 export function likoDaugiausia(s: Situacija, nuoroda: string): number {
