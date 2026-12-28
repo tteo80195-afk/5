@@ -252,6 +252,10 @@ export interface Krize {
   svelni?: boolean;
   /** Kai rašo tėvai apie savo vaiką. */
   tevams?: { antraste: string; tekstas: string };
+  /** Žodžiai tam, kas rašo apie kitą žmogų. */
+  artimam?: { antraste: string; tekstas: string };
+  /** Kai pavojus jau įvyko (išgerti vaistai): pirmas 112. */
+  skubu?: { antraste: string; tekstas: string };
   sms?: boolean;
   /** Situacija, kurią vis tiek verta parodyti po kortele. */
   situacija?: string;

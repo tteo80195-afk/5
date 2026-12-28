@@ -97,8 +97,9 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
     return tarpas + r + (galas ? '.' : '');
   }).replace(/(?<!\.)([.!?])\.(?!\.)/g, '$1');
   // Lauko šiam planui gali nebūti (pvz., pavėlavimo priežasties, kol terminas nepraėjo), nors reikšmė anksčiau įrašyta.
+  // Laukas gali vadintis kaip klausimas („nuomotojas“ – ir vardas, ir „žmogus ar įmonė“), todėl sąlygose lemia atsakymas.
   const rodyti = (x: { kai?: Salyga; jei?: string }) =>
-    tinka(x.kai, { ...atsakymai, ...reiksmes }, pabaigosId) && (!x.jei || (laukai.has(x.jei) && !!reiksmes[x.jei]?.trim()));
+    tinka(x.kai, { ...reiksmes, ...atsakymai }, pabaigosId) && (!x.jei || (laukai.has(x.jei) && !!reiksmes[x.jei]?.trim()));
   const turinys: ParuostasDokumentas['turinys'] = [];
   for (const p of d.pastraipos) {
     if (typeof p === 'string') { turinys.push({ tipas: 'pastraipa', tekstas: t(p) }); continue; }

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
-import { arApieVaika, arDarbe, arVaikas, atpazinkKrize, krizesKalba } from '../variklis/krize.ts';
+import { arApieKita, arApieVaika, arDarbe, arSkubu, arVaikas, atpazinkKrize, krizesKalba } from '../variklis/krize.ts';
 import { sukurkKalbuPaieska, sukurkPaieska } from '../variklis/paieska.ts';
 import type { Kalba, Situacija } from '../variklis/tipai.ts';
 import { useBusena } from '../saugykla.ts';
@@ -55,7 +55,7 @@ export function Pradzia() {
           {!krize && kalba && ieskoma ? <span lang={kalba.id}>{kalba.rasta.replace('{n}', String(rasta.length))} {kalba.eilute}</span> : krize ? 'Žemiau yra numeriai, kuriais gali paskambinti.' : ieskoma && (rasta.length ? `Tinka: ${rasta.length}. Pasirink, kas arčiausiai.` : (kitaTema ? 'Tokios situacijos dar neturime. Žemiau parašyta, kur kreiptis.' : 'Neatpažinome. Pabandyk kitais žodžiais arba pasirink iš sąrašo žemiau.'))}
         </p>
       </section>
-      {krize && <KrizesKortele k={krize} vaikas={arVaikas(q) && !tevams} tevams={tevams} kalba={duomenys.kalbos.find((x) => x.id === krizesKalba(q))} kitka={() => setAtmesta(krize.id)} />}
+      {krize && <KrizesKortele k={krize} vaikas={arVaikas(q) && !tevams} tevams={tevams} artimam={arApieKita(q)} skubu={arSkubu(q)} kalba={duomenys.kalbos.find((x) => x.id === krizesKalba(q))} kitka={() => setAtmesta(krize.id)} />}
       {darbe && (
         <section class="neturime" aria-labelledby="darbe-h">
           <h2 id="darbe-h">Jei tai vyksta darbe</h2>

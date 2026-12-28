@@ -3,6 +3,12 @@
   antraste: Gerai, kad tai parašei
   tekstas: "Dabar gali būti labai sunku. Yra žmonių, kurie nori tave išklausyti. Paskambink, kalbėti gali apie viską."
   dabar: "Jei gyvybei gresia pavojus dabar, skambink 112."
+  artimam:
+    antraste: Gerai, kad rūpiniesi
+    tekstas: "Nepalik šio žmogaus vieno. Ramiai paklausk, kaip jam ar jai yra, ir tik klausykis, nesmerk. Šiais numeriais patars ir tau."
+  skubu:
+    antraste: Skambink 112 dabar
+    tekstas: "Pasakyk, kas ir kiek išgerta, kada ir kur esi. Nelauk, kol pasidarys blogai. Atrakink duris ir pasiimk vaistų pakuotę."
   kontaktai:
     - {vardas: Vilties linija, tel: "116123", rodyti: "116 123", kada: "Suaugusiems. Visą parą, nemokamai", teiginys: bendra-krize-vilties}
     - {vardas: Jaunimo linija, tel: "+37080028888", rodyti: "0 800 28888", kada: "Visą parą, nemokamai", teiginys: bendra-krize-jaunimo}

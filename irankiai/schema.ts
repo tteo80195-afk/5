@@ -70,7 +70,7 @@ export const situacijaSchema = z.strictObject({
 });
 
 export const krizesSchema = z.array(z.strictObject({
-  id: z.enum(['gyvybe', 'smurtas', 'netektis', 'pokalbis']), antraste: tekstas, tekstas, dabar: tekstas, svelni: z.boolean().optional(), tevams: z.strictObject({ antraste: tekstas, tekstas }).optional(), sms: z.boolean().optional(), situacija: id.optional(),
+  id: z.enum(['gyvybe', 'smurtas', 'netektis', 'pokalbis']), antraste: tekstas, tekstas, dabar: tekstas, svelni: z.boolean().optional(), tevams: z.strictObject({ antraste: tekstas, tekstas }).optional(), artimam: z.strictObject({ antraste: tekstas, tekstas }).optional(), skubu: z.strictObject({ antraste: tekstas, tekstas }).optional(), sms: z.boolean().optional(), situacija: id.optional(),
   kontaktai: z.array(z.strictObject({ vardas: tekstas, tel: z.string().regex(/^\+?\d+$/), rodyti: tekstas, kada: tekstas, teiginys: id })).min(2),
 })).length(4);
 
