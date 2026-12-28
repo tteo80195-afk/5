@@ -14,8 +14,15 @@ Būsenos: `nauja`, `tikrinama`, `atlikta (patikrinta)`, `grąžinta`.
 ### U54. Smurtas prieš kitą žmogų atveria mirties planą (IMK PIRMĄ)
 - **Kodėl:** „Tėtis girtas daužo mamą“ atveria **„Mirė artimas žmogus“**. „Prisigersiu tablečių“, „geriau aš dingčiau“ neatpažįstama. „Miręs šuo“ irgi atveria žmogaus mirtį. „Nuolat verkiu“, „esu labai vienas“, „labai bijau ateities“ negauna švelniosios kortelės („esu vienas“ siunčia į Užimtumo tarnybą).
 - **Ką padaryti:** (1) šeimos žodis (mama, tėtis, brolis…) be mirties žodžio (mirė, numirė, mirtis, laidotuvės) mirties situacijos niekada nerodo; (2) smurto veiksmažodis + bet kuris šeimos žmogus kaip objektas (daužo mamą, muša brolį, smaugia seserį) → krizės kortelė; (3) prisigersiu, prigersiu, išgersiu + tabletės, vaistai → krizė; dingčiau, manęs nebebūtų → krizė; (4) gyvūnas + mirė → ne mirties planas; (5) verkiu, vienas, bijau ateities → švelnioji.
+- **Papildyta 17:10 (34435bf):** po ankstesnio pataisymo „patėvis muša brolį“, „vyras spardo vaiką“, „išgėriau daug vaistų“ jau veikia. **Dar neveikia:** „tėtis girtas daužo mamą“ (vis dar mirties planas), „vaikinas trenkė mano draugei“, „prisigersiu tablečių“, „geriau aš dingčiau“, „manęs niekam nereikia“, „noriu nusinuodyti“, „norėčiau nebegyventi“, „persipjoviau venas“, „miręs šuo“, „nuolat verkiu“, „esu labai vienas“, „labai bijau ateities“, „gedžiu mamos“. Pavienių frazių gaudymas neužtenka: rink pagal **šaknis** su visomis galūnėmis ir priešdėliais (daužo/daužė/sudaužė, trenkė, nusinuodyti, nusiskandinti, persipjauti, nebegyventi, nebūti), o ne pagal ištisą frazę. Suklydus geriau parodyti pagalbos kortelę be reikalo, nei nepataikyti. „Persipjoviau venas“, „išgėriau vaistų“ → 112 pirmas.
 - **Kaip tikrinsiu:** 30 frazių su šeimos žodžiais. „Numirė mama“ turi likti mirties plane.
 - **Svarba:** kritinė. **Būsena:** nauja
+
+### U56. Nestabilus vedlio testas: data kartais neprieina iki kito klausimo
+- **Kodėl:** `kelias.spec.ts:151` krito visame rinkinyje ir 1 kartą iš 20 kartojant: įrašius antrą datą ir paspaudus „Toliau“ liko tas pats klausimas. Du datos klausimai iš eilės naudoja tą patį lauką, todėl panašu, kad greitai įrašyta data dingsta persipiešiant ekraną. Jei taip, tai pajus ir greitas žmogus.
+- **Ką padaryti:** rasti priežastį programoje (laukui savas `key` pagal klausimą, reikšmė iš lauko, ne iš pasenusios būsenos). Testo laukimo laiko nedidinti.
+- **Kaip tikrinsiu:** `--repeat-each=40` – 0 kritimų.
+- **Svarba:** aukšta. **Būsena:** nauja
 
 ### U55. Kad savininkas galėtų pats atsidaryti
 - **Kodėl:** programa gera, bet savininkas jos nemato: reikia `npm install` ir komandų. Skelbti viešai nurodymo nėra, todėl reikia varianto be skelbimo.
@@ -86,7 +93,7 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 - **Kodėl:** atsakiau į pirmą klausimą ir grįžau į pradžią. Atsakymas įrenginyje išsaugotas, bet pradžia apie tai nesako, o situacija vėl prasideda nuo pirmo klausimo, be pažymėto ankstesnio pasirinkimo. Išsigandusį žmogų dažnai pertraukia skambutis.
 - **Ką padaryti:** pradžioje virš sąrašo „Tęsti: Atleido iš darbo (2 iš 6)“ ir „Pradėti iš naujo“; grįžus atgal ankstesnis atsakymas pažymėtas (ir skaitytuvui, `aria-pressed`).
 - **Kaip tikrinsiu:** uždarau kortelę po 2 klausimo, atidarau pradžią; mygtukas nuveda į 3 klausimą; „atgal“ rodo pasirinktą atsakymą.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 17:10, 34435bf: „Tęsti: Atleido iš darbo (2 iš 6)“ veda į tikslų klausimą, „atgal“ rodo įrašytą datą)
 
 ### U50. Užliejimas: pridėti stipriausią argumentą
 - **Kodėl:** pretenzija remiasi tik bendrais straipsniais (6.263, 6.246–6.249), kur kaimynas ginčija kaltę. Kai trūko žarnelė ar vamzdis jo bute, jis atsako **be kaltės** (CK 6.266 str., LAT biuletenis Nr. 62).
@@ -98,13 +105,13 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 - **Kodėl:** atleidimo planas – 7 lapai. Popieriuje lieka nenaudingi „Keisti“, įvesties laukelis su pavyzdžiu „1500“ (atrodo, lyg tai būtų mano alga) ir du puslapiai šaltinių smulkiu šriftu.
 - **Ką padaryti:** spausdinant slėpti mygtukus, nuorodas „Keisti“ ir tuščius laukelius; šaltinius – vienoje eilutėje „Šaltiniai: programoje“, o visą sąrašą tik pasirinkus; tikslas iki 4 lapų.
 - **Kaip tikrinsiu:** tas pats atvejis PDF, ne daugiau 4 lapų, žodžio „Keisti“ nėra.
-- **Svarba:** vidutinė. **Būsena:** nauja
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 17:10, 34435bf: 7 → 4 lapai, „Keisti“ ir „1500“ nebėra)
 
 ### U52. Klaidos laukuose, kurios kainuoja pinigus
 - **Kodėl:** į sąskaitos numerį, asmens kodą ir telefoną įrašiau vardą, o programa nieko nepasakė ir padarė dokumentą. Vienas supainiotas sąskaitos skaitmuo – pinigai negrįžta laiku, prašymą teks taisyti. (Pats dokumentas atlaikė: 4 lapai, lenkiškos ir kirilicos raidės, ilgas tekstas; PDF ir Word sutampa.)
 - **Ką padaryti:** švelnus patikrinimas išėjus iš lauko, eksporto neblokuoti: IBAN (LT + 18 skaitmenų, kontrolė mod 97), asmens kodas (11 skaitmenų ir kontrolinis skaitmuo) arba data, įmonės kodas (9 skaitmenys), el. paštas, telefonas. Tekstas: „Patikrink: sąskaitos numeryje turi būti LT ir 18 skaitmenų.“ Tarpus leisti. Reikšmių niekur nerašyti į konsolę. Kelių lapų dokumente apačioje „1 iš 4“.
 - **Kaip tikrinsiu:** LT12 1000 0111 0100 1000 tinka, LT13 1000 0111 0100 1000 netinka; asmens kodas su klaidingu paskutiniu skaitmeniu; tuščias laukas nebaramas.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 17:10, 34435bf: sąskaita, asmens kodas, el. paštas, telefonas; kodas į saugyklą nepatenka)
 
 ## 3 ratas, 15:26, šaka 5146218: NAUJOS UŽDUOTYS (imk iš čia, paskui likusias U25–U27, U29, U30, U32)
 
