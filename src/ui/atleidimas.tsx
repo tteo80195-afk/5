@@ -18,11 +18,11 @@ export function AtleidimoSkaiciuokle({ atsakymai }: { atsakymai: Atsakymai }) {
   const vdu = r.iseitineVdu === 0.5 ? 'pusė vidutinio mėnesio atlyginimo' : r.iseitineVdu === 2 ? '2 vidutiniai mėnesio atlyginimai' : 'bent 6 vidutiniai mėnesio atlyginimai';
   const vnt = (k: number) => (valia ? `${k} ${daugiskaita(k, ['darbo diena', 'darbo dienomis', 'darbo dienų'])}` : `${k} ${daugiskaita(k, ['diena', 'dienomis', 'dienų'])}`);
   return (
-    <section id="skaiciuokle" tabIndex={-1} class="skaiciuokle" aria-labelledby="sk-h">
-      <h2 id="sk-h">Patikrinome tavo datas</h2>
+    <div class="skaiciuokle">
+      <h3>Patikrinome tavo datas</h3>
       <div class="skaiciai">
         <div class={r.truko ? 'blogai' : undefined}>
-          <h3>Ar įspėjo laiku</h3>
+          <h4>Ar įspėjo laiku</h4>
           <p>Turėjo įspėti {r.reikia}, vėliausiai <strong>{dataEkranui(r.turejoIspeti)}</strong></p>
           <p class="isvada">{r.truko === undefined ? 'Kada įspėjo, nenurodei. Palygink su šia data.' : r.truko ? `Įspėjo ${vnt(r.truko)} per vėlai` : 'Įspėjo laiku'}</p>
           {r.truko ? <p>Parašyk tai prašyme komisijai. Ką tai reiškia tavo atveju, sprendžia komisija.</p> : null}
@@ -31,7 +31,7 @@ export function AtleidimoSkaiciuokle({ atsakymai }: { atsakymai: Atsakymai }) {
           <Saltiniai ids={valia ? ['atleido-59-darbdavio-valia'] : ['atleido-57-ispejimas', ...(a.kartai === 3 ? ['atleido-57-ispejimas-trigubas', 'atleido-57-trigubas-placiau'] : a.kartai === 2 ? ['atleido-57-ispejimas-dvigubas'] : [])]} />
         </div>
         <div>
-          <h3>Kokia išeitinė</h3>
+          <h4>Kokia išeitinė</h4>
           <p>Priklauso {vdu}.</p>
           <label for="sk-alga">Vidutinis mėnesio atlyginimas prieš mokesčius <small>(nebūtina)</small></label>
           <input id="sk-alga" inputMode="decimal" autocomplete="off" value={alga} placeholder="1500" onInput={(e) => setAlga(e.currentTarget.value)} />
@@ -41,6 +41,6 @@ export function AtleidimoSkaiciuokle({ atsakymai }: { atsakymai: Atsakymai }) {
           <Saltiniai ids={[valia ? 'atleido-59-iseitine' : 'atleido-57-iseitine']} />
         </div>
       </div>
-    </section>
+    </div>
   );
 }

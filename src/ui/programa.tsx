@@ -4,6 +4,7 @@ import { arSaugo, useBusena } from '../saugykla.ts';
 import { Pradzia } from './pradzia.tsx';
 import { Vedlys } from './vedlys.tsx';
 import { PlanoEkranas } from './planas.tsx';
+import { PlanoLapas } from './lapas.tsx';
 import { DokumentoEkranas } from './dokumentas.tsx';
 import { Pagalba } from './pagalba.tsx';
 import { Saltiniu } from './apie.tsx';
@@ -38,7 +39,8 @@ function Ekranas({ k }: { k: string[] }) {
   if (!a) return <Pradzia />;
   if (a === 's' && b) return <Vedlys key={b} id={b} zingsnis={c === undefined ? undefined : Number(c) || 0} />;
   if (a === 'byla' && b && c === 'dok' && d) return <DokumentoEkranas key={b + d} bylosId={b} dokId={d} />;
-  if (a === 'byla' && b) return <PlanoEkranas key={b} bylosId={b} />;
+  if (a === 'byla' && b && c === 'lapas') return <PlanoLapas key={b} bylosId={b} />;
+  if (a === 'byla' && b) return <PlanoEkranas key={b} bylosId={b} atsakas={c === 'atsakas'} />;
   if (a === 'bylos') return <Bylos />;
   if (a === 'pagalba') return <Pagalba />;
   if (a === 'saltiniai') return <Saltiniu />;

@@ -75,7 +75,34 @@ export interface Pabaiga {
   praejo?: string;
   /** Kol nepraėjo kitos pusės terminas, pirmiausia reikia palaukti. `{data}` – paskutinė jos diena. */
   laukia?: { terminas: string | string[]; kai?: Salyga; antraste: string; santrauka: string };
+  /** Bylos eigos pabaiga: lieka ir pradinio plano terminai, nes derybos jų nesustabdo. */
+  kartu?: boolean;
+  /** Etapas iš `sablonai.yaml`: rodomi tik jam skirti veiksmai, raštai ir pokalbiai, bendrieji jau buvo pradiniame plane. */
+  etapas?: boolean;
 }
+
+/** Ką atsakė kita pusė, kai žmogus grįžta prie plano. */
+export interface EigosAtsakymas {
+  id: string;
+  tekstas: string;
+  paaiskinimas?: string;
+  /** Klausimas apie dieną, pvz., „Kurią dieną atsakė?“. */
+  diena: string;
+  /** Datos klausimas, kurį ta diena atstoja (nuo jos skaičiuojami terminai). */
+  dienai?: string;
+  /** Kita plano pabaiga; nenurodyta – lieka ta pati su nauja antrašte. */
+  i?: string;
+  /** Medžio atsakymai, kurie dabar pasikeitė. „=klausimas“ – perimti kito klausimo atsakymą. */
+  irasyk?: Record<string, string>;
+  antraste?: string;
+  santrauka?: string;
+  /** Antrasis raštas: jį siūlome pirmiausia. */
+  dokumentas: string;
+}
+export interface Eiga { kai: Salyga; klausimas: string; atsakymai: EigosAtsakymas[] }
+
+/** Ką išsaugoti šiandien, kol nedingo. */
+export interface Irodymas { id: string; kai?: Salyga; tekstas: string; kodel?: string }
 
 export type Kada = 'dabar' | 'siandien' | 'savaite' | 'veliau';
 
@@ -188,6 +215,8 @@ export interface Situacija {
   pradzia: string;
   klausimai: Record<string, Klausimas>;
   pabaigos: Record<string, Pabaiga>;
+  eiga: Eiga[];
+  irodymai: Irodymas[];
   veiksmai: Veiksmas[];
   terminai: TerminoAprasas[];
   dokumentai: Dokumentas[];

@@ -34,11 +34,18 @@ const BYLOS = {
   neautor: byla({ situacija: 'sukciai', atsakymai: { kas: 'ne_as', kada_ne_as: '2026-12-20', bankas_ne_as: 'atsisake', skundo_data: '2026-12-22' } }),
   toli: byla({ situacija: 'pardavejas', atsakymai: { kur: 'toli' } }),
   depozitas: byla({ situacija: 'depozitas', atsakymai: { issikraustei: 'taip', nuomotojas: 'imone', priezastis: 'zala', rasei: 'taip', reikalavimo_data: '2026-12-15' } }),
+  eiga_atsisake: byla({ situacija: 'nesumokejo', atsakymai: { padetis: 'dirbu', kiek: 'maziau2', diena: '2026-12-10', prasei: 'ne', atsakas: 'atsisake', atsakas_data: '2026-12-27' } }),
+  eiga_puse: byla({ situacija: 'atleido', atsakymai: { kaip: 'kalte', kada: '2026-12-21', pradzia_darbo: '2021-03-01', apsauga: 'ne', paskutine: '2026-12-30', tikslas: 'gincyti', atsakas: 'puse', atsakas_data: '2026-12-27' } }),
+  uz: byla({ situacija: 'bauda', uz: { vardas: 'Vardenė Pavardenė', padejejas: 'Vardenis', padejejo_tel: '+370 600 00000' }, atsakymai: { kas: 'valstybe', ka_gavai: 'protokolas', kaip_gavai: 'iteike', protokolo_data: '2026-12-20', kodel_protokolas: 'per_didele' } }),
   antstolis: byla({ situacija: 'antstolis', atsakymai: { kas: 'saskaita', ar_data: 'nezinau' } }),
 };
 const ieskok = (t) => ['', [], async (p) => { await p.getByRole('searchbox').fill(t); }];
 const ekranai = {
   'krize-gyvybe': ieskok('nebenoriu gyventi'), 'kalba-ru': ieskok('меня уволили'), 'kalba-en-krize': ieskok('my husband hits me'), 'krize-smurtas': ieskok('smurtas namuose'), 'krize-netektis': ieskok('nusizude brolis'),
+  'eiga-klausimas': ['#/byla/x1/atsakas', ['atleido']], 'eiga-data': ['#/byla/x1/atsakas', ['atleido'], async (p) => { await p.locator('#atsakas .atsakymai button').first().click(); }],
+  'eiga-planas': ['#/byla/x1', ['eiga_atsisake']], 'eiga-derybos': ['#/byla/x1', ['eiga_puse']], 'eiga-dokumentas': ['#/byla/x1/dok/atsakymas-i-pasiulyma', ['eiga_puse']],
+  'lapas-uz': ['#/byla/x1/lapas', ['uz']], 'lapas-atleido': ['#/byla/x1/lapas', ['atleido']], 'uz-planas': ['#/byla/x1', ['uz']], 'uz-dokumentas': ['#/byla/x1/dok/paaiskinimas', ['uz']], 'uz-klausimas': ['#/s/gime', [], async (p) => { await p.getByLabel(/Pildau už kitą/).check(); }],
+  'atvertas-atleido': ['#/byla/x1', ['atleido'], async (p) => { await p.evaluate(() => document.querySelectorAll('.planas .skyrius > details').forEach((d) => { d.open = true; })); }],
   keli: ['#/s/atleido/3', [], null, { atleido: { atsakymai: { kaip: 'nera_darbo', kada: '2026-12-21', pradzia_darbo: '2020-01-01', apsauga: 'nestumas,sergu' } } }],
   'dokumentas-vvtat': ['#/byla/x1/dok/prasymas-vvtat', ['pard_kuponas']],
   'planas-netesybos': ['#/byla/x1', ['netesybos'], async (p) => { await p.getByLabel(/Vidutinis mėnesio atlyginimas/).fill('2000'); await p.getByLabel('Kiek liko skolingi').fill('1200'); }],

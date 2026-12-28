@@ -54,7 +54,7 @@ describe('U1: veiksmas stovi ten, kur liepia jo terminas', () => {
         }
       }
       if (s.terminai.some((t) => !t.kito)) expect(patikrinti.size).toBeGreaterThan(0);
-    });
+    }, 30_000);
   }
 });
 

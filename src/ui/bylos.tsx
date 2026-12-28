@@ -68,10 +68,11 @@ export function Bylos() {
             <li key={b.id}>
               <a href={`#/byla/${b.id}`}>
                 <Ikona v={s?.ikona ?? 'dokumentas'} />
-                <span><strong>{s?.pavadinimas ?? 'Nežinoma situacija'}</strong>
+                <span><strong>{s?.pavadinimas ?? 'Nežinoma situacija'}</strong>{b.uz?.vardas?.trim() && <small>Kam: {b.uz.vardas.trim()}</small>}
                   <small>{p?.antraste ?? 'Planą reikia sudaryti iš naujo'}</small>
                   <small>Sudaryta {dataEkranui(b.sukurta)} Atlikta {padaryta} iš {visi.length}.</small></span>
               </a>
+              {p?.padetis.eiga && <a class="mygtukas antrinis" href={`#/byla/${b.id}/atsakas`}>{p.padetis.eiga.klausimas}</a>}
               <button type="button" class="mygtukas antrinis" aria-label={`Ištrinti planą „${s?.pavadinimas}“`}
                 onClick={() => { if (confirm('Ištrinti šį planą ir jo dokumentų duomenis? Atkurti nebus galima.')) istrinkByla(b.id); }}>
                 <Ikona v="siuksles" />Ištrinti

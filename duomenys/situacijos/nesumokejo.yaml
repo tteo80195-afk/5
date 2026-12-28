@@ -55,6 +55,56 @@ pabaigos:
     skubu: "Kreipkis į darbo ginčų komisiją dabar, laikas baigiasi"
     praejo: "Komisijos laikas praėjo, bet paprašyk jį atnaujinti"
     santrauka: "Tai nemokama ir advokatas nebūtinas. Kreiptis reikia {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus."
+eiga:
+  - kai: {pabaiga: [prasyk]}
+    klausimas: Ką atsakė darbdavys?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė mokėti, diena: "Kurią dieną atsisakė?", i: komisija, irasyk: {prasei: atsisake}, dokumentas: dgk-prasymas}
+      - {id: tyli, tekstas: Tyli arba vis žada, diena: "Kurią dieną išsiuntei raštą?", i: komisija, irasyk: {prasei: laukiu}, dokumentas: dgk-prasymas}
+      - {id: puse, tekstas: Siūlo tik dalį pinigų, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+  - kai: {pabaiga: [komisija]}
+    klausimas: Kas nutiko po kreipimosi į komisiją?
+    atsakymai:
+      - {id: atsisake, tekstas: Darbdavys nesutinka mokėti, diena: "Kurią dieną gavai jo atsakymą?", i: komisijoje, dokumentas: paaiskinimas-komisijai}
+      - {id: tyli, tekstas: Darbdavys tyli, diena: "Kurią dieną pateikei prašymą komisijai?", i: komisijoje, dokumentas: paaiskinimas-komisijai}
+      - {id: puse, tekstas: Siūlo tik dalį pinigų, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+      - {id: atmete, tekstas: Komisija nusprendė ne mano naudai, diena: "Kurią dieną komisija priėmė sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
+sablonai:
+  derybos:
+    inst: darbdavys
+    lauko_id: darbdavys
+    laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+    dalykas: už mano darbą
+    kodel_pvz: "Neįskaičiuoti pinigai už 12 nepanaudotų atostogų dienų."
+    toliau: kreipsiuosi į darbo ginčų komisiją
+    toliau_tau: "kreipkis į darbo ginčų komisiją, o jei jau kreipeisi, lauk jos sprendimo"
+    toliau_kur: dgk
+    toliau_iki: [dgk]
+    toliau_teiginiai: [nesumokejo-dgk-kaina]
+  komisijoje:
+    atsake_pvz: "Visą algą sumokėjo grynaisiais."
+    kodel_pvz: "Grynųjų negavau. Paskutinis pavedimas buvo rugsėjo 10 d."
+  teismas:
+    laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+    lauko_id: darbdavys
+    paantraste: DĖL NESUMOKĖTO DARBO UŽMOKESČIO
+    antraste: "Komisija nepadėjo? Dar gali kreiptis į teismą"
+    santrauka: "Laikas skaičiuojamas nuo sprendimo priėmimo dienos. Pasitark su teisininku jau dabar."
+    sprendimo_etikete: Kada komisija priėmė sprendimą
+    padaryta: "Kreipiausi į darbo ginčų komisiją. Jos sprendimas man netinka."
+    terminas: [teismas-po]
+    termino_veiksmas: "Įsidėk paskutinę dieną į kalendorių. Laikas bėga nuo sprendimo priėmimo, ne nuo laiško gavimo."
+    termino_teiginiai: [atleido-teismas-terminas]
+    kodel_pvz: "Dirbau spalį ir lapkritį, pinigų negavau."
+    atsake_pvz: "Prašymą atmetė, nes trūko įrodymų."
+    prasau_pvz: "Gauti 850 eurų ir netesybas."
+irodymai:
+  - {id: chat, tekstas: "Nufotografuok žinutes su vadovu apie darbą ir pinigus.", kodel: "Išėjus iš darbo grupes ir paskyras dažnai ištrina."}
+  - {id: grafikas, tekstas: "Nufotografuok darbo grafikus, žiniaraščius ir užduotis, prie kurių dar prieini.", kodel: "Jie rodo, kiek dirbai."}
+  - {id: bankas, tekstas: "Atsisiųsk banko išrašą, kur matyti ankstesnės algos ir kada jos nustojo eiti."}
+  - {id: sutartis, tekstas: "Persisiųsk į asmeninį el. paštą darbo sutartį ir algalapius.", kodel: "Darbo paštą gali išjungti bet kada."}
+  - {id: kolegos, tekstas: "Užsirašyk kolegų vardus ir telefonus, kol dar dirbate kartu."}
+  - {id: vieta, kai: {padetis: [be_sutarties]}, tekstas: "Nufotografuok darbo vietą, drabužius, įrankius, leidimą ar kortelę.", kodel: "Be sutarties tai įrodo, kad tikrai ten dirbai."}
 veiksmai:
   - id: susirink
     kada: siandien
@@ -145,6 +195,7 @@ veiksmai:
     kur: antstolis
     teiginiai: [nesumokejo-dgk-isiteisejimas, nesumokejo-antstolis]
 terminai:
+  - {id: teismas-po, kai: {pabaiga: [teismas]}, pavadinimas: Kreiptis į teismą dėl komisijos sprendimo, nuo: atsakas_data, teiginys: atleido-teismas-terminas, praleidus: "Skambink teisininkui šiandien. Jei vėlavai dėl svarbios priežasties, teismas gali terminą atnaujinti."}
   - {id: dgk-b, kai: {pabaiga: [bankrotas]}, pavadinimas: "Prašymas darbo ginčų komisijai (jei bankroto bylos dar nėra)", nuo: diena_b, teiginys: nesumokejo-dgk-terminas, praleidus: "Paklausk administratoriaus ir darbo inspekcijos, ką dar gali padaryti. Garantinio fondo išmokos prašyk vis tiek."}
   - {id: dgk, kai: {ne: {pabaiga: [bankrotas]}}, pavadinimas: Prašymas darbo ginčų komisijai, nuo: diena, teiginys: nesumokejo-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Dėl vėlesnių mėnesių gal dar nevėlu. Dėl senesnių paprašyk atnaujinti terminą ir paaiškink priežastį."}
 dokumentai:
@@ -190,6 +241,7 @@ dokumentai:
       - {id: turejo, etikete: Kada turėjo sumokėti, tipas: data, is: diena}
       - {id: netesybos, kai: {padetis: [isejau]}, etikete: Kiek netesybų susidarė (eurais), tipas: suma, neprivalomas: true, pvz: "1500", pagalba: "Sumą parodys plano skaičiuoklė „Kiek dar priklauso už vėlavimą“."}
       - {id: aplinkybes, etikete: "Kas nutiko, savais žodžiais", tipas: ilgas, pvz: "Vadovas kelis kartus žadėjo sumokėti, bet nesumokėjo."}
+      - {id: ka_atsake, kai: {atsakas: [atsisake]}, neprivalomas: true, etikete: Ką atsakė darbdavys, tipas: ilgas, pvz: "Parašė, kad pinigų nėra ir nebus."}
       - {id: velavimas, kai: {bukle: [praejo, nezinoma]}, etikete: Kodėl nespėjai kreiptis laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą, pavyzdžiui, gydytojo pažymą.", neprivalomas: {bukle: [nezinoma]}}
       - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000, pagalba: "Komisija prašo ją nurodyti."}
       - {id: posedis, etikete: Kaip nori dalyvauti, tipas: pasirinkimas, neprivalomas: true, variantai: [{id: nuotoliu, tekstas: Noriu prisijungti vaizdo skambučiu}, {id: atvyksiu, tekstas: Atvyksiu į posėdį}, {id: rastu, tekstas: "Nedalyvausiu, spręskite pagal dokumentus"}]}
@@ -202,7 +254,11 @@ dokumentai:
       - {kai: {padetis: [be_sutarties]}, tekstas: "Darbo sutarties raštu su manimi nesudarė."}
       - "Už {{uz_ka}} darbdavys man nesumokėjo {{suma}}. Pinigus turėjau gauti {{turejo}}."
       - "Kas nutiko: {{aplinkybes}}"
-      - {kai: {prasei: [laukiu, atsisake]}, tekstas: "Prašiau darbdavio sumokėti raštu, bet pinigų negavau."}
+      - {kai: {prasei: [laukiu, atsisake], ne: {atsakas: [atsisake, tyli]}}, tekstas: "Prašiau darbdavio sumokėti raštu, bet pinigų negavau."}
+      - {kai: {atsakas: [atsisake, tyli], atsakas_data: [nezinau]}, tekstas: "Prašiau darbdavio sumokėti raštu, bet pinigų negavau."}
+      - {kai: {atsakas: [atsisake], ne: {atsakas_data: [nezinau]}}, tekstas: "Prašiau darbdavio sumokėti raštu. Atsisakymą gavau {{f:kada_atsake}}"}
+      - {kai: {atsakas: [tyli], ne: {atsakas_data: [nezinau]}}, tekstas: "Sumokėti raštu paprašiau {{f:kada_atsake}} Atsakymo ir pinigų negavau."}
+      - {jei: ka_atsake, tekstas: "Darbdavys atsakė taip: {{ka_atsake}}"}
       - {skyrius: Reikalavimas}
       - "Prašau:"
       - sarasas:

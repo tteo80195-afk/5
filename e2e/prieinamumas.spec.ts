@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 import { ANTSTOLIS, ATLEIDO, AVARIJA, MIRTIS, suBusena } from './pagalba.ts';
 
 test.use({ serviceWorkers: 'block' });
-const EKRANAI = ['#/', '#/s/sukciai', '#/s/atleido', '#/byla/t0', '#/byla/t1', '#/byla/t2', '#/byla/t3', '#/byla/t0/dok/dgk-prasymas', '#/bylos', '#/pagalba', '#/saltiniai', '#/nustatymai', '#/nera'];
-const BYLOS = [ATLEIDO, MIRTIS, ANTSTOLIS, AVARIJA];
+const EKRANAI = ['#/', '#/s/sukciai', '#/s/atleido', '#/byla/t0', '#/byla/t1', '#/byla/t2', '#/byla/t3', '#/byla/t0/dok/dgk-prasymas', '#/byla/t0/lapas', '#/byla/t1/atsakas', '#/byla/t4', '#/byla/t4/dok/paaiskinimas-komisijai', '#/bylos', '#/pagalba', '#/saltiniai', '#/nustatymai', '#/nera'];
+const BYLOS = [ATLEIDO, MIRTIS, ANTSTOLIS, AVARIJA, { ...ATLEIDO, atsakymai: { ...ATLEIDO.atsakymai, atsakas: 'atsisake', atsakas_data: '2026-12-22' }, uz: { vardas: 'Vardenė Pavardenė', padejejas: 'Vardenis', padejejo_tel: '+370 600 00000' } }];
 
 // Ekranai dalimis, kad lėtoji patikra suktųsi lygiagrečiai; patikrinami visi.
 for (const tema of ['sviesi', 'tamsi']) for (const dalis of [0, 1, 2]) {

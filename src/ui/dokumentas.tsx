@@ -2,6 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
 import { siandien } from '../variklis/datos.ts';
 import { kaipTekstas, SIUNTEJAS, trukstami, uzpildyk, type ParuostasDokumentas } from '../variklis/dokumentas.ts';
+import { dokumentoPlanas } from '../variklis/planas.ts';
 import type { Laukas } from '../variklis/tipai.ts';
 import { NEZINAU } from '../variklis/medis.ts';
 import { keisk, keiskByla, useBusena } from '../saugykla.ts';
@@ -9,6 +10,11 @@ import { Antraste, atsisiusk } from './bendra.tsx';
 import { bylosPlanas } from './bylos.tsx';
 import { Ikona } from './ikonos.tsx';
 import { NeraEkrano } from './programa.tsx';
+
+/** Laukai, kurie toje pačioje byloje visuose raštuose reiškia tą patį. */
+const KARTOJASI = new Set(['darbdavys', 'darbdavio_kodas', 'darbdavio_adresas', 'pareigos', 'pardavejas', 'nuomotojas', 'nuomotojo_adresas', 'imone', 'bankas', 'draudikas', 'antstolis', 'kreditorius', 'istaiga', 'savivaldybe', 'kam',
+  'suma', 'saskaita', 'butas', 'sutartis', 'preke', 'pirkau', 'problema', 'numeris', 'auto', 'uz_ka', 'byla', 'kodas', 'skola', 'ka_atsake', 'kodel_nesutinku', 'pradzia', 'aplinkybes', 'bylos_nr', 'mano_auto', 'kitas_auto', 'vieta']);
+const UZ_KITA: Record<string, string> = { vardas: 'Vardas ir pavardė to, kuriam padedi', adresas: 'Šio žmogaus adresas', telefonas: 'Telefonas atsakymui', pastas: 'El. paštas atsakymui' };
 
 async function sriftas(vardas: string) {
   const a = await fetch(`./sriftai/dokumentas-${vardas}.ttf`);
@@ -23,20 +29,26 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
   /** Asmens kodas gyvena tik šiame ekrane: į saugyklą jo nerašome. */
   const [jautrus, setJautrus] = useState<Record<string, string>>({});
   const b = bylos.find((x) => x.id === bylosId);
-  const p = useMemo(() => b && bylosPlanas(b), [b]);
+  const planas = useMemo(() => b && bylosPlanas(b), [b]);
+  const p = useMemo(() => dokumentoPlanas(planas, dokId), [planas, dokId]);
   const d = p?.dokumentai.find((x) => x.id === dokId);
-  if (!b || !p || !d) return <NeraEkrano />;
+  if (!b || !planas || !p || !d) return <NeraEkrano />;
 
+  // Kas jau parašyta kitame šios bylos rašte (gavėjas, suma, sąskaita), antrą kartą nerašoma.
+  const kiti = [...planas.dokumentai, ...planas.ankstesni].filter((x) => x.id !== dokId);
   const pradines = Object.fromEntries(d.laukai.flatMap((l) => {
-    const a = [l.is ?? []].flat().map((id) => b.atsakymai[id]).find((x) => x);
-    return a && a !== NEZINAU ? [[l.id, a]] : [];
+    const a = [l.is ?? []].flat().map((id) => p.padetis.atsakymai[id]).find((x) => x && x !== NEZINAU)
+      ?? (KARTOJASI.has(l.id) ? kiti.filter((x) => x.laukai.some((y) => y.id === l.id && y.tipas === l.tipas)).map((x) => b.dokumentai[x.id]?.[l.id]).find((x) => x?.trim()) : undefined);
+    return a ? [[l.id, a]] : [];
   }));
-  const reiksmes = { ...pradines, ...b.dokumentai[dokId], ...siuntejas, ...jautrus };
+  const zmogus = b.uz ?? siuntejas;
+  const reiksmes = { ...pradines, ...b.dokumentai[dokId], ...zmogus, ...jautrus };
   const paruostas = uzpildyk(d, reiksmes, p.atsakymai, p.pabaigosId, duomenys.teiginiai, siandien());
   const truksta = trukstami(d, reiksmes);
 
   const rasyk = (l: Laukas, v: string) => {
     if (l.nesaugoti) setJautrus((x) => ({ ...x, [l.id]: v }));
+    else if (b.uz && SIUNTEJAS.some((x) => x.id === l.id)) keiskByla(b.id, (x) => ({ uz: { ...x.uz, [l.id]: v } }));
     else if (SIUNTEJAS.some((x) => x.id === l.id)) keisk((x) => ({ siuntejas: { ...x.siuntejas, [l.id]: v } }));
     else keiskByla(b.id, (x) => ({ dokumentai: { ...x.dokumentai, [dokId]: { ...x.dokumentai[dokId], [l.id]: v } } }));
   };
@@ -65,18 +77,19 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
       <p class="kelrodis"><a href={`#/byla/${b.id}`}><Ikona v="atgal" />Grįžti į planą</a></p>
       <Antraste pavadinimas={d.pavadinimas}>{d.pavadinimas}</Antraste>
       <p class="paaiskinimas">{d.paaiskinimas}</p>
+      {b.uz && <p class="uz-zyma">Raštas bus šio žmogaus vardu: <strong>{b.uz.vardas?.trim() || 'įrašyk vardą žemiau'}</strong>. Pasirašyti turi tas žmogus. Jei negali, teisininko paklausk, kokio įgaliojimo reikia.</p>}
       <div class="dok-tinklelis">
         <form class="dok-forma" onSubmit={(e) => e.preventDefault()}>
           <h2>Įrašyk duomenis</h2>
           <p class="smulku">Tekstas dokumente keičiasi iškart. Duomenys lieka tik šiame įrenginyje.</p>
-          <fieldset><legend>Apie tave</legend>{[...SIUNTEJAS.map((l) => (d.butini?.includes(l.id) ? { ...l, neprivalomas: false } : l)), ...d.laukai.filter((l) => l.apie_tave)].map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
+          <fieldset><legend>{b.uz ? 'Apie žmogų, kuriam padedi' : 'Apie tave'}</legend>{[...SIUNTEJAS.map((l) => ({ ...l, ...(b.uz ? { etikete: UZ_KITA[l.id]! } : {}), ...(d.butini?.includes(l.id) ? { neprivalomas: false } : {}) })), ...d.laukai.filter((l) => l.apie_tave)].map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
           <fieldset><legend>Apie tai, kas nutiko</legend>{d.laukai.filter((l) => !l.apie_tave).map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
         </form>
         <div class="dok-puse">
           <h2>Tavo dokumentas</h2>
           <Lapas p={paruostas} />
           <p class={truksta.length ? 'truksta' : 'viskas'} role="status">
-            {truksta.length ? `Dar neįrašyta: ${truksta.map((l) => l.etikete[0]!.toLowerCase() + l.etikete.slice(1)).join(', ')}. Tuščios vietos liks brūkšniais, galėsi įrašyti ranka.` : 'Viskas įrašyta. Perskaityk dar kartą ir pasirašyk.'}
+            {truksta.length ? `Dar neįrašyta: ${truksta.map((l) => (b.uz && UZ_KITA[l.id] ? { ...l, etikete: UZ_KITA[l.id]! } : l)).map((l) => l.etikete[0]!.toLowerCase() + l.etikete.slice(1)).join(', ')}. Tuščios vietos liks brūkšniais, galėsi įrašyti ranka.` : 'Viskas įrašyta. Perskaityk dar kartą ir pasirašyk.'}
           </p>
           <div class="mygtukai">
             <button type="button" class="mygtukas" disabled={ruosiama} onClick={() => eksportuok('docx')}>Atsisiųsti Word (.docx)</button>

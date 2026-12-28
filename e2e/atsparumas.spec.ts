@@ -13,6 +13,7 @@ test('sugadinti duomenys nesugriauna programos, o geri planai lieka', async ({ p
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Ką daryti');
   }
   await page.goto('/#/byla/geras');
+  await page.evaluate(() => document.querySelectorAll('.planas details').forEach((d) => { (d as HTMLDetailsElement).open = true; }));
   await expect(page.locator('#terminai time').first()).toBeVisible();
 });
 

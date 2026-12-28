@@ -70,6 +70,26 @@ pabaigos:
     skubu: "Eik pas notarą dabar, nors dėl skolų dar nežinai"
     praejo: "Palikimo laikas praėjo. Skambink notarui šiandien"
     santrauka: "Kas priima palikimą, gali perimti ir skolas. Nuo to apsaugo turto apyrašas arba atsisakymas."
+eiga:
+  - kai: {pabaiga: [laidotuves, palikimas, palikimas_skolos, uzsienyje]}
+    klausimas: Ką atsakė įstaiga dėl pašalpos ar dokumentų?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė, diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
+sablonai:
+  istaiga:
+    inst: savivaldybe
+    lauko_id: savivaldybe
+    laukas: {id: savivaldybe, etikete: Įstaigos pavadinimas, pvz: Šiaulių miesto savivaldybė}
+    ko_pvz: "skirti laidojimo pašalpą"
+    atsake_pvz: "Trūksta mirties įrašo."
+    kodel_pvz: "Laidotuves organizavau aš, sąskaitas pridedu."
+irodymai:
+  - {id: dokumentai, tekstas: "Nufotografuok mirties dokumentą, artimojo pasą ir savo giminystės dokumentus.", kodel: "Jų paprašys kelios įstaigos."}
+  - {id: saskaitos, tekstas: "Pasilik visas laidotuvių sąskaitas ir kvitus savo vardu."}
+  - {id: bustas, tekstas: "Užrakink būstą. Nufotografuok kambarius, vertingus daiktus ir skaitiklius.", kodel: "Vėliau nekils ginčų, kas ten buvo."}
+  - {id: popieriai, tekstas: "Sudėk į vieną vietą testamentą, sutartis, banko ir draudimo popierius. Nieko neišmesk."}
+  - {id: telefonas, tekstas: "Telefono ir el. pašto neištrink ir neatsisakyk. Ten gali būti sąskaitos ir svarbūs kontaktai."}
 veiksmai:
   - {id: skambink, kai: {pabaiga: [namuose, neaisku]}, kada: dabar, tekstas: "Skambink 112. Pasakyk adresą ir kas nutiko.", telefonas: "112", kur: "112", teiginiai: [mirtis-112-be-samones]}
   - {id: nelieisk, kai: {pabaiga: [neaisku]}, kada: dabar, tekstas: "Jei abejoji, ar žmogus mirė, padėk jam taip, kaip sako 112. Jei jis tikrai miręs, nieko neliesk ir nejudink.", teiginiai: [mirtis-smurtas-112, mirtis-112-be-samones]}

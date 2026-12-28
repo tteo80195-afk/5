@@ -1,0 +1,411 @@
+# Bylos eigos etapai: ką daryti, kai kita pusė jau atsakė. Situacija nurodo tik savo žodžius (`sablonai:` jos faile).
+# [[raktas]] – situacijos reikšmė. Dokumentų {{laukai}} veikia kaip visur kitur.
+
+# Kita pusė siūlo dalį pinigų.
+derybos:
+  numatyta:
+    dalykas: ""
+    toliau_iki: []
+    toliau_teiginiai: []
+    derybu_priedai: [Skaičiavimas arba dokumentai, kurie rodo visą sumą]
+  pabaiga:
+    kartu: true
+    antraste: "Siūlo tik dalį. Neskubėk ir atsakyk raštu"
+    santrauka: "Siūlomus pinigus gali paimti ir likusios sumos neatsisakyti. Svarbiausia tai parašyti raštu."
+    skubu: "Siūlo dalį, bet laikas kreiptis toliau baigiasi"
+    praejo: "Siūlo dalį. Laikas kreiptis toliau praėjo, todėl pasverk pasiūlymą"
+  veiksmai:
+    - id: "[[id]]-nepasirasyk"
+      kada: siandien
+      tekstas: "Nieko nepasirašyk iš karto. Ieškok žodžių „pretenzijų neturiu“ arba „ginčas baigtas“. Juos pasirašius likusi suma gali dingti."
+    - id: "[[id]]-palygink"
+      kada: siandien
+      tekstas: "Palygink, kiek siūlo ir kiek priklauso. Paprašyk paaiškinti, kaip suskaičiavo."
+      kaip: ["Pagalvok ir apie laiką: kartais mažesnė suma dabar geriau nei didesnė po pusės metų.", "Jei siūlo mokėti dalimis, prašyk tikslių dienų ir sumų."]
+    - id: "[[id]]-atsakyk"
+      kada: siandien
+      tekstas: "Atsakyk raštu. Pasirink vieną iš trijų: sutinku, imu kaip dalį arba noriu visos sumos."
+      dokumentas: atsakymas-i-pasiulyma
+      kur: "[[inst]]"
+    - id: "[[id]]-toliau"
+      kada: savaite
+      iki: "[[toliau_iki]]"
+      praejus: "Derybų laiku terminas nesustojo ir jau praėjo. Paskambink ir paklausk, ar dar priims prašymą."
+      tekstas: "Jei nesusitarsite, [[toliau_tau]]. Kol tariesi, laikas kreiptis nesustoja."
+      kur: "[[toliau_kur]]"
+      teiginiai: "[[toliau_teiginiai]]"
+  dokumentai:
+    - id: atsakymas-i-pasiulyma
+      pavadinimas: "Atsakymas į pasiūlymą sumokėti dalį"
+      paaiskinimas: "Raštas, kad likusios sumos nepaliktum be atsakymo."
+      laukai:
+        - "[[laukas]]"
+        - {id: atsakas_data, etikete: Kada gavai pasiūlymą, tipas: data, is: atsakas_data}
+        - {id: siulo, etikete: Kiek siūlo (eurais), tipas: suma, pvz: "400"}
+        - {id: suma, etikete: Kiek iš tikrųjų priklauso (eurais), tipas: suma, pvz: "850"}
+        - id: sprendimas
+          etikete: Ką nusprendei
+          tipas: pasirinkimas
+          variantai:
+            - {id: dalis, tekstas: "Imu kaip dalį, likusios sumos neatsisakau"}
+            - {id: visos, tekstas: "Nesutinku, noriu visos sumos"}
+            - {id: sutinku, tekstas: "Sutinku ir ginčą baigiu"}
+        - {id: kodel_per_maza, etikete: Kodėl siūloma suma per maža, tipas: ilgas, neprivalomas: true, pvz: "[[kodel_pvz]]"}
+        - {id: iki, etikete: Iki kurios dienos lauksi, tipas: data, pagalba: "Dažnai duoda 7 ar 14 dienų. Jei tavo terminas kreiptis toliau arti, duok trumpiau."}
+        - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+      gavejas: ["{{[[lauko_id]]}}"]
+      antraste: ATSAKYMAS
+      paantraste: "DĖL PASIŪLYMO SUMOKĖTI DALĮ SUMOS"
+      pastraipos:
+        - "Pasiūlymą [[dalykas]] sumokėti {{siulo}} gavau {{atsakas_data}}."
+        - {kai: {ne: {sprendimas: [dalis, sutinku]}}, tekstas: "Su šia suma nesutinku. Man priklauso {{suma}}."}
+        - {kai: {sprendimas: [dalis]}, tekstas: "Man priklauso {{suma}}. Siūlomus {{siulo}} priimu tik kaip dalį šios sumos. Likusios dalies neatsisakau."}
+        - {kai: {sprendimas: [sutinku]}, tekstas: "Su pasiūlymu sutinku. Kai gausiu visus {{siulo}}, šį ginčą laikysiu baigtu."}
+        - {kai: {ne: {sprendimas: [sutinku]}}, jei: kodel_per_maza, tekstas: "Kodėl siūlomos sumos per maža: {{kodel_per_maza}}"}
+        - {kai: {ne: {sprendimas: [dalis, sutinku]}}, tekstas: "Prašau iki {{iki}} pervesti visus {{suma}} į sąskaitą {{saskaita}}. Jei su suma nesutinkate, iki tos pačios dienos atsiųskite savo skaičiavimą."}
+        - {kai: {sprendimas: [dalis]}, tekstas: "Prašau iki {{iki}}:"}
+        - {kai: {sprendimas: [dalis]}, sarasas: ["Pervesti {{siulo}} į sąskaitą {{saskaita}}.", "Raštu patvirtinti, kad tai yra tik dalis sumos.", "Raštu nurodyti, kada sumokėsite likusią dalį."]}
+        - {kai: {sprendimas: [sutinku]}, tekstas: "Prašau pinigus pervesti iki {{iki}} į sąskaitą {{saskaita}}. Jei iki tos dienos visos sumos negausiu, šis sutikimas nebegalios."}
+        - {kai: {ne: {sprendimas: [sutinku]}}, tekstas: "Jei nesusitarsime, [[toliau]]."}
+      priedai: ["Pasiūlymo kopija", {kai: {ne: {sprendimas: [sutinku]}}, tekstas: "Skaičiavimas arba dokumentai, kurie rodo visą sumą"}]
+      kaip_pateikti: ["Siųsk el. paštu arba registruotu laišku. Jei kalbėjote telefonu, vis tiek išsiųsk raštą.", "Pasilik išsiuntimo įrodymą."]
+  telefonai:
+    - id: "[[id]]"
+      kam: "[[inst]]"
+      tikslas: Pokalbis dėl pasiūlymo
+      sakyk: ["Laba diena. Gavau jūsų pasiūlymą. Prieš atsakant noriu suprasti, kaip suskaičiavote sumą.", "Atsakymą atsiųsiu raštu."]
+      klausk: ["Kodėl siūlote būtent tiek?", "Kada pervestumėte pinigus?", "Ar likusi dalis dar bus sumokėta?"]
+      uzsirasyk: [Pokalbio diena ir žmogaus vardas, Siūloma suma ir diena]
+  klaidos:
+    - {tekstas: "Pasirašyti, kad „pretenzijų neturi“, kol negavai visų pinigų."}
+    - {tekstas: "Susitarti tik žodžiu. Po pokalbio išsiųsk trumpą laišką: „Kaip sutarėme...“"}
+    - {tekstas: "Galvoti, kad paėmus dalį pinigų ginčas baigtas. Taip nutinka tik tada, kai tai patvirtini raštu."}
+  teisininkas:
+    - {tekstas: "Pasiūlymas ilgas, neaiškus arba prašo atsisakyti kitų reikalavimų."}
+    - {tekstas: "Skirtumas tarp pasiūlymo ir visos sumos tau didelis."}
+
+# Antras, griežtesnis raštas tai pačiai pusei.
+paskutinis:
+  numatyta:
+    toliau_iki: []
+    toliau_teiginiai: []
+    prasau_pvz: "Sumokėti 500 eurų į mano sąskaitą."
+    atsakymo_prasymas: "Prašau atsakyti raštu. Jei vėl nesutiksite, nurodykite tikslią priežastį ir pridėkite ją patvirtinančius dokumentus."
+    antro_priedai: ["Pirmojo rašto kopija", {kai: {atsakas: [atsisake, puse]}, tekstas: "Gauto atsakymo kopija"}, "Įrodymai, kuriais remiuosi"]
+  pabaiga:
+    kartu: true
+    antraste: "Nesustok. Parašyk antrą, griežtesnį raštą"
+    santrauka: "Pirmas raštas parodo, kad prašei. Antras parodo, kodėl atsakymas netinka ir ką darysi toliau."
+    skubu: "Rašyk antrą raštą ir kreipkis toliau: laikas baigiasi"
+    praejo: "Laikas kreiptis toliau jau praėjo. Rašyk šiandien ir pasitark"
+  veiksmai:
+    - id: "[[id]]-atsakymas"
+      kai: {atsakas: [atsisake, puse]}
+      kada: siandien
+      tekstas: "Atidžiai perskaityk atsakymą ir pabrauk priežastį. Jei jos nėra arba atsakė žodžiu, antrame rašte paprašyk ją parašyti."
+    - id: "[[id]]-gavo"
+      kai: {atsakas: [tyli]}
+      kada: siandien
+      tekstas: "Pasitikrink, ar raštą tikrai gavo. Paskambink arba peržiūrėk registruoto laiško būseną."
+      kur: "[[inst]]"
+    - id: "[[id]]-rasyk"
+      kada: siandien
+      tekstas: "Išsiųsk antrą raštą. Jame paaiškink, su kuo nesutinki, ir nurodyk paskutinę dieną."
+      dokumentas: antras-rastas
+      kur: "[[inst]]"
+    - id: "[[id]]-irodymai"
+      kada: savaite
+      tekstas: "Sudėk į vieną vietą viską: pirmą raštą, atsakymą, nuotraukas ir mokėjimus. Prireiks kreipiantis toliau."
+    - id: "[[id]]-toliau"
+      kada: savaite
+      iki: "[[toliau_iki]]"
+      praejus: "Laikas kreiptis toliau jau praėjo. Paskambink ir paklausk, ar prašymą dar priims."
+      tekstas: "Jei iki tavo nurodytos dienos niekas nepasikeis, [[toliau_tau]]."
+      kur: "[[toliau_kur]]"
+      teiginiai: "[[toliau_teiginiai]]"
+  dokumentai:
+    - id: antras-rastas
+      pavadinimas: "Antras raštas: nesutinku su atsakymu"
+      paaiskinimas: "Paskutinis prašymas prieš kreipiantis toliau."
+      laukai:
+        - "[[laukas]]"
+        - {id: pirmas_rastas, etikete: Kada išsiuntei pirmą raštą, tipas: data}
+        - {id: atsakas_data, kai: {atsakas: [atsisake, puse]}, etikete: Kada gavai atsakymą, tipas: data, is: atsakas_data}
+        - {id: ka_atsake, kai: {atsakas: [atsisake, puse]}, etikete: Ką atsakė ir kaip paaiškino, tipas: ilgas, pvz: "[[atsake_pvz]]"}
+        - {id: kodel_nesutinku, etikete: Kodėl su tuo nesutinki, tipas: ilgas, pvz: "[[kodel_pvz]]"}
+        - {id: prasau, etikete: Ko prašai, tipas: ilgas, pvz: "[[prasau_pvz]]"}
+        - {id: iki, etikete: Iki kurios dienos lauksi, tipas: data, pagalba: "Dažnai duoda 7 ar 14 dienų."}
+      gavejas: ["{{[[lauko_id]]}}"]
+      antraste: PAKARTOTINIS PRAŠYMAS
+      paantraste: "[[paantraste]]"
+      pastraipos:
+        - "Pirmą kartą raštu [[dalykas]] kreipiausi {{pirmas_rastas}}."
+        - {kai: {atsakas: [atsisake, puse]}, tekstas: "Jūsų atsakymą gavau {{atsakas_data}}. Jo esmė: {{ka_atsake}}"}
+        - {kai: {atsakas: [atsisake, puse]}, tekstas: "Su tuo nesutinku: {{kodel_nesutinku}}"}
+        - {kai: {atsakas: [tyli]}, tekstas: "Iki šiol atsakymo negavau."}
+        - {kai: {atsakas: [tyli]}, tekstas: "Primenu, kodėl kreipiausi: {{kodel_nesutinku}}"}
+        - "Iki {{iki}} prašau: {{prasau}}"
+        - "[[atsakymo_prasymas]]"
+        - "Jei iki šios dienos klausimo neišspręsime, [[toliau]]."
+      priedai: "[[antro_priedai]]"
+      kaip_pateikti: ["Siųsk registruotu laišku arba el. paštu. Svarbu, kad liktų įrodymas.", "Pasilik abiejų raštų kopijas."]
+  telefonai:
+    - id: "[[id]]"
+      kam: "[[inst]]"
+      tikslas: Pokalbis po atsisakymo ar tylos
+      sakyk: ["Laba diena. Skambinu dėl savo rašto. Noriu suprasti, kodėl klausimas neišspręstas.", "Šiandien atsiųsiu antrą raštą ir lauksiu atsakymo raštu."]
+      klausk: ["Kas priima sprendimą ir kaip jį pasiekti?", "Kokia tiksli priežastis?", "Kurią dieną atsakysite raštu?"]
+      uzsirasyk: [Pokalbio diena ir žmogaus vardas, Pažadėta atsakymo diena]
+  klaidos:
+    - {tekstas: "Nustoti rašyti po pirmo „ne“. Dažnai antras, aiškesnis raštas viską pakeičia."}
+    - {tekstas: "Ginčytis tik telefonu. Vėliau neturėsi kuo įrodyti, ką sakė."}
+    - {tekstas: "Rašyti piktai ar grasinti. Trumpas ir ramus raštas veikia geriau."}
+  teisininkas:
+    - {tekstas: "Kita pusė siunčia ilgus raštus su įstatymų punktais arba grasina teismu."}
+    - {tekstas: "Suma tau didelė arba nežinai, kur kreiptis toliau."}
+
+# Ginčas dėl darbo jau darbo ginčų komisijoje.
+komisijoje:
+  numatyta: {}
+  pabaiga:
+    kartu: true
+    antraste: "Darbdavys nesutinka? Parašyk komisijai savo paaiškinimą"
+    santrauka: "Sprendžia komisija, ne darbdavys. Tavo darbas yra parodyti, kas jo paaiškinime netiesa, ir atsiųsti įrodymus."
+  veiksmai:
+    - id: "[[id]]-gauk"
+      kai: {atsakas: [atsisake]}
+      kada: siandien
+      tekstas: "Paprašyk komisijos atsiųsti darbdavio paaiškinimą ir jo dokumentus, jei jų dar neturi."
+      kur: dgk
+    - id: "[[id]]-tyli"
+      kai: {atsakas: [tyli]}
+      kada: siandien
+      tekstas: "Paskambink komisijai. Paklausk, ar darbdavys gavo tavo prašymą ir kada bus posėdis."
+      kur: dgk
+    - id: "[[id]]-rasyk"
+      kada: siandien
+      tekstas: "Parašyk komisijai, su kuo nesutinki, ir pridėk įrodymus."
+      dokumentas: paaiskinimas-komisijai
+      kur: dgk
+    - id: "[[id]]-liudytojai"
+      kada: savaite
+      tekstas: "Paklausk kolegų, ar sutiktų paliudyti. Užsirašyk jų vardus ir ką jie matė."
+    - id: "[[id]]-posedis"
+      kada: savaite
+      tekstas: "Pasiruošk posėdžiui: trumpai surašyk, kas nutiko, kiek prašai ir kodėl."
+      kaip: ["Tris svarbiausius sakinius užsirašyk ant lapelio.", "Jei siūlys susitarti, neskubėk. Gali paprašyti pertraukos."]
+    - id: "[[id]]-teismas"
+      kada: veliau
+      tekstas: "Jei komisijos sprendimas netiks, į teismą kreipkis {t:atleido-teismas-terminas} nuo sprendimo priėmimo dienos."
+      kur: teisine-pagalba
+  dokumentai:
+    - id: paaiskinimas-komisijai
+      pavadinimas: Paaiškinimas darbo ginčų komisijai
+      paaiskinimas: "Tavo atsakymas į tai, ką komisijai parašė ar nutylėjo darbdavys."
+      siuntejo_vaidmuo: Ieškovas (-ė)
+      laukai:
+        - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+        - {id: bylos_nr, etikete: Bylos numeris (jei žinai), neprivalomas: true, pvz: "APS-000-00000/2026"}
+        - {id: ka_atsake, kai: {atsakas: [atsisake]}, etikete: Ką teigia darbdavys, tipas: ilgas, pvz: "[[atsake_pvz]]"}
+        - {id: kodel_nesutinku, etikete: Kaip buvo iš tikrųjų, tipas: ilgas, pvz: "[[kodel_pvz]]"}
+        - {id: irodymai, etikete: Kokius įrodymus pridedi, tipas: ilgas, pvz: "Žinutės su vadovu lapkričio 20 d., banko išrašas"}
+        - {id: liudytojai, etikete: Kas gali paliudyti, neprivalomas: true, pvz: "Vardenė Pavardenė, kolegė"}
+      gavejas: [Darbo ginčų komisijai, "prie Valstybinės darbo inspekcijos", "Atsakovas: {{darbdavys}}"]
+      antraste: PAAIŠKINIMAS
+      paantraste: "DĖL DARBDAVIO POZICIJOS DARBO GINČE"
+      pastraipos:
+        - {jei: bylos_nr, tekstas: "Bylos numeris: {{bylos_nr}}."}
+        - {kai: {atsakas: [atsisake]}, tekstas: "Darbdavys mano reikalavimų nepripažįsta ir teigia: {{ka_atsake}}"}
+        - {kai: {atsakas: [atsisake]}, tekstas: "Su tuo nesutinku. Iš tikrųjų buvo taip: {{kodel_nesutinku}}"}
+        - {kai: {atsakas: [tyli]}, tekstas: "Darbdavys į mano prašymą neatsakė ir jokių dokumentų man nepateikė."}
+        - {kai: {atsakas: [tyli]}, tekstas: "Trumpai kartoju svarbiausias aplinkybes: {{kodel_nesutinku}}"}
+        - "Tai patvirtina: {{irodymai}}"
+        - {jei: liudytojai, tekstas: "Prašau apklausti: {{liudytojai}}."}
+        - "Prašau:"
+        - sarasas:
+            - "Pridėti šį paaiškinimą ir įrodymus prie bylos."
+            - {kai: {atsakas: [atsisake]}, tekstas: "Įpareigoti darbdavį pateikti dokumentus, kuriais jis grindžia savo teiginius."}
+            - {kai: {atsakas: [tyli]}, tekstas: "Įpareigoti darbdavį pateikti mano darbo sutartį, darbo laiko ir atsiskaitymo dokumentus."}
+            - {kai: {atsakas: [tyli]}, tekstas: "Jei darbdavys nedalyvaus, ginčą išspręsti pagal byloje esančius įrodymus."}
+            - "Mano prašymą patenkinti."
+      priedai: ["Įrodymai, išvardyti šiame rašte"]
+      kaip_pateikti: ["Siųsk tuo pačiu būdu, kaip pateikei prašymą: per „Mano VDI“, el. paštu arba registruotu laišku.", "Padaryk tai prieš posėdį. Pasilik kopiją."]
+  telefonai:
+    - id: "[[id]]"
+      kam: dgk
+      tikslas: Klausimas komisijos sekretoriui
+      sakyk: ["Laba diena. Skambinu dėl savo prašymo darbo ginčų komisijai. Mano vardas ir pavardė..."]
+      klausk: ["Ar darbdavys atsiuntė paaiškinimą? Kaip jį gauti?", "Kada bus posėdis? Ar galiu dalyvauti nuotoliu?", "Iki kada galiu atsiųsti papildomus įrodymus?"]
+      uzsirasyk: [Bylos numeris, Posėdžio diena ir laikas]
+  klaidos:
+    - {tekstas: "Praleisti posėdį nepranešus. Jei negali, iš anksto paprašyk kito laiko arba nuotolinio posėdžio."}
+    - {tekstas: "Rašyti tik „tai netiesa“. Parodyk, kuo tai įrodai: žinute, išrašu, grafiku."}
+    - {tekstas: "Atsiimti prašymą, kol pinigai dar nepervesti. Pažadas nėra mokėjimas."}
+  teisininkas:
+    - {tekstas: "Darbdavys atėjo su advokatu arba reikalauja pinigų iš tavęs."}
+    - {tekstas: "Komisijos sprendimas tau netinka ir reikia kreiptis į teismą."}
+
+# Neteisminis kelias baigėsi: santrauka teisininkui.
+teismas:
+  numatyta:
+    antraste: "Toliau sprendžia teismas. Pirma pasitark su teisininku"
+    terminas: []
+    termino_teiginiai: []
+    termino_veiksmas: "Paklausk teisininko, iki kurios dienos gali kreiptis į teismą. Tai pirmas klausimas, nes praleidus laiką viskas sunkėja."
+    kiti: []
+  pabaiga:
+    terminas: "[[terminas]]"
+    antraste: "[[antraste]]"
+    santrauka: "[[santrauka]]"
+    skubu: "Laikas kreiptis į teismą baigiasi. Skambink teisininkui dabar"
+    praejo: "Laikas kreiptis į teismą galėjo praeiti. Skambink teisininkui dabar"
+  veiksmai:
+    - id: "[[id]]-konsultacija"
+      kada: siandien
+      iki: "[[terminas]]"
+      praejus: "Terminas greičiausiai praėjo. Skambink teisininkui dabar ir paklausk, ar jį galima atnaujinti."
+      tekstas: "Užsirašyk į nemokamą teisininko konsultaciją savo savivaldybėje. Ji priklauso visiems."
+      kaip: ["Pasakyk, kad turi terminą kreiptis į teismą."]
+      kur: teisine-pagalba
+      teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]
+    - id: "[[id]]-santrauka"
+      kada: siandien
+      tekstas: "Paruošk vieno lapo santrauką. Su ja teisininkas per valandą spės padėti, o ne tik klausinėti."
+      dokumentas: santrauka-teisininkui
+    - id: "[[id]]-terminas"
+      kada: siandien
+      tekstas: "[[termino_veiksmas]]"
+      kur: teisine-pagalba
+      teiginiai: "[[termino_teiginiai]]"
+    - id: "[[id]]-advokatas"
+      kada: savaite
+      tekstas: "Jei tavo pajamos nedidelės, prašyk ir valstybės apmokamo advokato teismui."
+      kur: teisine-pagalba
+      teiginiai: [bendra-tp-antrine-kaip]
+    - id: "[[id]]-sverk"
+      kada: savaite
+      tekstas: "Pasverk: kiek gali laimėti, kiek kainuos teismas ir ar turi pakankamai įrodymų."
+  dokumentai:
+    - id: santrauka-teisininkui
+      pavadinimas: Santrauka teisininkui
+      paaiskinimas: "Vienas lapas: kas nutiko, ką atsakė, ko nori ir koks terminas."
+      laukai:
+        - "[[laukas]]"
+        - {id: kas_nutiko, etikete: "Kas nutiko, iš eilės", tipas: ilgas, pvz: "[[kodel_pvz]]"}
+        - {id: atsakas_data, etikete: "[[sprendimo_etikete]]", tipas: data, is: atsakas_data}
+        - {id: ka_atsake, etikete: Ką nusprendė ar atsakė, tipas: ilgas, pvz: "[[atsake_pvz]]"}
+        - {id: kodel_nesutinku, etikete: Kodėl su tuo nesutinki, tipas: ilgas, pvz: "Neatsižvelgė į mano nuotraukas ir susirašinėjimą."}
+        - {id: noriu, etikete: Ko nori, tipas: ilgas, pvz: "[[prasau_pvz]]"}
+        - {id: irodymai, etikete: Kokius įrodymus turi, tipas: ilgas, pvz: "Sutartis, laiškai, banko išrašas, nuotraukos"}
+      gavejas: ["Teisininkui, teikiančiam valstybės garantuojamą teisinę pagalbą"]
+      antraste: BYLOS SANTRAUKA
+      paantraste: "[[paantraste]]"
+      pastraipos:
+        - "Kita pusė: {{[[lauko_id]]}}."
+        - {skyrius: Kas nutiko}
+        - "{{kas_nutiko}}"
+        - {skyrius: Kas jau padaryta}
+        - "[[padaryta]]"
+        - "Atsakymo ar sprendimo diena: {{atsakas_data}}. Jo esmė: {{ka_atsake}}"
+        - "Nesutinku, nes: {{kodel_nesutinku}}"
+        - {skyrius: Terminas}
+        - {kai: {bukle: [yra, skubu]}, tekstas: "Mano skaičiavimu, į teismą reikia kreiptis iki {{f:iki}}. Prašau tai patikrinti pirmiausia."}
+        - {kai: {bukle: [praejo]}, tekstas: "Mano skaičiavimu, terminas baigėsi {{f:iki}}. Prašau pasakyti, ar jį galima atnaujinti."}
+        - {kai: {bukle: [nezinoma, laukia]}, tekstas: "Termino kreiptis į teismą nežinau. Prašau jį pasakyti pirmiausia."}
+        - {skyrius: Ko noriu ir ko klausiu}
+        - "Noriu: {{noriu}}"
+        - sarasas: ["Ar verta kreiptis į teismą? Kokia tikimybė laimėti?", "Kokį dokumentą rašyti ir kuriam teismui?", "Kiek kainuos ir kas mokės, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?"]
+        - "Turimi įrodymai: {{irodymai}}"
+      priedai: ["Sprendimo arba atsakymo kopija", "Mano ankstesni raštai", "Įrodymai"]
+      kaip_pateikti: ["Atsispausdink ir pasiimk į konsultaciją kartu su dokumentais.", "Jei konsultacija telefonu, turėk lapą prieš akis."]
+  telefonai:
+    - id: "[[id]]"
+      kam: teisine-pagalba
+      tikslas: Kaip užsirašyti pas teisininką
+      sakyk: ["Laba diena. Man reikia nemokamos teisininko konsultacijos. Turiu terminą kreiptis į teismą."]
+      klausk: ["Kada artimiausias laikas?", "Kokius dokumentus atsinešti?", "Ar man gali priklausyti nemokamas advokatas teismui?"]
+      uzsirasyk: [Konsultacijos diena ir vieta, Teisininko vardas]
+  klaidos:
+    - {tekstas: "Laukti ir galvoti „gal dar apsigalvos“. Laikas kreiptis į teismą dažnai trumpas."}
+    - {tekstas: "Eiti į konsultaciją be dokumentų. Teisininkas matys tik tai, ką parodysi."}
+    - {tekstas: "Eiti į teismą nepaklausus, kiek kainuos pralaimėjus."}
+  teisininkas:
+    - {tekstas: "Šiuo atveju teisininko reikia visada: rašyti teismui be pagalbos rizikinga."}
+    - {tekstas: "Jei terminas arti ar praėjo, skambink šiandien, ne kitą savaitę."}
+
+# Atsisakė valstybės ar savivaldybės įstaiga.
+istaiga:
+  numatyta: {}
+  pabaiga:
+    kartu: true
+    antraste: "Įstaiga atsisakė ar tyli? Prašyk sprendimo raštu"
+    santrauka: "Žodinis „nepriklauso“ dar nėra sprendimas. Kai turėsi jį raštu, žinosi priežastį ir galėsi skųsti."
+    skubu: "Rašyk įstaigai dabar: tavo laikas baigiasi"
+    praejo: "Laikas galėjo praeiti, bet sprendimo vis tiek prašyk raštu"
+  veiksmai:
+    - id: "[[id]]-priezastis"
+      kai: {atsakas: [atsisake]}
+      kada: siandien
+      tekstas: "Pažiūrėk, ar atsisakymas yra raštu. Jame turi būti priežastis ir parašyta, kam ir iki kada gali skųsti."
+    - id: "[[id]]-klausk"
+      kai: {atsakas: [tyli]}
+      kada: siandien
+      tekstas: "Paskambink ir sužinok, ar tavo prašymą užregistravo. Įstaiga paprastai turi atsakyti {t:bendra-institucija-atsakymas}."
+      kur: "[[inst]]"
+    - id: "[[id]]-rasyk"
+      kada: siandien
+      tekstas: "Paprašyk sprendimą peržiūrėti ir atsakyti raštu."
+      dokumentas: prasymas-perziureti
+      kur: "[[inst]]"
+    - id: "[[id]]-trukumai"
+      kada: savaite
+      tekstas: "Jei trūko dokumento, nelauk ginčo. Pristatyk jį ir paprašyk nagrinėti iš naujo."
+      kur: "[[inst]]"
+    - id: "[[id]]-konsultacija"
+      kada: savaite
+      tekstas: "Su raštišku atsisakymu eik į nemokamą teisininko konsultaciją savivaldybėje. Skundams laikas dažnai trumpas."
+      kur: teisine-pagalba
+      teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]
+  dokumentai:
+    - id: prasymas-perziureti
+      pavadinimas: "Prašymas peržiūrėti ir atsakyti raštu"
+      paaiskinimas: "Raštas įstaigai, kuri atsisakė arba neatsako."
+      laukai:
+        - "[[laukas]]"
+        - {id: ko_prasei, etikete: Ko prašei, pvz: "[[ko_pvz]]"}
+        - {id: pirmas_rastas, etikete: Kada kreipeisi pirmą kartą, tipas: data}
+        - {id: atsakas_data, kai: {atsakas: [atsisake]}, etikete: Kada atsisakė, tipas: data, is: atsakas_data}
+        - {id: ka_atsake, kai: {atsakas: [atsisake]}, etikete: Kokią priežastį nurodė, tipas: ilgas, pvz: "[[atsake_pvz]]"}
+        - {id: kodel_nesutinku, etikete: Kodėl kreipeisi ir kodėl prašymas pagrįstas, tipas: ilgas, pvz: "[[kodel_pvz]]"}
+      gavejas: ["{{[[lauko_id]]}}"]
+      antraste: PRAŠYMAS
+      paantraste: "DĖL SPRENDIMO PERŽIŪRĖJIMO IR RAŠTIŠKO ATSAKYMO"
+      pastraipos:
+        - "Kreipiausi {{pirmas_rastas}}. Prašymo esmė: {{ko_prasei}}."
+        - {kai: {atsakas: [atsisake]}, tekstas: "Neigiamą atsakymą gavau {{atsakas_data}}. Nurodyta priežastis: {{ka_atsake}}"}
+        - {kai: {atsakas: [atsisake]}, tekstas: "Su tuo nesutinku: {{kodel_nesutinku}}"}
+        - {kai: {atsakas: [tyli]}, tekstas: "Iki šiol atsakymo negavau. Primenu, kodėl kreipiausi: {{kodel_nesutinku}}"}
+        - "Prašau:"
+        - sarasas:
+            - {kai: {atsakas: [atsisake]}, tekstas: "Mano prašymą išnagrinėti iš naujo."}
+            - {kai: {atsakas: [tyli]}, tekstas: "Mano prašymą išnagrinėti {{str:bendra-institucija-atsakymas}}."}
+            - "Priimtą sprendimą atsiųsti raštu."
+            - "Jei atsisakysite, nurodyti teisės akto straipsnį ir faktus, kuriais remiatės."
+            - "Nurodyti, kam ir iki kurios dienos galiu sprendimą skųsti."
+            - "Jei trūksta dokumentų, parašyti, kokių tiksliai."
+      priedai: ["Pirmojo prašymo kopija", {kai: {atsakas: [atsisake]}, tekstas: "Atsisakymo kopija"}]
+      kaip_pateikti: ["Siųsk per e. pristatymą, el. paštu arba atnešk į įstaigą.", "Paprašyk registracijos numerio. Tai įrodymas, kad prašymą gavo."]
+  telefonai:
+    - id: "[[id]]"
+      kam: "[[inst]]"
+      tikslas: Pokalbis su įstaiga po atsisakymo ar tylos
+      sakyk: ["Laba diena. Skambinu dėl savo prašymo. Noriu gauti sprendimą raštu."]
+      klausk: ["Koks mano prašymo registracijos numeris?", "Kokia tiksli priežastis ir kokio dokumento trūksta?", "Kam ir iki kada galiu skųsti sprendimą?"]
+      uzsirasyk: [Registracijos numeris, Darbuotojo vardas, Skundo terminas]
+  klaidos:
+    - {tekstas: "Patikėti žodiniu „jums nepriklauso“ ir nueiti. Paprašyk to raštu."}
+    - {tekstas: "Praleisti skundo laiką. Jis turi būti parašytas pačiame sprendime."}
+    - {tekstas: "Iš naujo nešti tuos pačius dokumentus nepaklausus, ko tiksliai trūksta."}
+  teisininkas:
+    - {tekstas: "Įstaiga raštu atsisakė antrą kartą."}
+    - {tekstas: "Skundo laikas baigiasi, o tu nežinai, kam rašyti."}

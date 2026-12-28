@@ -1,5 +1,5 @@
 import { dataZodziais } from './datos.ts';
-import type { Atsakymai, Klausimas, Pabaiga, Salyga, Situacija } from './tipai.ts';
+import type { Atsakymai, Eiga, EigosAtsakymas, Klausimas, Pabaiga, Salyga, Situacija } from './tipai.ts';
 
 export const NEZINAU = 'nezinau';
 const PABAIGA = 'pabaiga:';
@@ -22,14 +22,14 @@ export function kitas(k: Klausimas, atsakymas: string): string | undefined {
   return k.atsakymai?.find((a) => a.id === atsakymas)?.i;
 }
 
-export interface Eiga {
+export interface MedzioEiga {
   /** Atsakytų klausimų id iš eilės. */
   kelias: string[];
   dabar: Zingsnis;
 }
 
 /** Eina per medį pagal atsakymus ir sustoja ties pirmu neatsakytu klausimu arba pabaiga. */
-export function eik(s: Situacija, atsakymai: Atsakymai): Eiga {
+export function eik(s: Situacija, atsakymai: Atsakymai): MedzioEiga {
   const kelias: string[] = [];
   let dabar = zingsnis(s.pradzia);
   while (dabar.tipas === 'klausimas') {
@@ -50,13 +50,66 @@ export function tikKelio(s: Situacija, atsakymai: Atsakymai): Atsakymai {
   return Object.fromEntries(eik(s, atsakymai).kelias.map((id) => [id, atsakymai[id]!]));
 }
 
-export function pabaiga(s: Situacija, atsakymai: Atsakymai): (Pabaiga & { id: string }) | undefined {
+/** Kitos pusės atsakymas saugomas kartu su medžio atsakymais, bet medžiui nepriklauso: pakeitus klausimą jis dingsta. */
+export const ATSAKAS = 'atsakas', ATSAKO_DIENA = 'atsakas_data';
+
+/** Žmogus gali grįžti kelis kartus: pirmas atsakymas – `atsakas`, antras – `atsakas2` ir t. t. */
+export const atsakoRaktas = (n: number) => (n === 1 ? ATSAKAS : `${ATSAKAS}${n}`);
+
+export interface EigosZingsnis { eiga: Eiga; atsakas: EigosAtsakymas; diena: string }
+export interface Padetis {
+  /** Pabaiga, kurioje žmogus buvo prieš paskutinį kitos pusės atsakymą. */
+  pagrindas: string;
+  pabaiga: Pabaiga & { id: string };
+  /** Atsakymai kartu su tuo, ką pakeitė kitos pusės atsakymai. */
+  atsakymai: Atsakymai;
+  /** Kas jau atsakyta, iš eilės. */
+  zingsniai: EigosZingsnis[];
+  /** Ko klausti, kai žmogus grįš. */
+  eiga?: Eiga | undefined;
+}
+
+export function padetis(s: Situacija, atsakymai: Atsakymai): Padetis | undefined {
   const { dabar } = eik(s, atsakymai);
   if (dabar.tipas !== 'pabaiga') return undefined;
-  const p = s.pabaigos[dabar.id];
-  if (!p) throw new Error(`${s.id}: nėra pabaigos „${dabar.id}“`);
-  return { ...p, id: dabar.id };
+  const imk = (id: string) => {
+    const p = s.pabaigos[id];
+    if (!p) throw new Error(`${s.id}: nėra pabaigos „${id}“`);
+    return { ...p, id };
+  };
+  let x: Padetis = { pagrindas: dabar.id, pabaiga: imk(dabar.id), atsakymai, zingsniai: [] };
+  for (;;) {
+    const sena = x;
+    const eiga = s.eiga.find((e) => tinka(e.kai, sena.atsakymai, sena.pabaiga.id));
+    // Likus toje pačioje pabaigoje to paties klausimo antrą kartą neužduodame.
+    if (!eiga || sena.zingsniai.some((z) => z.eiga === eiga)) return sena;
+    const raktas = atsakoRaktas(sena.zingsniai.length + 1);
+    const atsakas = eiga.atsakymai.find((a) => a.id === atsakymai[raktas]);
+    if (!atsakas) return { ...sena, eiga };
+    const diena = atsakymai[`${raktas}_data`] ?? NEZINAU;
+    const nauja = atsakas.i ? imk(atsakas.i) : sena.pabaiga;
+    const irasyta = Object.fromEntries(Object.entries(atsakas.irasyk ?? {}).flatMap(([k, v]) => {
+      const r = v.startsWith('=') ? atsakymai[v.slice(1)] : v;
+      return r ? [[k, r]] : [];
+    }));
+    x = {
+      pagrindas: sena.pabaiga.id, zingsniai: [...sena.zingsniai, { eiga, atsakas, diena }],
+      pabaiga: {
+        ...nauja, ...(nauja.kartu ? { terminas: nauja.terminas ?? sena.pabaiga.terminas } : {}),
+        // Sava antraštė nustelbia ir „laikas baigiasi“ variantus: tai pasakys pats terminas.
+        ...(atsakas.antraste ? { antraste: atsakas.antraste, skubu: undefined, praejo: undefined, laukia: undefined } : {}),
+        ...(atsakas.santrauka ? { santrauka: atsakas.santrauka } : {}),
+      },
+      atsakymai: { ...sena.atsakymai, ...irasyta, ...(atsakas.dienai ? { [atsakas.dienai]: diena } : {}), [ATSAKAS]: atsakas.id, [ATSAKO_DIENA]: diena },
+    };
+  }
 }
+
+/** Atsakymai be paskutinių kitos pusės atsakymų: lieka `kiek` pirmųjų. */
+export const beAtsakymu = (atsakymai: Atsakymai, kiek: number): Atsakymai => Object.fromEntries(Object.entries(atsakymai).filter(([k]) => {
+  const m = /^atsakas(\d*)(_data)?$/.exec(k);
+  return !m || Number(m[1] || 1) <= kiek;
+}));
 
 export function tinka(kai: Salyga | undefined, atsakymai: Atsakymai, pabaigosId: string): boolean {
   if (!kai) return true;
@@ -104,6 +157,15 @@ export function visiKeliai(s: Situacija, pavyzdineData?: string): Atsakymai[] {
     if (z.tipas === 'pabaiga') {
       if (!s.pabaigos[z.id]) throw new Error(`${s.id}: nėra pabaigos „${z.id}“`);
       rezultatas.push(sukaupta);
+      const grizo = (sukaupta: Atsakymai) => {
+        const p = padetis(s, sukaupta)!, raktas = atsakoRaktas(p.zingsniai.length + 1);
+        for (const a of p.eiga?.atsakymai ?? []) {
+          const naujas = { ...sukaupta, [raktas]: a.id, [`${raktas}_data`]: pavyzdineData ?? '2026-12-01' };
+          rezultatas.push(naujas, ...(p.zingsniai.length ? [] : [{ ...naujas, [`${raktas}_data`]: NEZINAU }]));
+          grizo(naujas);
+        }
+      };
+      grizo(sukaupta);
       return;
     }
     const k = s.klausimai[z.id];

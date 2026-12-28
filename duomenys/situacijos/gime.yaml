@@ -57,6 +57,42 @@ pabaigos:
   laukia_tetis:
     antraste: Suplanuok tėvystės atostogas
     santrauka: "Tėčiui priklauso atskiros atostogos. Kai vaikas gims, čia grįžk dar kartą."
+eiga:
+  - kai: {pabaiga: [gime_dirba, gime_nedirba]}
+    klausimas: Ką atsakė įstaiga?
+    atsakymai:
+      - {id: atsisake, tekstas: "Atsisakė, sako, kad nepriklauso", diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
+  - kai: {pabaiga: [laukia_mama, laukia_tetis]}
+    klausimas: Ką atsakė darbdavys?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė išleisti atostogų, diena: "Kurią dieną atsisakė?", i: paskutinis, dokumentas: antras-rastas}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei raštą?", i: paskutinis, dokumentas: antras-rastas}
+sablonai:
+  istaiga:
+    inst: savivaldybe
+    lauko_id: savivaldybe
+    laukas: {id: savivaldybe, etikete: "Įstaiga (savivaldybė ar „Sodra“)", pvz: Šiaulių miesto savivaldybė}
+    ko_pvz: "skirti išmoką gimus vaikui"
+    atsake_pvz: "Trūksta pažymos."
+    kodel_pvz: "Vaikas ir aš čia deklaruoti, visus dokumentus pridėjau."
+  paskutinis:
+    inst: darbdavys
+    lauko_id: darbdavys
+    laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+    paantraste: DĖL ATOSTOGŲ GIMUS VAIKUI
+    dalykas: dėl atostogų gimus vaikui
+    atsake_pvz: "Tuo metu daug darbo."
+    kodel_pvz: "Šios atostogos man priklauso, o apie jas pranešiau iš anksto."
+    prasau_pvz: "Raštu patvirtinti mano atostogas nuo kovo 1 d."
+    toliau: kreipsiuosi patarimo į Valstybinę darbo inspekciją
+    toliau_tau: "skambink Valstybinei darbo inspekcijai. Ji nemokamai pasakys, ką daryti"
+    toliau_kur: vdi
+irodymai:
+  - {id: pazymos, tekstas: "Nufotografuok visas ligoninės ir gydytojo pažymas, abi puses.", kodel: "Jų paprašys kelios įstaigos, o originalą dažnai pasilieka."}
+  - {id: prasymai, tekstas: "Išsaugok kiekvieno prašymo patvirtinimą: ekrano nuotrauką ar registracijos numerį.", kodel: "Išmokos dažnai skaičiuojamos nuo prašymo dienos."}
+  - {id: darbas, tekstas: "Išsaugok laiškus su darbdaviu apie atostogas ir jų datas."}
+  - {id: cekiai, tekstas: "Pasidaryk vieną aplanką telefone vaiko dokumentams. Taip nieko neieškosi naktį."}
 veiksmai:
   - {id: registruok, iki: [registracija], kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [taip]}, kada: siandien, tekstas: "Užregistruok gimimą, patogiausia internetu. Kartu deklaruok vaiko gyvenamąją vietą.", kaip: ["Jei nori eiti pats ar pati, pirma paskambink į metrikacijos skyrių ir paklausk, ar gali ateiti būtent pas juos."], kur: metrikacija, teiginiai: [gime-registravimo-terminas, gime-registravimas-internetu, gime-registravimas-dokumentas-deklaravimas]}
   - {id: registruok-ne, iki: [registracija], kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [ne]}, kada: siandien, tekstas: "Paskambink į metrikacijos skyrių. Paklausk, kaip kartu užregistruoti gimimą ir pripažinti tėvystę.", kaip: ["Paprastai turi dalyvauti abu tėvai su asmens dokumentais.", "Kai kur prašo pareiškimo iš notaro, todėl pirma pasitikslink.", "Jei tėvystės kol kas nepripažįstate, gimimą vis tiek užregistruok laiku. Tai galima padaryti ir internetu."], kur: metrikacija, teiginiai: [gime-registravimas-internetu, gime-registravimo-terminas, gime-tevyste-nesusituoke, gime-tevyste-internetu]}

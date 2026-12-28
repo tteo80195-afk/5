@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { ATLEIDO, suBusena } from './pagalba.ts';
+import { atverk, ATLEIDO, suBusena } from './pagalba.ts';
 
 test.use({ serviceWorkers: 'block' });
 
@@ -19,13 +19,14 @@ test('nuo paieškos iki atsisiųsto dokumento', async ({ page }) => {
   await expect(page).toHaveURL(/#\/byla\//);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Išsiaiškink');
 
+  await atverk(page);
   // Gauta sekmadienį, gruodžio 27: 20 dienų baigiasi šeštadienį, sausio 16, todėl pirmadienis, sausio 18.
   await expect(page.locator('#terminai time[datetime="2027-01-18"]')).toBeVisible();
   const [ics] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Įdėti į kalendorių/ }).click()]);
   expect(ics.suggestedFilename()).toMatch(/\.ics$/);
   expect(readFileSync(await ics.path(), 'utf8')).toContain('DTSTART;VALUE=DATE:20270118');
 
-  await page.getByRole('link', { name: /Paruošti: Skundas/ }).click();
+  await page.getByRole('link', { name: /Paruošti: Skundas/ }).first().click();
   await page.getByLabel('Tavo vardas ir pavardė').fill('Ąžuolas Žėkas');
   await page.getByLabel('Bylos numeris').fill('0000/26/00001');
   await expect(page.getByRole('region', { name: 'Dokumento peržiūra' })).toContainText('Ąžuolas Žėkas');
@@ -64,14 +65,16 @@ test('data iš ateities nepriimama, kai klausiama apie praeitį', async ({ page 
 test('atlikti darbai, savas priminimas ir ištrynimas', async ({ page }) => {
   await suBusena(page, { bylos: [ATLEIDO] });
   await page.goto('/#/byla/t0');
-  const pirmas = page.locator('.stotele input[type=checkbox]').first();
+  const pirmas = page.locator('.pradek input[type=checkbox]').first();
+  const tekstas = await page.locator('.pradek li label').first().innerText();
   await pirmas.check();
-  await page.getByText('Pridėti savo priminimą').click();
+  await atverk(page);
   await page.getByLabel('Ką priminti').fill('Paskambinti Onai');
   await page.getByLabel('Kurią dieną').fill('2099-01-04');
   await page.getByRole('button', { name: 'Pridėti', exact: true }).click();
   await page.reload();
-  await expect(pirmas).toBeChecked();
+  await atverk(page);
+  await expect(page.locator('.darbai li.atlikta label', { hasText: tekstas })).toHaveCount(1);
   await expect(page.getByText('Paskambinti Onai')).toBeVisible();
   page.on('dialog', (d) => d.accept());
   await page.goto('/#/bylos');
@@ -106,9 +109,11 @@ test('tolimas terminas nerodomas šalia „skambink dabar“, o išsaugoto plano
     { situacija: 'eismo-ivykis', atsakymai: { kada: 'vietoje', suzeisti: 'taip' }, sukurta: '2026-12-23' },
   ] });
   await page.goto('/#/byla/t0');
+  await atverk(page);
   await expect(page.locator('#terminai time').first()).toBeVisible();
   await expect(page.locator('.artimiausias')).toHaveCount(0);
   await page.goto('/#/byla/t1');
+  await atverk(page);
   await expect(page.locator('#terminai time[datetime="2026-12-30"]')).toBeVisible();
 });
 
@@ -167,6 +172,7 @@ test('atleidimo plane pirmas darbas tas, kurio terminas šiandien; pažymimos ke
   const pirmas = page.locator('li:has(> .veiksmo-kunas), :has(> .veiksmo-kunas)').first();
   await expect(pirmas).toContainText('Pateik prašymą darbo ginčų komisijai');
   await expect(pirmas).toContainText('Paskutinė diena – šiandien');
+  await atverk(page);
   await expect(page.locator('#skaiciuokle')).toContainText('Įspėjo laiku');
   await page.getByLabel(/Vidutinis mėnesio atlyginimas/).fill('1500');
   await expect(page.locator('#skaiciuokle')).toContainText('bent 9\u00a0000,00\u00a0Eur');
@@ -220,6 +226,7 @@ test('netesybų skaičiuoklė: suma iškart, klaidos paaiškinamos, sumos neišs
   await page.clock.setFixedTime(new Date('2026-12-28T10:00:00+02:00'));
   await suBusena(page, { bylos: [{ situacija: 'nesumokejo', atsakymai: { padetis: 'isejau', diena: '2026-10-28', prasei: 'atsisake' } }] });
   await page.goto('/#/byla/t0');
+  await atverk(page);
   const sk = page.locator('#netesybos');
   await sk.getByLabel(/Vidutinis mėnesio atlyginimas/).fill('2000');
   await sk.getByLabel('Kiek liko skolingi').fill('500');

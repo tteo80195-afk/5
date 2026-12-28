@@ -3,10 +3,16 @@ import { useEffect, useRef } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
 import type { Busena, Institucija, Teiginys } from '../variklis/tipai.ts';
 import { dataZodziais, siandien } from '../variklis/datos.ts';
-import { arSenas, busenaDabar } from '../variklis/terminai.ts';
+import { arSenas, busenaDabar, terminoBukle } from '../variklis/terminai.ts';
+import type { Planas } from '../variklis/planas.ts';
+import type { Byla } from '../saugykla.ts';
 import { Ikona } from './ikonos.tsx';
 
 export const situacija = (id: string) => duomenys.situacijos.find((s) => s.id === id);
+
+/** Tolimas terminas (metai banko klaidai ginčyti) prie „skambink dabar“ tik klaidintų, kad laiko yra. */
+export const artimiausiasTerminas = (p: Planas, b: Byla) => p.terminai.find((t) =>
+  t.tipas === 'data' && !t.aprasas.kito && !b.atlikta.includes(`t:${t.aprasas.id}`) && terminoBukle(t.rezultatas!.data, siandien()).liko <= 100);
 
 /** Kiekvieno ekrano antraštė: gauna fokusą, kad ekrano skaitytuvas perskaitytų, kur atsidūrei. */
 export function Antraste({ children, pavadinimas, klase }: { children: ComponentChildren; pavadinimas: string; klase?: string }) {

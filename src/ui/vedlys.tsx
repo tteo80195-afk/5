@@ -5,6 +5,7 @@ import type { Atsakymai, Klausimas } from '../variklis/tipai.ts';
 import { gauk, keisk, type Byla } from '../saugykla.ts';
 import { Antraste, situacija } from './bendra.tsx';
 import { Ikona } from './ikonos.tsx';
+import { UzKita } from './uz.tsx';
 import { NeraEkrano } from './programa.tsx';
 
 const naujasId = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('');
@@ -14,7 +15,7 @@ export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number
   if (!s) return <NeraEkrano />;
   // Atėjus iš pradžios (be žingsnio numerio), kai ankstesnis planas jau sudarytas, pradedama nauja byla.
   const saugomas = gauk().juodrasciai[id];
-  const juodrastis = saugomas && !(norimas === undefined && saugomas.byla) ? saugomas : { atsakymai: {} as Atsakymai, byla: undefined };
+  const juodrastis = saugomas && !(norimas === undefined && saugomas.byla) ? saugomas : { atsakymai: {} as Atsakymai, byla: undefined, uz: undefined };
   const { kelias, dabar } = eik(s, juodrastis.atsakymai);
   const n = Math.min(norimas ?? 0, dabar.tipas === 'klausimas' ? kelias.length : kelias.length - 1);
   const klId = kelias[n] ?? dabar.id;
@@ -26,15 +27,15 @@ export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number
     const atsakymai = juodrastis.atsakymai[klId] === reiksme ? juodrastis.atsakymai : { ...iki, [klId]: reiksme };
     const e = eik(s, atsakymai);
     if (e.dabar.tipas === 'klausimas' || e.kelias.length > n + 1) {
-      keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: { atsakymai, byla: juodrastis.byla } } }));
+      keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: { atsakymai, byla: juodrastis.byla, uz: juodrastis.uz } } }));
       location.hash = `#/s/${id}/${n + 1}`;
       return;
     }
     const sena = gauk().bylos.find((b) => b.id === juodrastis.byla);
-    const byla: Byla = sena ? { ...sena, atsakymai, sukurta: JSON.stringify(sena.atsakymai) === JSON.stringify(atsakymai) ? sena.sukurta : siandien() } : { id: naujasId(), situacija: id, atsakymai, sukurta: siandien(), atlikta: [], dokumentai: {}, priminimai: [] };
+    const byla: Byla = sena ? { ...sena, atsakymai, uz: juodrastis.uz, sukurta: JSON.stringify(sena.atsakymai) === JSON.stringify(atsakymai) ? sena.sukurta : siandien() } : { id: naujasId(), situacija: id, atsakymai, sukurta: siandien(), atlikta: [], dokumentai: {}, priminimai: [], uz: juodrastis.uz };
     keisk((b) => ({
       bylos: sena ? b.bylos.map((x) => (x.id === byla.id ? byla : x)) : [byla, ...b.bylos],
-      juodrasciai: { ...b.juodrasciai, [id]: { atsakymai, byla: byla.id } },
+      juodrasciai: { ...b.juodrasciai, [id]: { atsakymai, byla: byla.id, uz: juodrastis.uz } },
     }));
     location.hash = `#/byla/${byla.id}`;
   };
@@ -48,6 +49,7 @@ export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number
       {n === 0 && s.pavojus && <p class="pavojus"><Ikona v="ispejimas" /><span>{s.pavojus} <a href="tel:112"><strong>Skambinti 112</strong></a></span></p>}
       <p class="tema">{s.pavadinimas}</p>
       <Antraste key={klId} pavadinimas={k.klausimas}>{k.klausimas}</Antraste>
+      {juodrastis.uz && n > 0 && <p class="uz-zyma">Pildai už: <strong>{juodrastis.uz.vardas?.trim() || 'kitą žmogų'}</strong>. Atsakyk taip, kaip atsakytų tas žmogus.</p>}
       {k.pagalba && <p class="paaiskinimas">{k.pagalba}</p>}
       {k.tipas === 'data'
         ? <DatosKlausimas key={klId} k={k} pradine={juodrastis.atsakymai[klId]} atsakyk={atsakyk} />
@@ -65,6 +67,7 @@ export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number
             ))}
           </ul>
         )}
+      {n === 0 && <UzKita uz={juodrastis.uz} keisti={(uz) => keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: { atsakymai: juodrastis.atsakymai, byla: juodrastis.byla, uz } } }))} />}
       <p class="pazanga">{liko === 1 ? 'Tai paskutinis klausimas.' : `Liko daugiausia ${liko} ${liko < 10 ? 'klausimai' : 'klausimų'}.`}</p>
     </div>
   );
@@ -86,7 +89,7 @@ function KeliuKlausimas({ k, pradine, atsakyk }: { k: Klausimas; pradine: string
   );
 }
 
-function DatosKlausimas({ k, pradine, atsakyk }: { k: Klausimas; pradine: string | undefined; atsakyk: (d: string) => void }) {
+export function DatosKlausimas({ k, pradine, atsakyk }: { k: Pick<Klausimas, 'riba' | 'nezinau'>; pradine: string | undefined; atsakyk: (d: string) => void }) {
   const sand = siandien();
   const [v, setV] = useState(pradine && arData(pradine) ? pradine : '');
   const [klaida, setKlaida] = useState('');

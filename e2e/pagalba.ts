@@ -10,3 +10,9 @@ export const ATLEIDO = { situacija: 'atleido', atsakymai: { kaip: 'kalte', kada:
 export const MIRTIS = { situacija: 'mirtis', atsakymai: { kada: 'anksciau', mirties_data: '2026-12-22', rupestis: 'palikimas', skolos: 'nezinau' } };
 export const ANTSTOLIS = { situacija: 'antstolis', atsakymai: { kas: 'saskaita', ar_data: 'nezinau' } };
 export const AVARIJA = { situacija: 'eismo-ivykis', atsakymai: { kada: 'vietoje', suzeisti: 'taip' } };
+
+/** Plano dalys suskleistos (U24): testams, kurie žiūri jų turinį, atveriame visas. */
+export const atverk = async (page: Page) => {
+  await page.locator('.planas h1').waitFor();
+  await page.evaluate(() => document.querySelectorAll('.planas details').forEach((d) => { (d as HTMLDetailsElement).open = true; }));
+};

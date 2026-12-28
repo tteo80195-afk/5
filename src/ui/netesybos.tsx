@@ -17,8 +17,8 @@ export function NetesybuSkaiciuokle({ diena, irasyk, dokumentas }: { diena: stri
   const klaida = [vdu, skola].some((x) => x.trim() && !(skaicius(x) > 0)) ? 'Sumą rašyk skaičiais, pavyzdžiui, 1500.' : turejo > iki ? 'Ši diena dar neatėjo. Rašyk dieną, kurią jau turėjo sumokėti.' : '';
   const r = !klaida && v > 0 && s > 0 && arData(turejo) && turejo < iki ? skaiciuokNetesybas({ vdu: v, skola: s, turejo, iki }) : undefined;
   return (
-    <section id="netesybos" tabIndex={-1} class="skaiciuokle" aria-labelledby="nt-h">
-      <h2 id="nt-h">Kiek dar priklauso už vėlavimą</h2>
+    <div class="skaiciuokle">
+      <h3>Kiek dar priklauso už vėlavimą</h3>
       <p>Jei darbas baigėsi, o su tavimi neatsiskaitė, be skolos priklauso ir netesybos. Tai papildomi pinigai už uždelstą laiką.</p>
       <div class="skaiciai">
         <div>
@@ -31,7 +31,7 @@ export function NetesybuSkaiciuokle({ diena, irasyk, dokumentas }: { diena: stri
           <p class="smulku">Sumų neišsaugome, kol nepaspaudi „Įrašyti į prašymą“.</p>
         </div>
         <div>
-          <h3>Netesybos iki šiandien</h3>
+          <h4>Netesybos iki šiandien</h4>
           <div role="status">
             {klaida ? <p>{klaida}</p> : !r ? <p>Įrašyk dieną ir abi sumas. Suskaičiuosime iškart.</p> : <>
               <p class="isvada">Apie {suma(String(r.suma))}</p>
@@ -47,6 +47,6 @@ export function NetesybuSkaiciuokle({ diena, irasyk, dokumentas }: { diena: stri
           <Saltiniai ids={['nesumokejo-147-netesybos', 'nesumokejo-147-netesybos-maza-suma', ...(r?.riba ? ['nesumokejo-147-netesybos-riba'] : [])]} />
         </div>
       </div>
-    </section>
+    </div>
   );
 }

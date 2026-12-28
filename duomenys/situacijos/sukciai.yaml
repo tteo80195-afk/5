@@ -81,6 +81,72 @@ pabaigos:
   netikra_parduotuve:
     antraste: Pranešk bankui ir policijai, išsaugok įrodymus
     santrauka: Jei mokėjai kortele, bankas gali bandyti susigrąžinti pinigus. Jei pavedimu, tai sunkiau, bet pabandyti verta.
+eiga:
+  - kai: {pabaiga: [neautorizuota]}
+    klausimas: Ką atsakė bankas?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė grąžinti pinigus, diena: "Kurią dieną parašei skundą bankui?", dienai: skundo_data, i: gincas, irasyk: {bankas_ne_as: atsisake}, dokumentas: kreipimasis-lb}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei skundą bankui?", dienai: skundo_data, i: gincas, irasyk: {bankas_ne_as: laukiu}, dokumentas: kreipimasis-lb}
+      - {id: puse, tekstas: Siūlo grąžinti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+  - kai: {pabaiga: [pats_pervede]}
+    klausimas: Ką atsakė bankas?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė grąžinti pinigus, diena: "Kurią dieną parašei bankui?", dienai: skundo_data, i: gincas, irasyk: {bankas_pats: atsisake}, dokumentas: kreipimasis-lb}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei bankui?", dienai: skundo_data, i: gincas, irasyk: {bankas_pats: laukiu}, dokumentas: kreipimasis-lb}
+      - {id: puse, tekstas: Siūlo grąžinti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+  - kai: {pabaiga: [netikra_parduotuve]}
+    klausimas: Ką atsakė bankas?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė grąžinti mokėjimą, diena: "Kurią dieną atsisakė?", i: paskutinis, dokumentas: antras-rastas}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei bankui?", i: paskutinis, dokumentas: antras-rastas}
+  - kai: {pabaiga: [gincas, gincas_pirma]}
+    klausimas: Kuo baigėsi ginčas Lietuvos banke?
+    atsakymai:
+      - {id: atsisake, tekstas: "Nusprendė ne mano naudai arba bankas nevykdo", diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: puse, tekstas: Bankas siūlo grąžinti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+sablonai:
+  derybos:
+    inst: bankas
+    lauko_id: bankas
+    laukas: {id: bankas, etikete: Banko pavadinimas, pvz: "AB „Bankas“"}
+    dalykas: vietoj visos prarastos sumos
+    kodel_pvz: "Šių mokėjimų nepatvirtinau, apie juos pranešiau tą pačią dieną."
+    toliau: kreipsiuosi į Lietuvos banką
+    toliau_tau: "kreipkis į Lietuvos banką. Tai nemokama"
+    toliau_kur: lietuvos-bankas
+    toliau_iki: [lb-gincas]
+    toliau_teiginiai: [sukciai-lb-gincas-nemokamai, sukciai-lb-gincas-terminas]
+  paskutinis:
+    inst: bankas
+    lauko_id: bankas
+    laukas: {id: bankas, etikete: Banko pavadinimas, pvz: "AB „Bankas“"}
+    paantraste: DĖL MOKĖJIMO GRĄŽINIMO
+    dalykas: dėl mokėjimo apgavikams
+    atsake_pvz: "Mokėjimą patvirtino mano telefonas."
+    kodel_pvz: "Parduotuvė buvo netikra, prekės negavau, policijai jau pranešiau."
+    prasau_pvz: "Pradėti kortelės mokėjimo ginčą ir grąžinti 120 eurų."
+    toliau: kreipsiuosi į Lietuvos banką
+    toliau_tau: "kreipkis į Lietuvos banką {t:sukciai-lb-gincas-terminas} nuo skundo bankui. Tai nemokama"
+    toliau_kur: lietuvos-bankas
+    toliau_teiginiai: [sukciai-lb-gincas-nemokamai, sukciai-bankas-atsako]
+  teismas:
+    laukas: {id: bankas, etikete: Banko pavadinimas, pvz: "AB „Bankas“"}
+    lauko_id: bankas
+    paantraste: DĖL SUKČIŲ PASISAVINTŲ PINIGŲ
+    antraste: "Lietuvos bankas nepadėjo? Paklausk teisininko dėl teismo"
+    santrauka: "Lietuvos banko sprendimas yra rekomendacija. Ginčą dar gali spręsti teismas."
+    sprendimo_etikete: Kada gavai sprendimą
+    padaryta: "Rašiau skundą bankui ir kreipiausi į Lietuvos banką. Pinigų neatgavau."
+    kodel_pvz: "Iš sąskaitos dingo 900 eurų, mokėjimų nepatvirtinau."
+    atsake_pvz: "Mokėjimus patvirtino mano telefonas."
+    prasau_pvz: "Atgauti 900 eurų iš banko."
+irodymai:
+  - {id: zinutes, tekstas: "Nufotografuok žinutes, laiškus ir pokalbius su apgavikais. Nieko netrink, net jei gėda.", kodel: "Jie pokalbį gali ištrinti ir iš savo pusės."}
+  - {id: numeriai, tekstas: "Užsirašyk telefono numerius, el. paštus, sąskaitas ir svetainės adresą."}
+  - {id: svetaine, tekstas: "Nufotografuok netikrą svetainę ar skelbimą su adresu viršuje.", kodel: "Tokios svetainės dingsta per kelias dienas."}
+  - {id: israsas, tekstas: "Atsisiųsk banko išrašą. Matytųsi mokėjimo laikas, suma ir gavėjas."}
+  - {id: skambuciai, tekstas: "Nufotografuok skambučių sąrašą telefone su laiku."}
+  - {id: laikas, tekstas: "Užsirašyk minutėmis: kada paskambino, kada mokėjai, kada pranešei bankui.", kodel: "Bankui svarbu, kaip greitai pranešei."}
 veiksmai:
   - id: skambink-bankui
     iki: [pranesti-bankui]

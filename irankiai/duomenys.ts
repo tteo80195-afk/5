@@ -9,8 +9,44 @@ export const APLANKAS = join(import.meta.dirname, '..', 'duomenys');
 /** Tvarka pirmame ekrane. */
 const TVARKA = ['atleido', 'nesumokejo', 'pardavejas', 'bauda', 'depozitas', 'kaimynas', 'eismo-ivykis', 'mirtis', 'gime', 'sukciai', 'saskaita', 'antstolis'];
 
-function skaityk<T>(failas: string, schema: ZodType): T {
-  const r = schema.safeParse(load(readFileSync(failas, 'utf8')));
+type Mazgas = Record<string, any>;
+const DALYS = ['veiksmai', 'dokumentai', 'telefonai', 'klaidos', 'teisininkas', 'terminai'] as const;
+
+/** `[[raktas]]` pakeičia situacijos reikšme; vien iš jo sudarytas tekstas tampa pačia reikšme (sąrašu ar lauku). */
+function irasyk(x: unknown, r: Mazgas, kur: string): unknown {
+  const imk = (k: string) => { if (r[k] === undefined) throw new Error(`${kur}: šablonui trūksta „${k}“`); return r[k]; };
+  if (typeof x === 'string') {
+    const visas = /^\[\[([a-z_]+)\]\]$/.exec(x);
+    return visas ? imk(visas[1]!) : x.replace(/\[\[([a-z_]+)\]\]/g, (_, k: string) => imk(k));
+  }
+  if (Array.isArray(x)) return x.map((y) => irasyk(y, r, kur));
+  if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, irasyk(v, r, kur)]));
+  return x;
+}
+
+/** Bylos eigos etapai (derybos, antras raštas, teismas...) visose situacijose panašūs, todėl aprašyti vieną kartą `sablonai.yaml`. */
+function isplesk(s: Mazgas, sablonai: Record<string, Mazgas>): Mazgas {
+  const { sablonai: mano = {}, ...r } = s;
+  for (const [id, reiksmes] of Object.entries(mano as Record<string, Mazgas>)) {
+    const v: Mazgas = { sablonas: id, ...reiksmes, id };
+    const sablonas = sablonai[v.sablonas];
+    if (!sablonas) throw new Error(`${s.id}: nėra šablono „${v.sablonas}“`);
+    const { numatyta = {}, pabaiga, ...dalys } = sablonas;
+    const x = irasyk({ pabaiga, ...dalys }, { ...numatyta, ...v }, `${s.id}/${id}`) as Mazgas;
+    if (!x.pabaiga.terminas?.length) delete x.pabaiga.terminas;
+    r.pabaigos = { ...r.pabaigos, [id]: { ...x.pabaiga, etapas: true } };
+    // Su kuriais atsakymais į šį etapą patenkama: kitiems skirtos eilutės šioje situacijoje nereikalingos.
+    const atsakymai = r.eiga.flatMap((e: Mazgas) => e.atsakymai).filter((a: Mazgas) => a.i === id).map((a: Mazgas) => a.id);
+    const reikia = (y: Mazgas) => !y.kai?.atsakas || y.kai.atsakas.some((a: string) => atsakymai.includes(a));
+    for (const d of DALYS) if (x[d]) r[d] = [...r[d], ...x[d].filter(reikia).map((y: Mazgas) => ({ ...y, kai: { ...y.kai, pabaiga: [id] } }))];
+  }
+  // Tuščias `iki` reiškia, kad situacija termino neturi.
+  r.veiksmai = r.veiksmai.map(({ iki, ...v }: Mazgas) => (iki?.length ? { ...v, iki } : v));
+  return r;
+}
+
+function skaityk<T>(failas: string, schema: ZodType, paruosk = (x: any) => x): T {
+  const r = schema.safeParse(paruosk(load(readFileSync(failas, 'utf8'))));
   if (!r.success) throw new Error(`${failas}:\n${r.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
   return r.data as T;
 }
@@ -23,7 +59,8 @@ export function ikelkDuomenis(): Duomenys {
     teiginiai[t.id] = t;
   }
   const inst = skaityk<Institucija[]>(join(APLANKAS, 'institucijos.yaml'), institucijosSchema);
-  const situacijos = yaml('situacijos').map((f) => skaityk<Situacija>(f, situacijaSchema));
+  const sablonai = load(readFileSync(join(APLANKAS, 'sablonai.yaml'), 'utf8')) as Record<string, Mazgas>;
+  const situacijos = yaml('situacijos').map((f) => skaityk<Situacija>(f, situacijaSchema, (x) => isplesk(x, sablonai)));
   situacijos.sort((a, b) => TVARKA.indexOf(a.id) - TVARKA.indexOf(b.id));
   const krizes = skaityk<Krize[]>(join(APLANKAS, 'krize.yaml'), krizesSchema);
   const kalbos = skaityk<Kalba[]>(join(APLANKAS, 'kalbos.yaml'), kalbosSchema);

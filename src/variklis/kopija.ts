@@ -10,6 +10,8 @@ export interface Byla {
   atlikta: string[];
   dokumentai: Record<string, Record<string, string>>;
   priminimai: SavasPriminimas[];
+  /** Pildoma už kitą žmogų: jo duomenys dokumentams ir padėjėjo kontaktas (`padejejas`, `padejejo_tel`). */
+  uz?: Record<string, string> | undefined;
 }
 
 const ZYME = 'ka-daryti-kai';
@@ -27,6 +29,7 @@ export function tvarkykBylas(v: unknown): Byla[] {
     if (!arObjektas(b) || typeof b.id !== 'string' || !b.id || typeof b.situacija !== 'string' || !arObjektas(b.atsakymai) || !arData(b.sukurta)) return [];
     return [{
       id: b.id, situacija: b.situacija, sukurta: b.sukurta, atsakymai: tikTekstai(b.atsakymai),
+      ...(arObjektas(b.uz) ? { uz: tikTekstai(b.uz) } : {}),
       atlikta: Array.isArray(b.atlikta) ? b.atlikta.filter((x): x is string => typeof x === 'string') : [],
       dokumentai: Object.fromEntries(Object.entries(arObjektas(b.dokumentai) ? b.dokumentai : {}).map(([k, d]) => [k, tikTekstai(d)])),
       priminimai: (Array.isArray(b.priminimai) ? b.priminimai : []).filter((x: unknown): x is SavasPriminimas =>

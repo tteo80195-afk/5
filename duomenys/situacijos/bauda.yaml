@@ -110,7 +110,62 @@ pabaigos:
       kai: {rasei_aikstelei: [tyli]}
       antraste: "Palauk atsakymo iki {data}"
       santrauka: "Įmonė dar turi laiko atsakyti. Jei neatsakys, kreipkis į vartotojų teisių tarnybą."
+eiga:
+  - kai: {pabaiga: [protokolas, protokolas_didele, protokolas_kitas]}
+    klausimas: Ką atsakė įstaiga?
+    atsakymai:
+      - {id: atsisake, tekstas: "Nesutiko: gavau nutarimą su bauda", diena: "Kokia data ant nutarimo?", dienai: nutarimo_data, i: nutarimas, irasyk: {ka_gavai: nutarimas, kodel_nutarimas: "=kodel_protokolas"}, dokumentas: skundas}
+      - {id: tyli, tekstas: Nieko neatsakė, diena: "Kurią dieną parašei įstaigai?", i: istaiga, dokumentas: prasymas-perziureti}
+  - kai: {pabaiga: [nutarimas]}
+    klausimas: Ką atsakė į skundą?
+    atsakymai:
+      - {id: atsisake, tekstas: Teismas skundą atmetė, diena: "Kurią dieną gavai teismo nutartį?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Niekas neatsako, diena: "Kurią dieną pateikei skundą?", i: istaiga, dokumentas: prasymas-perziureti}
+  - kai: {pabaiga: [privati]}
+    klausimas: Ką atsakė aikštelės įmonė?
+    atsakymai:
+      - {id: atsisake, tekstas: "Atsisakė, reikalauja mokėti", diena: "Kurią dieną išsiuntei pretenziją?", dienai: aiksteles_data, i: privati_gincas, irasyk: {rasei_aikstelei: atsisake}, dokumentas: prasymas-vvtat}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei pretenziją?", dienai: aiksteles_data, i: privati_gincas, irasyk: {rasei_aikstelei: tyli}, dokumentas: prasymas-vvtat}
+      - {id: puse, tekstas: Siūlo mokėti mažiau, diena: "Kurią dieną gavai pasiūlymą?", antraste: "Siūlo mažesnį mokestį? Pasverk ir atsakyk raštu", santrauka: "Jei sumokėsi mažesnę sumą, paprašyk raštu patvirtinti, kad daugiau nieko nereikalaus.", dokumentas: atsakymas-aikstelei}
+  - kai: {pabaiga: [privati_gincas]}
+    klausimas: Kuo baigėsi ginčas tarnyboje?
+    atsakymai:
+      - {id: atsisake, tekstas: Nusprendė ne mano naudai arba ginčo nepriėmė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
+sablonai:
+  istaiga:
+    inst: anr
+    lauko_id: istaiga
+    laukas: {id: istaiga, etikete: "Įstaiga, kuriai rašei", pvz: Vilniaus apskrities vyriausiasis policijos komisariatas}
+    ko_pvz: "nutraukti bylą, nes automobilį vairavo kitas žmogus, ROIK 00000000000"
+    atsake_pvz: "Įrodymų nepakanka."
+    kodel_pvz: "Pridėjau serviso pažymą, kad automobilis tą dieną buvo remontuojamas."
+  teismas:
+    laukas: {id: istaiga, etikete: "Kas skyrė baudą ar mokestį", pvz: Vilniaus apskrities vyriausiasis policijos komisariatas}
+    lauko_id: istaiga
+    paantraste: DĖL GINČIJAMOS BAUDOS
+    antraste: "Atmetė? Paklausk teisininko, ar verta skųsti dar kartą"
+    santrauka: "Pasverk, kokia bauda ir kiek kainuos toliau. Laikas skųsti trumpas, jis parašytas pačiame sprendime."
+    sprendimo_etikete: Kada gavai sprendimą
+    padaryta: "Pateikiau skundą arba prašymą. Jį atmetė."
+    termino_veiksmas: "Rask sprendimo pabaigoje, iki kada ir kam jį gali skųsti. Tą dieną įsidėk į kalendorių."
+    kodel_pvz: "Baudą skyrė už greitį, bet automobilį vairavo kitas žmogus."
+    atsake_pvz: "Teismas nusprendė, kad bauda skirta teisingai."
+    prasau_pvz: "Panaikinti 90 eurų baudą."
+irodymai:
+  - {id: dokumentas, tekstas: "Nufotografuok patį dokumentą: visus puslapius ir voką su data.", kodel: "Vokas gali parodyti, kada laišką iš tikrųjų gavai."}
+  - {id: vieta, tekstas: "Nufotografuok vietą: ženklus, linijas, ar juos matyti iš vairuotojo vietos.", kodel: "Ženklą gali pastatyti, nuimti ar uždengti sniegas."}
+  - {id: registratorius, tekstas: "Išsaugok vaizdo registratoriaus įrašą atskirame faile.", kodel: "Registratorius senus įrašus ištrina pats, dažnai per kelias dienas."}
+  - {id: buvimas, tekstas: "Surink, kas rodo, kur tuo metu buvai ar buvo automobilis: čekius, bilietus, serviso sąskaitą."}
+  - {id: kamera, tekstas: "Jei netoliese yra kamera, šiandien paprašyk savininko išsaugoti įrašą.", kodel: "Kamerų įrašai saugomi trumpai."}
+  - {id: bilietas, kai: {pabaiga: [lapelis, privati, privati_gincas]}, tekstas: "Nufotografuok stovėjimo bilietą arba programėlės mokėjimą, kur matyti laikas."}
 veiksmai:
+  - id: aikstele-maziau
+    kai: {pabaiga: [privati], atsakas: [puse]}
+    kada: siandien
+    tekstas: "Atsakyk raštu: sutinki su mažesne suma arba mokesčio nepripažįsti visai."
+    kaip: ["Jei stovėjimą apmokėjai ir turi įrodymą, mokėti mažiau irgi neprivalai."]
+    dokumentas: atsakymas-aikstelei
+    kur: aiksteles-valdytojas
   - id: nemokek
     kai: {pabaiga: [protokolas, protokolas_kitas, protokolas_didele]}
     kada: dabar
@@ -287,6 +342,30 @@ terminai:
   - {id: aikstele-atsako, kito: true, kai: {pabaiga: [privati_gincas], rasei_aikstelei: [tyli]}, pavadinimas: Aikštelės įmonė turi atsakyti, nuo: aiksteles_data, teiginys: pardavejas-atsakymas-14d, praleidus: "Jei neatsakė, jau gali kreiptis į tarnybą."}
   - {id: aikstele-vvtat, kai: {pabaiga: [privati_gincas]}, pavadinimas: Kreiptis į vartotojų teisių tarnybą, nuo: aiksteles_data, teiginys: pardavejas-vvtat-1m, praleidus: "Tarnyba gali prašymo nebepriimti. Paskambink ir paklausk."}
 dokumentai:
+  - id: atsakymas-aikstelei
+    kai: {pabaiga: [privati], atsakas: [puse]}
+    pavadinimas: Atsakymas į siūlymą mokėti mažiau
+    paaiskinimas: "Raštas aikštelės įmonei: sutinku galutinai arba nesutinku."
+    laukai:
+      - {id: imone, etikete: Aikštelės įmonės pavadinimas, pvz: "UAB „Aikštelė“"}
+      - {id: numeris, etikete: Pranešimo numeris, pvz: "123456"}
+      - {id: auto, etikete: Automobilio numeris, pvz: ABC 123}
+      - {id: atsakas_data, etikete: Kada gavai siūlymą, tipas: data, is: atsakas_data}
+      - {id: siulo, etikete: Kiek siūlo mokėti (eurais), tipas: suma, pvz: "20"}
+      - {id: sprendimas, etikete: Ką nusprendei, tipas: pasirinkimas, variantai: [{id: ne, tekstas: "Nemokėsiu, mokestis nepagrįstas"}, {id: taip, tekstas: "Sutinku su mažesne suma ir baigiam"}]}
+      - {id: kodel_nesutinku, etikete: Kodėl nesutinki, tipas: ilgas, neprivalomas: true, pvz: "Stovėjimą apmokėjau programėle, pridedu patvirtinimą."}
+    gavejas: ["{{imone}}"]
+    antraste: ATSAKYMAS
+    paantraste: DĖL STOVĖJIMO MOKESČIO
+    pastraipos:
+      - "Pranešimo numeris: {{numeris}}. Automobilis: {{auto}}."
+      - "Jūsų siūlymą sumokėti {{siulo}} gavau {{atsakas_data}}."
+      - {kai: {ne: {sprendimas: [taip]}}, tekstas: "Su siūlymu nesutinku, nes mokestis nepagrįstas."}
+      - {kai: {ne: {sprendimas: [taip]}}, jei: kodel_nesutinku, tekstas: "Priežastis: {{kodel_nesutinku}}"}
+      - {kai: {ne: {sprendimas: [taip]}}, tekstas: "Prašau mokestį panaikinti ir tai patvirtinti raštu. Jei nesutiksite, kreipsiuosi į Valstybinę vartotojų teisių apsaugos tarnybą. Kol ginčas neišspręstas, prašau neperduoti jo skolų išieškotojams."}
+      - {kai: {sprendimas: [taip]}, tekstas: "Sutinku sumokėti {{siulo}}, jei tai bus galutinis atsiskaitymas."}
+      - {kai: {sprendimas: [taip]}, tekstas: "Prieš mokėjimą prašau raštu patvirtinti, kad sumokėjus daugiau jokių reikalavimų dėl šio pranešimo neturėsite."}
+    kaip_pateikti: ["Siųsk el. paštu, kuris nurodytas pranešime ar atsakyme.", "Mokėk tik gavus patvirtinimą raštu."]
   - id: skundas
     kai: {pabaiga: [nutarimas]}
     pavadinimas: Skundas dėl baudos

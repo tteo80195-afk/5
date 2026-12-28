@@ -10,7 +10,7 @@ const SIANDIEN = '2026-12-28';
 const DATA = '2026-12-15';
 
 /** Suskaičiuojami faktai (`src/variklis/faktai.ts`). */
-const FAKTAI: Record<string, string[]> = { ispejo: ['veluota', 'laiku'], gincytina: ['taip', 'ne'] };
+const FAKTAI: Record<string, string[]> = { atsakas: ['atsisake', 'tyli', 'puse', 'atmete'], atsakas_data: ['nezinau'], ispejo: ['veluota', 'laiku'], gincytina: ['taip', 'ne'] };
 
 /** Visi naudotojui rodomi situacijos tekstai. */
 function tekstai(x: unknown, raktas = ''): string[] {
@@ -34,18 +34,19 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
   it('kiekvienas kelias pasiekia pabaigą, be ratų ir aklaviečių', () => {
     expect(keliai.length).toBeGreaterThan(1);
     for (const a of keliai) expect(eik(s, a).dabar.tipas).toBe('pabaiga');
-    expect(Math.max(...keliai.map((a) => Object.keys(a).length))).toBeLessThanOrEqual(6);
+    expect(Math.max(...keliai.map((a) => eik(s, a).kelias.length))).toBeLessThanOrEqual(6);
   });
 
   it('nėra nepasiekiamų klausimų, atsakymų, pabaigų ar plano dalių', () => {
-    const klausimai = new Set(keliai.flatMap((a) => Object.keys(a)));
+    const klausimai = new Set(keliai.flatMap((a) => eik(s, a).kelias));
     expect(Object.keys(s.klausimai).filter((k) => !klausimai.has(k))).toEqual([]);
     const pab = new Set(planai.map((p) => p.pabaigosId));
     expect(Object.keys(s.pabaigos).filter((k) => !pab.has(k))).toEqual([]);
     const rodoma = new Set([...planai, ...busimi].flatMap((p) => [...Object.values(p.veiksmai).flat().map((v) => `v:${v.id}`), ...p.terminai.map((t) => `t:${t.aprasas.id}`), ...p.dokumentai.map((x) => `d:${x.id}`), ...p.telefonai.map((x) => `f:${x.id}`)]));
     const visos = [...s.veiksmai.map((v) => `v:${v.id}`), ...s.terminai.map((t) => `t:${t.id}`), ...s.dokumentai.map((x) => `d:${x.id}`), ...s.telefonai.map((x) => `f:${x.id}`)];
     expect(visos.filter((x) => !rodoma.has(x))).toEqual([]);
-    expect(new Set(visos).size).toBe(visos.length);
+    // Tas pats raštas keliuose etapuose turi tą patį id, bet viename plane kartotis negali.
+    for (const p of planai) for (const x of [Object.values(p.veiksmai).flat(), p.dokumentai, p.telefonai, p.terminai.map((t) => t.aprasas)]) expect(new Set(x.map((y) => y.id)).size, p.pabaigosId).toBe(x.length);
   });
 
   it('kiekvienas kelias duoda visą planą', () => {
@@ -60,7 +61,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
       expect(Object.values(p.veiksmai).flat().some((v) => v.kur), `institucija ${kur}`).toBe(true);
       expect(p.teiginiai.length, `šaltiniai ${kur}`).toBeGreaterThanOrEqual(1);
       // Mygtukas „Paruošti“ turi vesti į dokumentą, kuris šiam keliui yra.
-      for (const v of Object.values(p.veiksmai).flat()) if (v.dokumentas) expect(p.dokumentai.map((x) => x.id), `${v.id} ${kur}`).toContain(v.dokumentas);
+      for (const v of Object.values(p.veiksmai).flat()) if (v.dokumentas) expect([...p.dokumentai, ...p.ankstesni].map((x) => x.id), `${v.id} ${kur}`).toContain(v.dokumentas);
       expect(p.antraste + p.santrauka).not.toMatch(/\{t:/);
     });
   });
@@ -70,7 +71,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
     for (const t of s.telefonai) expect(d.institucijos, t.id).toHaveProperty([t.kam]);
     for (const t of s.terminai) {
       expect(d.teiginiai, t.id).toHaveProperty([t.teiginys]);
-      for (const nuo of [t.nuo].flat()) if (nuo !== 'siandien') expect(s.klausimai[nuo]?.tipas, `${t.id} nuo ${nuo}`).toBe('data');
+      for (const nuo of [t.nuo].flat()) if (nuo !== 'siandien' && nuo !== 'atsakas_data') expect(s.klausimai[nuo]?.tipas, `${t.id} nuo ${nuo}`).toBe('data');
       const teig = d.teiginiai[t.teiginys]!;
       if (teig.busena !== 'nepatikrinta') expect(teig.terminas, `${t.teiginys} be termino`).toBeTruthy();
     }
@@ -115,7 +116,8 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
   it('terminas skaičiuojamas tik nuo klausimo, kurį žmogus matė', () => {
     planai.forEach((p, i) => p.terminai.forEach((t) => {
       const { id, nuo } = t.aprasas;
-      for (const x of [nuo].flat()) if (x !== 'siandien') expect(keliai[i], `${p.pabaigosId}: ${id}`).toHaveProperty([x]);
+      // Kitai pusei atsakius terminas gali remtis jos atsakymo diena.
+      if (![nuo].flat().includes('siandien')) expect([nuo].flat().some((x) => x in p.padetis.atsakymai), `${p.pabaigosId}: ${id} ${JSON.stringify(keliai[i])}`).toBe(true);
     }));
   });
 
@@ -134,7 +136,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
       const visas = [...dok.gavejas, dok.paantraste, ...dok.pastraipos.flatMap(pastraipos), ...(dok.priedai ?? []).map((x) => (typeof x === 'string' ? x : x.tekstas + JSON.stringify(x.kai)))].join(' ');
       for (const l of dok.laukai) {
         expect(visas.includes(`{{${l.id}}}`) || l.id === 'asmens_kodas' || visas.includes(`"${l.id}":`), `${dok.id}: laukas „${l.id}“ nenaudojamas`).toBe(true);
-        for (const is of [l.is ?? []].flat()) expect(s.klausimai[is]?.tipas, `${dok.id}.${l.id}`).toBe('data');
+        for (const is of [l.is ?? []].flat()) if (is !== 'atsakas_data') expect(s.klausimai[is]?.tipas, `${dok.id}.${l.id}`).toBe('data');
       }
     }
   });

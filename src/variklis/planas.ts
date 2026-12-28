@@ -1,5 +1,5 @@
-import type { Atsakymai, Dokumentas, Duomenys, Kada, PlanoBukle, SalyginisTekstas, Situacija, Teiginys, Telefonas, TerminoAprasas, Veiksmas } from './tipai.ts';
-import { pabaiga, tinka } from './medis.ts';
+import type { Atsakymai, Dokumentas, Duomenys, Irodymas, Kada, PlanoBukle, SalyginisTekstas, Situacija, Teiginys, Telefonas, TerminoAprasas, Veiksmas } from './tipai.ts';
+import { beAtsakymu, eik, padetis, tinka, type Padetis } from './medis.ts';
 import { arRodytiData, likoZodziais, skaiciuokTermina, terminoBukle, trukmeZodziais, type TerminoRezultatas } from './terminai.ts';
 import { faktai } from './faktai.ts';
 import { ankstesneDarboDiena, arData, dataZodziais } from './datos.ts';
@@ -36,6 +36,12 @@ export interface Planas {
   veiksmai: Record<Kada, PlanoVeiksmas[]>;
   terminai: PlanoTerminas[];
   dokumentai: Dokumentas[];
+  /** Planas, koks buvo prieš paskutinį kitos pusės atsakymą. */
+  pries: Planas | undefined;
+  /** Ankstesnių etapų raštai (pvz., pirmoji pretenzija). */
+  ankstesni: Dokumentas[];
+  padetis: Padetis;
+  irodymai: Irodymas[];
   telefonai: Telefonas[];
   klaidos: SalyginisTekstas[];
   teisininkas: SalyginisTekstas[];
@@ -56,6 +62,11 @@ export function irasykTerminus(tekstas: string, teiginiai: Record<string, Teigin
 
 export const teiginiaiTekste = (tekstas: string) => [...tekstas.matchAll(NUORODA)].map((m) => m[1]!);
 
+/** Raštas pildomas pagal to etapo, kuriame jis atsirado, atsakymus. */
+export function dokumentoPlanas(p: Planas | undefined, dokId: string): Planas | undefined {
+  return !p || p.dokumentai.some((x) => x.id === dokId) ? p : dokumentoPlanas(p.pries, dokId);
+}
+
 /** Iki kiek likusių dienų veiksmas keliamas į „Dabar pat“ ir į „Šiandien“. */
 const DABAR_IKI = 1, SIANDIEN_IKI = 3;
 
@@ -64,10 +75,13 @@ const DABAR_IKI = 1, SIANDIEN_IKI = 3;
  * `dabar` – šiandiena: pagal ją kaskart iš naujo parenkama veiksmų eilė, antraštė ir dokumentų tekstas.
  */
 export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, atsakyta: string, dabar: string = atsakyta): Planas | undefined {
-  const p = pabaiga(s, isAtsakymu);
-  let atsakymai: Atsakymai = { ...isAtsakymu, ...faktai(isAtsakymu, dabar) };
-  if (!p) return undefined;
+  const pad = padetis(s, isAtsakymu);
+  if (!pad) return undefined;
+  const p = pad.pabaiga;
+  let atsakymai: Atsakymai = { ...pad.atsakymai, ...faktai(pad.atsakymai, dabar) };
   const ar = <T extends { kai?: Veiksmas['kai'] }>(x: T) => tinka(x.kai, atsakymai, p.id);
+  /** Etape rodoma tik tai, kas jam skirta. */
+  const savas = (x: { kai?: Veiksmas['kai'] }) => ar(x) && (!p.etapas || (x.kai?.pabaiga as string[] | undefined)?.includes(p.id) === true);
   const panaudoti = new Set<string>();
   const rodyk = (tekstas: string) => {
     teiginiaiTekste(tekstas).forEach((id) => panaudoti.add(id));
@@ -75,7 +89,7 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   };
 
   const liko = (data: string) => terminoBukle(data, dabar).liko;
-  const terminai = s.terminai.filter(ar).map((aprasas): PlanoTerminas => {
+  const terminai = s.terminai.filter((t) => savas(t) || (p.kartu && tinka(t.kai, atsakymai, pad.pagrindas))).map((aprasas): PlanoTerminas => {
     const teiginys = d.teiginiai[aprasas.teiginys];
     if (!teiginys) throw new Error(`${s.id}: nėra teiginio „${aprasas.teiginys}“`);
     panaudoti.add(teiginys.id);
@@ -111,10 +125,16 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   })();
   atsakymai = { ...atsakymai, bukle, gincytina: pagrindinis?.gincytina ? 'taip' : 'ne' };
   if (pagrindinis?.nuo) atsakymai['f:nuo'] = dataZodziais(pagrindinis.nuo);
+  if (pagrindinis?.rezultatas) atsakymai['f:iki'] = dataZodziais(pagrindinis.rezultatas.data);
+
+  // Perimtas terminas be veiksmo klaidintų: tada paliekamas ir pradinio plano veiksmas, kuris jį įvykdo.
+  const mano = s.veiksmai.filter(savas);
+  const aprepti = new Set(mano.flatMap((v) => v.iki ?? []));
+  const perimti = p.kartu ? s.veiksmai.filter((v) => !mano.includes(v) && tinka(v.kai, atsakymai, pad.pagrindas) && v.iki?.some((id) => !aprepti.has(id) && terminai.some((t) => t.aprasas.id === id))) : [];
 
   const veiksmai: Planas['veiksmai'] = { dabar: [], siandien: [], savaite: [], veliau: [] };
   const skubus: { v: PlanoVeiksmas; kada: Kada }[] = [];
-  for (const v of s.veiksmai.filter(ar)) {
+  for (const v of [...mano, ...perimti]) {
     // Terminai jau surikiuoti pagal datą, todėl pirmas yra artimiausias.
     const t = datuoti(v.iki)[0];
     const n = t && liko(t.rezultatas!.data);
@@ -152,13 +172,23 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   const klaidos = tekstai(s.klaidos);
   const teisininkas = tekstai(s.teisininkas);
 
+  const paruosk = (dok: Dokumentas): Dokumentas => ({
+    ...dok, laukai: dok.laukai.filter(ar).map((l) => ({ ...l, neprivalomas: typeof l.neprivalomas === 'object' ? tinka(l.neprivalomas, atsakymai, p.id) : l.neprivalomas })),
+  });
+  const pirmasRastas = (x: Dokumentas) => (x.id === pad.zingsniai.at(-1)?.atsakas.dokumentas ? 0 : 1);
+  const dokumentai = s.dokumentai.filter(savas).map(paruosk).sort((a, b) => pirmasRastas(a) - pirmasRastas(b));
+
   return {
-    situacija: s, pabaigosId: p.id, bukle, atsakymai, antraste, santrauka: rodyk(santrauka), pavojus,
+    situacija: s, padetis: pad, irodymai: s.irodymai.filter((x) => tinka(x.kai, isAtsakymu, eik(s, isAtsakymu).dabar.id)), pabaigosId: p.id, bukle, atsakymai, antraste, santrauka: rodyk(santrauka), pavojus,
     veiksmai, terminai, klaidos, teisininkas,
-    dokumentai: s.dokumentai.filter(ar).map((dok) => ({
-      ...dok, laukai: dok.laukai.filter(ar).map((l) => ({ ...l, neprivalomas: typeof l.neprivalomas === 'object' ? tinka(l.neprivalomas, atsakymai, p.id) : l.neprivalomas })),
-    })),
-    telefonai: s.telefonai.filter(ar),
+    dokumentai,
+    // Pirmasis raštas nedingsta: jo gali prireikti kaip priedo.
+    get pries() { return pad.zingsniai.length ? sudarykPlana(s, beAtsakymu(isAtsakymu, pad.zingsniai.length - 1), d, atsakyta, dabar) : undefined; },
+    get ankstesni() {
+      const pries = this.pries;
+      return pries ? [...pries.dokumentai, ...pries.ankstesni].filter((x) => !dokumentai.some((y) => y.id === x.id)) : [];
+    },
+    telefonai: s.telefonai.filter(savas),
     teiginiai: [...panaudoti].map((id) => {
       const t = d.teiginiai[id];
       if (!t) throw new Error(`${s.id}: nėra teiginio „${id}“`);

@@ -8,7 +8,7 @@ export interface Nustatymai { tekstas: 'iprastas' | 'didelis' | 'labai_didelis';
 interface Busena {
   bylos: Byla[];
   siuntejas: Record<string, string>;
-  juodrasciai: Record<string, { atsakymai: Atsakymai; byla?: string }>;
+  juodrasciai: Record<string, { atsakymai: Atsakymai; byla?: string | undefined; uz?: Record<string, string> | undefined }>;
   nustatymai: Nustatymai;
 }
 

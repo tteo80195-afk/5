@@ -94,6 +94,80 @@ pabaigos:
     skubu: "Skambink įmonei dabar, kol elektros neatjungė"
     praejo: "Elektrą gali atjungti bet kada. Skambink įmonei dabar"
     santrauka: "Atjungti be įspėjimo negali. Susitarti beveik visada lengviau iki atjungimo."
+eiga:
+  - kai: {pabaiga: [klaida_pirma]}
+    klausimas: Ką atsakė įmonė?
+    atsakymai:
+      - {id: atsisake, tekstas: "Atsisakė, sako, kad viskas teisinga", diena: "Kurią dieną parašei įmonei?", dienai: rasei_data, i: klaida_gincas, irasyk: {ar_rasei: atsisake}, dokumentas: vert}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei įmonei?", dienai: rasei_data, i: klaida_gincas, irasyk: {ar_rasei: tyli}, dokumentas: vert}
+      - {id: puse, tekstas: Sumažino tik dalį, diena: "Kurią dieną gavai atsakymą?", i: paskutinis, dokumentas: antras-rastas}
+  - kai: {pabaiga: [klaida_gincas]}
+    klausimas: Kuo baigėsi ginčas VERT?
+    atsakymai:
+      - {id: atsisake, tekstas: Nusprendė ne mano naudai, diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [sunku]}
+    klausimas: Ką atsakė savivaldybė ar įmonė?
+    atsakymai:
+      - {id: atsisake, tekstas: "Atsisakė, sako, kad nepriklauso", diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
+  - kai: {pabaiga: [sunku_elektra, atjungimas, atjungta]}
+    klausimas: Ką atsakė įmonė?
+    atsakymai:
+      - {id: atsisake, tekstas: Nesutiko mokėti dalimis, diena: "Kurią dieną atsisakė?", i: antras_dalimis, dokumentas: antras-rastas}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei prašymą?", i: antras_dalimis, dokumentas: antras-rastas}
+sablonai:
+  paskutinis:
+    inst: tiekejas
+    lauko_id: imone
+    laukas: {id: imone, etikete: Įmonės pavadinimas, pvz: "UAB „Šiluma“"}
+    paantraste: DĖL SĄSKAITOS PERSKAIČIAVIMO
+    dalykas: dėl sąskaitos
+    atsake_pvz: "Sumažino 15 eurų ir daugiau nieko nepaaiškino."
+    kodel_pvz: "Skaitiklis rodo perpus mažiau, nei parašyta sąskaitoje. Pridedu nuotrauką."
+    prasau_pvz: "Perskaičiuoti lapkričio sąskaitą pagal skaitiklio rodmenis."
+    toliau: kreipsiuosi į Valstybinę energetikos reguliavimo tarybą
+    toliau_tau: "kreipkis į energetikos tarybą VERT. Tai nemokama"
+    toliau_kur: vert
+  antras_dalimis:
+    sablonas: paskutinis
+    inst: tiekejas
+    lauko_id: imone
+    laukas: {id: imone, etikete: Įmonės pavadinimas, pvz: "UAB „Elektra“"}
+    paantraste: DĖL SKOLOS MOKĖJIMO DALIMIS
+    dalykas: dėl skolos mokėjimo dalimis
+    atsake_pvz: "Reikalauja sumokėti viską iš karto."
+    kodel_pvz: "Visos sumos neturiu, bet pirmus 50 eurų jau sumokėjau šiandien."
+    prasau_pvz: "Leisti likusią skolą sumokėti per 4 mėnesius, po 60 eurų."
+    toliau: prašysiu savivaldybės socialinės pagalbos ir kreipsiuosi į Valstybinę energetikos reguliavimo tarybą
+    toliau_tau: "skambink savivaldybei dėl socialinės pagalbos ir paklausk energetikos tarybos VERT"
+    toliau_kur: savivaldybe
+    toliau_iki: [atjungimas]
+  istaiga:
+    inst: savivaldybe
+    lauko_id: savivaldybe
+    laukas: {id: savivaldybe, etikete: Savivaldybės pavadinimas, pvz: Kauno miesto savivaldybė}
+    ko_pvz: "skirti kompensaciją už šildymą"
+    atsake_pvz: "Per didelės pajamos."
+    kodel_pvz: "Skaičiavo praėjusių metų algą, o nuo spalio gaunu tik ligos išmoką."
+  teismas:
+    laukas: {id: imone, etikete: Įmonės pavadinimas, pvz: "UAB „Šiluma“"}
+    lauko_id: imone
+    paantraste: DĖL SĄSKAITOS UŽ ENERGIJĄ
+    antraste: "VERT nepadėjo? Paklausk teisininko, ar verta į teismą"
+    santrauka: "Pasverk, ar skirtumas vertas teismo. Laikas kreiptis turi būti parašytas pačiame sprendime."
+    sprendimo_etikete: Kada gavai VERT sprendimą
+    padaryta: "Rašiau įmonei ir kreipiausi į VERT. Klausimas neišspręstas."
+    termino_veiksmas: "Rask VERT sprendimo pabaigoje, iki kada ir kur jį gali skųsti."
+    kodel_pvz: "Sąskaita dvigubai didesnė nei skaitiklio rodmenys."
+    atsake_pvz: "VERT nusprendė, kad sąskaita teisinga."
+    prasau_pvz: "Perskaičiuoti 180 eurų sąskaitą."
+irodymai:
+  - {id: skaitiklis, tekstas: "Šiandien nufotografuok skaitiklį: rodmenis ir jo numerį.", kodel: "Rytoj rodmenys jau bus kiti."}
+  - {id: saskaitos, tekstas: "Atsisiųsk šių ir praėjusių metų sąskaitas.", kodel: "Palyginus iškart matyti, kur šuolis."}
+  - {id: temperatura, kai: {uz_ka: [sildymas]}, tekstas: "Nufotografuok termometrą kambaryje ryte ir vakare, kelias dienas iš eilės."}
+  - {id: ispejimas, kai: {beda: [atjungs, atjunge]}, tekstas: "Nufotografuok įspėjimą ir voką su data.", kodel: "Data parodo, ar įspėjo laiku."}
+  - {id: mokejimai, tekstas: "Atsisiųsk banko išrašą su visais mokėjimais šiai įmonei."}
+  - {id: pokalbiai, tekstas: "Užsirašyk kiekvieno skambučio dieną, laiką ir darbuotojo vardą."}
 veiksmai:
   - {id: rodmenys, kai: {pabaiga: [klaida_pirma], uz_ka: [elektra]}, kada: siandien, tekstas: "Palygink sąskaitos rodmenis su skaitikliu. Skaitiklį nufotografuok.", kaip: ["Jei seniai nesiuntei rodmenų, suma gali būti apskaičiuota pagal vidurkį."], teiginiai: [saskaita-rodmenys]}
   - {id: silumos-palyginimas, kai: {pabaiga: [klaida_pirma], uz_ka: [sildymas]}, kada: siandien, tekstas: "Palygink su praėjusių metų to paties mėnesio sąskaita ir su kaimynų sąskaitomis.", kaip: ["Patikrink buto plotą, šilumos kainą ir karšto vandens rodmenis.", "Jei didelė ir kaimynų sąskaita, problema gali būti visame name."]}

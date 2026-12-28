@@ -17,6 +17,7 @@ const LAIKAS: Record<string, string> = {
 export function faktai(a: Atsakymai, dabar: string): Atsakymai {
   const r: Atsakymai = {};
   for (const [id, v] of Object.entries(a)) if (arData(v)) r[`${id}_jau`] = v < dabar ? 'taip' : 'ne';
+  if (a.atsakas_data && arData(a.atsakas_data)) r['f:kada_atsake'] = dataZodziais(a.atsakas_data);
   const at = atleidimoDuomenys(a);
   // Be darbo pradžios nežinome, kuris įspėjimo laikas galioja, todėl dokumente to netvirtiname.
   if (at?.ispejo && (at.pradzia || at.pagrindas === 'valia')) {

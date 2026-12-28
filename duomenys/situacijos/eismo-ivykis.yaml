@@ -84,6 +84,63 @@ pabaigos:
     skubu: "Pranešk savo draudikui dabar, laikas baigiasi"
     praejo: "Pranešk savo draudikui šiandien, nors laikas jau praėjo"
     santrauka: "Tai padaryk {t:eismo-ivykis-pranesti-kaltininkas} nuo įvykio, net jei neaišku, kas kaltas."
+eiga:
+  - kai: {pabaiga: [pranesk, laukiu]}
+    klausimas: Ką atsakė draudikas?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė mokėti, diena: "Kurią dieną gavai atsakymą?", i: gincas, irasyk: {draudikas: nemoka}, dokumentas: skundas}
+      - {id: tyli, tekstas: Tyli arba vilkina, diena: "Kurią dieną pateikei pretenziją?", i: paskutinis, dokumentas: antras-rastas}
+      - {id: puse, tekstas: Siūlo per mažai, diena: "Kurią dieną gavai pasiūlymą?", i: gincas, irasyk: {draudikas: nemoka}, dokumentas: skundas}
+  - kai: {pabaiga: [gincas]}
+    klausimas: Ką draudikas atsakė į skundą?
+    atsakymai:
+      - {id: atsisake, tekstas: Vėl atsisakė, diena: "Kurią dieną gavai atsakymą į skundą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Neatsakė, diena: "Kurią dieną pateikei skundą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: puse, tekstas: Siūlo pridėti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+sablonai:
+  derybos:
+    inst: draudikas
+    lauko_id: draudikas
+    laukas: {id: draudikas, etikete: Draudimo bendrovė, pvz: "UAB „Draudimas“"}
+    dalykas: už eismo įvykio žalą
+    kodel_pvz: "Serviso sąmatoje remontas kainuoja 1200 eurų."
+    toliau: kreipsiuosi į teismą arba Lietuvos banką
+    toliau_tau: "paklausk Lietuvos banko, ar nagrinės tavo ginčą. Jei ginčijiesi su kaltininko draudiku, dažniausiai sprendžia teismas"
+    toliau_kur: lietuvos-bankas
+    toliau_teiginiai: [eismo-ivykis-lietuvos-bankas-nukentejes, eismo-ivykis-lietuvos-bankas-terminas]
+  paskutinis:
+    inst: draudikas
+    lauko_id: draudikas
+    laukas: {id: draudikas, etikete: Draudimo bendrovė, pvz: "UAB „Draudimas“"}
+    paantraste: DĖL IŠMOKOS UŽ EISMO ĮVYKIO ŽALĄ
+    dalykas: dėl eismo įvykio žalos
+    atsake_pvz: "Prašo palaukti."
+    kodel_pvz: "Automobilį apžiūrėjote gruodžio 1 d., o sprendimo vis dar nėra."
+    prasau_pvz: "Priimti sprendimą dėl išmokos ir sumokėti delspinigius, jei vėluojate."
+    toliau: teiksiu skundą ir kreipsiuosi į ginčą sprendžiančią įstaigą
+    toliau_tau: "pateik draudikui skundą. Už pavėluotas dienas gali prašyti ir delspinigių"
+    toliau_kur: draudikas
+    toliau_teiginiai: [eismo-ivykis-ismoka-3-menesiai, eismo-ivykis-delspinigiai, eismo-ivykis-skundas-draudikui]
+  teismas:
+    laukas: {id: draudikas, etikete: Draudimo bendrovė, pvz: "UAB „Draudimas“"}
+    lauko_id: draudikas
+    paantraste: DĖL DRAUDIMO IŠMOKOS PO EISMO ĮVYKIO
+    antraste: "Draudikas nepasiduoda? Paruošk santrauką teisininkui"
+    santrauka: "Jei ginčijiesi su savo draudiku, gali nemokamai padėti Lietuvos bankas. Jei su kaltininko draudiku, sprendžia teismas."
+    sprendimo_etikete: Kada draudikas atsakė arba kada pateikei skundą
+    padaryta: "Pateikiau draudikui pretenziją ir skundą. Klausimas neišspręstas."
+    termino_veiksmas: "Paskambink Lietuvos bankui ir paklausk, ar nagrinės tavo ginčą. Jei ne, teisininko klausk apie terminą teismui."
+    termino_teiginiai: [eismo-ivykis-lietuvos-bankas-nukentejes, eismo-ivykis-lietuvos-bankas-terminas]
+    kodel_pvz: "Kitas vairuotojas įvažiavo man į galą, draudikas moka tik pusę remonto."
+    atsake_pvz: "Žala sena."
+    prasau_pvz: "Gauti 1200 eurų už remontą."
+irodymai:
+  - {id: vieta, tekstas: "Nufotografuok visą vietą iš toli ir iš arti: automobilius, numerius, stabdymo žymes, ženklus.", kodel: "Patraukus automobilius to nebeatkursi."}
+  - {id: zala, tekstas: "Nufotografuok kiekvieną įlenkimą ir įbrėžimą iš kelių pusių. Automobilio neremontuok, kol neapžiūrėjo draudikas."}
+  - {id: registratorius, tekstas: "Išimk vaizdo registratoriaus kortelę ir nusikopijuok įrašą.", kodel: "Važiuojant toliau jis įrašą perrašys."}
+  - {id: kitas, tekstas: "Nufotografuok kito vairuotojo dokumentus: pažymėjimą, draudimo polisą, automobilio numerį."}
+  - {id: liudytojai, tekstas: "Paprašyk mačiusių žmonių vardo ir telefono, kol jie neišvažiavo."}
+  - {id: kamera, tekstas: "Apsižvalgyk, ar yra kamerų: degalinė, parduotuvė, namas. Šiandien paprašyk išsaugoti įrašą.", kodel: "Kamerų įrašai saugomi trumpai."}
 veiksmai:
   - {id: sos, kai: {pabaiga: [suzeisti]}, kada: dabar, tekstas: "Skambink 112. Pasakyk vietą, kiek sužeistų ir ar jie sąmoningi. Nepadėk ragelio pirmas.", telefonas: "112", kur: "112", teiginiai: [eismo-ivykis-112-suzeisti, bendra-112-kaip]}
   - {id: sustok, kai: {pabaiga: [suzeisti, kviesk, deklaracija]}, kada: dabar, tekstas: "Įjunk avarinius žibintus, užsivilk liemenę, pastatyk ženklą. Žmones nuvesk toliau nuo kelio.", teiginiai: [eismo-ivykis-sustoti]}
