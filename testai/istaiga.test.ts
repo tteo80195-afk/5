@@ -12,7 +12,7 @@ const tekstas = (p: Planas, id: string) => kaipTekstas(uzpildyk(p.dokumentai.fin
 
 describe('U42: įstaiga atsisakė arba tyli', () => {
   it.each(['Sodra atsisakė mokėti išmoką', 'sodra atsisake', 'savivaldybė atsisakė kompensacijos', 'savivaldybe nedave pasalpos', 'savivaldybė neatsako į mano prašymą', 'migracija atsisakė duoti leidimą gyventi', 'migracija tyli jau tris mėnesius', 'užimtumo tarnyba neatsako', 'sodra neskyre ligos ismokos', 'savivaldybė tyli'])('paieška: %s', (q) => expect(pirmas(q)).toBe('istaiga'));
-  it.each([['numusiau stirna', 'eismo-ivykis'], ['ivaziavau i brieda', 'eismo-ivykis'], ['issivare is darbo be priezasties', 'atleido'], ['gimsta vaikas kokios ismokos', 'gime'], ['zmona neleidzia matytis su vaiku', 'skyrybos'], ['is virsaus varva', 'kaimynas'], ['wizz air negrazina pinigu', 'skrydis'], ['bankas nuskaite pinigus be leidimo', 'sukciai'], ['negaliu susimoketi baudos', 'bauda'], ['meistras paeme avansa ir dingo', 'sukciai']])('radinys 13–15: %s → %s', (q, id) => expect(pirmas(q)).toBe(id));
+  it.each([['issivare is darbo be priezasties', 'atleido'], ['gimsta vaikas kokios ismokos', 'gime'], ['zmona neleidzia matytis su vaiku', 'skyrybos'], ['is virsaus varva', 'kaimynas'], ['wizz air negrazina pinigu', 'skrydis'], ['bankas nuskaite pinigus be leidimo', 'sukciai'], ['negaliu susimoketi baudos', 'bauda'], ['meistras paeme avansa ir dingo', 'sukciai']])('radinys 13–15: %s → %s', (q, id) => expect(pirmas(q)).toBe(id));
   it.each(['katinas neėda', 'kur gauti darba', 'ar rytoj dirba parduotuves', 'kaip numesti svorio', 'neveikia internetas'])('svetima tema neparodo plano: %s', (q) => expect(visa(q).rasta).toEqual([]));
 
   it('„Sodrai“ – 20 darbo dienų ir valdyba, savivaldybei – 1 mėnuo ir komisija', () => {

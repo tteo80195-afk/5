@@ -60,20 +60,34 @@ eiga:
   - kai: {pabaiga: [uzsienyje]}
     klausimas: Ką atsakė ambasada ar konsulatas?
     atsakymai:
-      - {id: laimejau, tekstas: "Naują dokumentą gavau", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
-      - {id: atsisake, tekstas: "Atsisakė išduoti ar priimti prašymą", diena: "Kurią dieną atsisakė?", i: istaiga_ambasada, dokumentas: prasymas-perziureti}
-      - {id: tyli, tekstas: "Tyli arba vėluoja", diena: "Kurią dieną pateikei prašymą?", i: istaiga_ambasada, pirmas: istaiga_ambasada-klausk, dokumentas: prasymas-perziureti}
+      - {id: puse, tekstas: "Gavau laikiną dokumentą grįžti namo", diena: "Kurią dieną gavai?", i: lietuvoje, antraste: "Grįžai su laikinu dokumentu? Užsirašyk dėl naujo paso ar kortelės", pirmas: naujas, santrauka: "Laikinas dokumentas skirtas tik grįžti namo. Naują užsisakyk iškart, nes jo reikia kasdien.", dokumentas: pranesimas}
+      - {id: laimejau, tekstas: "Gavau naują pasą ar kortelę", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
+      - {id: atsisake, tekstas: "Atsisakė išduoti ar priimti prašymą", diena: "Kurią dieną atsisakė?", i: istaiga_ambasada, pirmas: laikinas, dokumentas: prasymas-perziureti}
+      - {id: tyli, tekstas: "Tyli arba vėluoja", diena: "Kurią dieną pateikei prašymą?", i: istaiga_ambasada, pirmas: laikinas, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [lietuvoje]}
     klausimas: Ką atsakė įstaiga dėl naujo dokumento?
     atsakymai:
       - {id: laimejau, tekstas: "Naują dokumentą gavau", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
       - {id: atsisake, tekstas: "Atsisakė išduoti ar priimti prašymą", diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
       - {id: tyli, tekstas: "Tyli arba vėluoja", diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
-  - kai: {pabaiga: [istaiga, istaiga_regitra, istaiga_ambasada]}
+  - kai: {pabaiga: [istaiga_ambasada]}
+    klausimas: Ar jau turi su kuo grįžti namo?
+    atsakymai:
+      - {id: puse, tekstas: "Taip, gavau laikiną dokumentą", diena: "Kurią dieną gavai?", i: lietuvoje, antraste: "Grįžai su laikinu dokumentu? Užsirašyk dėl naujo paso ar kortelės", pirmas: naujas, santrauka: "Laikinas dokumentas skirtas tik grįžti namo. Naują užsisakyk iškart, nes jo reikia kasdien.", dokumentas: pranesimas}
+      - {id: laimejau, tekstas: "Taip, gavau naują pasą ar kortelę", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
+      - {id: atsisake, tekstas: "Ne, vėl atsisakė", diena: "Kurią dieną atsisakė?", i: teismas_ambasada, pirmas: laikinas, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: "Ne, niekas neatsako", diena: "Kurią dieną rašei paskutinį kartą?", i: teismas_ambasada, pirmas: laikinas, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [istaiga, istaiga_regitra]}
     klausimas: Ką atsakė į tavo raštą?
     atsakymai:
       - {id: laimejau, tekstas: "Naują dokumentą gavau", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
-      - {id: atsisake, tekstas: "Vėl atsisakė arba tyli", diena: "Kurią dieną atsisakė arba kada rašei paskutinį kartą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: atsisake, tekstas: "Vėl atsisakė", diena: "Kurią dieną atsisakė?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: "Tyli", diena: "Kurią dieną rašei paskutinį kartą?", i: teismas, antraste: "Vis dar tyli? Užsirašyk pas teisininką dėl tylėjimo", santrauka: "Teisininkas pasakys, kam ir iki kada skųstis, kai įstaiga neatsako.", dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [teismas_ambasada]}
+    klausimas: Ar jau turi su kuo grįžti namo?
+    atsakymai:
+      - {id: puse, tekstas: "Taip, gavau laikiną dokumentą", diena: "Kurią dieną gavai?", i: lietuvoje, antraste: "Grįžai su laikinu dokumentu? Užsirašyk dėl naujo paso ar kortelės", pirmas: naujas, santrauka: "Laikinas dokumentas skirtas tik grįžti namo. Naują užsisakyk iškart, nes jo reikia kasdien.", dokumentas: pranesimas}
+      - {id: laimejau, tekstas: "Taip, gavau naują pasą ar kortelę", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
   - kai: {pabaiga: [teismas]}
     klausimas: Kuo baigėsi skundas?
     atsakymai:
@@ -86,7 +100,24 @@ sablonai:
     prasau_pvz: "Išduoti naują asmens tapatybės kortelę."
     atsake_pvz: "Nusprendė, kad trūksta tapatybę patvirtinančių dokumentų."
     kodel_pvz: "Neatsižvelgė į pateiktą gimimo liudijimą."
+    skundo_terminas: []
+    skusti_sakinys: "Įstaigos ar ginčų komisijos sprendimo skundo laikas gali būti trumpas. Skambink teisininkui šiandien."
+    kainos: ["Paklausk, ar už skundą reikia mokėti ir kiek.", "Paklausk, ar gali nemokėti arba sumokėti vėliau, jei pajamos mažos."]
+    kainos_teiginiai: []
     kiti_keliai: "Jei skųsti neverta, paklausk įstaigos, kokio dokumento trūksta. Jį gavus prašymą pateik iš naujo."
+  teismas_ambasada:
+    sablonas: teismas
+    laukas: {id: istaiga, etikete: Ambasada ar konsulatas, pvz: Lietuvos ambasada Ispanijoje}
+    lauko_id: istaiga
+    paantraste: DĖL ATSISAKYMO IŠDUOTI DOKUMENTĄ
+    antraste: "Vis dar be dokumento? Skambink ambasadai ir prašyk laikino"
+    santrauka: "Pirma grįžk namo, o dėl atsisakymo teisininko klausk telefonu. Jei Lietuvos ambasados ten nėra, padėti gali kitos ES šalies ambasada."
+    sprendimo_etikete: Kada atsisakė
+    padaryta: "Užsienyje dingo mano dokumentai. Ambasados raštu prašiau dokumento grįžti namo. Klausimas neišspręstas."
+    termino_veiksmas: "Atsisakymo rašte surask, kam ir iki kada gali skųsti. Jei neparašyta, paklausk teisininko."
+    kodel_pvz: "Ispanijoje pavogė pasą, policijos raštą turiu."
+    atsake_pvz: "Sako, kad trūksta dokumentų, bet neparašo, kokių."
+    prasau_pvz: "Gauti laikiną dokumentą ir grįžti į Lietuvą."
   teismas:
     laukas: {id: istaiga, etikete: Kuri įstaiga atsisakė, pvz: Migracijos departamentas}
     lauko_id: istaiga
@@ -114,9 +145,9 @@ sablonai:
   istaiga_ambasada:
     sablonas: istaiga
     praleisk: [tylai, konsultacija]
-    antraste: "Ambasada atsisakė? Prašyk priežasties raštu"
+    antraste: "Ambasada atsisakė? Skambink dabar ir prašyk laikino dokumento"
     santrauka: "Paklausk, ko tiksliai trūksta. Jei skrydis arti, pasakyk jo datą ir paprašyk laikino dokumento."
-    antraste_tyli: "Ambasada tyli? Skambink ir pasakyk skrydžio datą"
+    antraste_tyli: "Ambasada tyli? Skambink dabar ir prašyk laikino dokumento"
     santrauka_tyli: "Paprašyk pasakyti, su kokiu dokumentu galėsi grįžti ir kada jį atsiimti."
     inst: konsulatas
     lauko_id: istaiga
@@ -142,7 +173,11 @@ veiksmai:
   - {id: policija, kai: {kaip: [pavoge], pabaiga: [lietuvoje]}, kada: siandien, tekstas: "Pranešk policijai apie vagystę: internetu per epolicija.lt arba komisariate.", dokumentas: pareiskimas-policijai, kur: epolicija, teiginiai: [sukciai-policija]}
   - {id: asmens, kai: {pabaiga: [lietuvoje], ka: [pinigine, asmens]}, kada: siandien, tekstas: "Pranešk, kad pasas ar asmens kortelė dingo. Tada dokumentą paskelbs negaliojančiu.", kaip: ["Tai gali padaryti internetu, Migracijos departamente arba policijoje.", "Jei dokumentą vėliau rasi, nebenaudok jo. Pirma paskambink ir paklausk."], dokumentas: pranesimas, kur: migracija, teiginiai: [dokumentai-pranesti, sukciai-dokumentas]}
   - {id: teises, kai: {ka: [teises], pabaiga: [lietuvoje]}, kada: siandien, tekstas: "Pranešk „Regitrai“ apie dingusį pažymėjimą ir užsisakyk naują.", kaip: ["Paklausk, ar gali vairuoti, kol naujo dar neturi.", "Pasitikrink, ar galioja sveikatos pažyma vairuotojui.", "Kaina 2026 metais nuo 14,19 iki 37,36 euro. Kuo greičiau, tuo brangiau.", "Nuo 2027 metų sausio užsakysi tik internetu, per eregitra.lt."], kur: regitra, teiginiai: [dokumentai-regitra, dokumentai-regitra-kaina, dokumentai-regitra-internetu]}
+  - {id: laikinas, kai: {pabaiga: [istaiga_ambasada, teismas_ambasada]}, kada: dabar, tekstas: "Paskambink ambasadai, pasakyk skrydžio datą ir prašyk laikino dokumento grįžti namo.", kaip: ["Jei toje šalyje Lietuvos ambasados nėra, skambink kitos ES šalies ambasadai."], kur: konsulatas, teiginiai: [dokumentai-es-ambasada]}
+  - {id: u-oro-linija, kai: {pabaiga: [istaiga_ambasada, teismas_ambasada]}, kada: dabar, tekstas: "Pranešk oro linijai, kad gali vėluoti dokumentas. Paklausk, su kokiu dokumentu tave įleis ir ar gali pakeisti skrydžio datą.", kur: oro-linija}
+  - {id: skundo-laikas, kai: {pabaiga: [istaiga, istaiga_regitra, istaiga_ambasada], atsakas: [atsisake]}, kada: siandien, tekstas: "Prašymas peržiūrėti gali nestabdyti skundo laiko. Surask atsisakyme, iki kada gali skųsti, ir pasižymėk tą dieną.", kaip: ["Jei nuo atsisakymo praėjo daugiau nei mėnuo, laikas galėjo praeiti. Skambink teisininkui šiandien."], kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas]}
   - {id: u-policija, kai: {pabaiga: [uzsienyje, istaiga_ambasada]}, kada: siandien, tekstas: "Nueik į artimiausią policijos skyrių ir paprašyk rašto apie praradimą.", kaip: ["Šio rašto gali prašyti ambasada, oro linija, „Regitra“ ir draudimas."]}
+  - {id: u-ambasada, kai: {pabaiga: [uzsienyje], ka: [pinigine, asmens]}, kada: siandien, tekstas: "Paskambink Lietuvos ambasadai ar konsulatui. Paklausk, kaip gauti dokumentą grįžti namo.", kaip: ["Jei skrydis arti, pasakyk jo datą iškart.", "Jei Lietuvos ambasados toje šalyje nėra, paklausk, kurios ES šalies ambasada padės."], dokumentas: pranesimas, kur: konsulatas, teiginiai: [dokumentai-pranesti, dokumentai-es-ambasada]}
   - {id: paieska, kada: siandien, tekstas: "Paskambink ten, kur buvai: parduotuvei, vežėjui, kavinei. Radiniai dažnai laukia prie kasos."}
   - {id: naujas, kai: {pabaiga: [lietuvoje], ka: [pinigine, asmens]}, kada: siandien, tekstas: "Užsirašyk vizitui dėl naujo dokumento. Paklausk, kada jis bus paruoštas.", kaip: ["Vyresnius žmones ir žmones su negalia priima be registracijos.", "Jei greitai keliausi, paklausk apie skubų išdavimą ir jo kainą."], kur: migracija, teiginiai: [dokumentai-vizitas, dokumentai-naujas-men]}
   - {id: teises-piniginej, kai: {ka: [pinigine], pabaiga: [lietuvoje]}, kada: siandien, tekstas: "Jei piniginėje buvo ir vairuotojo pažymėjimas, pranešk „Regitrai“ ir užsisakyk naują.", kaip: ["Kaina 2026 metais nuo 14,19 iki 37,36 euro. Kuo greičiau, tuo brangiau.", "Nuo 2027 metų sausio užsakysi tik internetu, per eregitra.lt.", "Pasitikrink, ar galioja sveikatos pažyma vairuotojui.", "Paklausk, ar gali vairuoti, kol naujo dar neturi."], kur: regitra, teiginiai: [dokumentai-regitra, dokumentai-regitra-kaina, dokumentai-regitra-internetu]}
@@ -150,8 +185,6 @@ veiksmai:
   - {id: kreditai, kai: {ne: {ka: [teises]}}, kada: siandien, tekstas: "Apsisaugok nuo svetimų paskolų: nemokamai įsirašyk į sąrašą „STOP vartojimo kreditams“.", kaip: ["Padaryk tai Lietuvos banko svetainėje.", "Kai reikės paskolos pačiam ar pačiai, išsibrauksi."], kur: lietuvos-bankas, teiginiai: [sukciai-stop-kreditams, sukciai-stop-sutartis-negalioja]}
   - {id: kitos, kai: {ka: [pinigine]}, kada: savaite, tekstas: "Susirašyk, kas dar buvo piniginėje: kelionės bilietas, darbo leidimas, neįgaliojo ar studento pažymėjimas. Pranešk kiekvienam."}
   - {id: stebek, kada: veliau, tekstas: "Kelis mėnesius stebėk banko sąskaitą ir laiškus. Jei gausi svetimą skolą, iškart ginčyk ją raštu."}
-  - {id: u-ambasada, kai: {pabaiga: [uzsienyje], ka: [pinigine, asmens]}, kada: siandien, tekstas: "Paskambink Lietuvos ambasadai ar konsulatui. Paklausk, kaip gauti dokumentą grįžti namo.", kaip: ["Jei skrydis arti, pasakyk jo datą iškart.", "Jei Lietuvos ambasados toje šalyje nėra, paklausk, kurios ES šalies ambasada padės."], dokumentas: pranesimas, kur: konsulatas, teiginiai: [dokumentai-pranesti, dokumentai-es-ambasada]}
-  - {id: u-oro-linija, kai: {pabaiga: [istaiga_ambasada]}, kada: siandien, tekstas: "Pranešk oro linijai, kad gali vėluoti dokumentas. Paklausk, su kokiu dokumentu tave įleis ir ar gali pakeisti skrydžio datą.", kur: oro-linija}
   - {id: u-draudimas, kai: {pabaiga: [uzsienyje, istaiga_ambasada]}, kada: savaite, tekstas: "Jei turi kelionės draudimą, pranešk draudikui ir saugok čekius.", kur: draudikas}
   - {id: u-teises, kai: {pabaiga: [uzsienyje], ka: [teises]}, kada: siandien, tekstas: "Kol nežinai, ar gali vairuoti be pažymėjimo, nevairuok. Paklausk „Regitros“ ir vietos policijos.", kaip: ["Jei automobilis nuomotas, paskambink ir nuomos įmonei."], kur: regitra}
   - {id: u-lietuvoje-t, kai: {pabaiga: [uzsienyje], ka: [teises]}, kada: veliau, tekstas: "Pranešk „Regitrai“ ir užsisakyk naują pažymėjimą. Paklausk, ar gali tai padaryti dar negrįžus.", dokumentas: pranesimas, kur: regitra, teiginiai: [dokumentai-regitra, dokumentai-regitra-internetu]}

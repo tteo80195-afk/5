@@ -364,12 +364,12 @@ describe('U33: atsakius kitai pusei pirmo žingsnio terminas nebegąsdina', () =
     }
   }, 90_000);
   it('antro žingsnio planų patikrinta daug', () => expect(kiek).toBeGreaterThan(300));
-  it('draudikas tyli: rodomas tik metų terminas', () => {
+  it('draudikas tyli: pretenzija jau pateikta, todėl jos termino neberodome', () => {
     const a = visiKeliai(duomenys.situacijos.find((s) => s.id === 'eismo-ivykis')!, '2026-12-01').find((x) => plan('eismo-ivykis', x).pabaigosId === 'pranesk')!;
     const p = plan('eismo-ivykis', { ...a, atsakas: 'tyli', atsakas_data: '2026-12-10' });
     expect(p.antraste).not.toMatch(/praėjo/);
     // `kito` – kiek laiko dar turi draudikas: žmogus tik laukia.
-    expect(p.terminai.filter((t) => !t.aprasas.kito).map((t) => [t.aprasas.id, t.rezultatas?.data])).toEqual([['pretenzija', '2027-12-01']]);
+    expect(p.terminai.filter((t) => !t.aprasas.kito).map((t) => [t.aprasas.id, t.rezultatas?.data])).toEqual([]);
   });
   it('po kreipimosi į komisiją nebeprašoma kreiptis į komisiją', () => {
     const p = plan('atleido', { ...ATL, atsakas: 'atsisake', atsakas_data: '2026-12-20' });

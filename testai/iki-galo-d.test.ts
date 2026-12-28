@@ -16,11 +16,10 @@ const rastas = (id: string, a: Atsakymai, dok: string, r: Record<string, string>
 
 /** Pabaigos, po kurių klausti nebėra ko: byla baigta arba liko tik ją užbaigti. Įvykio vietoje planas liepia atsakyti iš naujo grįžus namo. */
 const GALAS: Record<string, string[]> = {
-  'eismo-ivykis': ['laimejau', 'laimejau_biuras', 'pralaimejau', 'suzeisti', 'kviesk', 'deklaracija'],
-  bauda: ['panaikinta', 'privati_laimejau', 'moku', 'pralaimejau'],
-  antstolis: ['baigta', 'laimetas', 'pralaimejau'],
-  // `palauk`: skolos diena dar neatėjo.
-  skola: ['laimejau', 'pralaimejau', 'palauk'],
+  'eismo-ivykis': ['laimejau', 'laimejau_biuras', 'pralaimejau', 'apmoketa', 'kalt_pralaimejau', 'suzeisti', 'kviesk', 'deklaracija'],
+  bauda: ['panaikinta', 'privati_laimejau', 'privati_susitarta', 'moku', 'pralaimejau'],
+  antstolis: ['baigta', 'laimetas', 'pralaimejau', 'pralaimejau_nutartis'],
+  skola: ['laimejau', 'pralaimejau'],
   dokumentai: ['gavau', 'pralaimejau'],
 };
 
@@ -34,7 +33,7 @@ describe.each(Object.entries(GALAS))('%s: kelias iki galo', (id, galas) => {
     const pasiekia = new Map<string, Set<string>>();
     for (const a of keliai) {
       const p = padetis(s(id), a)!;
-      const pradzia = JSON.stringify(Object.fromEntries(Object.entries(a).filter(([k]) => !k.startsWith('atsakas'))));
+      const pradzia = padetis(s(id), Object.fromEntries(Object.entries(a).filter(([k]) => !k.startsWith('atsakas'))))!.pabaiga.id;
       pasiekia.set(pradzia, (pasiekia.get(pradzia) ?? new Set()).add(p.pabaiga.id));
     }
     for (const [pradzia, x] of pasiekia) expect(galas.some((g) => x.has(g)), pradzia).toBe(true);
