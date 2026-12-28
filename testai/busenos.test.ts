@@ -34,9 +34,13 @@ describe('U1: veiksmas stovi ten, kur liepia jo terminas', () => {
   // Kiekvienas visų situacijų terminas: atsakymų datos parenkamos taip, kad iki jo liktų n dienų.
   for (const s of duomenys.situacijos) {
     it(`${s.id}: visi terminai su −1, 0, 1, 3 ir 10 likusių dienų`, () => {
-      const patikrinti = new Set<string>();
+      const patikrinti = new Set<string>(), matyti = new Set<string>();
       for (const kelias of visiKeliai(s, '2026-12-01')) {
         const bazinis = sudarykPlana(s, kelias, duomenys, DABAR, DABAR)!;
+        // Tie patys terminai ir tie patys veiksmai toje pačioje pabaigoje: antrą kartą tikrinti nėra ko.
+        const raktas = JSON.stringify([bazinis.pabaigosId, bazinis.bukle, bazinis.terminai.map((t) => [t.aprasas.id, t.rezultatas?.data]), Object.values(bazinis.veiksmai).map((x) => x.map((v) => v.id))]);
+        if (matyti.has(raktas)) continue;
+        matyti.add(raktas);
         for (const t of bazinis.terminai) {
           const veiksmai = visi(bazinis).filter((v) => v.iki?.includes(t.aprasas.id));
           if (t.tipas !== 'data') continue;
