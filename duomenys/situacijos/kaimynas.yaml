@@ -328,7 +328,7 @@ veiksmai:
   - {id: paprasyk, kai: {pabaiga: [triuksmas_dabar]}, kada: dabar, tekstas: "Jei jautiesi saugiai, ramiai paprašyk kaimyno nutilti. Jei jis girtas ar piktas, neik."}
   - {id: kviesk, kai: {pabaiga: [triuksmas_dabar]}, kada: dabar, tekstas: "Jei nenutyla, kviesk policiją numeriu 112. Pasakyk adresą, aukštą ir koks triukšmas.", telefonas: "112", kur: "112", teiginiai: [kaimynas-kviesti-policija, kaimynas-triuksmas-naktis, kaimynas-triuksmas-vakaras]}
   - id: uzrasai
-    kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat, triuksmas_diena, istaiga, triuksmas_adm]}
+    kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat, triuksmas_diena, istaiga]}
     kada: siandien
     tekstas: "Pradėk triukšmo užrašus: data, nuo kada iki kada, koks triukšmas, kas dar girdėjo."
     kaip: ["Gali įrašyti garsą savo bute.", "Paklausk kitų kaimynų, ar jie patvirtintų."]

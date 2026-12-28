@@ -108,7 +108,7 @@ pabaigos:
     santrauka: "Pats ar pati sumos pakeisti negali, skola toliau augs. Veik dabar, ne kai ateis antstolis."
   susitarta:
     etapas: true
-    antraste: "Susitarėte? Paprašykite teismo tai patvirtinti"
+    antraste: "Susitarėte? Surašykite tai ir prašykite teismo patvirtinti"
     santrauka: "Kol susitarimo nepatvirtino teismas, antstolis pagal jį pinigų neišieškos. Surašykite viską raštu."
     kitaip:
       - {kai: {kas: [moku]}, santrauka: "Kol naujos sumos nepatvirtino teismas, galioja senoji ir skola gali augti. Surašykite susitarimą raštu."}
@@ -136,24 +136,29 @@ eiga:
     klausimas: Ką atsakė į antrą raštą?
     atsakymai:
       - {id: laimejau, tekstas: "Sutiko mokėti tiek, kiek reikia", diena: "Kurią dieną sutiko?", i: susitarta, dokumentas: susitarimas-islaikymui}
-      - {id: atsisake, tekstas: Nesutiko arba siūlo per mažai, diena: "Kurią dieną atsakė?", i: mediacija, dokumentas: prasymas-mediacijai}
-      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei antrą raštą?", i: mediacija, dokumentas: prasymas-mediacijai}
+      - {id: atsisake, tekstas: "Nesutiko, siūlo per mažai arba tyli", diena: "Kurią dieną išsiuntei antrą raštą?", i: mediacija, dokumentas: prasymas-mediacijai}
   - kai: {pabaiga: [mediacija], ne: {mediacija: [pateikta]}}
     klausimas: Kaip sekasi su mediacija?
     atsakymai:
       - {id: tyli, tekstas: "Prašymą pateikiau, laukiu atsakymo", diena: "Kurią dieną pateikei prašymą?", dienai: mediacijos_data, irasyk: {mediacija: pateikta}, i: mediacija, dokumentas: prasymas-mediacijai}
       - {id: atsisake, tekstas: "Turiu pažymą: nesutiko arba nesusitarėme", diena: "Kurią dieną gavai pažymą?", irasyk: {mediacija: turiu}, i: ieskinys, dokumentas: ieskinys-islaikymui}
-      - {id: laimejau, tekstas: Mediacijoje susitarėme, diena: "Kurią dieną susitarėte?", i: susitarta, dokumentas: susitarimas-islaikymui}
+      - {id: laimejau, tekstas: Mediacijoje susitarėme, diena: "Kurią dieną susitarėte?", irasyk: {mediacija: turiu}, i: susitarta, dokumentas: susitarimas-islaikymui}
   - kai: {pabaiga: [mediacija], mediacija: [pateikta]}
     klausimas: Kaip baigėsi mediacija?
     atsakymai:
       - {id: atsisake, tekstas: "Turiu pažymą: nesutiko arba nesusitarėme", diena: "Kurią dieną gavai pažymą?", irasyk: {mediacija: turiu}, i: ieskinys, dokumentas: ieskinys-islaikymui}
-      - {id: laimejau, tekstas: Susitarėme, diena: "Kurią dieną susitarėte?", i: susitarta, dokumentas: susitarimas-islaikymui}
+      - {id: laimejau, tekstas: Susitarėme, diena: "Kurią dieną susitarėte?", irasyk: {mediacija: turiu}, i: susitarta, dokumentas: susitarimas-islaikymui}
   - kai: {pabaiga: [susitarta], kas: [moku]}
     klausimas: Ar teismas patvirtino susitarimą?
     atsakymai:
       - {id: laimejau, tekstas: "Taip, patvirtino", diena: "Kurią dieną patvirtino?", i: sumazinta, dokumentas: pranesimas-suma}
       - {id: atsisake, tekstas: "Ne, arba kita pusė persigalvojo", diena: "Kurią dieną tai sužinojai?", i: teismas, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [susitarta], mediacija: [turiu]}
+    klausimas: Ar teismas patvirtino susitarimą ir ar pinigai ateina?
+    atsakymai:
+      - {id: laimejau, tekstas: Patvirtino ir pinigai ateina, diena: "Kurią dieną gavai pinigus?", irasyk: {priteista: taip}, i: moka, dokumentas: vel-nemoka}
+      - {id: tyli, tekstas: "Patvirtino, bet pinigų nėra", diena: "Kurią dieną teismas patvirtino?", irasyk: {priteista: taip}, i: antstoliui, dokumentas: prasymas-antstoliui}
+      - {id: atsisake, tekstas: Persigalvojo ir nebesutinka, diena: "Kurią dieną persigalvojo?", i: ieskinys, dokumentas: ieskinys-islaikymui}
   - kai: {pabaiga: [susitarta]}
     klausimas: Ar teismas patvirtino susitarimą ir ar pinigai ateina?
     atsakymai:
@@ -172,7 +177,6 @@ eiga:
     atsakymai:
       - {id: laimejau, tekstas: Skyrė išmoką, diena: "Kurią dieną gavai sprendimą?", i: sodra_moka, dokumentas: pranesimas-sodrai}
       - {id: sodra, tekstas: "Atsisakė „Sodra“", diena: "Kurią dieną gavai atsisakymą?", i: skundas_sodra, dokumentas: skundas-istaigai}
-      - {id: tyli, tekstas: "„Sodra“ tyli", diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [sodra]}
     klausimas: Ką atsakė „Sodra“ ar antstolis?
     atsakymai:
@@ -195,7 +199,7 @@ eiga:
   - kai: {pabaiga: [tevyste]}
     klausimas: Ką atsakė į pasiūlymą pripažinti tėvystę?
     atsakymai:
-      - {id: laimejau, tekstas: "Pripažino, vaiko dokumentai pakeisti", diena: "Kurią dieną pripažino?", i: prasyk, antraste: "Tėvystė pripažinta. Dabar paprašyk išlaikymo raštu", santrauka: "Pradėk nuo ramaus rašto su suma. Jei nesutiks, prieš teismą reikės mediacijos.", dokumentas: prasymas-moketi}
+      - {id: laimejau, tekstas: "Pripažino, vaiko dokumentai pakeisti", diena: "Kurią dieną pripažino?", irasyk: {tevyste: taip}, i: prasyk, antraste: "Tėvystė pripažinta. Dabar paprašyk išlaikymo raštu", santrauka: "Pradėk nuo ramaus rašto su suma. Jei nesutiks, prieš teismą reikės mediacijos.", dokumentas: prasymas-moketi}
       - {id: atsisake, tekstas: Nesutinka, diena: "Kurią dieną atsakė?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei raštą?", i: teismas, dokumentas: santrauka-teisininkui}
   - kai: {pabaiga: [mazinti]}
@@ -214,8 +218,7 @@ eiga:
     klausimas: Kas nutiko, kai parašei antstoliui dar kartą?
     atsakymai:
       - {id: laimejau, tekstas: Pinigai ateina, diena: "Kurią dieną gavai pinigus?", i: moka, dokumentas: vel-nemoka}
-      - {id: sodra, tekstas: "Praėjo mėnuo, pinigų nėra", diena: "Kurią dieną kreipeisi į antstolį pirmą kartą?", dienai: antstolio_data, i: sodra, dokumentas: prasymas-sodrai}
-      - {id: atsisake, tekstas: Antstolis atsisakė, diena: "Kurią dieną sužinojai, kad atsisakė?", i: antstolis_ne, dokumentas: skundas-antstoliui}
+      - {id: sodra, tekstas: "Praėjo mėnuo, pinigų nėra", diena: "Kurią dieną kreipeisi į antstolį pirmą kartą?", dienai: antstolio_data, irasyk: {ratas: antras}, i: sodra, dokumentas: prasymas-sodrai}
   - kai: {pabaiga: [istaiga]}
     klausimas: Ką „Sodra“ atsakė į pakartotinį prašymą?
     atsakymai:
@@ -382,7 +385,7 @@ veiksmai:
   - {id: sm-patikrink, kai: {pabaiga: [sodra_moka]}, kada: siandien, tekstas: "Sprendime rask tris dalykus: kiek mokės, nuo kada ir į kurią sąskaitą.", skaiciuokle: islaikymas, kur: sodra, teiginiai: [islaikymas-sodra-dydis, islaikymas-sodra-2027]}
   - {id: sm-neatejo, kai: {pabaiga: [sodra_moka]}, kada: siandien, tekstas: "Jei pinigai neatėjo, paskambink „Sodrai“ ir paklausk, kurią dieną juos perves.", kur: sodra}
   - {id: sm-antstolis, kai: {pabaiga: [sodra_moka]}, kada: savaite, tekstas: "Bylos pas antstolį neatsiimk. „Sodra“ gali mokėti mažiau, nei priteisė teismas, o skirtumą skolingas kitas tėvas ar mama.", kur: antstolis, teiginiai: [islaikymas-sodra-dydis, skyrybos-isl-sodra]}
-  - {id: sm-pranesk, kai: {pabaiga: [sodra_moka]}, kada: veliau, tekstas: "Jei skolininkas pradeda mokėti, iškart pranešk „Sodrai“. Kitaip permokėtų pinigų gali paprašyti atgal.", dokumentas: pranesimas-sodrai, kur: sodra, teiginiai: [islaikymas-sodra-dydis]}
+  - {id: sm-pranesk, kai: {pabaiga: [sodra_moka]}, kada: veliau, tekstas: "Jei skolininkas pradeda mokėti, iškart pranešk „Sodrai“. Ji primoka tik tai, ko trūksta.", dokumentas: pranesimas-sodrai, kur: sodra, teiginiai: [islaikymas-sodra-dydis]}
   - {id: sz-diena, kai: {pabaiga: [sumazinta]}, kada: siandien, tekstas: "Teismo raštinėje paklausk, ar sprendimas jau įsigaliojo ir nuo kurios dienos galioja nauja suma.", kur: teismas, teiginiai: [islaikymas-mazinti]}
   - {id: sz-pranesk, kai: {pabaiga: [sumazinta]}, kada: siandien, tekstas: "Nusiųsk teismo dokumentą antstoliui, jei jis skaičiuoja išlaikymą, arba darbdaviui, jei išskaito iš algos.", dokumentas: pranesimas-suma, kur: antstolis}
   - {id: sz-mokek, kai: {pabaiga: [sumazinta]}, kada: savaite, tekstas: "Mokėk naują sumą laiku, pavedimu ir su prierašu „išlaikymas vaikui“."}
@@ -678,8 +681,8 @@ dokumentai:
     paantraste: DĖL IŠLAIKYMO VAIKUI
     pastraipos:
       - "Esame vaiko tėvai. Vaikas: {{vaikas}}."
-      - {kai: {ne: {kas: [moku]}}, tekstas: "Vaikas gyvena su {{vardas}}. Išlaikymą moka {{kitas}}."}
-      - {kai: {kas: [moku]}, tekstas: "Vaikas gyvena su {{kitas}}. Išlaikymą moka {{vardas}}."}
+      - {kai: {ne: {kas: [moku]}}, tekstas: "Su vaiku gyvena ir išlaikymą jam gauna: {{vardas}}. Išlaikymą moka: {{kitas}}."}
+      - {kai: {kas: [moku]}, tekstas: "Su vaiku gyvena ir išlaikymą jam gauna: {{kitas}}. Išlaikymą moka: {{vardas}}."}
       - "Sutarėme, kad nuo {{nuo}} vaikui kas mėnesį bus mokama {{suma}}. Pinigai pervedami {{diena}} į sąskaitą {{saskaita}}."
       - {jei: papildomai, tekstas: "Kitos išlaidos: {{papildomai}}"}
       - "Šį susitarimą abu prašysime patvirtinti teismo."

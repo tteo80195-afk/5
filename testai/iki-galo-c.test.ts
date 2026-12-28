@@ -21,9 +21,9 @@ describe.each(Object.entries(BAIGTA))('%s: kelias iki galo', (id, { gerai, bloga
   });
 
   it('kur klausimų nebeliko, byla tikrai baigta', () => {
-    // Pirmos dienos planai (mirtis namuose) ir policijos dalis, kai gresia smurtas, tyčia be klausimo.
-    const isimtys = ['namuose', 'ligonineje', 'neaisku', 'pavojus_policija', 'susitare', 'pavojus'];
-    const akli = keliai.filter((p) => !p.eiga && ![...gerai, ...blogai, ...isimtys].includes(p.pabaiga.id));
+    // Pirmos dienos planai (mirtis namuose) ir policijos dalis, kai gresia smurtas, tyčia be klausimo. Nepraėjus metams nuo santuokos lieka tik palaukti.
+    const isimtys = ['namuose', 'ligonineje', 'neaisku', 'pavojus_policija'];
+    const akli = keliai.filter((p) => !p.eiga && ![...gerai, ...blogai, ...isimtys].includes(p.pabaiga.id) && !(p.pabaiga.id === 'kartu' && p.atsakymai.metai === 'ne'));
     expect([...new Set(akli.map((p) => `${p.zingsniai.map((z) => `${z.eiga.kai.pabaiga}:${z.atsakas.id}`).join(' > ')} => ${p.pabaiga.id}`))].slice(0, 12)).toEqual([]);
   });
 });

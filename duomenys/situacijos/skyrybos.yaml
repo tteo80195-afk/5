@@ -78,6 +78,11 @@ pabaigos:
     antraste: "Skyrybos baigtos. Dabar sutvarkyk dokumentus ir pinigus"
     santrauka: "Pats sprendimas nei turto, nei pinigų neperveda. Pirma pasitikrink, ar jis jau įsigaliojo."
 eiga:
+  - kai: {pabaiga: [kartu], ratas: [antras], po_mediacijos: [taip], metai: [taip]}
+    klausimas: Kuo baigėsi pas notarą ar teisme?
+    atsakymai:
+      - {id: laimejau, tekstas: Skyrybas patvirtino, diena: "Kurią dieną patvirtino?", i: isskyre, dokumentas: prasymas-del-sprendimo}
+      - {id: atsisake, tekstas: Susitarimas sugriuvo, diena: "Kurią dieną tai paaiškėjo?", i: ieskinys, dokumentas: santrauka-advokatui}
   - kai: {pabaiga: [kartu], ratas: [antras], metai: [taip]}
     klausimas: Kuo baigėsi pas notarą ar teisme?
     atsakymai:
@@ -115,12 +120,12 @@ eiga:
     atsakymai:
       - {id: tyli, tekstas: "Prašymą pateikiau, laukiu atsakymo", diena: "Kurią dieną pateikei prašymą?", i: mediacija_laukiu, dokumentas: santrauka-advokatui}
       - {id: atsisake, tekstas: "Turiu pažymą: nesutiko arba nesusitarėme", diena: "Kurią dieną gavai pažymą?", i: ieskinys, dokumentas: santrauka-advokatui}
-      - {id: laimejau, tekstas: Mediacijoje susitarėme dėl visko, diena: "Kurią dieną susitarėte?", irasyk: {ratas: antras}, i: kartu, dokumentas: susitarimas}
+      - {id: laimejau, tekstas: Mediacijoje susitarėme dėl visko, diena: "Kurią dieną susitarėte?", irasyk: {ratas: antras, po_mediacijos: taip}, i: kartu, dokumentas: susitarimas}
   - kai: {pabaiga: [mediacija_laukiu]}
     klausimas: Kaip baigėsi mediacija?
     atsakymai:
       - {id: atsisake, tekstas: "Turiu pažymą: nesutiko arba nesusitarėme", diena: "Kurią dieną gavai pažymą?", i: ieskinys, dokumentas: santrauka-advokatui}
-      - {id: laimejau, tekstas: Susitarėme dėl visko, diena: "Kurią dieną susitarėte?", irasyk: {ratas: antras}, i: kartu, dokumentas: susitarimas}
+      - {id: laimejau, tekstas: Susitarėme dėl visko, diena: "Kurią dieną susitarėte?", irasyk: {ratas: antras, po_mediacijos: taip}, i: kartu, dokumentas: susitarimas}
   - kai: {pabaiga: [nesaugu]}
     klausimas: Ar jau esi saugioje vietoje ir turi dokumentą dėl smurto?
     atsakymai:
