@@ -95,6 +95,7 @@ paskutinis:
     toliau_iki: []
     toliau_teiginiai: []
     prasau_pvz: "Sumokėti 500 eurų į mano sąskaitą."
+    gavo: "Pasitikrink, ar raštą tikrai gavo. Paskambink arba peržiūrėk registruoto laiško būseną."
     antro_pavadinimas: "Antras, griežtesnis raštas"
     antro_paaiskinimas: "Paskutinis prašymas prieš kreipiantis toliau."
     rasyk: "Išsiųsk antrą raštą. Jame paaiškink, su kuo nesutinki, ir nurodyk paskutinę dieną."
@@ -121,7 +122,7 @@ paskutinis:
     - id: "[[id]]-gavo"
       kai: {atsakas: [tyli]}
       kada: siandien
-      tekstas: "Pasitikrink, ar raštą tikrai gavo. Paskambink arba peržiūrėk registruoto laiško būseną."
+      tekstas: "[[gavo]]"
       kur: "[[inst]]"
     - id: "[[id]]-rasyk"
       kai: {atsakas: [atsisake, puse]}
@@ -288,6 +289,7 @@ teismas:
     termino_teiginiai: []
     termino_veiksmas: "Paklausk teisininko, iki kurios dienos gali kreiptis į teismą. Tai pirmas klausimas, nes praleidus laiką viskas sunkėja."
     kiti: []
+    klausimai: ["Ar verta kreiptis į teismą? Kokia tikimybė laimėti?", "Kokį dokumentą rašyti ir kuriam teismui?", "Kiek kainuos ir kas mokės, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?", "Kuri mano bylos vieta silpniausia ir kokio įrodymo trūksta?"]
   pabaiga:
     terminas: "[[terminas]]"
     antraste: "[[antraste]]"
@@ -354,7 +356,7 @@ teismas:
         - {kai: {bukle: [nezinoma, laukia]}, tekstas: "Termino kreiptis į teismą nežinau. Prašau jį pasakyti pirmiausia."}
         - {skyrius: Ko noriu ir ko klausiu}
         - "Noriu: {{noriu}}"
-        - sarasas: ["Ar verta kreiptis į teismą? Kokia tikimybė laimėti?", "Kokį dokumentą rašyti ir kuriam teismui?", "Kiek kainuos ir kas mokės, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?", "Kuri mano bylos vieta silpniausia ir kokio įrodymo trūksta?"]
+        - sarasas: "[[klausimai]]"
         - "Turimi įrodymai: {{irodymai}}"
       priedai: [{kai: {ne: {atsakas: [tyli]}}, tekstas: "Sprendimo arba atsakymo kopija"}, "Mano ankstesni raštai", "Įrodymai"]
       kaip_pateikti: ["Atsispausdink ir pasiimk į konsultaciją kartu su dokumentais.", "Jei konsultacija telefonu, turėk lapą prieš akis."]
@@ -721,9 +723,9 @@ vykdyti:
         - "Komisija man priteisė {{priteista}}. Darbdavys dar nesumokėjo {{liko}}."
         - {jei: zinai, tekstas: "Man žinoma apie skolininko turtą ir sąskaitas: {{zinai}}"}
         - "Prašau:"
-        - sarasas: ["Pradėti išieškojimą ir išieškoti {{liko}}.", "Pinigus pervesti į sąskaitą {{saskaita}}.", "Raštu pranešti, kada pradėta byla ir koks jos numeris."]
+        - sarasas: ["Pradėti išieškojimą ir išieškoti {{liko}}.", "Jei sprendime netesybos priteistos iki visiško atsiskaitymo, išieškoti jas iki sumokėjimo dienos.", "Pinigus pervesti į sąskaitą {{saskaita}}.", "Raštu pranešti, kada pradėta byla ir koks jos numeris."]
       priedai: [Darbo ginčų komisijos sprendimas su žyma apie įsigaliojimą]
-      kaip_pateikti: ["Pirma įsitikink, kad sprendimas jau įsigaliojo.", "Antstolį rasi antstoliurumai.lt. Rinkis tą, kuris dirba darbdavio vietovėje.", "Paklausk, ar reikia ką nors mokėti iš anksto."]
+      kaip_pateikti: ["Pirma įsitikink, kad sprendimas jau įsigaliojo.", "Kaip pateikti sprendimą ir kuris antstolis jį gaus, paklausk Antstolių rūmų: +370 5 275 0068.", "Paklausk, ar reikia ką nors mokėti iš anksto."]
   telefonai:
     - id: "[[id]]"
       kam: dgk
@@ -738,3 +740,162 @@ vykdyti:
   teisininkas:
     - {tekstas: "Darbdavys kreipėsi į teismą dėl komisijos sprendimo."}
     - {tekstas: "Antstolis pinigų neranda, o įmonė toliau dirba."}
+
+# Laimėjai: teismas ar kita institucija tavo pusėje, reikia realiai gauti pinigus.
+laimejau:
+  numatyta:
+    antraste: "Laimėjai. Pirma gauk dokumentą antstoliui"
+    santrauka: "Jei kita pusė nemoka pati, sprendimą vykdo antstolis. Tam reikia įsigaliojusio dokumento."
+    sprendimas: Teismo sprendimas
+    sprendimo_ko: teismo sprendimą
+    kas_prieme: teismas
+    kaip_gauti: ["Teismo raštinėje ar svetainėje e.teismas.lt paprašyk vykdomojo rašto. Jo reikia antstoliui.", "Paklausk, kurią dieną sprendimas įsigaliojo."]
+    kur_gauti: teismas
+    vykdyti_teiginiai: [antstolis-vykdomojo-senatis]
+    laimejus_primink: "Raštu paprašyk kitos pusės sumokėti pačiai. Nurodyk sumą, sąskaitą ir dieną, po kurios kreipsiesi į antstolį."
+    paantraste: DĖL SPRENDIMO VYKDYMO
+  pabaiga:
+    antraste: "[[antraste]]"
+    pirmas: "[[id]]-isigaliojo"
+    santrauka: "[[santrauka]]"
+  veiksmai:
+    - id: "[[id]]-isigaliojo"
+      kada: siandien
+      tekstas: "Sužinok, ar sprendimas jau įsigaliojo, ir gauk dokumentą antstoliui."
+      kaip: "[[kaip_gauti]]"
+      kur: "[[kur_gauti]]"
+    - id: "[[id]]-primink"
+      kada: siandien
+      tekstas: "[[laimejus_primink]]"
+      kur: "[[inst]]"
+    - id: "[[id]]-antstolis"
+      kada: savaite
+      tekstas: "Jei nesumoka, paduok antstoliui prašymą išieškoti pinigus. Tai gali padaryti {t:antstolis-vykdomojo-senatis}, bet nelauk."
+      kaip: ["Kuris antstolis gaus bylą ir kaip pateikti dokumentą, paklausk Antstolių rūmų: +370 5 275 0068.", "Pridėk įsigaliojusį dokumentą. Paklausk, ar reikia ką nors mokėti iš anksto."]
+      dokumentas: prasymas-vykdyti
+      kur: antstolis
+      teiginiai: "[[vykdyti_teiginiai]]"
+    - id: "[[id]]-turtas"
+      kada: savaite
+      tekstas: "Užsirašyk, ką žinai apie kitos pusės pinigus: banką, darbovietę, automobilį, nekilnojamąjį turtą. Antstoliui tai padės."
+    - id: "[[id]]-klausk"
+      kada: veliau
+      tekstas: "Kas mėnesį paklausk antstolio, ką rado. Kiek truks, priklauso nuo to, ar kita pusė turi pinigų ar turto."
+      kur: antstolis
+  dokumentai:
+    - id: prasymas-vykdyti
+      pavadinimas: Prašymas antstoliui išieškoti pinigus
+      paaiskinimas: "Raštas antstoliui kartu su įsigaliojusiu dokumentu."
+      laukai:
+        - "[[laukas]]"
+        - {id: skolininko_adresas, etikete: Kitos pusės adresas, pvz: "Gatvės g. 1, Miestas"}
+        - {id: skolininko_kodas, etikete: Kitos pusės įmonės kodas arba gimimo data, neprivalomas: true, pvz: "000000000"}
+        - {id: atsakas_data, etikete: Kada priimtas sprendimas, tipas: data, is: atsakas_data}
+        - {id: sprendimo_nr, etikete: Sprendimo ar bylos numeris, pvz: "e2-0000-000/2026"}
+        - {id: liko, etikete: Kiek dar nesumokėta (eurais), tipas: suma, pvz: "850"}
+        - {id: zinai, etikete: Ką žinai apie turtą ir pajamas, tipas: ilgas, neprivalomas: true, pvz: "Dirba UAB „Pavyzdys“, turi automobilį."}
+        - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+      gavejas: ["Antstoliui"]
+      antraste: PRAŠYMAS
+      paantraste: "[[paantraste]]"
+      pastraipos:
+        - "Prašau priimti vykdyti [[sprendimo_ko]]. Numeris: {{sprendimo_nr}}. Priėmimo diena: {{atsakas_data}}."
+        - "Skolininkas: {{[[lauko_id]]}}. Adresas: {{skolininko_adresas}}."
+        - {jei: skolininko_kodas, tekstas: "Skolininko įmonės kodas arba gimimo data: {{skolininko_kodas}}."}
+        - "Iki šiol nesumokėta: {{liko}}."
+        - {jei: zinai, tekstas: "Man žinoma apie skolininko turtą ir pajamas: {{zinai}}"}
+        - "Prašau:"
+        - sarasas: ["Pradėti išieškojimą ir išieškoti {{liko}}.", "Išieškoti ir palūkanas ar išlaidas, jei jos priteistos.", "Pinigus pervesti į sąskaitą {{saskaita}}.", "Raštu pranešti, kada pradėta byla ir koks jos numeris."]
+      priedai: ["[[sprendimas]]", "Vykdomasis dokumentas, jei jį davė teismas"]
+      kaip_pateikti: ["Pirma įsitikink, kad sprendimas jau įsigaliojo.", "Pasilik prašymo kopiją ir gavimo įrodymą."]
+  telefonai:
+    - id: "[[id]]"
+      kam: antstolis
+      tikslas: Klausimas dėl išieškojimo
+      sakyk: ["Laba diena. Turiu įsigaliojusį sprendimą, bet kita pusė nemoka. Noriu pradėti išieškojimą."]
+      klausk: ["Kaip pateikti dokumentą?", "Ar turiu ką nors mokėti iš anksto?", "Kada sužinosiu, ar rasta pinigų?"]
+      uzsirasyk: [Vykdomosios bylos numeris, Antstolio vardas ir telefonas]
+  klaidos:
+    - {tekstas: "Laimėti ir laukti. Pats teismas pinigų neišieško."}
+    - {tekstas: "Pasirašyti, kad viską gavai, kai dar liko skola."}
+  teisininkas:
+    - {tekstas: "Kita pusė skundžia sprendimą arba slepia turtą."}
+
+# Pralaimėjai: ar verta skųsti ir kiek tai kainuotų.
+pralaimejau:
+  numatyta:
+    antraste: "Pralaimėjai? Šiandien sužinok, iki kada gali skųsti"
+    santrauka: "Skųsti verta tik tada, kai turi aiškią klaidą arba naują įrodymą. Pirma suskaičiuok, kiek gali kainuoti."
+    kainos: ["Ieškinio mokestis paprastai yra 3 procentai sumos, bet ne mažiau kaip 20 eurų. Paklausk teismo, kiek mokėtum už skundą.", "Paklausk, ar gali nemokėti arba sumokėti vėliau, jei pajamos mažos.", "Paklausk, kiek reikėtų sumokėti kitai pusei, jei pralaimėtum dar kartą.", "Palygink su suma, dėl kurios ginčijiesi."]
+    kainos_teiginiai: [teismas-mokestis]
+    kiti_keliai: "Jei skųsti neverta, pasiūlyk kitai pusei susitarti: mokėti dalimis arba mažesnę sumą."
+  pabaiga:
+    antraste: "[[antraste]]"
+    pirmas: "[[id]]-terminas"
+    santrauka: "[[santrauka]]"
+  veiksmai:
+    - id: "[[id]]-terminas"
+      kada: siandien
+      tekstas: "Surask sprendimo gale sakinį, kaip ir iki kada jį skųsti. Pažymėk tą dieną kalendoriuje."
+      kaip: ["Jei tokio sakinio nėra, paskambink ten, kur priėmė sprendimą, ir paklausk.", "Teismo sprendimą civilinėje byloje paprastai gali skųsti {t:teismas-apeliacija}. Skaičiuok nuo priėmimo, ne nuo gavimo dienos."]
+    - id: "[[id]]-santrauka"
+      kada: siandien
+      tekstas: "Paruošk vieno lapo santrauką ir šiandien užsirašyk pas teisininką. Pirma konsultacija nemokama."
+      dokumentas: santrauka-skundui
+      kur: teisine-pagalba
+      teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]
+    - id: "[[id]]-verta"
+      kada: siandien
+      tekstas: "Nuspręsk, ar verta. Perskaityk, kodėl pralaimėjai, ir pasižymėk, su kuo nesutinki."
+      kaip: ["Verta, jei neatsižvelgė į tavo įrodymą arba suklydo dėl datos ar sumos.", "Neverta, jei trūko įrodymų ir naujų neturi."]
+    - id: "[[id]]-kaina"
+      kada: savaite
+      tekstas: "Suskaičiuok, kiek kainuotų skųsti."
+      kaip: "[[kainos]]"
+      teiginiai: "[[kainos_teiginiai]]"
+    - id: "[[id]]-advokatas"
+      kada: savaite
+      tekstas: "Jei tavo pajamos nedidelės, prašyk valstybės apmokamo advokato."
+      kur: teisine-pagalba
+      teiginiai: [bendra-tp-antrine-kaip]
+    - id: "[[id]]-kitaip"
+      kada: veliau
+      tekstas: "[[kiti_keliai]]"
+  dokumentai:
+    - id: santrauka-skundui
+      pavadinimas: Santrauka teisininkui dėl skundo
+      paaiskinimas: "Vienas lapas: ką nusprendė, su kuo nesutinki ir ar verta skųsti."
+      laukai:
+        - "[[laukas]]"
+        - {id: atsakas_data, etikete: Kada gavai sprendimą, tipas: data, is: atsakas_data}
+        - {id: ko_prasei, etikete: Ko prašei, tipas: ilgas, pvz: "[[prasau_pvz]]"}
+        - {id: ka_nusprende, etikete: Ką nusprendė ir kodėl, tipas: ilgas, pvz: "[[atsake_pvz]]"}
+        - {id: klaida, etikete: Su kuo nesutinki, tipas: ilgas, pvz: "[[kodel_pvz]]"}
+        - {id: nauja, etikete: Kokį naują įrodymą turi, tipas: ilgas, neprivalomas: true, pvz: "Radau liudytoją ir žinutę."}
+        - {id: suma, etikete: Kiek pinigų ginčijate (eurais), tipas: suma, neprivalomas: true, pvz: "850"}
+      gavejas: ["Teisininkui, teikiančiam valstybės garantuojamą teisinę pagalbą"]
+      antraste: BYLOS SANTRAUKA
+      paantraste: DĖL SPRENDIMO APSKUNDIMO
+      pastraipos:
+        - "Kita pusė: {{[[lauko_id]]}}. Sprendimą gavau {{atsakas_data}}."
+        - "Prašiau: {{ko_prasei}}"
+        - "Nusprendė: {{ka_nusprende}}"
+        - "Nesutinku, nes: {{klaida}}"
+        - {jei: nauja, tekstas: "Naujas įrodymas: {{nauja}}"}
+        - {jei: suma, tekstas: "Ginčo suma: {{suma}}."}
+        - "Klausimai:"
+        - sarasas: ["Iki kurios dienos galiu skųsti? Prašau tai patikrinti pirmiausia.", "Ar verta skųsti ir kokia tikimybė laimėti?", "Kiek kainuos skundas ir kiek mokėčiau pralaimėjęs ar pralaimėjusi?", "Ar man priklauso valstybės apmokamas advokatas?"]
+      priedai: ["Sprendimo kopija", "Mano prašymas ir įrodymai"]
+      kaip_pateikti: ["Atsispausdink ir pasiimk į konsultaciją kartu su sprendimu.", "Kol laukiesi laiko, terminas nesustoja."]
+  telefonai:
+    - id: "[[id]]"
+      kam: teisine-pagalba
+      tikslas: Kaip užsirašyti pas teisininką
+      sakyk: ["Laba diena. Gavau man nepalankų sprendimą ir noriu sužinoti, ar verta jį skųsti. Laikas ribotas."]
+      klausk: ["Kada artimiausias laikas?", "Kokius dokumentus atsinešti?"]
+      uzsirasyk: [Konsultacijos diena ir vieta, Iki kurios dienos reikia skųsti]
+  klaidos:
+    - {tekstas: "Laukti, kol praeis pyktis. Skundo laikas skaičiuojamas toliau."}
+    - {tekstas: "Skųsti tą patį be naujo argumento. Gali tekti sumokėti ir kitos pusės išlaidas."}
+  teisininkas:
+    - {tekstas: "Visada, kai galvoji skųsti teismo sprendimą. Skundui taikomi griežti reikalavimai."}

@@ -100,6 +100,7 @@ export function padetis(s: Situacija, atsakymai: Atsakymai): Padetis | undefined
         ...(atsakas.antraste ? { antraste: atsakas.antraste, skubu: undefined, praejo: undefined, laukia: undefined, kitaip: undefined, pirmas: undefined } : {}),
         ...(atsakas.pirmas ? { pirmas: atsakas.pirmas, ...(!atsakas.antraste && nauja.kitaip ? { kitaip: nauja.kitaip.map((x) => ({ ...x, pirmas: atsakas.pirmas! })) } : {}) } : {}),
         ...(atsakas.santrauka ? { santrauka: atsakas.santrauka } : {}),
+        ...(atsakas.laukia ? { laukia: atsakas.laukia } : {}),
       },
       atsakymai: { ...sena.atsakymai, ...irasyta, ...(atsakas.dienai ? { [atsakas.dienai]: diena } : {}), [ATSAKAS]: atsakas.id, [ATSAKO_DIENA]: diena },
     };

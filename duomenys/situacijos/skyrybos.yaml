@@ -3,7 +3,7 @@ pavadinimas: Skyrybos
 trumpai: "Notaras ar teismas, vaikai, turtas, išlaikymas"
 ikona: ziedai
 paieska: [skyrybos, noriu skirtis, skiriamės su vyru, skiriamės su žmona, vyras nori skyrybų, žmona nori skirtis, kaip išsiskirti, išsiskirti pas notarą, santuokos nutraukimas, nutraukti santuoką, su kuo gyvens vaikai, turto dalybos, vyras išėjo iš namų, žmona paliko, žmona išėjo ir pasiėmė vaikus, vyras paliko mane, vyras išvežė vaikus, nesutinka skirtis, žmona neleidžia matytis su vaiku, vyras neleidžia matytis su vaikais, neleidžia matyti vaiko]
-raktai: [žmona išėjo, vyras išėjo, pasiėmė vaikus, žmona paliko, vyras paliko, skyrybos, skyrybų, skyrybas, skiriamės, skiriuosi, skirtis, išsiskirti, išsiskyrėme, santuokos nutraukimas, nutraukti santuoką, turto dalybos, neleidžia matytis, neleidžia matyti vaiko]
+raktai: [žmona išėjo, vyras išėjo, pasiėmė vaikus, žmona paliko, vyras paliko, skyrybos, skyrybų, skyrybas, skiriamės, skiriuosi, skirtis, išsiskirti, išsiskyrėme, santuokos nutraukimas, nutraukti santuoką, turto dalybos, neleidžia matytis, neleidžia matyti vaiko, nebegyvenam žmona, nebegyvenam vyru, negyvenam kartu žmona, pasidalinti namą žmona, pasidalinti butą vyru]
 pavojus: "Jei bijai arba jau trenkė, skambink 112. Net jei dabar ramu, pirma pasirūpink saugumu."
 pavojus_kai: {pabaiga: [nesaugu]}
 pradzia: saugu

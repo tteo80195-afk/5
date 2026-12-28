@@ -16,8 +16,9 @@ export function KitaPuse({ b, p, atverta }: { b: Byla; p: Planas; atverta: boole
   // Paspaustas mygtukas dingsta, todėl fokusą perkeliame ten, kur žmogus tęsia.
   // Naršyklė pati atsuktų tik tiek, kad matytųsi klausimo kraštas, o datos laukas liktų žemiau ekrano.
   useEffect(() => { if (id) { antraste.current?.focus({ preventScroll: true }); antraste.current?.scrollIntoView({ behavior: slinkimas(), block: 'start' }); } else if (buvo.current) sarasas.current?.querySelector('button')?.focus(); buvo.current = !!id; }, [id]);
-  // Atsakymas negali būti ankstesnis už tai, kas jau įvyko.
-  const ankstesnes = zingsniai.length ? [zingsniai.at(-1)!.diena] : Object.values(b.atsakymai);
+  // Atsakymas negali būti ankstesnis už tai, kas jau įvyko. Bet kai klausiame pirmo rašto dienos (`dienai`), ji visada ankstesnė už atsakymą į jį.
+  const medzio = Object.entries(b.atsakymai).filter(([k]) => !k.startsWith('atsakas')).map(([, v]) => v);
+  const ankstesnes = zingsniai.length && !a?.dienai ? [zingsniai.at(-1)!.diena] : medzio;
   const nuo = ankstesnes.filter((x) => arData(x) && x <= siandien()).sort()[0];
   const irasyk = (diena: string) => {
     fokusasAntrastei();

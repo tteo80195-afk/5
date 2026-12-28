@@ -1,4 +1,10 @@
 # Pavojus žmogui: rodoma vietoj paieškos rezultatų. Atpažinimo taisyklės – src/variklis/krize.ts.
+- id: skubi
+  antraste: Skambink 112 dabar
+  tekstas: "Įjunk garsiakalbį ir nepadėk ragelio. Pasakyk, kur esi ir kas nutiko. Operatorius ramiai sakys, ką daryti, kol atvyks medikai."
+  dabar: "Jei nežinai, ar tai rimta, vis tiek skambink."
+  sms: true
+  kontaktai: []
 - id: gyvybe
   antraste: Gerai, kad tai parašei
   tekstas: "Dabar gali būti labai sunku. Yra žmonių, kurie nori tave išklausyti. Paskambink, kalbėti gali apie viską."
