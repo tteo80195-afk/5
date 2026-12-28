@@ -74,7 +74,7 @@ pabaigos:
     pirmas: paaiskinimas
     santrauka: "Sumokėjus pusę baudos byla baigiama ir ginčytis nebegalėsi. Jei nemokėsi, lauksi nutarimo, o tada bauda gali būti didesnė. Įvertink, ar verta."
   protokolas_kitas:
-    antraste: "Pranešk, kas vairavo automobilį"
+    antraste: "Pusės baudos nemokėk. Pranešk, kas vairavo"
     pirmas: vairavo-kitas
     skubu_pirmas: vairavo-kitas
     terminas: [vairavo-kitas]
