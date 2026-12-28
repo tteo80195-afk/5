@@ -4,13 +4,19 @@ import { ATLEIDO, suBusena } from './pagalba.ts';
 test.use({ serviceWorkers: 'block' });
 test.beforeEach(({ page }) => page.clock.setFixedTime(new Date('2026-12-28T10:00:00+02:00')));
 
-/** Šeši priėmimo keliai: „kita pusė atsisakė“ → naujas planas ir antras raštas. */
+/** Dvylika priėmimo kelių: „kita pusė atsisakė“ → naujas planas ir antras raštas. */
 const KELIAI: [string, object, RegExp, RegExp, RegExp, RegExp][] = [
   ['nesumokejo', { padetis: 'dirbu', kiek: 'maziau2', diena: '2026-12-10', prasei: 'ne' }, /Atsisakė mokėti/, /komisij/i, /komisij/i, /Atsisakymą gavau 2026 m\. gruodžio 27 d\./],
   ['atleido', ATLEIDO.atsakymai, /Darbdavys nesutinka/, /paaiškinimą/, /Paaiškinimas darbo ginčų komisijai/, /mano reikalavimų nepripažįsta/],
   ['pardavejas', { kur: 'internetu', kas_internetu: 'persigalvojau', gavimo_data: '2026-12-20', rasei_atsisakymas: 'ne' }, /Atsisakė/, /./, /vartotojų/i, /Pardavėjas atsisakė/],
   ['depozitas', { issikraustei: 'taip', nuomotojas: 'zmogus', priezastis: 'zala', rasei: 'ne' }, /Atsisakė grąžinti/, /Laikas kreiptis toliau/, /teism/i, /depozit/i],
   ['eismo-ivykis', { kada: 'veliau', kaltas: 'kitas', ivykio_data: '2026-12-10', draudikas: 'laukiu' }, /Atsisakė mokėti/, /./, /Skundas/, /sprendim/i],
+  ['skrydis', { kas: 'atsauke', kryptis: 'is_es', atstumas: 'vidutinis', pranese: 'velai' }, /Atsisakė mokėti/, /./, /Skundas/i, /oro linij/i],
+  ['skyrybos', { saugu: 'taip', sutariate: 'nekalbejome', vaikai: 'taip', metai: 'taip', skyrium: 'ne', kelias: 'susitarti' }, /Nesutinka skirtis/, /./, /teisininkui/i, /./],
+  ['islaikymas', { kas: 'negaunu', priteista: 'ne', tevyste: 'taip' }, /Atsisakė mokėti/, /Prašyk teismo išlaikymo/, /teismui/i, /Gavau atsakymą/],
+  ['skola', { irodymas: 'pavedimas', diena: 'praejo', rasei: 'ne' }, /Atsisakė/, /teismo įsakymo/, /teismo įsakymui/i, /Paskolos diena/],
+  ['dokumentai', { ka: 'pinigine', kaip: 'pavoge', kur: 'lietuvoje' }, /Atsisakė išduoti/, /./, /./, /prašau/i],
+  ['nedarbas', { registruota: 'ne', kaip: 'darbdavys', stazas: 'taip', kliutis: 'ne' }, /Atsisakė/, /./, /./, /prašau/i],
   ['kaimynas', { kas: 'uzliejo', is_kur: 'butas', uzliejimo_data: '2026-12-10', draustas: 'ne' }, /Atsisakė, sako, kad ne jo kaltė/, /antrą/, /Antras raštas/, /Su tuo nesutinku/],
 ];
 for (const [situacija, atsakymai, atsakas, antraste, rastas, tekstas] of KELIAI) {

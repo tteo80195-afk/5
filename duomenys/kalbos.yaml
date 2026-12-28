@@ -16,6 +16,12 @@
     sukciai: [Меня обманули мошенники, мошенники, украли деньги с карты, обман в интернете, перевел деньги мошенникам, списали деньги, взломали банк]
     saskaita: [Большой счет за отопление или электричество, счет за отопление, счет за электричество, отключили свет, отключат электричество, нечем платить за коммунальные, компенсация за отопление, большой счет за свет]
     antstolis: [Судебный пристав или долг, пристав, арестовали счет, долги, взыскание долга, коллекторы, списывают с зарплаты, банкротство человека]
+    nedarbas: [Потерял работу и нужно пособие, пособие по безработице, стать на биржу труда, служба занятости, статус безработного, сколько платят безработным]
+    dokumentai: [Потерял документы, потерял паспорт, украли кошелек, потерял кошелек, потерял права, украли документы, пропал паспорт]
+    skrydis: [Отменили или задержали рейс, отменили рейс, самолет опоздал, компенсация за рейс, не пустили в самолет, задержка рейса, авиакомпания не платит]
+    skyrybos: [Развод, хочу развестись, муж не дает развод, раздел имущества, развод через нотариуса, расторгнуть брак]
+    islaikymas: [Не получаю алименты на ребенка, алименты, отец не платит алименты, подать на алименты, бывший муж не платит на детей, уменьшить алименты]
+    skola: [Человек не возвращает мне долг, друг не отдает долг, одолжил деньги другу, вернуть долг, долговая расписка, должник не платит]
 - id: uk
   rasta: "Знайдено: {n}. Виберіть найближче."
   eilute: "Запитання, плани й документи литовською мовою. Якою мовою вам відповість інспекція праці (VDI) або безоплатна юридична допомога, запитайте телефоном."
@@ -33,6 +39,12 @@
     sukciai: [Мене обманули шахраї, шахраї, вкрали гроші з картки, обман в інтернеті, переказав гроші шахраям, списали гроші, зламали банк]
     saskaita: [Великий рахунок за опалення або електрику, рахунок за опалення, рахунок за світло, відключили світло, відключать електрику, нема чим платити за комунальні, компенсація за опалення]
     antstolis: [Судовий виконавець або борг, виконавець, арештували рахунок, борги, стягнення боргу, колектори, вираховують із зарплати]
+    nedarbas: [Втратив роботу і потрібна допомога, допомога з безробіття, стати на біржу праці, служба зайнятості, статус безробітного, скільки платять безробітним]
+    dokumentai: [Загубив документи, загубив паспорт, вкрали гаманець, загубив гаманець, загубив водійські права, вкрали документи, зник паспорт]
+    skrydis: [Скасували або затримали рейс, скасували рейс, літак запізнився, компенсація за рейс, не пустили в літак, затримка рейсу, авіакомпанія не платить]
+    skyrybos: [Розлучення, хочу розлучитися, чоловік не дає розлучення, поділ майна, розлучення через нотаріуса, розірвати шлюб]
+    islaikymas: [Не отримую аліменти на дитину, аліменти, батько не платить аліменти, подати на аліменти, колишній чоловік не платить на дітей, зменшити аліменти]
+    skola: [Людина не повертає мені борг, друг не віддає борг, позичив гроші другу, повернути борг, боргова розписка, боржник не платить]
 - id: pl
   rasta: "Znaleziono: {n}. Wybierz najbliższe."
   eilute: "Pytania, plany i dokumenty są po litewsku. W jakim języku odpowie inspekcja pracy (VDI) albo bezpłatna pomoc prawna, zapytaj przez telefon."
@@ -50,13 +62,19 @@
     sukciai: [Oszukali mnie w internecie, oszust, oszustwo, ukradli pieniądze z karty, przelałem pieniądze oszustom, włamanie na konto, wyłudzenie]
     saskaita: [Za wysoki rachunek za ogrzewanie lub prąd, rachunek za prąd, rachunek za ogrzewanie, odcięli prąd, odetną prąd, nie mam na rachunki, dopłata do ogrzewania]
     antstolis: [Komornik albo dług, komornik, zajęcie konta, długi, windykacja, egzekucja długu, potrącenia z pensji, upadłość konsumencka]
+    nedarbas: [Straciłem pracę i potrzebuję zasiłku, zasiłek dla bezrobotnych, urząd pracy, status bezrobotnego, zarejestrować się jako bezrobotny, ile wynosi zasiłek]
+    dokumentai: [Zgubiłem dokumenty, zgubiłem paszport, ukradli mi portfel, zgubiłem portfel, zgubiłem prawo jazdy, ukradli dokumenty, zgubiony dowód osobisty]
+    skrydis: [Odwołany lub opóźniony lot, odwołali lot, samolot się spóźnił, odszkodowanie za lot, nie wpuścili mnie do samolotu, opóźniony lot, linie lotnicze nie płacą]
+    skyrybos: [Rozwód, chcę się rozwieść, mąż nie chce rozwodu, podział majątku, rozwód u notariusza, rozwiązać małżeństwo]
+    islaikymas: [Nie dostaję alimentów na dziecko, alimenty, ojciec nie płaci alimentów, pozew o alimenty, były mąż nie płaci na dzieci, zmniejszyć alimenty]
+    skola: [Ktoś nie oddaje mi długu, kolega nie oddaje długu, pożyczyłem pieniądze koledze, odzyskać dług, dłużnik nie płaci, pożyczka dla znajomego]
 - id: en
   rasta: "Found: {n}. Choose the closest one."
   eilute: "The questions, plans and documents are in Lithuanian. Ask by phone which languages the labour inspectorate (VDI) or free legal aid can answer in."
   krize: "If someone's life is in danger, call 112. Below are numbers you can call to talk."
   situacijos:
     atleido: [I was fired from my job, fired, dismissed from work, laid off, lost my job, redundancy, unfair dismissal, my boss fired me]
-    nesumokejo: [My employer has not paid me, unpaid wages, salary not paid, late salary, employer owes me money, worked without contract, unpaid work, did not pay salary]
+    nesumokejo: [My employer has not paid me, boss did not pay me, unpaid wages, salary not paid, late salary, employer owes me money, worked without contract, unpaid work, did not pay salary]
     pardavejas: [The seller will not refund me, refund, return an item, shop refuses refund, broken product, parcel not delivered, bought online, faulty product]
     bauda: [I got a fine and disagree, fine, speeding ticket, parking ticket, parking fine, appeal a fine, police fine]
     depozitas: [The landlord will not return my deposit, rental deposit, landlord keeps deposit, moved out of flat, rent apartment, security deposit]
@@ -67,3 +85,9 @@
     sukciai: [I was scammed online, scam, scammed, money stolen from my card, fraud, sent money to a scammer, hacked bank account, phishing]
     saskaita: [My heating or electricity bill is too high, heating bill, electricity bill, power cut off, cannot pay bills, heating compensation, energy bill]
     antstolis: [A bailiff or a debt, bailiff, debt, frozen bank account, debt collector, account seized, wage deduction, personal bankruptcy]
+    nedarbas: [I lost my job and need benefits, unemployment benefit, register as unemployed, jobseeker allowance, employment service, unemployment money]
+    dokumentai: [I lost my documents, lost my passport, stolen wallet, lost my wallet, lost my licence, stolen passport, lost id card]
+    skrydis: [Flight cancelled or delayed, cancelled flight, my flight was cancelled, flight delay compensation, denied boarding, plane was late, airline refuses to pay]
+    skyrybos: [Divorce, i want a divorce, my husband refuses divorce, split property, divorce at a notary, end my marriage]
+    islaikymas: [I get no child support, child maintenance, father does not pay child support, alimony for my child, ex husband does not pay for kids, reduce child support]
+    skola: [Someone owes me money, friend owes me money, friend will not pay me back, i lent money to a friend, get my loan back, personal loan not repaid]

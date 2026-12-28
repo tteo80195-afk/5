@@ -1,0 +1,61 @@
+- id: islaikymas-dydis
+  teiginys: Vienos sumos visiems nėra. Teismas žiūri, kiek vaikui reikia ir kiek gali skirti kiekvienas iš tėvų.
+  aktas: Civilinis kodeksas
+  straipsnis: 3.192 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/family-maintenance/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Puslapis atnaujintas 2020-12-16.
+- id: islaikymas-kur
+  teiginys: Dėl išlaikymo kreipkis į apylinkės teismą. Gali rinktis savo arba kito tėvo gyvenamąją vietą. Advokatas neprivalomas.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: null
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/family-maintenance/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Ieškinys dėl išlaikymo priteisimo gali būti pareiškiamas taip pat pagal ieškovo gyvenamąją vietą.
+- id: islaikymas-antstolis
+  teiginys: Jei teismo sprendimo nevykdo, kreipkis į antstolį. Už piktybišką vengimą išlaikyti vaiką gali grėsti ir baudžiamoji atsakomybė.
+  aktas: Baudžiamasis kodeksas
+  straipsnis: 164 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/family-maintenance/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Dėl teismo sprendimų priverstinio vykdymo turi būti kreipiamasi į antstolį.
+- id: islaikymas-24
+  teiginys: Suaugusiam vaikui iki 24 metų parama gali priklausyti, jei jis mokosi ir jos tikrai reikia.
+  aktas: Civilinis kodeksas
+  straipsnis: "3.192(1) str."
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/family-maintenance/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+- id: islaikymas-sodra-dydis
+  teiginys: Kokią didžiausią išmoką 2026 m. moka „Sodra“, kai išlaikymo negauni, šaltiniai nesutaria. Tikslios sumos paklausk telefonu.
+  aktas: Vaikų išlaikymo išmokų įstatymas
+  straipsnis: null
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28
+  pastaba: "Vienuose dokumentuose 1,8 bazinės socialinės išmokos, kituose 2,5."
+- id: islaikymas-sodra-pazyma
+  teiginys: Prašant „Sodros“ išmokos paprastai reikia pridėti teismo sprendimą ir antstolio pažymą, kad išlaikymo negauni.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://lrv.lt/media/viesa/saugykla/2023/8/wDZiXCyfwTE.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: 2023 m. taisyklių projektas. Dabartinį dokumentų sąrašą pasakys „Sodra“.
+- id: islaikymas-atgal
+  teiginys: Už kiek praėjusio laiko teismas gali priteisti nesumokėtą išlaikymą, patikimo šaltinio neradome.
+  aktas: Civilinis kodeksas
+  straipsnis: 3.200 str.
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28
+- id: islaikymas-mazinti
+  teiginys: Jei iš esmės pasikeitė pajamos ar vaiko poreikiai, teismo galima prašyti išlaikymą sumažinti arba padidinti. Kol teismas nepakeitė, galioja senas dydis.
+  aktas: Civilinis kodeksas
+  straipsnis: 3.201 str.
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28

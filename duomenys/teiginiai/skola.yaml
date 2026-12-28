@@ -1,0 +1,41 @@
+- id: skola-rastu
+  teiginys: Jei paskolinai daugiau nei 600 Eur, sutartis turi būti rašytinė. Be jos skolą įrodyti sunkiau, bet padeda pavedimas ir žinutės.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.871 str.
+  nuoroda: https://www.vle.lt/straipsnis/paskola/
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Šaltinis neoficialus (Visuotinė lietuvių enciklopedija), paties straipsnio atidaryti nepavyko.
+- id: skola-30d
+  teiginys: Jei grąžinimo diena nesutarta, paskolą reikia grąžinti per 30 dienų nuo tada, kai pareikalauji.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.873 str. 2 d.
+  nuoroda: https://web.vu.lt/tf/v.mizaras/dokumentai/161.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  terminas: {kiek: 30, vienetas: dienos}
+  pastaba: Šaltinis – Vilniaus universiteto paskaitos skaidrės, neoficialus ir senas. Pasitikslink su teisininku.
+- id: skola-palukanos
+  teiginys: Už pavėluotą skolą gali prašyti 5 procentų metinių palūkanų, jei nesutarta kitaip.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.210 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=d92bff68-bb64-4179-bb95-2f3ff64ed1eb
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: terminą įvykdyti piniginę prievolę praleidęs skolininkas privalo mokėti penkių procentų dydžio metines palūkanas
+- id: skola-isakymas
+  teiginys: Dėl negrąžintos paskolos gali prašyti teismo įsakymo. Tai greičiau ir pigiau nei ieškinys, posėdžio nereikia. Reikia žinoti, kur skolininkas gyvena arba dirba.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 431 str.
+  nuoroda: https://www.lat.lt/data/public/uploads/2026/05/atsisakymu-isduoti-teismo-isakymus-apzvalga.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+- id: skola-priestarauja
+  teiginys: Skolininkas turi 20 dienų paprieštarauti teismo įsakymui. Jei paprieštarauja, turi 14 dienų nuo teismo pranešimo pateikti ieškinį ir primokėti mokestį.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 437–439 str.
+  nuoroda: https://e-justice.europa.eu/pdf-export/1365_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  terminas: {kiek: 14, vienetas: dienos}
+  citata: ne vėliau kaip per keturiolika dienų nuo teismo pranešimo įteikimo dienos turi teisę [...] pareikšti ieškinį ir primokėti trūkstamą žyminio mokesčio dalį

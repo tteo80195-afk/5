@@ -39,7 +39,7 @@ export function Pradzia() {
           </div>
         </form>
         <p class="rezultatas" role="status">
-          {!krize && kalba && ieskoma ? <span lang={kalba.id}>{kalba.rasta.replace('{n}', String(rasta.length))} {kalba.eilute}</span> : krize ? 'Žemiau yra numeriai, kuriais gali paskambinti.' : ieskoma && (rasta.length ? `Tinka: ${rasta.length}. Pasirink, kas arčiausiai.` : 'Tokios situacijos dar neturime. Žemiau parašyta, kur kreiptis.')}
+          {!krize && kalba && ieskoma ? <span lang={kalba.id}>{kalba.rasta.replace('{n}', String(rasta.length))} {kalba.eilute}</span> : krize ? 'Žemiau yra numeriai, kuriais gali paskambinti.' : ieskoma && (rasta.length ? `Tinka: ${rasta.length}. Pasirink, kas arčiausiai.` : (kitaTema ? 'Tokios situacijos dar neturime. Žemiau parašyta, kur kreiptis.' : 'Neatpažinome. Pabandyk kitais žodžiais arba pasirink iš sąrašo žemiau.'))}
         </p>
       </section>
       {krize && <KrizesKortele k={krize} vaikas={arVaikas(q)} kalba={duomenys.kalbos.find((x) => x.id === krizesKalba(q))} kitka={() => setAtmesta(krize.id)} />}
@@ -53,9 +53,9 @@ export function Pradzia() {
       )}
       {neturime && (
         <section class="neturime" aria-labelledby="neturime-h">
-          <h2 id="neturime-h">{kitaTema ? kitaTema.tema : 'Kur kreiptis'}</h2>
-          <p>{kitaTema ? 'Plano šiai temai dar neturime. Arčiausiai yra ši įstaiga:' : 'Plano tam dar neturime. Pradėk nuo savo savivaldybės: ji padeda pati arba pasako, kas atsako.'}</p>
-          <InstitucijaKortele i={duomenys.institucijos[kitaTema?.institucija ?? 'savivaldybe']!} />
+          <h2 id="neturime-h">{kitaTema ? kitaTema.tema : 'Parašyk trumpiau, kas nutiko'}</h2>
+          {kitaTema ? <><p>Plano šiai temai dar neturime. Arčiausiai yra ši įstaiga:</p><InstitucijaKortele i={duomenys.institucijos[kitaTema.institucija]!} /></>
+            : <p>Užtenka dviejų ar trijų žodžių, pavyzdžiui, „sudaužė mašiną“. Jei tokio atvejo sąraše nėra, plano jam dar neturime.</p>}
           <p>Jei su kuo nors ginčijiesi, <a href="#/pagalba">nemokamai pasikonsultuok su teisininku</a>.</p>
         </section>
       )}

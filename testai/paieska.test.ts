@@ -1,6 +1,7 @@
 import { expect, it, describe } from 'vitest';
 import { ikelkDuomenis } from '../irankiai/duomenys.ts';
 import { paprastink, sukurkKalbuPaieska, sukurkPaieska } from '../src/variklis/paieska.ts';
+import { KONTROLE, NETURIMI, TURIMI } from './riba.ts';
 import { SVETIMI, SVETIMI_KITAIP } from './svetimi.ts';
 
 const d = ikelkDuomenis();
@@ -20,6 +21,12 @@ const SAKINIAI: Record<string, string[]> = {
   gime: ['gime vaikas', 'laukiuosi', 'vaiko pinigai', 'tevystes atostogos', 'gimė dukra', 'kudikis', 'dekretas', 'esu nescia'],
   sukciai: ['apgavo internete', 'nuskaite pinigus is korteles', 'sukciai', 'pavogė pinigus iš banko', 'suvedziau smart id kodus', 'padirbta svetaine', 'apsimete banku', 'ivedziau kortele i netikra puslapi'],
   saskaita: ['didele saskaita uz sildyma', 'brangi elektra', 'atjungs elektra', 'neturiu pinigu sumoketi uz sildyma', 'kompensacija uz sildyma', 'per daug priskaiciavo uz karsta vandeni'],
+  nedarbas: ['kaip gauti nedarbo ismoka', 'bedarbio pasalpa', 'noriu registruotis darbo birzoje', 'netekau darbo reikia ismokos', 'sodra nemoka bedarbio pasalpos', 'uzimtumo tarnyba atsisake suteikti statusa', 'kiek moka bedarbiams', 'kur registruotis netekus darbo'],
+  dokumentai: ['pameciau pasa', 'pavoge pinigine', 'dingo pinigine su visais dokumentais', 'pameciau teises', 'nerandu savo paso', 'uzsienyje pavoge rankine su pasu', 'pameciau asmens tapatybes kortele', 'isvogė piniginę autobuse'],
+  skrydis: ['atsauke skrydi', 'lektuvas velavo 5 valandas', 'ryanair nemoka kompensacijos', 'neileido i lektuva', 'atsauke reisa i londona', 'oro uoste sedime jau 6 valandas', 'velavo lektuvas ir nespejau persesti', 'negrazina pinigu uz atsaukta skrydi'],
+  islaikymas: ['tevas nemoka alimentu', 'negaunu alimentu', 'buves vyras nemoka uz vaikus', 'kiek alimentu priklauso', 'nebegaliu moketi alimentu'],
+  skola: ['draugas skolingas negrazina', 'paskolinau draugui pinigu ir negrazina', 'brolis neatiduoda skolos', 'kaip atgauti skola is pazistamo'],
+  skyrybos: ['noriu skirtis', 'vyras nori skyrybu', 'kaip issiskirti jei zmona nesutinka', 'zmona isejo ir pasieme vaikus', 'kaip dalinsimes buta po skyrybu', 'skiriames su vyru', 'nutraukti santuoka'],
   antstolis: ['antstolis', 'gavau laiska nuo antstolio', 'arestavo saskaita', 'uzblokavo saskaita', 'skolu isieskojimas', 'turiu skolu', 'nuskaiciuoja nuo algos', 'teismo isakymas del skolos'],
 };
 
@@ -78,14 +85,31 @@ describe('paieška', () => {
     // Pirmieji 30 – vadovo prašytas mažiausias rinkinys.
     expect(SVETIMI.slice(0, 30).filter((s) => !ieskok(s).length).length).toBeGreaterThanOrEqual(27);
   });
+  it('riba vienu metu: iš 40 savų randa bent 38, iš 30 svetimų atmeta bent 27', () => {
+    const nerasti = TURIMI.filter(([s, id]) => ieskok(s)[0]?.situacija.id !== id).map(([s, id]) => `${s} (${id}): ${ieskok(s).map((x) => x.situacija.id)}`);
+    const praleisti = NETURIMI.filter((s) => ieskok(s).length).map((s) => `${s}: ${ieskok(s).map((x) => x.situacija.id)}`);
+    expect([TURIMI.length, NETURIMI.length]).toEqual([40, 30]);
+    expect(nerasti.length, nerasti.join('; ')).toBeLessThanOrEqual(2);
+    expect(praleisti.length, praleisti.join('; ')).toBeLessThanOrEqual(3);
+  });
+  it('kontrolinis rinkinys: bent 18 iš 20', () => {
+    const nerasti = KONTROLE.filter(([s, id]) => ieskok(s)[0]?.situacija.id !== id).map(([s, id]) => `${s} (${id}): ${ieskok(s).map((x) => x.situacija.id)}`);
+    expect(nerasti.length, nerasti.join('; ')).toBeLessThanOrEqual(2);
+  });
   it('svetimą temą kita kalba taip pat atmeta', () => {
     const kitaip = sukurkKalbuPaieska(d.situacijos, d.kalbos);
     expect(SVETIMI_KITAIP.filter((s) => kitaip(s, ieskok(s))).length).toBeLessThanOrEqual(1);
   });
-  it('pamestas pasas nėra nei atleidimas, nei mirtis', () => {
-    const r = visa('noriu pasidaryt pasa pamečiau');
+  it('pamestas pasas turi savo planą ir nėra nei atleidimas, nei mirtis', () => {
+    expect(ieskok('noriu pasidaryt pasa pamečiau').map((x) => x.situacija.id)).toEqual(['dokumentai']);
+    // Pasibaigęs pasas – ne pamestas: plano neturime, bet nurodome įstaigą.
+    const r = visa('baigesi pasas noriu naujo');
     expect(r.rasta).toEqual([]);
     expect(r.kitaTema?.institucija).toBe('migracija');
+  });
+  it('netekus darbo rodomi abu keliai: ginčas ir išmoka', () => {
+    expect(ieskok('netekau darbo').map((x) => x.situacija.id)).toEqual(expect.arrayContaining(['atleido', 'nedarbas']));
+    expect(ieskok('netekau darbo ir reikia ismokos')[0]!.situacija.id).toBe('nedarbas');
   });
   it('kiekviena kita tema randa savo įstaigą', () => {
     for (const k of d.kitosTemos) {

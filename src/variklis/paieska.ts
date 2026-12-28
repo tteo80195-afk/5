@@ -52,6 +52,8 @@ export interface Atsakymas { rasta: Rastas[]; kitaTema?: KitaTema }
 
 /** Kiek užklausa turi sutapti su žinoma fraze (0–1), kad tikėtume, jog tai ta tema. Išmatuota su testų sakiniais. */
 const RIBA = 0.65, SILPNA = 0.35;
+/** Ilgame sakinyje daug pašalinių žodžių, todėl frazė sutampa silpnai. Tada pakanka, kad tema surinktų daug balų ir aiškiai lenktų visas kitas. */
+const DAUG = 5, LENKIA = 1.55;
 const zodziai = (t: string) => [...new Set(paprastink(t).split(' ').filter((z) => z.length > 1 && !NESVARBUS.has(z) && !UZPILDAS.has(z)))];
 
 function sukurkVertinima<T extends Tema>(temos: T[]) {
@@ -105,7 +107,9 @@ export function sukurkPaieska(situacijos: Situacija[], kitosTemos: KitaTema[] = 
   const vertink = sukurkVertinima<Situacija | KitaTema>([...situacijos, ...kitosTemos]);
   const musu = new Set<unknown>(situacijos);
   return (uzklausa) => {
-    const visi = vertink(uzklausa).map((r) => ({ ...r, balai: r.balai * (0.5 + r.tikrumas) })).sort((a, b) => b.balai - a.balai);
+    const visi = vertink(uzklausa).map((r) => ({ ...r, gryni: r.balai, balai: r.balai * (0.5 + r.tikrumas) })).sort((a, b) => b.balai - a.balai);
+    const [pirmas] = visi;
+    if (pirmas && musu.has(pirmas.tema) && pirmas.gryni >= DAUG && pirmas.gryni >= LENKIA * Math.max(0, ...visi.filter((r) => r !== pirmas).map((r) => r.gryni))) pirmas.tikrumas = Math.max(pirmas.tikrumas, riba);
     const savi = visi.filter((r) => musu.has(r.tema)), kiti = visi.filter((r) => !musu.has(r.tema));
     const kita = kiti.sort((a, b) => b.tikrumas - a.tikrumas || b.balai - a.balai)[0];
     const kitaTema = kita && kita.tikrumas >= SILPNA ? (kita.tema as KitaTema) : undefined;

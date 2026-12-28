@@ -37,6 +37,13 @@ const BYLOS = {
   eiga_atsisake: byla({ situacija: 'nesumokejo', atsakymai: { padetis: 'dirbu', kiek: 'maziau2', diena: '2026-12-10', prasei: 'ne', atsakas: 'atsisake', atsakas_data: '2026-12-27' } }),
   eiga_puse: byla({ situacija: 'atleido', atsakymai: { kaip: 'kalte', kada: '2026-12-21', pradzia_darbo: '2021-03-01', apsauga: 'ne', paskutine: '2026-12-30', tikslas: 'gincyti', atsakas: 'puse', atsakas_data: '2026-12-27' } }),
   uz: byla({ situacija: 'bauda', uz: { vardas: 'Vardenė Pavardenė', padejejas: 'Vardenis', padejejo_tel: '+370 600 00000' }, atsakymai: { kas: 'valstybe', ka_gavai: 'protokolas', kaip_gavai: 'iteike', protokolo_data: '2026-12-20', kodel_protokolas: 'per_didele' } }),
+  n_skrydis: byla({ situacija: 'skrydis', atsakymai: { kas: 'atsauke', kryptis: 'is_es', atstumas: 'vidutinis', pranese: 'velai' } }),
+  n_skrydis2: byla({ situacija: 'skrydis', atsakymai: { kas: 'atsauke', kryptis: 'is_es', atstumas: 'vidutinis', pranese: 'velai', atsakas: 'atsisake', atsakas_data: '2026-12-27' } }),
+  n_skyrybos: byla({ situacija: 'skyrybos', atsakymai: { saugu: 'taip', sutariate: 'taip', vaikai: 'taip', metai: 'taip', skyrium: 'ne', kelias: 'susitarti' } }),
+  n_islaikymas: byla({ situacija: 'islaikymas', atsakymai: { kas: 'negaunu', priteista: 'ne', tevyste: 'taip', atsakas: 'atsisake', atsakas_data: '2026-12-27' } }),
+  n_skola: byla({ situacija: 'skola', atsakymai: { irodymas: 'zodziu', diena: 'nesutarta', rasei: 'ne', atsakas: 'tyli', atsakas_data: '2026-12-20', reikalavimo_data: '2026-12-20' } }),
+  n_dokumentai: byla({ situacija: 'dokumentai', atsakymai: { ka: 'pinigine', kaip: 'pavoge', kur: 'lietuvoje' } }),
+  n_nedarbas: byla({ situacija: 'nedarbas', atsakymai: { registruota: 'ne', kaip: 'darbdavys', stazas: 'taip', kliutis: 'ne' } }),
   antstolis: byla({ situacija: 'antstolis', atsakymai: { kas: 'saskaita', ar_data: 'nezinau' } }),
 };
 const ieskok = (t) => ['', [], async (p) => { await p.getByRole('searchbox').fill(t); }];
@@ -52,11 +59,11 @@ const ekranai = {
   'planas-atleido-netesybos': ['#/byla/x1', ['atleido_netesybos'], async (p) => { await p.locator('#nt-v').fill('2000'); await p.locator('#nt-s').fill('500'); }],
   'dokumentas-bankui': ['#/byla/x1/dok/pretenzija-bankui', ['neautor']], 'dokumentas-vairavo': ['#/byla/x1/dok/vairavo-kitas', ['vairavo']],
   'dokumentas-praejo': ['#/byla/x1/dok/dgk-prasymas', ['praejo']],
-  'paieska-pasas': ieskok('noriu pasidaryt pasa pamečiau'), 'paieska-neturime': ieskok('kaip iškepti kūčiukus'),
+  'paieska-pasas': ieskok('noriu pasidaryt pasa pamečiau'), 'dok-islaikymas': ['#/byla/x1/dok/ieskinys-islaikymui', ['n_islaikymas']], 'dok-skrydis': ['#/byla/x1/dok/skundas-ltsa', ['n_skrydis2']], 'paieska-neturime': ieskok('kaip iškepti kūčiukus'),
   pradzia: [''], paieska: ['', [], async (p) => { await p.getByRole('searchbox').fill('ismete is darbo'); }],
   'pradzia-terminai': ['', ['atleido']], klausimas: ['#/s/atleido'], data: ['#/s/atleido/1', [], null, { atleido: { atsakymai: { kaip: 'kalte' } } }],
   pavojus: ['#/s/sukciai'], planas: ['#/byla/x1', ['atleido']], 'planas-sukciai': ['#/byla/x2', ['sukciai']],
-  ...Object.fromEntries(['praejo', 'valia', 'kaimynas', 'avarija', 'mirtis', 'gime', 'saskaita', 'antstolis', 'bauda', 'laukiu', 'gincas', 'susitarimas', 'bankrotas', 'toli', 'depozitas', 'pard_laukia', 'pard_kuponas', 'pard_dingo', 'pard_brokas', 'pard_paslauga', 'vairavo', 'atjungs', 'sekmadienis', 'neautor'].map((k) => [`planas-${k}`, ['#/byla/x1', [k]]])),
+  ...Object.fromEntries(['praejo', 'valia', 'kaimynas', 'avarija', 'mirtis', 'gime', 'saskaita', 'antstolis', 'bauda', 'n_skrydis', 'n_skrydis2', 'n_skyrybos', 'n_islaikymas', 'n_skola', 'n_dokumentai', 'n_nedarbas', 'laukiu', 'gincas', 'susitarimas', 'bankrotas', 'toli', 'depozitas', 'pard_laukia', 'pard_kuponas', 'pard_dingo', 'pard_brokas', 'pard_paslauga', 'vairavo', 'atjungs', 'sekmadienis', 'neautor'].map((k) => [`planas-${k}`, ['#/byla/x1', [k]]])),
   'dokumentas-antstolis': ['#/byla/x1/dok/skundas', ['antstolis']],
   dokumentas: ['#/byla/x1/dok/dgk-prasymas', ['atleido']], bylos: ['#/bylos', ['atleido', 'sukciai']], pagalba: ['#/pagalba'], saltiniai: ['#/saltiniai'], nustatymai: ['#/nustatymai'],
 };

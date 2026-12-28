@@ -1,0 +1,68 @@
+- id: dokumentai-pranesti
+  teiginys: Praradus pasą ar asmens tapatybės kortelę, apie tai reikia pranešti Migracijos departamentui, o užsienyje – Lietuvos ambasadai ar konsulatui.
+  aktas: Asmens tapatybės kortelės ir paso įstatymas
+  straipsnis: 7 str.
+  nuoroda: https://e-seimas.lrs.lt/rs/actualedition/f26839f08f5011e48028e9b85331c55d/QavZZxyZVD/
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Redakcija nuo 2026-07-01 matyta tik paieškos ištraukoje.
+- id: dokumentai-rasta
+  teiginys: Radus svetimą pasą ar asmens tapatybės kortelę, dokumentą reikia atiduoti policijai arba Migracijos departamentui.
+  aktas: Asmens tapatybės kortelės ir paso įstatymas
+  straipsnis: 7 str.
+  nuoroda: https://e-seimas.lrs.lt/rs/actualedition/f26839f08f5011e48028e9b85331c55d/QavZZxyZVD/
+  busena: is_istraukos
+  data: 2026-12-28
+- id: dokumentai-naujas-men
+  teiginys: Naują pasą ar asmens tapatybės kortelę įprasta tvarka turi išduoti ne vėliau kaip per 1 mėnesį nuo prašymo ir visų dokumentų gavimo. Už papildomą mokestį būna ir greičiau.
+  aktas: Asmens tapatybės kortelės ir paso išdavimo tvarkos aprašas
+  straipsnis: null
+  nuoroda: https://e-seimas.lrs.lt/rs/actualedition/9428af00ce2a11e49a8e8a8aa8141086/kGKDCYQWmD/
+  busena: is_istraukos
+  data: 2026-12-28
+  terminas: {kiek: 1, vienetas: menesiai}
+  pastaba: Tikslių skubos terminų ir kainų neradome.
+- id: dokumentai-vizitas
+  teiginys: Vizitui Migracijos departamente registruokis iš anksto internetu arba telefonu. Pensinio amžiaus žmones ir žmones su negalia priima ir be registracijos.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.migracija.lt/
+  busena: is_istraukos
+  data: 2026-12-28
+- id: dokumentai-regitra
+  teiginys: Apie pamestą vairuotojo pažymėjimą pranešk „Regitrai“ internetu arba padalinyje. Policijai ji praneša pati.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.regitra.lt/duk/pameciau-pavoge-vairuotojo-pazymejima-lietuvoje-kam-apie-tai-reikia-pranesti/
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Puslapio atidaryti nepavyko, remiamės paieškos ištrauka.
+- id: dokumentai-regitra-kaina
+  teiginys: "Naujas vairuotojo pažymėjimas kainuoja 14,19 Eur (per 10 darbo dienų), 22,88 Eur (per 3 darbo dienas) arba 37,36 Eur (per 1 darbo dieną)."
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.regitra.lt/duk/pameciau-pavoge-vairuotojo-pazymejima-lietuvoje-kam-apie-tai-reikia-pranesti/
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: 2026 m. kainos iš paieškos ištraukos. 2027 m. gali keistis, todėl pasitikslink.
+- id: dokumentai-regitra-internetu
+  teiginys: Nuo 2027 m. sausio 1 d. naują vairuotojo pažymėjimą užsisakysi tik internetu, per eregitra.lt.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.regitra.lt/
+  busena: is_istraukos
+  data: 2026-12-28
+- id: dokumentai-rastas-senas
+  teiginys: Jei radai seną pažymėjimą, kai naujas jau užsakytas, senasis nebegalioja.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.regitra.lt/duk/pameciau-pavoge-vairuotojo-pazymejima-lietuvoje-kam-apie-tai-reikia-pranesti/
+  busena: is_istraukos
+  data: 2026-12-28
+- id: dokumentai-es-ambasada
+  teiginys: Jei šalyje nėra Lietuvos ambasados, kitos ES šalies ambasada gali išduoti laikiną dokumentą, kad grįžtum namo.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://europa.eu/youreurope/citizens/travel/security-and-emergencies/consular-protection/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28

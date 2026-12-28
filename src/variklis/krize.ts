@@ -7,6 +7,8 @@ const panasu = (z: string, saknis: string) =>
 
 const ARTIMAS = '(?:vyr[aoui]\\w*|zmon\\w*|zmogaus|tev[aoui]\\w*|teci\\w*|motin\\w*|mam\\w*|patev\\w*|pamot\\w*|partner\\w*|sugyvent\\w*|vaikin\\w*|sunus|sunaus|dukra|dukros|brol\\w*|ses(?:uo|ers)\\w*|sutuoktin\\w*)';
 /** Ginčas su įstaiga ar svetimu žmogumi: tam turime situacijas, todėl vien „grasina“ kortelės nerodo. */
+/** „Vaiko tėvas neduoda pinigų vaikui“ – išlaikymas, o ne pinigų atėmimas namuose. */
+const ISLAIKYMAS = /\bvaiko (tev|mam)|neduoda pinigu vaik/;
 const SVETIMAS = /\b(kaimyn|antstol|darbdav|darb[aou]|sef|virsinink|bos(as|o)\b|direktor|vadov|atleis|teism|baud|nuomotoj|nuomo|seiminink|savinink|sukci|bank|policij|isjung|atjung|kolektor|inkaso|kredit|skol|pardavej|parduotuv)/;
 /** „Nebenoriu gyventi šiame bute“ – apie būstą, ne apie gyvybę. */
 const APIE_BUSTA = /gyv\w* (cia|kartu|(su )?(siuo |tokiu |tokiais )?(kaimyn|vyr|zmon|tevais|anyt|uosv|nuomotoj|seiminink)|((siame|sitame|tame|tokiame|nuomojamame) )?(bute|name|kambar)|bute|bendrabut|name\b|kaime|mieste|lietuvoj|vilniuj|kaun|klaiped)/;
@@ -46,7 +48,7 @@ function smurtas(t: string, zodziai: string[]): boolean {
   if (zodziai.some((z) => panasu(z, 'smurta') || /^(is)?prievart/.test(z) || /^(su|pri|ap)?mus(a|e|es|dav\w*|ti|im\w*|am\w*|sit\w*)$/.test(z) || /^(pa)?smaug/.test(z) || /^uzmus(iu|ti|ia|e|siu|s)?$/.test(z) || /^nuzud/.test(z))) return true;
   if (new RegExp(`\\bbij(au|o|ome|om) (?:\\w+ ){0,2}?(?:${ARTIMAS}|jo|grizti namo|eiti namo|buti namie|buti namuose)\\b`).test(t) && !SVETIMAS.test(t)) return true;
   if (/\b(grasin|grasym|persekioj|skriaudz|terorizuoj)/.test(t)) return !SVETIMAS.test(t);
-  if (new RegExp(`\\b${ARTIMAS} (?:\\w+ ){0,2}?(?:zemina|kontroliuoja|dauzo|uzdaro|uzrakina|neisleidzia|spardo|stumdo|kelia ranka|persekioja|sekioja|atima pinigus|neduoda pinigu|neleidzia iseiti|terorizuoja)`).test(t) && !SVETIMAS.test(t)) return true;
+  if (new RegExp(`\\b${ARTIMAS} (?:\\w+ ){0,2}?(?:zemina|kontroliuoja|dauzo|uzdaro|uzrakina|neisleidzia|spardo|stumdo|kelia ranka|persekioja|sekioja|atima pinigus|neduoda pinigu|neleidzia iseiti|terorizuoja)`).test(t) && !SVETIMAS.test(t) && !ISLAIKYMAS.test(t)) return true;
   return /\b(neisleidzia is namu|uzrakin\w* namuose|kelia (pries mane )?ranka|(dauzo|spardo|stumdo) mane|mane (dauzo|spardo|stumdo))\b/.test(t);
 }
 

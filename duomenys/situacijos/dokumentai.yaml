@@ -1,0 +1,130 @@
+id: dokumentai
+pavadinimas: Pamečiau dokumentus
+trumpai: "Pasas, asmens kortelė, vairuotojo pažymėjimas, piniginė"
+ikona: kortele
+paieska: [pamečiau dokumentus, pamečiau pasą, pavogė piniginę, pamečiau piniginę, pamečiau asmens tapatybės kortelę, dingo pasas, pavogė dokumentus, pamečiau teises, pamečiau vairuotojo pažymėjimą, užsienyje pavogė pasą, pavogė rankinę, nerandu paso, dingo piniginė su dokumentais, pamečiau id kortelę]
+raktai: [ištraukė piniginę, piniginė dingo, pamečiau pasą, pamečiau dokumentus, pamečiau kortelę, pamečiau teises, pamečiau pažymėjimą, pamečiau vairuotojo, pamečiau piniginę, pametė pasą, pametė dokumentus, pametė piniginę, dingo pasas, dingo dokumentai, dingo piniginė, nerandu paso, nerandu dokumentų, nerandu piniginės, piniginę, rankinę, pavogė pasą, pavogė dokumentus, pasą pamečiau]
+pradzia: ka
+klausimai:
+  ka:
+    klausimas: Ką pametei?
+    atsakymai:
+      - {id: pinigine, tekstas: "Piniginę: dokumentus ir banko korteles", i: kaip}
+      - {id: asmens, tekstas: Pasą arba asmens tapatybės kortelę, i: kaip}
+      - {id: teises, tekstas: Vairuotojo pažymėjimą, i: kaip}
+  kaip:
+    klausimas: Ar galėjo pavogti?
+    atsakymai:
+      - {id: pavoge, tekstas: "Taip, pavogė arba įtariu", i: kur}
+      - {id: pamesta, tekstas: "Ne, tiesiog dingo", i: kur}
+  kur:
+    klausimas: Kur esi dabar?
+    atsakymai:
+      - {id: lietuvoje, tekstas: Lietuvoje, i: "pabaiga:lietuvoje"}
+      - {id: uzsienyje, tekstas: Užsienyje, i: "pabaiga:uzsienyje"}
+pabaigos:
+  lietuvoje:
+    antraste: "Pranešk dabar, kad niekas nepasinaudotų tavo vardu"
+    santrauka: "Pranešus dokumentas nustoja galioti. Tada užsisakysi naują."
+  uzsienyje:
+    antraste: "Pranešk vietos policijai ir Lietuvos ambasadai"
+    santrauka: "Ambasada arba konsulatas pasakys, su kuo galėsi grįžti namo. Pirma apsaugok pinigus."
+eiga:
+  - kai: {pabaiga: [lietuvoje, uzsienyje]}
+    klausimas: Ką atsakė įstaiga dėl naujo dokumento?
+    atsakymai:
+      - {id: atsisake, tekstas: "Atsisakė išduoti ar priimti prašymą", diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: tyli, tekstas: "Tyli arba vėluoja", diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
+sablonai:
+  istaiga:
+    inst: migracija
+    lauko_id: istaiga
+    laukas: {id: istaiga, etikete: "Įstaiga (Migracijos departamentas, „Regitra“ ar ambasada)", pvz: Migracijos departamentas}
+    ko_pvz: "išduoti naują asmens tapatybės kortelę vietoj pamestos"
+    atsake_pvz: "Trūksta dokumentų."
+    kodel_pvz: "Apie praradimą pranešiau ir visus prašytus dokumentus pateikiau."
+irodymai:
+  - {id: vieta, tekstas: "Užsirašyk, kada ir kur paskutinį kartą turėjai dokumentus ir kas buvo šalia.", kodel: "Po kelių dienų laiko tiksliai nebeatsiminsi, o jo klaus policija ir bankas."}
+  - {id: kopijos, tekstas: "Surask dokumentų kopijas ar nuotraukas telefone ir el. pašte. Pasižymėk numerius."}
+  - {id: israsas, kai: {ka: [pinigine]}, tekstas: "Atsisiųsk šios dienos banko išrašą. Jame matyti, ar kas nors mokėjo tavo kortele."}
+  - {id: kameros, kai: {kaip: [pavoge]}, tekstas: "Paprašyk parduotuvės ar kavinės nepašalinti vaizdo kamerų įrašo.", kodel: "Įrašai dažnai ištrinami po kelių dienų. Įrašą gaus policija, ne tu."}
+  - {id: patvirtinimai, tekstas: "Išsaugok pranešimo apie praradimą numerį ir laiką.", kodel: "Jei kas pasinaudos dokumentu, parodysi, kad jau buvai pranešęs (-usi)."}
+veiksmai:
+  - {id: korteles, kai: {ka: [pinigine]}, kada: dabar, tekstas: "Užblokuok banko korteles programėlėje arba paskambink bankui.", kaip: ["Banko numerį rasi jo svetainėje. Nepasitikėk numeriu iš gautos žinutės.", "Jei matai svetimų mokėjimų, pasakyk apie juos iškart.", "Naują kortelę užsisakyk to paties pokalbio metu."], kur: bankas, teiginiai: [sukciai-pranesti-bankui]}
+  - {id: paieska, kada: siandien, tekstas: "Paskambink ten, kur buvai: parduotuvei, vežėjui, kavinei. Radiniai dažnai laukia prie kasos."}
+  - {id: policija, kai: {kaip: [pavoge], pabaiga: [lietuvoje]}, kada: siandien, tekstas: "Pranešk policijai apie vagystę: internetu per epolicija.lt arba komisariate.", dokumentas: pareiskimas-policijai, kur: epolicija, teiginiai: [sukciai-policija]}
+  - {id: asmens, kai: {pabaiga: [lietuvoje], ka: [pinigine, asmens]}, kada: siandien, tekstas: "Pranešk, kad pasas ar asmens kortelė dingo. Tada dokumentą paskelbs negaliojančiu.", kaip: ["Tai gali padaryti internetu, Migracijos departamente arba policijoje.", "Jei dokumentą vėliau rasi, nebenaudok jo. Pirma paskambink ir paklausk."], dokumentas: pranesimas, kur: migracija, teiginiai: [dokumentai-pranesti, sukciai-dokumentas]}
+  - {id: naujas, kai: {pabaiga: [lietuvoje], ka: [pinigine, asmens]}, kada: siandien, tekstas: "Užsirašyk vizitui dėl naujo dokumento. Paprastai jį išduoda {t:dokumentai-naujas-men}.", kaip: ["Vyresnius žmones ir žmones su negalia priima be registracijos.", "Jei greitai keliausi, paklausk apie skubų išdavimą ir jo kainą."], kur: migracija, teiginiai: [dokumentai-vizitas, dokumentai-naujas-men]}
+  - {id: teises, kai: {ka: [pinigine, teises], pabaiga: [lietuvoje]}, kada: siandien, tekstas: "Jei dingo vairuotojo pažymėjimas, pranešk „Regitrai“ ir užsisakyk naują.", kaip: ["Kaina 2026 metais nuo 14,19 iki 37,36 euro. Kuo greičiau, tuo brangiau.", "Nuo 2027 metų sausio užsakysi tik internetu, per eregitra.lt.", "Pasitikrink, ar galioja sveikatos pažyma vairuotojui.", "Paklausk, ar gali vairuoti, kol naujo dar neturi."], kur: regitra, teiginiai: [dokumentai-regitra, dokumentai-regitra-kaina, dokumentai-regitra-internetu]}
+  - {id: regitrai-rastas, kai: {ka: [teises], pabaiga: [lietuvoje]}, kada: siandien, tekstas: "Jei internetu pranešti nepavyksta, nunešk į „Regitrą“ raštą.", dokumentas: pranesimas, kur: regitra}
+  - {id: kreditai, kai: {ne: {ka: [teises]}}, kada: siandien, tekstas: "Apsisaugok nuo svetimų paskolų: nemokamai įsirašyk į sąrašą „STOP vartojimo kreditams“.", kaip: ["Padaryk tai Lietuvos banko svetainėje.", "Kai reikės paskolos pačiam ar pačiai, išsibrauksi."], kur: lietuvos-bankas, teiginiai: [sukciai-stop-kreditams, sukciai-stop-sutartis-negalioja]}
+  - {id: kitos, kai: {ka: [pinigine]}, kada: savaite, tekstas: "Susirašyk, kas dar buvo piniginėje: kelionės bilietas, darbo leidimas, neįgaliojo ar studento pažymėjimas. Pranešk kiekvienam."}
+  - {id: stebek, kada: veliau, tekstas: "Kelis mėnesius stebėk banko sąskaitą ir laiškus. Jei gausi svetimą skolą, neatidėliodamas (-a) ginčyk raštu."}
+  - {id: u-policija, kai: {pabaiga: [uzsienyje]}, kada: siandien, tekstas: "Nueik į artimiausią policijos skyrių ir paprašyk rašto apie praradimą.", kaip: ["Šio rašto gali prašyti ambasada, oro linija ir draudimas."]}
+  - {id: u-ambasada, kai: {pabaiga: [uzsienyje]}, kada: siandien, tekstas: "Paskambink Lietuvos ambasadai ar konsulatui. Paklausk, kaip gauti dokumentą grįžti namo.", kaip: ["Jei skrydis arti, pasakyk jo datą iškart.", "Jei Lietuvos ambasados toje šalyje nėra, paklausk, kurios ES šalies ambasada padės."], dokumentas: pranesimas, kur: konsulatas, teiginiai: [dokumentai-pranesti, dokumentai-es-ambasada]}
+  - {id: u-draudimas, kai: {pabaiga: [uzsienyje]}, kada: savaite, tekstas: "Jei turi kelionės draudimą, pranešk draudikui ir saugok čekius.", kur: draudikas}
+  - {id: u-lietuvoje, kai: {pabaiga: [uzsienyje], ka: [pinigine, teises]}, kada: veliau, tekstas: "Kai grįši, pranešk „Regitrai“ apie vairuotojo pažymėjimą ir užsisakyk naują.", kur: regitra, teiginiai: [dokumentai-regitra]}
+terminai: []
+dokumentai:
+  - id: pranesimas
+    kai: {pabaiga: [lietuvoje, uzsienyje]}
+    pavadinimas: Pranešimas apie prarastą dokumentą
+    paaiskinimas: "Raštas įstaigai, kad dokumentas dingo ir turi nebegalioti."
+    butini: [istaiga, dokumentas]
+    laukai:
+      - {id: istaiga, etikete: Kam rašai, pvz: "Migracijos departamentui", pagalba: "Migracijos departamentui, „Regitrai“ arba ambasadai."}
+      - {id: dokumentas, etikete: Koks dokumentas dingo, pvz: "Asmens tapatybės kortelė, numeris 00000000"}
+      - {id: gimimo_data, etikete: Tavo gimimo data, tipas: data, nesaugoti: true, apie_tave: true}
+      - {id: data, etikete: Kada pastebėjai, tipas: data}
+      - {id: aplinkybes, etikete: Kaip ir kur dingo, tipas: ilgas, pvz: "Paskutinį kartą turėjau prekybos centre Šiauliuose, namuose neberadau."}
+    gavejas: ["{{istaiga}}"]
+    antraste: PRANEŠIMAS
+    paantraste: DĖL PRARASTO DOKUMENTO
+    pastraipos:
+      - "Pranešu, kad praradau dokumentą: {{dokumentas}}."
+      - "Mano gimimo data: {{gimimo_data}}."
+      - "Dokumento pasigedau {{data}}. Aplinkybės: {{aplinkybes}}"
+      - {kai: {kaip: [pavoge]}, tekstas: "Manau, kad dokumentą pavogė."}
+      - "Prašau:"
+      - sarasas:
+          - "Paskelbti dokumentą negaliojančiu."
+          - "Raštu patvirtinti pranešimo gavimo dieną ir laiką."
+          - {kai: {pabaiga: [lietuvoje]}, tekstas: "Nurodyti, kaip ir kada galiu gauti naują dokumentą."}
+          - {kai: {pabaiga: [uzsienyje]}, tekstas: "Nurodyti, kaip gauti dokumentą, su kuriuo galėčiau grįžti į Lietuvą."}
+    priedai: ["Dokumento kopija ar nuotrauka, jei turi"]
+    kaip_pateikti: ["Greičiausia pranešti internetu arba telefonu. Raštas tinka kaip įrodymas.", "Jei siunti el. paštu, atskirai paskambink ir paklausk, ar gavo."]
+  - id: pareiskimas-policijai
+    kai: {kaip: [pavoge], pabaiga: [lietuvoje]}
+    pavadinimas: Pareiškimas policijai dėl vagystės
+    paaiskinimas: "Tekstą gali nukopijuoti į epolicija.lt formą."
+    laukai:
+      - {id: data, etikete: Kada pavogė, tipas: data}
+      - {id: vieta, etikete: Kur tai įvyko, pvz: "Autobusų stotis, Šiauliai"}
+      - {id: kas_nutiko, etikete: Kas nutiko, tipas: ilgas, pvz: "Rankinė kabėjo ant kėdės, po kelių minučių jos nebebuvo."}
+      - {id: kas_dingo, etikete: Kas dingo ir kiek kainavo, tipas: ilgas, pvz: "Piniginė, asmens kortelė, 2 banko kortelės, 60 eurų"}
+      - {id: liudytojai, etikete: Kas matė, neprivalomas: true, pvz: "Kavinės darbuotoja"}
+      - {id: kortele, etikete: Ar kas nors mokėjo tavo kortele, neprivalomas: true, pvz: "12.40 val. nurašyta 45 eurai, tai ne mano pirkinys"}
+    gavejas: [Policijai]
+    antraste: PAREIŠKIMAS
+    paantraste: DĖL VAGYSTĖS
+    pastraipos:
+      - "Pranešu apie vagystę. Diena: {{data}}. Vieta: {{vieta}}."
+      - "Kas nutiko: {{kas_nutiko}}"
+      - "Dingo: {{kas_dingo}}."
+      - {jei: kortele, tekstas: "Pasinaudota banko kortele: {{kortele}}."}
+      - {jei: liudytojai, tekstas: "Galėjo matyti: {{liudytojai}}."}
+      - "Prašau pradėti tyrimą, išsaugoti vaizdo kamerų įrašus ir raštu pranešti, kokį sprendimą priėmėte."
+    kaip_pateikti: ["Pateik per epolicija.lt arba komisariate.", "Išsaugok pranešimo numerį."]
+telefonai:
+  - {id: bankui, kai: {ka: [pinigine], pabaiga: [lietuvoje, uzsienyje]}, kam: bankas, tikslas: Skambutis bankui, sakyk: ["Laba diena. Dingo mano piniginė su banko kortelėmis. Prašau jas užblokuoti dabar."], klausk: ["Ar po dingimo buvo mokėjimų?", "Kaip juos ginčyti?", "Kada gausiu naują kortelę?"], uzsirasyk: [Pokalbio laikas, Darbuotojo vardas]}
+  - {id: migracijai, kai: {pabaiga: [lietuvoje], ka: [pinigine, asmens]}, kam: migracija, tikslas: Skambutis Migracijos departamentui, sakyk: ["Laba diena. Dingo mano asmens dokumentas. Noriu pranešti ir užsisakyti naują."], klausk: ["Ar galiu pranešti telefonu ar internetu?", "Kada artimiausias laikas atvykti?", "Kiek kainuoja ir kiek užtruks? Ar galima skubiai?"], uzsirasyk: [Pranešimo numeris, Vizito laikas, Kaina]}
+  - {id: regitrai, kai: {pabaiga: [lietuvoje], ka: [teises]}, kam: regitra, tikslas: Skambutis „Regitrai“, sakyk: ["Laba diena. Dingo mano vairuotojo pažymėjimas. Noriu pranešti ir užsisakyti naują."], klausk: ["Ar iki naujo pažymėjimo galiu vairuoti?", "Ar tinka mano sveikatos pažyma?", "Kiek kainuos ir kada bus?"], uzsirasyk: [Pranešimo diena, Kaina ir data]}
+  - {id: ambasadai, kai: {pabaiga: [uzsienyje]}, kam: konsulatas, tikslas: Skambutis ambasadai, sakyk: ["Laba diena. Esu Lietuvos pilietis ar pilietė, dingo mano dokumentai. Turiu grįžti namo."], klausk: ["Kaip gauti dokumentą grįžti?", "Ko reikia: nuotraukos, policijos rašto, pinigų?", "Kada galiu atvykti?"], uzsirasyk: [Adresas ir laikas, Reikalingi dokumentai]}
+klaidos:
+  - {tekstas: "Laukti kelias dienas, „gal atsiras“. Pranešti gali iškart."}
+  - {tekstas: "Naudotis rastu dokumentu po to, kai pranešei apie praradimą. Jis gali nebegalioti.", teiginiai: [dokumentai-rastas-senas]}
+  - {tekstas: "Skelbti internete dingusio dokumento nuotrauką. Sukčiams užtenka tavo duomenų."}
+  - {kai: {ka: [pinigine]}, tekstas: "Atsiliepti ir pasakyti PIN kodą „banko darbuotojui“. Vagys kartais patys paskambina."}
+teisininkas:
+  - {tekstas: "Kas nors paėmė kreditą, pasirašė sutartį ar padarė pažeidimą tavo vardu."}
+  - {tekstas: "Įstaiga atsisako išduoti naują dokumentą."}

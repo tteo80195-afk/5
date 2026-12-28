@@ -3,7 +3,7 @@ pavadinimas: Patekau į eismo įvykį
 trumpai: "Avarija, įbrėžtas automobilis, draudikas nemoka"
 ikona: automobilis
 paieska: [eismo įvykis, avarija, susidūrimas, trenkė į mašiną, susidūriau su automobiliu, įbrėžė mašiną, apgadino automobilį, kaltininkas pabėgo, draudimas nemoka, draudikas nemoka, eismo įvykio deklaracija, partrenkė pėsčiąjį, partrenkė mane, numušė dviratį, kasko, neapdraustas automobilis, apdaužė mašiną stovėjimo aikštelėje, bamperis, paspirtukas, apibraižė automobilį, nubraukė veidrodėlį, partrenkė šunį, smūgis į automobilį, įvažiavo į galą, įvažiavo į mašiną]
-raktai: [avarija, susidūrimas, kaltininkas, draudikas, eismo įvykis, trenkė mašiną, apibraižė mašiną, apibraižė automobilį, bamperis, partrenkė, apdaužė, nubraukė mašiną, apgadino automobilį, įvažiavo mašina, apibraižė dureles, atsitrenkiau, įlenkė duris]
+raktai: [sudaužė mašiną, sudaužė automobilį, apdaužė mašiną, nubraukė mašiną, nubraukė šoną, apibraižė mašiną, vairuotojas nubraukė, vairuotojas pabėgo, atsitrenkė mašiną, įvažiavo mašiną, apgadino mašiną, pabėgo avarijos, avarija, susidūrimas, kaltininkas, draudikas, eismo įvykis, trenkė mašiną, apibraižė mašiną, apibraižė automobilį, bamperis, partrenkė, apdaužė, nubraukė mašiną, apgadino automobilį, įvažiavo mašina, apibraižė dureles, atsitrenkiau, įlenkė duris]
 pavojus: "Jei yra sužeistų, pirmiausia skambink 112."
 pavojus_kai: {pabaiga: [suzeisti, kviesk, deklaracija]}
 pradzia: kada

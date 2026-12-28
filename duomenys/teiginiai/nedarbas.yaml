@@ -1,0 +1,30 @@
+- id: nedarbas-ligos
+  teiginys: Jei gauni ligos, motinystės ar vaiko priežiūros išmoką, nedarbo išmoką pradeda mokėti tik jai pasibaigus.
+  aktas: Nedarbo socialinio draudimo įstatymas
+  straipsnis: 6 str. 3 d.
+  nuoroda: https://www.kodeksai.lt/nedarbo-socialinio-draudimo-istatymas/
+  busena: patikrinta
+  data: 2026-12-28
+  pastaba: Redakciją nuo 2026-07-01 perskaitė projekto vadovas neoficialioje svetainėje (DUOMENYS/03).
+- id: nedarbas-kada-moka
+  teiginys: Nedarbo išmoką perveda už praėjusį mėnesį, ne anksčiau kaip 20 dieną.
+  aktas: Nedarbo socialinio draudimo įstatymas
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/darbo-ismokos/gauti-nedarbo-ismoka-bedarbio-statusas-suteiktas-2026-m-liepos-1-d-ir-veliau
+  busena: is_istraukos
+  data: 2026-12-28
+- id: nedarbas-iseitine
+  teiginys: Gauta išeitinė nedarbo išmokos neatideda.
+  aktas: Nedarbo socialinio draudimo įstatymas
+  straipsnis: 6 str.
+  nuoroda: https://www.kodeksai.lt/nedarbo-socialinio-draudimo-istatymas/
+  busena: patikrinta
+  data: 2026-12-28
+  pastaba: Redakciją nuo 2026-07-01 perskaitė projekto vadovas neoficialioje svetainėje (DUOMENYS/03).
+- id: nedarbas-apskusti
+  teiginys: Per kiek laiko galima skųsti „Sodros“ sprendimą dėl nedarbo išmokos, patikimo šaltinio neradome. Terminas turi būti parašytas pačiame sprendime.
+  aktas: null
+  straipsnis: null
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28

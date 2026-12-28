@@ -1,0 +1,100 @@
+- id: skrydis-kada-galioja
+  teiginys: ES keleivių teisės galioja, kai skrendi iš ES į bet kurią šalį arba į ES su ES oro linija. Taip pat galioja Islandijoje, Norvegijoje ir Šveicarijoje.
+  aktas: Reglamentas (EB) Nr. 261/2004
+  straipsnis: 3 str.
+  nuoroda: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Puslapis tikrintas 2026-11-18. Perskaityta mašininė santrauka, ne visas tekstas.
+- id: skrydis-dydis
+  teiginys: "Kompensacija vienam keleiviui: 250 Eur, kai skrydis iki 1500 km, 400 Eur, kai nuo 1500 iki 3500 km, ir 600 Eur, kai daugiau. Skrydžiams ES viduje ilgiau nei 1500 km – 400 Eur."
+  aktas: Reglamentas (EB) Nr. 261/2004
+  straipsnis: 7 str.
+  nuoroda: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Jei oro linija greitai nuskraidino kitu skrydžiu, suma gali būti perpus mažesnė.
+- id: skrydis-pranese
+  teiginys: Kompensacijos nėra, jei apie atšaukimą pranešė likus bent 2 savaitėms. Jei pranešė vėliau, bet pasiūlė labai artimą kitą skrydį, jos taip pat gali nebūti.
+  aktas: Reglamentas (EB) Nr. 261/2004
+  straipsnis: 5 str. 1 d. c p.
+  nuoroda: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: "Likus 7–14 dienų: išvykimas iki 2 val. anksčiau ir atvykimas mažiau kaip 4 val. vėliau. Likus mažiau nei 7 dienoms: iki 1 val. anksčiau ir mažiau kaip 2 val. vėliau."
+- id: skrydis-pasirinkimas
+  teiginys: Atšaukus skrydį pats renkiesi, ar atgauti pinigus už bilietą, ar skristi kitu skrydžiu be priemokos.
+  aktas: Reglamentas (EB) Nr. 261/2004
+  straipsnis: 8 str. 1 d.
+  nuoroda: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28
+- id: skrydis-pinigai-7d
+  teiginys: Jei pasirinkai pinigus už bilietą, oro linija turi juos grąžinti per 7 dienas.
+  aktas: Reglamentas (EB) Nr. 261/2004
+  straipsnis: 8 str. 1 d. a p.
+  nuoroda: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28
+  terminas: {kiek: 7, vienetas: dienos}
+- id: skrydis-rupinimasis
+  teiginys: Kol lauki, oro linija turi duoti maisto ir gėrimų. Jei tenka nakvoti, turi parūpinti viešbutį ir nuvežti į jį.
+  aktas: Reglamentas (EB) Nr. 261/2004
+  straipsnis: 9 str.
+  nuoroda: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28
+- id: skrydis-velavimas-3h
+  teiginys: Kompensacija priklauso ir tada, kai į galutinę vietą atvykai 3 valandomis ar daugiau vėliau. Jei išskristi vėluoja 5 valandas ar daugiau, gali neskristi ir atgauti pinigus už bilietą.
+  aktas: Reglamentas (EB) Nr. 261/2004
+  straipsnis: 6 ir 7 str.
+  nuoroda: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28
+  terminas: {kiek: 3, vienetas: valandos}
+- id: skrydis-ypatingos
+  teiginys: Oro linija nemoka, jei įrodo ypatingas aplinkybes, pavyzdžiui, blogą orą ar skrydžių valdymo sprendimą. Dauguma gedimų ir oro linijos darbuotojų streikas tokiomis nelaikomi.
+  aktas: Reglamentas (EB) Nr. 261/2004
+  straipsnis: 5 str. 3 d.
+  nuoroda: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Įrodyti turi oro linija. Pinigų už bilietą ar kito skrydžio ji vis tiek negali atsisakyti.
+- id: skrydis-atsisake-ilaipinti
+  teiginys: Jei laiku užsiregistravai, o į lėktuvą neįleido dėl vietų trūkumo, priklauso kompensacija, rūpinimasis ir pasirinkimas tarp pinigų ar kito skrydžio.
+  aktas: Reglamentas (EB) Nr. 261/2004
+  straipsnis: 4 str.
+  nuoroda: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28
+- id: skrydis-atsakymas-2men
+  teiginys: Pirmiausia rašyk oro linijai. Jei per 2 mėnesius neatsako arba atsakymas netinka, skųskis šalies, kurioje tai nutiko, priežiūros įstaigai.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_lt.htm
+  busena: is_istraukos
+  data: 2026-12-28
+  terminas: {kiek: 2, vienetas: menesiai}
+- id: skrydis-ltsa
+  teiginys: Dėl skrydžių iš Lietuvos keleivių skundus nagrinėja Lietuvos transporto saugos administracija. Pirma reikia raštu kreiptis į oro liniją.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ltsa.lrv.lt/en/sector-activities/civil-aviation/air-passenger-rights
+  busena: is_istraukos
+  data: 2026-12-28
+- id: skrydis-iki-kada
+  teiginys: Iki kada vėliausiai Lietuvoje galima reikalauti kompensacijos už skrydį, patikimo šaltinio neradome.
+  aktas: null
+  straipsnis: null
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28
+  pastaba: Terminą nustato šalies teisė. Todėl patariame neatidėlioti.
+- id: skrydis-naujos-taisykles
+  teiginys: 2026 m. spalį paskelbtos naujos keleivių taisyklės pradės galioti 2027 m. spalį. Tada kompensacijos turėsi prašyti per 9 mėnesius nuo skrydžio, o oro linija turės atsakyti per 30 dienų. Sumos nesikeis.
+  aktas: Reglamentas (ES) 2026/2202
+  straipsnis: 1 ir 3 str.
+  nuoroda: https://eur-lex.europa.eu/eli/reg/2026/2202/oj
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: "Straipsniai perskaityti galutiniame Tarybos dokumente PE-CONS 39/2/26. Paskelbta 2026-10-02, įsigalioja 20 dieną po paskelbimo, taikoma po 12 mėnesių."

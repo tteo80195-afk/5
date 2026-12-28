@@ -1,0 +1,283 @@
+id: islaikymas
+pavadinimas: Negaunu išlaikymo vaikui
+trumpai: "Alimentai, teismas, antstolis, „Sodros“ išmoka"
+ikona: vaikas
+paieska: [negaunu alimentų, tėvas nemoka alimentų, mama nemoka alimentų, vaiko išlaikymas, išlaikymas vaikui, alimentai, priteisti alimentus, vaiko tėvas neduoda pinigų, buvęs vyras nemoka už vaikus, buvusi žmona nemoka už vaiką, kiek alimentų priklauso, sumažinti alimentus, nebegaliu mokėti alimentų, sodra alimentai, vaiko tėvas dingo]
+raktai: [alimentai, alimentų, alimentus, alimentams, vaiko išlaikymas, vaiko išlaikymo, išlaikymą vaikui, išlaikymas vaikui, išlaikymo vaikui, nemoka vaikui, nemoka vaikams, neišlaiko vaiko, tėvas neduoda vaikui, tėvas neduoda pinigų vaikams]
+pradzia: kas
+klausimai:
+  kas:
+    klausimas: Kuri padėtis tavo?
+    atsakymai:
+      - {id: negaunu, tekstas: "Vaikas gyvena su manimi, pinigų negaunu", i: priteista}
+      - {id: moku, tekstas: "Turiu mokėti, bet tiek nebegaliu", i: "pabaiga:mazinti"}
+  priteista:
+    klausimas: Ar teismas jau priteisė išlaikymą?
+    pagalba: "Tinka ir teismo patvirtintas jūsų susitarimas."
+    atsakymai:
+      - {id: ne, tekstas: Ne, i: tevyste}
+      - {id: taip, tekstas: "Taip", i: antstolis}
+  tevyste:
+    klausimas: Ar kitas tėvas ar mama įrašyti vaiko gimimo dokumente?
+    atsakymai:
+      - {id: taip, tekstas: "Taip", i: "pabaiga:prasyk"}
+      - {id: ne, tekstas: Ne, i: "pabaiga:tevyste"}
+  antstolis:
+    klausimas: Ar jau kreipeisi į antstolį?
+    atsakymai:
+      - {id: ne, tekstas: Dar ne, i: "pabaiga:antstoliui"}
+      - {id: taip, tekstas: "Taip, bet pinigų vis tiek nėra", i: "pabaiga:sodra"}
+pabaigos:
+  prasyk:
+    antraste: "Pareikalauk raštu ir ruoškis teismui"
+    santrauka: "Išlaikyti vaiką turi abu tėvai. Kol nėra teismo sprendimo, nei antstolis, nei „Sodra“ padėti negali."
+  tevyste:
+    antraste: "Pirma reikia nustatyti tėvystę"
+    santrauka: "Išlaikymo galima prašyti iš žmogaus, kuris teisiškai yra vaiko tėvas ar mama. Abu dalykus teismas gali spręsti kartu."
+  antstoliui:
+    antraste: "Nunešk teismo sprendimą antstoliui"
+    santrauka: "Pats teismo sprendimas pinigų neperveda. Antstolis juos nuskaito iš algos ar sąskaitos."
+  sodra:
+    antraste: "Prašyk „Sodros“ išmokos vaikui"
+    santrauka: "Kai skolininkas nemoka, dalį pinigų gali mokėti valstybė. Vėliau ji pati juos išsireikalaus."
+  ieskinys:
+    antraste: "Nesutaria? Prašyk teismo išlaikymo vaikui"
+    santrauka: "Už tokį prašymą teismui mokėti nereikia ir advokatas neprivalomas. Prašyk ir laikino išlaikymo."
+  mazinti:
+    antraste: "Mokėk, kiek gali, ir prašyk teismo sumažinti"
+    santrauka: "Pats ar pati sumos pakeisti negali, skola toliau augs. Veik dabar, ne kai ateis antstolis."
+eiga:
+  - kai: {pabaiga: [prasyk]}
+    klausimas: Ką atsakė kitas tėvas ar mama?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė mokėti, diena: "Kurią dieną atsisakė?", i: ieskinys, dokumentas: ieskinys-islaikymui}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei?", i: ieskinys, dokumentas: ieskinys-islaikymui}
+      - {id: puse, tekstas: "Siūlo mažiau, nei vaikui reikia", diena: "Kurią dieną pasiūlė?", i: paskutinis, dokumentas: antras-rastas}
+  - kai: {pabaiga: [antstoliui, sodra]}
+    klausimas: Ką atsakė antstolis ar „Sodra“?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė, diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: tyli, tekstas: "Tyli arba pinigų nėra", diena: "Kurią dieną kreipeisi?", i: istaiga, dokumentas: prasymas-perziureti}
+  - kai: {pabaiga: [tevyste, mazinti, ieskinys]}
+    klausimas: Kas nutiko toliau?
+    atsakymai:
+      - {id: atsisake, tekstas: "Kita pusė nesutinka arba teismas atsisakė", diena: "Kurią dieną tai sužinojai?", i: teismas, dokumentas: santrauka-teisininkui}
+sablonai:
+  paskutinis:
+    inst: kitas-tevas
+    lauko_id: kitas
+    laukas: {id: kitas, etikete: Kito tėvo ar mamos vardas ir pavardė, pvz: Vardenis Pavardenis}
+    paantraste: DĖL IŠLAIKYMO VAIKUI
+    dalykas: dėl išlaikymo vaikui
+    atsake_pvz: "Siūlo 80 eurų per mėnesį."
+    kodel_pvz: "Vien maistas, būreliai ir drabužiai per mėnesį kainuoja 420 eurų. Išlaidų sąrašą pridedu."
+    prasau_pvz: "Kas mėnesį iki 10 dienos pervesti 210 eurų ir apmokėti pusę gydymo išlaidų."
+    toliau: prašysiu teismo priteisti išlaikymą vaikui
+    toliau_tau: "prašyk teismo. Už tokį prašymą mokėti nereikia"
+    toliau_kur: teismas
+    toliau_teiginiai: [skyrybos-isl-nemokamai, islaikymas-kur]
+  istaiga:
+    inst: sodra
+    lauko_id: istaiga
+    laukas: {id: istaiga, etikete: "Kam rašai: „Sodrai“ ar antstoliui", pvz: "„Sodros“ skyrius"}
+    ko_pvz: "skirti vaiko išlaikymo išmoką, nes išlaikymo negaunu tris mėnesius"
+    atsake_pvz: "Trūksta antstolio pažymos."
+    kodel_pvz: "Antstolio pažymą pridedu, tėvas nesumokėjo nė vienos įmokos."
+  teismas:
+    laukas: {id: kitas, etikete: Kito tėvo ar mamos vardas ir pavardė, pvz: Vardenis Pavardenis}
+    lauko_id: kitas
+    paantraste: DĖL IŠLAIKYMO VAIKUI
+    antraste: "Ginčas neišspręstas? Eik su teisininku"
+    santrauka: "Bylose dėl vaikų nemokama teisinė pagalba yra dažna. Pirma sužinok savo terminą."
+    sprendimo_etikete: Kada gavai atsakymą ar sprendimą
+    padaryta: "Raštu siūliau susitarti dėl išlaikymo."
+    termino_teiginiai: [islaikymas-atgal]
+    kodel_pvz: "Vaikas gyvena su manimi, per mėnesį jam reikia 420 eurų."
+    atsake_pvz: "Tėvas sako, kad neturi pajamų."
+    prasau_pvz: "Kad kas mėnesį vaikui būtų skiriama 210 eurų."
+irodymai:
+  - {id: islaidos, tekstas: "Nufotografuok čekius už vaiko maistą, drabužius, vaistus, būrelius ir būstą.", kodel: "Pagal juos teismas sprendžia, kiek vaikui reikia. Čekiai greitai išblunka."}
+  - {id: israsas, tekstas: "Atsisiųsk banko išrašą. Jame matyti, kiek ir kada pervedė kitas tėvas ar mama."}
+  - {id: zinutes, tekstas: "Išsaugok žinutes, kuriose prašei pinigų arba žadėjo mokėti.", kodel: "Jos parodo, kad prašei ir kada."}
+  - {id: pajamos, tekstas: "Pasižymėk, ką žinai apie kito tėvo darbą, automobilį ar keliones. Rink tik tai, kas viešai matoma."}
+veiksmai:
+  - {id: suma, kai: {pabaiga: [prasyk, ieskinys, tevyste]}, kada: siandien, tekstas: "Suskaičiuok, kiek vaikui išleidi per mėnesį: maistas, būstas, drabužiai, gydymas, būreliai.", kaip: ["Paimk paskutinius 3 mėnesius ir padalyk iš trijų.", "Atskirai parašyk, kiek gali skirti pats ar pati."], teiginiai: [islaikymas-dydis]}
+  - {id: reikalavimas, kai: {pabaiga: [prasyk]}, kada: siandien, tekstas: "Raštu paprašyk mokėti kas mėnesį. Nurodyk sumą, dieną ir sąskaitą.", kaip: ["Jei bijai kito žmogaus, nerašyk. Pirma skambink specializuotos pagalbos centrui."], dokumentas: prasymas-moketi, kur: kitas-tevas, teiginiai: [skyrybos-isl-vaikui]}
+  - {id: vaiko-konsultacija, kai: {pabaiga: [prasyk, tevyste, ieskinys]}, kada: savaite, tekstas: "Užsirašyk į nemokamą teisininko konsultaciją savo savivaldybėje.", kaip: ["Paklausk, ar gali gauti nemokamą advokatą teismui."], kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas, bendra-tp-antrine-kaip]}
+  - {id: susitarimas, kai: {pabaiga: [prasyk]}, kada: veliau, tekstas: "Jei susitarsite, paprašykite teismo susitarimą patvirtinti. Tik tada jį galės vykdyti antstolis.", kur: teismas, teiginiai: [islaikymas-kur]}
+  - {id: grizk, kai: {pabaiga: [prasyk]}, kada: veliau, tekstas: "Jei atsisakys ar tylės, grįžk čia ir pažymėk atsakymą. Paruošime prašymą teismui."}
+  - {id: tevyste, kai: {pabaiga: [tevyste]}, kada: siandien, tekstas: "Pasiūlyk pripažinti tėvystę geruoju. Tai daroma civilinės metrikacijos skyriuje.", dokumentas: prasymas-tevystei, kur: metrikacija, teiginiai: [gime-tevyste-nesusituoke]}
+  - {id: tevyste-teismas, kai: {pabaiga: [tevyste]}, kada: savaite, tekstas: "Jei nesutinka, teismo prašyk nustatyti tėvystę ir kartu priteisti išlaikymą.", kaip: ["Teismas gali skirti DNR tyrimą.", "Paklausk teisininko, kas už jį moka."], kur: teismas, teiginiai: [islaikymas-kur, skyrybos-isl-nemokamai]}
+  - {id: antstolis, kai: {pabaiga: [antstoliui]}, kada: siandien, tekstas: "Paimk iš teismo vykdomąjį raštą ir nunešk antstoliui.", kaip: ["Teisme paprašyk vykdomojo rašto dėl išlaikymo.", "Antstolį gali pasirinkti antstoliurumai.lt."], dokumentas: prasymas-antstoliui, kur: antstolis, teiginiai: [islaikymas-antstolis]}
+  - {id: skola-sk, kai: {pabaiga: [antstoliui, sodra]}, kada: siandien, tekstas: "Surašyk, už kuriuos mėnesius negavai pinigų ir kiek iš viso.", teiginiai: [skyrybos-isl-sodra]}
+  - {id: sodra, kai: {pabaiga: [sodra]}, kada: siandien, tekstas: "Pateik „Sodrai“ prašymą dėl vaiko išlaikymo išmokos. Ji padeda, kai pinigų negauni ilgiau nei mėnesį.", dokumentas: prasymas-sodrai, kur: sodra, teiginiai: [skyrybos-isl-sodra, islaikymas-sodra-dydis]}
+  - {id: pazyma, kai: {pabaiga: [sodra]}, kada: siandien, tekstas: "Paprašyk antstolio pažymos, kad išlaikymo negauni. Jos dažnai prireikia „Sodrai“.", kur: antstolis, teiginiai: [islaikymas-sodra-pazyma]}
+  - {id: antstoliui-info, kai: {pabaiga: [antstoliui, sodra]}, kada: savaite, tekstas: "Pasakyk antstoliui, ką žinai apie skolininko darbą, automobilį ar turtą. Taip išieškoti lengviau.", kur: antstolis}
+  - {id: sodra-veliau, kai: {pabaiga: [antstoliui]}, kada: veliau, tekstas: "Jei ir per antstolį pinigų nėra ilgiau nei mėnesį, grįžk čia dėl „Sodros“ išmokos.", kur: sodra, teiginiai: [skyrybos-isl-sodra]}
+  - {id: ieskinys, kai: {pabaiga: [ieskinys]}, kada: siandien, tekstas: "Paruošk prašymą teismui dėl išlaikymo vaikui. Kartu prašyk laikino išlaikymo, kol vyks byla.", kaip: ["Pateikti gali e.teismas.lt arba apylinkės teisme pagal savo gyvenamąją vietą.", "Teismo mokesčio už tai mokėti nereikia."], dokumentas: ieskinys-islaikymui, kur: teismas, teiginiai: [islaikymas-kur, skyrybos-isl-nemokamai, islaikymas-atgal]}
+  - {id: i-mediacija, kai: {pabaiga: [ieskinys]}, kada: siandien, tekstas: "Paklausk teisininko, ar prieš teismą privaloma mediacija. Tai susitikimas su taikintoju.", kur: teisine-pagalba}
+  - {id: m-moketi, kai: {pabaiga: [mazinti]}, kada: siandien, tekstas: "Nenustok mokėti visai. Mokėk, kiek gali, pavedimu ir su prierašu „išlaikymas vaikui“."}
+  - {id: m-rastas, kai: {pabaiga: [mazinti]}, kada: siandien, tekstas: "Parašyk kitam tėvui ar mamai, kas pasikeitė ir kiek gali mokėti dabar.", dokumentas: prasymas-mazinti, kur: kitas-tevas}
+  - {id: m-teismas, kai: {pabaiga: [mazinti]}, kada: savaite, tekstas: "Prašyk teismo sumažinti išlaikymą. Pasiimk pajamų pažymas ir gydytojo dokumentus.", kur: teisine-pagalba, teiginiai: [islaikymas-mazinti, bendra-tp-pirmine-kas]}
+  - {id: m-antstolis, kai: {pabaiga: [mazinti]}, kada: savaite, tekstas: "Jei jau skaičiuoja antstolis, nueik pas jį su pajamų įrodymais ir paklausk dėl mokėjimo dalimis.", kur: antstolis}
+terminai: []
+dokumentai:
+  - id: prasymas-moketi
+    kai: {pabaiga: [prasyk]}
+    pavadinimas: Prašymas mokėti išlaikymą vaikui
+    paaiskinimas: "Ramus raštas kitam tėvui ar mamai su aiškia suma."
+    laukai: &isl
+      - {id: kitas, etikete: Kito tėvo ar mamos vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: vaikas, etikete: Vaiko vardas ir amžius, pvz: "Vardenė, 7 metai"}
+      - {id: islaidos, etikete: Kiek per mėnesį kainuoja vaiko poreikiai, tipas: ilgas, pvz: "Maistas 160, būstas 90, drabužiai 50, gydymas 40, būreliai 80 eurų. Iš viso 420 eurų."}
+      - {id: suma, etikete: Kiek prašai kas mėnesį, tipas: suma, pvz: "210"}
+      - {id: nuo, etikete: Nuo kurios dienos, tipas: data}
+      - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+    gavejas: ["{{kitas}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL IŠLAIKYMO VAIKUI
+    pastraipos:
+      - "Rašau dėl mūsų vaiko. Vardas ir amžius: {{vaikas}}. Vaikas gyvena su manimi."
+      - "Vaiko poreikiai per mėnesį: {{islaidos}}"
+      - "Abu privalome vaiką išlaikyti. Prašau nuo {{nuo}} kas mėnesį iki 10 dienos pervesti {{suma}} į sąskaitą {{saskaita}}."
+      - "Jei su suma nesutinki, per 14 dienų parašyk, kiek gali skirti ir kodėl. Galime susitarimą pasirašyti ir paprašyti teismo jį patvirtinti."
+      - "Jei susitarti nepavyks, prašysiu teismo priteisti išlaikymą."
+    priedai: [Vaiko išlaidų sąrašas]
+    kaip_pateikti: ["Siųsk el. paštu arba žinute, kad liktų įrodymas.", "Rašyk tik apie vaiką ir pinigus, be priekaištų."]
+  - id: prasymas-tevystei
+    kai: {pabaiga: [tevyste]}
+    pavadinimas: Pasiūlymas pripažinti tėvystę
+    paaiskinimas: "Raštas žmogui, kurį laikai vaiko tėvu."
+    laukai:
+      - {id: kitas, etikete: Vaiko tėvo vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: vaikas, etikete: Vaiko vardas ir gimimo data, pvz: "Vardenė, 2026 m. gegužės 3 d."}
+      - {id: iki, etikete: Iki kurios dienos lauksi atsakymo, tipas: data}
+    gavejas: ["{{kitas}}"]
+    antraste: PASIŪLYMAS
+    paantraste: DĖL TĖVYSTĖS PRIPAŽINIMO
+    pastraipos:
+      - "Rašau dėl vaiko: {{vaikas}}. Esi šio vaiko tėvas, bet dokumentuose tai neįrašyta."
+      - "Siūlau kartu nueiti į civilinės metrikacijos skyrių ir pripažinti tėvystę. Vaikui tai svarbu dėl išlaikymo, palikimo ir ryšio su tavimi."
+      - "Jei abejoji, siūlau DNR tyrimą."
+      - "Atsakymo lauksiu iki {{iki}}. Jei susitarti nepavyks, prašysiu teismo nustatyti tėvystę ir priteisti išlaikymą."
+    kaip_pateikti: ["Siųsk taip, kad liktų įrodymas: el. paštu, žinute ar registruotu laišku.", "Atsakymą išsaugok."]
+  - id: ieskinys-islaikymui
+    kai: {pabaiga: [ieskinys]}
+    pavadinimas: Paruoštukas teismui dėl išlaikymo
+    paaiskinimas: "Šį tekstą perkelsi į teismo formą arba parodysi teisininkui."
+    laukai:
+      - {id: teismas, etikete: Apylinkės teismas, pvz: Šiaulių apylinkės teismas}
+      - {id: kitas, etikete: Kito tėvo ar mamos vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: adresas_kito, etikete: Kito tėvo ar mamos adresas, pvz: "Gatvės g. 5, Miestas"}
+      - {id: vaikas, etikete: Vaiko vardas ir gimimo data, pvz: "Vardenė, 2019 m. gegužės 3 d."}
+      - {id: islaidos, etikete: Kiek per mėnesį kainuoja vaiko poreikiai, tipas: ilgas, pvz: "Maistas 160, būstas 90, drabužiai 50, gydymas 40, būreliai 80 eurų. Iš viso 420 eurų."}
+      - {id: suma, etikete: Kiek prašai kas mėnesį, tipas: suma, pvz: "210"}
+      - {id: pajamos, etikete: Ką žinai apie abiejų pajamas, tipas: ilgas, pvz: "Mano alga 1100 eurų. Tėvas dirba vairuotoju, tikslios algos nežinau."}
+      - {id: nuo, etikete: Nuo kada pinigų negauni, tipas: data}
+      - {id: pirmas_rastas, etikete: Kada raštu prašei mokėti, tipas: data}
+      - {id: ka_atsake, kai: {atsakas: [atsisake]}, etikete: Ką atsakė, tipas: ilgas, pvz: "Pinigų neturi ir mokėti neketina."}
+    siuntejo_vaidmuo: Ieškovas (-ė)
+    gavejas: ["{{teismas}}", "Atsakovas (-ė): {{kitas}}, {{adresas_kito}}"]
+    antraste: IEŠKINYS
+    paantraste: DĖL IŠLAIKYMO NEPILNAMEČIAM VAIKUI PRITEISIMO
+    pastraipos:
+      - "Atsakovas (-ė) ir aš esame vaiko tėvai. Vaikas: {{vaikas}}. Vaikas gyvena su manimi."
+      - "Atsakovas (-ė) vaiko neišlaiko arba skiria per mažai nuo {{nuo}}."
+      - "Raštu prašiau mokėti {{pirmas_rastas}}."
+      - {kai: {atsakas: [atsisake]}, tekstas: "Gavau atsakymą: {{ka_atsake}}"}
+      - {kai: {atsakas: [tyli]}, tekstas: "Atsakymo negavau."}
+      - "Vaiko poreikiai per mėnesį: {{islaidos}}"
+      - "Tėvų pajamos: {{pajamos}}"
+      - "Abu tėvai privalo išlaikyti savo nepilnametį vaiką (Civilinio kodekso 3.192 straipsnis)."
+      - "Prašau:"
+      - sarasas:
+          - "Priteisti vaikui iš atsakovo (-ės) išlaikymą: po {{suma}} kas mėnesį nuo kreipimosi į teismą iki vaiko pilnametystės."
+          - "Kol byla neišnagrinėta, nustatyti tokio paties dydžio laikiną išlaikymą."
+          - "Išreikalauti duomenis apie atsakovo (-ės) pajamas ir turtą."
+      - "Prašymas priteisti išlaikymą žyminiu mokesčiu neapmokestinamas (Civilinio proceso kodekso 83 straipsnis)."
+    priedai: [Vaiko gimimo dokumento kopija, Vaiko išlaidų sąrašas ir čekiai, Mano pajamų pažyma, Raštas kitam tėvui ar mamai]
+    kaip_pateikti: ["Prieš pateikimą parodyk teisininkui nemokamoje konsultacijoje.", "Pateik per e.teismas.lt arba nunešk į apylinkės teismą."]
+  - id: prasymas-antstoliui
+    kai: {pabaiga: [antstoliui]}
+    pavadinimas: Prašymas antstoliui išieškoti išlaikymą
+    paaiskinimas: "Raštas antstoliui kartu su teismo dokumentu."
+    laukai:
+      - {id: antstolis, etikete: Antstolio vardas ir pavardė, pvz: Antstoliui Vardeniui Pavardeniui}
+      - {id: kitas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: sprendimas, etikete: Teismo dokumento numeris ir data, pvz: "Vykdomasis raštas 0-00-000, 2026 m. gegužės 3 d."}
+      - {id: suma, etikete: Kiek turi mokėti kas mėnesį, tipas: suma, pvz: "210"}
+      - {id: skola, etikete: Kiek jau skolingas, tipas: suma, pvz: "630"}
+      - {id: zinai, etikete: Ką žinai apie darbą ir turtą, tipas: ilgas, neprivalomas: true, pvz: "Dirba UAB „Vežėjas“, turi automobilį."}
+      - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+    gavejas: ["{{antstolis}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL IŠLAIKYMO VAIKUI IŠIEŠKOJIMO
+    pastraipos:
+      - "Prašau priimti vykdyti teismo dokumentą: {{sprendimas}}."
+      - "Skolininkas (-ė): {{kitas}}. Kas mėnesį turi mokėti {{suma}}. Susikaupusi skola: {{skola}}."
+      - {jei: zinai, tekstas: "Man žinoma apie skolininko (-ės) pajamas ir turtą: {{zinai}}"}
+      - "Prašau:"
+      - {sarasas: ["Išieškoti susikaupusią skolą ir kiekvieno mėnesio įmokas.", "Pinigus pervesti į sąskaitą {{saskaita}}.", "Jei per mėnesį išieškoti nepavyks, išduoti pažymą „Sodrai“ dėl negauto išlaikymo."]}
+    priedai: [Vykdomasis raštas]
+    kaip_pateikti: ["Nunešk arba išsiųsk registruotu laišku kartu su vykdomuoju raštu.", "Pasidaryk visų dokumentų kopijas."]
+  - id: prasymas-sodrai
+    kai: {pabaiga: [sodra]}
+    pavadinimas: Prašymas „Sodrai“ dėl vaiko išlaikymo išmokos
+    paaiskinimas: "Kai teismas priteisė, bet pinigų negauni ilgiau nei mėnesį."
+    laukai:
+      - {id: vaikas, etikete: Vaiko vardas ir gimimo data, pvz: "Vardenė, 2019 m. gegužės 3 d."}
+      - {id: kitas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: sprendimas, etikete: Teismo sprendimo numeris ir data, pvz: "e2-0000-000/2026, 2026 m. gegužės 3 d."}
+      - {id: suma, etikete: Kiek priteista kas mėnesį, tipas: suma, pvz: "210"}
+      - {id: nuo, etikete: Nuo kada pinigų negauni, tipas: data}
+      - {id: antstolis, etikete: Antstolio vardas ir bylos numeris, pvz: "Vardenis Pavardenis, 0000/26/00000"}
+      - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+    gavejas: [„Sodrai“]
+    antraste: PRAŠYMAS
+    paantraste: DĖL VAIKO IŠLAIKYMO IŠMOKOS
+    pastraipos:
+      - "Prašau skirti vaiko išlaikymo išmoką. Vaikas: {{vaikas}}. Vaikas gyvena su manimi."
+      - "Išlaikymą priteisė teismas: {{sprendimas}}. Kas mėnesį turi būti mokama {{suma}}."
+      - "Skolininkas (-ė): {{kitas}}. Išlaikymo negaunu nuo {{nuo}}."
+      - "Išieško antstolis: {{antstolis}}."
+      - "Išmoką prašau pervesti į sąskaitą {{saskaita}}."
+      - "Jei trūksta dokumentų, prašau raštu nurodyti, kurių."
+    priedai: [Teismo sprendimo kopija, Antstolio pažyma]
+    kaip_pateikti: ["Pildyk paskyroje sodra.lt arba nunešk į skyrių.", "Antstolio pažymą gauk prieš pat kreipimąsi, kad nebūtų pasenusi."]
+  - id: prasymas-mazinti
+    kai: {pabaiga: [mazinti]}
+    pavadinimas: Prašymas laikinai mažinti išlaikymą
+    paaiskinimas: "Raštas kitam tėvui ar mamai. Teismo sprendimo jis nepakeičia."
+    laukai:
+      - {id: kitas, etikete: Kito tėvo ar mamos vardas ir pavardė, pvz: Vardenė Pavardenė}
+      - {id: vaikas, etikete: Vaiko vardas, pvz: Vardenė}
+      - {id: dabar, etikete: Kiek turi mokėti dabar, tipas: suma, pvz: "300"}
+      - {id: galiu, etikete: Kiek gali mokėti, tipas: suma, pvz: "180"}
+      - {id: kodel, etikete: Kas pasikeitė, tipas: ilgas, pvz: "Nuo lapkričio sergu ir gaunu tik ligos išmoką, 640 eurų per mėnesį."}
+      - {id: iki, etikete: Iki kada prašai mokėti mažiau, tipas: data}
+    gavejas: ["{{kitas}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL MAŽESNIO IŠLAIKYMO VAIKUI
+    pastraipos:
+      - "Rašau dėl išlaikymo vaikui. Vaiko vardas: {{vaikas}}. Dabar turiu mokėti {{dabar}} per mėnesį."
+      - "Mano padėtis pasikeitė: {{kodel}}"
+      - "Prašau iki {{iki}} sutikti su mažesne suma: {{galiu}} per mėnesį. Mokėsiu pavedimu, kaip ir iki šiol."
+      - "Vaiką išlaikyti noriu ir toliau. Pajamų dokumentus pridedu."
+      - "Dėl galutinės sumos kreipsiuosi į teismą. Kviečiu susitarti, kad jį pateiktume kartu."
+    priedai: [Pajamų pažyma, Kiti įrodymai apie pasikeitusią padėtį]
+    kaip_pateikti: ["Siųsk el. paštu arba žinute.", "Net jei kitas sutinka, prašyk teismo pakeisti sprendimą. Kitaip skola gali kauptis."]
+telefonai:
+  - {id: teisininkui, kai: {pabaiga: [prasyk, tevyste, ieskinys, mazinti]}, kam: teisine-pagalba, tikslas: Kaip užsirašyti pas teisininką, sakyk: ["Laba diena. Man reikia nemokamos teisininko konsultacijos dėl vaiko išlaikymo."], klausk: ["Kada artimiausias laikas?", "Kokius dokumentus atsinešti?", "Ar man priklauso nemokamas advokatas teismui?"], uzsirasyk: [Konsultacijos diena ir vieta]}
+  - {id: antstoliui, kai: {pabaiga: [antstoliui]}, kam: antstolis, tikslas: Skambutis antstoliui, sakyk: ["Laba diena. Turiu teismo sprendimą dėl išlaikymo vaikui. Noriu, kad jį vykdytumėte."], klausk: ["Kokių dokumentų reikia?", "Ar man reikės ką nors mokėti?", "Kada galiu tikėtis pirmų pinigų?"], uzsirasyk: [Antstolio vardas, Bylos numeris]}
+  - {id: sodrai, kai: {pabaiga: [sodra]}, kam: sodra, tikslas: Skambutis „Sodrai“, sakyk: ["Laba diena. Teismas priteisė išlaikymą vaikui, bet pinigų negaunu. Noriu prašyti išmokos."], klausk: ["Kokių dokumentų reikia?", "Kokio dydžio išmoką gaučiau?", "Nuo kada ją mokėtumėte?"], uzsirasyk: [Reikalingi dokumentai, Išmokos dydis]}
+klaidos:
+  - {kai: {ne: {kas: [moku]}}, tekstas: "Neleisti vaikui matytis su kitu tėvu ar mama dėl pinigų. Tai du skirtingi dalykai."}
+  - {kai: {ne: {kas: [moku]}}, tekstas: "Imti grynuosius be raštelio. Prašyk pavedimo su prierašu „išlaikymas vaikui“."}
+  - {kai: {ne: {kas: [moku]}}, tekstas: "Laukti metų metus. Už kiek praėjusio laiko pinigus dar priteis, tiksliai nepatvirtinome.", teiginiai: [islaikymas-atgal]}
+  - {kai: {kas: [moku]}, tekstas: "Nustoti mokėti, kol teismas nepakeitė sumos. Skola auga, gali prasidėti ir baudžiamoji byla.", teiginiai: [islaikymas-antstolis]}
+  - {kai: {kas: [moku]}, tekstas: "Duoti grynuosius ar pirkti dovanas vietoj išlaikymo. Vėliau to neįrodysi."}
+  - {kai: {kas: [moku]}, tekstas: "Susitarti tik žodžiu, kad mokėsi mažiau. Teismo sprendimas lieka galioti.", teiginiai: [islaikymas-mazinti]}
+teisininkas:
+  - {tekstas: "Kitas tėvas ar mama gyvena užsienyje, slepia pajamas arba neigia tėvystę."}
+  - {tekstas: "Buvo smurto arba bijai kito žmogaus."}
+  - {tekstas: "Vaikui jau 18 metų, bet jis dar mokosi.", teiginiai: [islaikymas-24]}

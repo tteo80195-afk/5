@@ -85,7 +85,7 @@ test('atlikti darbai, savas priminimas ir ištrynimas', async ({ page }) => {
 test('visų situacijų pirmas klausimas atsidaro iš pradžios', async ({ page }) => {
   await page.goto('/');
   const nuorodos = await page.locator('.lenta a').evaluateAll((a) => a.map((x) => x.getAttribute('href')!));
-  expect(nuorodos).toHaveLength(12);
+  expect(nuorodos).toHaveLength(18);
   for (const n of nuorodos) {
     await page.goto('/' + n);
     await expect(page.locator('.atsakymai button, .datos-forma').first()).toBeVisible();

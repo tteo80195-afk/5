@@ -1,0 +1,104 @@
+- id: skyrybos-notaras
+  teiginys: "Pas notarą gali išsiskirti, jei tinka visos sąlygos: nuo santuokos praėjo daugiau nei metai, abu sudarėte sutartį dėl pasekmių, daugiau nei metus negyvenate kartu, neturite bendrų nepilnamečių vaikų ir abu esate veiksnūs."
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: https://www.notarurumai.lt/data/public/uploads/2024/01/santuokos-nutraukimas_1.pdf
+  busena: patikrinta
+  data: 2026-12-28
+  citata: sutuoktiniai daugiau negu metus netvarko bendro ūkio, negyvena santuokinio gyvenimo
+- id: skyrybos-notaras-isigalioja
+  teiginys: Notaro patvirtinta sutartis įsigalioja kitą darbo dieną. Teismo sprendimas įsigalioja po 30 dienų nuo paskelbimo.
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: https://www.notarurumai.lt/data/public/uploads/2024/01/santuokos-nutraukimas_1.pdf
+  busena: patikrinta
+  data: 2026-12-28
+  citata: įsigalioja jau kitą darbo dieną po jos patvirtinimo
+- id: skyrybos-notaras-susitaikyti
+  teiginys: Notaras privalo pasiūlyti susitaikyti ir tam atidėti iki 6 mėnesių. Raštu galite atsisakyti.
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: https://www.notarurumai.lt/data/public/uploads/2024/01/santuokos-nutraukimas_1.pdf
+  busena: patikrinta
+  data: 2026-12-28
+  citata: Sutuoktiniai raštu tokio pasiūlymo gali atsisakyti
+- id: skyrybos-kreditoriai
+  teiginys: Jei turite skolų ir dalijatės bendrą turtą, apie skyrybas reikia pranešti kreditoriams. Jie turi 30 dienų pareikšti nuomonę, anksčiau notaras sutarties netvirtina.
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: https://www.notarurumai.lt/data/public/uploads/2024/01/santuokos-nutraukimas_1.pdf
+  busena: patikrinta
+  data: 2026-12-28
+  terminas: {kiek: 30, vienetas: dienos}
+- id: skyrybos-sutartis-turinys
+  teiginys: Skyrybų sutartyje surašoma, kaip dalijate turtą ir skolas, ar vienas išlaikys kitą ir kokios bus pavardės.
+  aktas: Civilinis kodeksas
+  straipsnis: 3.53 str.
+  nuoroda: https://www.notarurumai.lt/data/public/uploads/2024/01/santuokos-nutraukimas_1.pdf
+  busena: patikrinta
+  data: 2026-12-28
+  pastaba: Straipsnio numeris iš bendrų žinių, brošiūroje nenurodytas.
+- id: skyrybos-bendru
+  teiginys: Teisme abiejų sutikimu išsiskirti galima, jei nuo santuokos praėjo daugiau nei metai, abu sudarėte sutartį dėl pasekmių ir abu esate veiksnūs.
+  aktas: Civilinis kodeksas
+  straipsnis: 3.51 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/divorce-and-legal-separation/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: nuo santuokos sudarymo yra praėję daugiau nei vieneri metai;
+  pastaba: Puslapis atnaujintas 2020-12-17.
+- id: skyrybos-vienas
+  teiginys: Vienas sutuoktinis gali prašyti skyrybų, jei daugiau nei metus gyvenate skyrium. Yra ir kitų pagrindų, pavyzdžiui, kitas dingęs arba atlieka ilgesnę nei metų bausmę.
+  aktas: Civilinis kodeksas
+  straipsnis: 3.55 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/divorce-and-legal-separation/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Puslapis atnaujintas 2020-12-17.
+- id: skyrybos-kalte
+  teiginys: "Skyrybų galima prašyti ir dėl kito sutuoktinio kaltės: neištikimybės, žiauraus elgesio su šeima arba kai paliko šeimą ir daugiau nei metus ja nesirūpina."
+  aktas: Civilinis kodeksas
+  straipsnis: 3.60 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/divorce-and-legal-separation/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Puslapis atnaujintas 2020-12-17.
+- id: skyrybos-teismas
+  teiginys: Skyrybų bylas nagrinėja apylinkės teismas. Kai sutariate arba prašo vienas, kreipiamasi pagal prašančio žmogaus gyvenamąją vietą. Kai prašoma dėl kaltės, paprastai pagal kito sutuoktinio.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: null
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/divorce-and-legal-separation/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Jei su tavimi gyvena nepilnamečiai vaikai, dėl kaltės gali kreiptis ir pagal savo gyvenamąją vietą.
+- id: skyrybos-isl-vaikui
+  teiginys: Abu tėvai privalo išlaikyti vaiką iki 18 metų, net jei negyvena kartu. Jei susitarti nepavyksta, išlaikymą priteisia teismas.
+  aktas: Civilinis kodeksas
+  straipsnis: 3.192 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/family-maintenance/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: iki pilnametystės (iki 18 m.) visais atvejais
+- id: skyrybos-isl-nemokamai
+  teiginys: Prašant išlaikymo vaikui, žyminio mokesčio teismui mokėti nereikia. Teismas gali priteisti ir laikiną išlaikymą, kol byla nesibaigė.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 83 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/family-maintenance/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Ieškovai bylose dėl išlaikymo priteisimo atleidžiami nuo žyminio mokesčio mokėjimo
+- id: skyrybos-isl-sodra
+  teiginys: Jei teismas išlaikymą priteisė, bet vaikas jo negauna ilgiau nei mėnesį, dalį gali mokėti „Sodra“. Vėliau ji pinigus išsireikalauja iš skolingo tėvo ar mamos.
+  aktas: Civilinis kodeksas
+  straipsnis: 3.204 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/family-maintenance/lt_lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Valstybė išlaiko nepilnamečius vaikus, ilgiau kaip mėnesį negaunančius išlaikymo
+- id: skyrybos-mokestis
+  teiginys: Kiek 2026 m. kainuoja skyrybų byla teisme ir pas notarą, patikimo šaltinio neradome.
+  aktas: null
+  straipsnis: null
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28

@@ -1,0 +1,214 @@
+id: skrydis
+pavadinimas: Atšaukė ar vėlavo skrydis
+trumpai: "Kompensacija, pinigai už bilietą, skundas"
+ikona: lektuvas
+paieska: [atšaukė skrydį, atšauktas skrydis, skrydis vėlavo, lėktuvas vėluoja, atšaukė reisą, neįleido į lėktuvą, nepakilo lėktuvas, kompensacija už skrydį, oro linijos negrąžina pinigų, oro uoste laukiam, pavėlavo lėktuvas, pražuvo persėdimas, avialinijos atsisakė mokėti, perkėlė skrydį, skrydžio kompensacija, nespėjau į jungiamąjį skrydį]
+raktai: [skrydis, skrydį, skrydžio, lėktuvas, lėktuvą, reisas, reisą, oro linijos, avialinijos, oro uoste, wizzair, wizz, ryanair, airbaltic]
+pradzia: kas
+klausimai:
+  kas:
+    klausimas: Kas nutiko?
+    atsakymai:
+      - {id: laukiu, tekstas: "Dabar laukiu oro uoste", paaiskinimas: "Skrydis vėluoja arba jį atšaukė", i: "pabaiga:oro_uoste"}
+      - {id: atsauke, tekstas: Skrydį atšaukė, i: kryptis}
+      - {id: velavo, tekstas: "Atvykau 3 ar daugiau valandų vėliau", paaiskinimas: "Skaičiuok, kada atsidarė lėktuvo durys galutinėje vietoje", i: kryptis}
+      - {id: neileido, tekstas: "Neįleido į lėktuvą, nes trūko vietų", i: kryptis}
+  kryptis:
+    klausimas: Iš kur ir kur skridai?
+    pagalba: "Taisyklės galioja ir Islandijoje, Norvegijoje bei Šveicarijoje."
+    atsakymai:
+      - {id: is_es, tekstas: "Iš Lietuvos ar kitos ES šalies", i: atstumas}
+      - {id: i_es, tekstas: "Į ES su ES oro linija", paaiskinimas: "Pavyzdžiui, iš Turkijos į Vilnių su „airBaltic“", i: atstumas}
+      - {id: kitur, tekstas: "Kitur arba į ES su ne ES oro linija", i: "pabaiga:kitos_taisykles"}
+  atstumas:
+    klausimas: Koks buvo skrydžio atstumas?
+    pagalba: "Žiūrėk į žemėlapį tiesia linija. Pavyzdžiui, iš Vilniaus į Romą yra apie 1700 kilometrų."
+    atsakymai:
+      - {id: trumpas, tekstas: Iki 1500 kilometrų, paaiskinimas: "Varšuva, Oslas, Berlynas", i: pranese}
+      - {id: vidutinis, tekstas: Nuo 1500 iki 3500 kilometrų, paaiskinimas: "Roma, Barselona, Antalija", i: pranese}
+      - {id: tolimas, tekstas: Daugiau nei 3500 kilometrų, paaiskinimas: "Niujorkas, Bankokas, Dubajus", i: pranese}
+      - {id: nezinau, tekstas: Nežinau, i: pranese}
+  pranese:
+    klausimas: Kada sužinojai, kad skrydis neįvyks laiku?
+    atsakymai:
+      - {id: velai, tekstas: "Tą pačią dieną arba likus mažiau nei 2 savaitėms", i: "pabaiga:kompensacija"}
+      - {id: anksti, tekstas: Likus 2 savaitėms ar daugiau, i: "pabaiga:tik_pinigai"}
+pabaigos:
+  oro_uoste:
+    antraste: "Neišeik be rašto. Paklausk oro linijos, kas toliau"
+    santrauka: "Oro linija turi tavimi pasirūpinti, kol lauki. Šiandien svarbiausia surinkti įrodymus."
+  kompensacija:
+    antraste: "Prašyk kompensacijos raštu"
+    santrauka: "Rašyk oro linijai, ne bilietų pardavėjui. Jei ji nenori mokėti, pati turi įrodyti, kodėl."
+  tik_pinigai:
+    antraste: "Kompensacijos greičiausiai nebus, bet pinigai už bilietą priklauso"
+    santrauka: "Apie pakeitimą pranešė iš anksto. Vis tiek pats ar pati renkiesi: pinigai atgal arba kitas skrydis."
+  kitos_taisykles:
+    antraste: "ES taisyklės čia negalioja. Prašyk pagal bilieto sąlygas"
+    santrauka: "Pinigų už neįvykusį skrydį vis tiek gali prašyti. Padėti gali ir kelionės draudimas."
+  skundas:
+    antraste: "Oro linija nesutinka? Skųskis priežiūros įstaigai"
+    santrauka: "Skundas įstaigai nieko nekainuoja. Ji patikrina, ar oro linija tikrai turėjo rimtą priežastį."
+    laukia: {terminas: atsakymas, kai: {atsakas: [tyli]}, antraste: "Oro linija dar turi laiko atsakyti. Pasiruošk skundą", santrauka: "Jei iki nurodytos dienos neatsakys, siųsk skundą. Paruošk jį jau dabar."}
+eiga:
+  - kai: {pabaiga: [oro_uoste, kompensacija, tik_pinigai]}
+    klausimas: Ką atsakė oro linija?
+    atsakymai:
+      - {id: atsisake, tekstas: "Atsisakė mokėti", paaiskinimas: "Pavyzdžiui, sako, kad kaltas oras ar gedimas", diena: "Kurią dieną gavai atsakymą?", i: skundas, dokumentas: skundas-ltsa}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei oro linijai?", i: skundas, dokumentas: skundas-ltsa}
+      - {id: puse, tekstas: "Siūlo mažiau arba tik kuponą", diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+  - kai: {pabaiga: [kitos_taisykles]}
+    klausimas: Ką atsakė oro linija?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė grąžinti pinigus, diena: "Kurią dieną gavai atsakymą?", i: paskutinis, dokumentas: antras-rastas}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei oro linijai?", i: paskutinis, dokumentas: antras-rastas}
+  - kai: {pabaiga: [skundas]}
+    klausimas: Kuo baigėsi skundas?
+    atsakymai:
+      - {id: atsisake, tekstas: "Nusprendė ne mano naudai arba oro linija vis tiek nemoka", diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: puse, tekstas: Oro linija siūlo mažiau, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+sablonai:
+  derybos:
+    inst: oro-linija
+    lauko_id: oro_linija
+    laukas: {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+    dalykas: dėl skrydžio
+    kodel_pvz: "Skrydis buvo ilgesnis nei 1500 kilometrų, todėl vienam keleiviui priklauso 400 eurų. Kupono neprašiau."
+    toliau: kreipsiuosi į Lietuvos transporto saugos administraciją
+    toliau_tau: "skųskis Lietuvos transporto saugos administracijai"
+    toliau_kur: ltsa
+    toliau_teiginiai: [skrydis-ltsa, skrydis-dydis]
+  paskutinis:
+    inst: oro-linija
+    lauko_id: oro_linija
+    laukas: {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+    paantraste: DĖL PINIGŲ UŽ NEĮVYKUSĮ SKRYDĮ
+    dalykas: dėl neįvykusio skrydžio
+    atsake_pvz: "Bilietas negrąžinamas."
+    kodel_pvz: "Skrydį atšaukėte jūs, ne aš, todėl už jį mokėti neturiu."
+    prasau_pvz: "Grąžinti 320 eurų už bilietą į mano kortelę."
+    toliau: kreipsiuosi į Europos vartotojų centrą, o dėl kortelės mokėjimo į savo banką
+    toliau_tau: "paklausk Europos vartotojų centro, kas gali padėti, o banko, ar galima ginčyti kortelės mokėjimą"
+    toliau_kur: ecc
+  teismas:
+    laukas: {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+    lauko_id: oro_linija
+    paantraste: DĖL KOMPENSACIJOS UŽ SKRYDĮ
+    antraste: "Skundas nepadėjo? Paklausk teisininko, ar verta į teismą"
+    santrauka: "Pasverk sumą ir išlaidas. Dėl ginčo su kitos ES šalies oro linija yra ir paprastesnė teismo tvarka."
+    sprendimo_etikete: Kada gavai sprendimą
+    padaryta: "Raštu prašiau oro linijos kompensacijos ir skundžiausi priežiūros įstaigai."
+    kodel_pvz: "Lapkričio 20 d. skrydis iš Vilniaus į Romą atvyko 5 valandomis vėliau."
+    atsake_pvz: "Vėlavo dėl oro sąlygų, todėl kompensacija nepriklauso."
+    prasau_pvz: "Gauti 400 eurų kompensaciją."
+irodymai:
+  - {id: svieslente, kai: {kas: [laukiu]}, tekstas: "Nufotografuok oro uosto švieslentę su tavo skrydžiu ir laiku.", kodel: "Po valandos įrašas dingsta, o vėliau ginčijamasi dėl minučių."}
+  - {id: bilietas, tekstas: "Išsaugok bilietą, įlaipinimo korteles ir užsakymo numerį. Nufotografuok popierines.", kodel: "Oro linijos programėlė seną skrydį gali paslėpti."}
+  - {id: zinutes, tekstas: "Padaryk oro linijos žinučių ir laiškų ekrano nuotraukas su data.", kodel: "Nuo dienos, kada pranešė, priklauso, ar gausi kompensaciją."}
+  - {id: cekiai, tekstas: "Nufotografuok čekius už maistą, viešbutį ir taksi.", kodel: "Čekio raštas išblunka, o be čekio pinigų nebegrąžins."}
+  - {id: priezastis, tekstas: "Užsirašyk, kokią priežastį ir kas pasakė. Jei gali, paprašyk ją parašyti."}
+veiksmai:
+  - {id: rupinimasis, kai: {pabaiga: [oro_uoste]}, kada: dabar, tekstas: "Prieik prie oro linijos darbuotojo. Paprašyk maisto, gėrimų ir, jei teks nakvoti, viešbučio.", kaip: ["Paklausk: „Kada skrisime ir kodėl vėluojame?“", "Jei niekas nepadeda, nusipirk būtiniausių dalykų pats ar pati ir išsaugok čekius. Nepirk prabangiai."], kur: oro-linija, teiginiai: [skrydis-rupinimasis]}
+  - {id: rinkis, kai: {pabaiga: [oro_uoste]}, kada: siandien, tekstas: "Jei skrydį atšaukė, pasirink: kitas skrydis be priemokos arba pinigai atgal. Pasirinkti gali tik vieną kartą.", kaip: ["Jei pasirinksi pinigus, oro linija tavimi toliau nebesirūpins.", "Neimk kupono, jei nori pinigų.", "Jei išskristi vėluoja 5 valandas ar daugiau, taip pat gali neskristi ir atgauti pinigus."], teiginiai: [skrydis-pasirinkimas, skrydis-velavimas-3h]}
+  - {id: veliau-prasyk, kai: {pabaiga: [oro_uoste]}, kada: savaite, tekstas: "Grįžk čia, kai atvyksi. Jei atvykai 3 ar daugiau valandų vėliau, prašyk kompensacijos.", dokumentas: reikalavimas, kur: oro-linija, teiginiai: [skrydis-velavimas-3h, skrydis-dydis]}
+  - {id: duomenys, kai: {pabaiga: [kompensacija, tik_pinigai, kitos_taisykles]}, kada: siandien, tekstas: "Susirask užsakymo numerį, skrydžio numerį ir tikslų atvykimo laiką."}
+  - {id: kiek, kai: {pabaiga: [kompensacija], atstumas: [trumpas]}, kada: siandien, tekstas: "Tau gali priklausyti 250 eurų. Tiek pat priklauso kiekvienam kartu skridusiam žmogui.", teiginiai: [skrydis-dydis, skrydis-kada-galioja]}
+  - {id: kiek-v, kai: {pabaiga: [kompensacija], atstumas: [vidutinis]}, kada: siandien, tekstas: "Tau gali priklausyti 400 eurų. Tiek pat priklauso kiekvienam kartu skridusiam žmogui.", teiginiai: [skrydis-dydis, skrydis-kada-galioja]}
+  - {id: kiek-t, kai: {pabaiga: [kompensacija], atstumas: [tolimas]}, kada: siandien, tekstas: "Tau gali priklausyti 600 eurų, o skrydžiui ES viduje 400 eurų. Tiek pat priklauso kiekvienam kartu skridusiam žmogui.", teiginiai: [skrydis-dydis, skrydis-kada-galioja]}
+  - {id: kiek-n, kai: {pabaiga: [kompensacija], atstumas: [nezinau]}, kada: siandien, tekstas: "Pasitikrink atstumą internete. Nuo jo priklauso suma: 250, 400 arba 600 eurų žmogui.", teiginiai: [skrydis-dydis, skrydis-kada-galioja]}
+  - {id: rasyk, kai: {pabaiga: [kompensacija]}, kada: siandien, tekstas: "Išsiųsk prašymą oro linijai, kuri skraidino. Dažnai tam yra forma jos svetainėje.", kaip: ["Kreipkis pats ar pati. Tarpininkai pasiima dalį pinigų.", "Jei pildai formą, mūsų raštą įkelk kaip priedą arba nukopijuok tekstą.", "Pasidaryk išsiųstos formos nuotrauką."], dokumentas: reikalavimas, kur: oro-linija, teiginiai: [skrydis-atsakymas-2men]}
+  - {id: rasyk-pinigai, kai: {pabaiga: [tik_pinigai, kitos_taisykles]}, kada: siandien, tekstas: "Parašyk oro linijai, ko nori: pinigų už bilietą ar kito skrydžio.", kaip: ["Jei bilietą pirkai per tarpininką, parašyk abiem.", "Jei siūlo tik kuponą, gali jo atsisakyti."], dokumentas: reikalavimas, kur: oro-linija, teiginiai: [skrydis-pasirinkimas, skrydis-pinigai-7d]}
+  - {id: pranesta, kai: {pabaiga: [tik_pinigai]}, kada: savaite, tekstas: "Patikrink, kurią dieną tikrai gavai pranešimą. Jei liko mažiau nei 2 savaitės, prašyk ir kompensacijos.", teiginiai: [skrydis-pranese]}
+  - {id: draudimas, kai: {pabaiga: [kompensacija, tik_pinigai, kitos_taisykles]}, kada: savaite, tekstas: "Pažiūrėk, ar turi kelionės draudimą. Jis gali padengti viešbutį ar praleistą kitą skrydį."}
+  - {id: atsakymas, kai: {pabaiga: [kompensacija, tik_pinigai, oro_uoste]}, kada: veliau, tekstas: "Įsidėk priminimą. Jei {t:skrydis-atsakymas-2men} neatsako, grįžk čia ir pasirink „Tyli“.", teiginiai: [skrydis-atsakymas-2men]}
+  - {id: k-taisykles, kai: {pabaiga: [kitos_taisykles]}, kada: siandien, tekstas: "Paklausk oro linijos, kokios keleivių teisės galioja toje šalyje. Kai kurios šalys turi savo taisykles.", kur: oro-linija, teiginiai: [skrydis-kada-galioja]}
+  - {id: s-priezastis, kai: {pabaiga: [skundas], atsakas: [atsisake]}, kada: siandien, tekstas: "Perskaityk, kokią priežastį nurodė. Gedimas ar savų darbuotojų streikas paprastai nėra pasiteisinimas.", teiginiai: [skrydis-ypatingos]}
+  - {id: s-gavo, kai: {pabaiga: [skundas], atsakas: [tyli]}, kada: siandien, tekstas: "Pasitikrink, ar oro linija gavo prašymą. Susirask patvirtinimo laišką arba prašymo numerį.", kur: oro-linija}
+  - {id: s-skundas, palauk: true, iki: [atsakymas], praejus: "Oro linija laiku neatsakė. Siųsk skundą dabar.", kai: {pabaiga: [skundas]}, kada: siandien, tekstas: "Pateik skundą Lietuvos transporto saugos administracijai, jei skridai iš Lietuvos.", kaip: ["Jei skrydis prasidėjo kitoje ES šalyje, skundą siųsk tos šalies įstaigai.", "Kur tiksliai kreiptis, pasakys Europos vartotojų centras."], dokumentas: skundas-ltsa, kur: ltsa, teiginiai: [skrydis-ltsa, skrydis-atsakymas-2men]}
+  - {id: s-ecc, kai: {pabaiga: [skundas]}, kada: savaite, tekstas: "Jei oro linija yra kitoje ES šalyje, paprašyk ir Europos vartotojų centro pagalbos. Ji nemokama.", kur: ecc}
+  - {id: s-irodymai, kai: {pabaiga: [skundas]}, kada: siandien, tekstas: "Pridėk bilietą, prašymą oro linijai ir jos atsakymą. Be jų įstaiga prašys papildyti."}
+terminai:
+  - {id: atsakymas, kito: true, neperkelti: true, kai: {pabaiga: [skundas], atsakas: [tyli]}, pavadinimas: Oro linija turi atsakyti, nuo: atsakas_data, teiginys: skrydis-atsakymas-2men, praleidus: "Oro linija neatsakė. Siųsk skundą priežiūros įstaigai."}
+dokumentai:
+  - id: reikalavimas
+    kai: {pabaiga: [oro_uoste, kompensacija, tik_pinigai, kitos_taisykles]}
+    pavadinimas: Prašymas oro linijai
+    paaiskinimas: "Raštas dėl kompensacijos, pinigų už bilietą ir patirtų išlaidų."
+    butini: [oro_linija, skrydis, data]
+    laukai:
+      - {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+      - {id: uzsakymas, etikete: Užsakymo numeris, pvz: ABC123}
+      - {id: skrydis, etikete: Skrydžio numeris, pvz: "XX 1234"}
+      - {id: marsrutas, etikete: Iš kur ir į kur, pvz: "Vilnius, Roma"}
+      - {id: data, etikete: Skrydžio diena, tipas: data}
+      - {id: keleiviai, etikete: Visi kartu skridę žmonės, pvz: "Vardenis Pavardenis, Vardenė Pavardenė"}
+      - {id: kas_nutiko, etikete: Kas nutiko, tipas: ilgas, pvz: "Skrydis turėjo atvykti 14.00, o atvyko 19.30. Priežasties niekas nepaaiškino."}
+      - {id: kompensacija, kai: {ne: {pabaiga: [tik_pinigai, kitos_taisykles]}}, etikete: Kompensacija visiems keleiviams, tipas: suma, neprivalomas: true, pvz: "800", pagalba: "Žmonių skaičius padaugintas iš 250, 400 arba 600 eurų."}
+      - {id: bilietas, etikete: Kiek pinigų prašai grąžinti už bilietą, tipas: suma, neprivalomas: true, pvz: "240", pagalba: "Palik tuščią, jei skridai kitu skrydžiu."}
+      - {id: islaidos, etikete: Kiek išleidai maistui ir viešbučiui, tipas: suma, neprivalomas: true, pvz: "65"}
+      - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+    gavejas: ["{{oro_linija}}"]
+    antraste: PRAŠYMAS
+    paantraste: "DĖL ATŠAUKTO AR VĖLAVUSIO SKRYDŽIO"
+    pastraipos:
+      - "Skrydis: {{skrydis}} ({{marsrutas}}). Skrydžio diena: {{data}}. Užsakymo numeris: {{uzsakymas}}."
+      - "Keleiviai: {{keleiviai}}."
+      - "Kas nutiko: {{kas_nutiko}}"
+      - {kai: {ne: {pabaiga: [kitos_taisykles]}}, tekstas: "Remiuosi Reglamentu (EB) Nr. 261/2004. Prašau per 14 dienų sumokėti:"}
+      - {kai: {pabaiga: [kitos_taisykles]}, tekstas: "Prašau per 14 dienų sumokėti:"}
+      - sarasas:
+          - {kai: {ne: {pabaiga: [tik_pinigai, kitos_taisykles]}}, jei: kompensacija, tekstas: "Kompensaciją (7 straipsnis): {{kompensacija}}."}
+          - {jei: bilietas, tekstas: "Pinigus už nepanaudotus bilietus: {{bilietas}}."}
+          - {jei: islaidos, tekstas: "Maisto, viešbučio ir kitas būtinas išlaidas: {{islaidos}}."}
+      - "Pinigus prašau pervesti į sąskaitą {{saskaita}}. Kupono vietoj pinigų nepageidauju."
+      - "Jei atsisakysite, prašau raštu nurodyti tikslią priežastį ir atsiųsti ją patvirtinančius dokumentus."
+      - {kai: {ne: {pabaiga: [kitos_taisykles]}}, tekstas: "Jei nesutarsime, kreipsiuosi į keleivių teises prižiūrinčią įstaigą."}
+    priedai: [Bilietai ir įlaipinimo kortelės, Išlaidų čekiai]
+    kaip_pateikti: ["Pateik per formą oro linijos svetainėje arba el. paštu.", "Išsaugok prašymo numerį ir išsiuntimo dieną."]
+  - id: skundas-ltsa
+    kai: {pabaiga: [skundas]}
+    pavadinimas: Skundas dėl keleivio teisių
+    paaiskinimas: "Skundas priežiūros įstaigai, kai oro linija atsisakė arba tyli."
+    laukai:
+      - {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+      - {id: skrydis, etikete: Skrydžio numeris, pvz: "XX 1234"}
+      - {id: marsrutas, etikete: Iš kur ir į kur, pvz: "Vilnius, Roma"}
+      - {id: data, etikete: Skrydžio diena, tipas: data}
+      - {id: uzsakymas, etikete: Užsakymo numeris, pvz: ABC123}
+      - {id: keleiviai, etikete: Visi kartu skridę žmonės, pvz: "Vardenis Pavardenis, Vardenė Pavardenė"}
+      - {id: kas_nutiko, etikete: Kas nutiko, tipas: ilgas, pvz: "Skrydis turėjo atvykti 14.00, o atvyko 19.30. Priežasties niekas nepaaiškino."}
+      - {id: pirmas_rastas, etikete: Kada rašei oro linijai, tipas: data}
+      - {id: ka_atsake, kai: {atsakas: [atsisake]}, etikete: Ką atsakė oro linija, tipas: ilgas, pvz: "Vėlavo dėl techninio gedimo, todėl kompensacija nepriklauso."}
+      - {id: kodel_nesutinku, kai: {atsakas: [atsisake]}, etikete: Kodėl su tuo nesutinki, tipas: ilgas, pvz: "Lėktuvo gedimas yra oro linijos atsakomybė, o jokių dokumentų neatsiuntė."}
+      - {id: suma, etikete: Kiek iš viso prašai, tipas: suma, pvz: "800"}
+    gavejas: [Lietuvos transporto saugos administracijai]
+    antraste: SKUNDAS
+    paantraste: DĖL ORO KELEIVIO TEISIŲ PAŽEIDIMO
+    pastraipos:
+      - "Skundžiuosi dėl oro linijos {{oro_linija}}."
+      - "Skrydis: {{skrydis}} ({{marsrutas}}). Skrydžio diena: {{data}}. Užsakymo numeris: {{uzsakymas}}."
+      - "Keleiviai: {{keleiviai}}."
+      - "Kas nutiko: {{kas_nutiko}}"
+      - "Oro linijai raštu kreipiausi {{pirmas_rastas}}."
+      - {kai: {atsakas: [atsisake]}, tekstas: "Oro linija mokėti atsisakė. Jos paaiškinimas: {{ka_atsake}}"}
+      - {kai: {atsakas: [atsisake]}, tekstas: "Su tuo nesutinku: {{kodel_nesutinku}}"}
+      - {kai: {atsakas: [tyli]}, tekstas: "Oro linija iki šiol neatsakė."}
+      - "Prašau:"
+      - sarasas:
+          - "Patikrinti, ar oro linija laikėsi Reglamento (EB) Nr. 261/2004."
+          - "Pareikalauti iš jos įrodymų, jei ji remiasi ypatingomis aplinkybėmis."
+          - "Pripažinti, kad man ir kartu skridusiems keleiviams priklauso {{suma}}."
+          - "Atsakymą atsiųsti raštu."
+    priedai: [Bilietai ir įlaipinimo kortelės, Prašymas oro linijai, {kai: {atsakas: [atsisake]}, tekstas: Oro linijos atsakymas}, Išlaidų čekiai]
+    kaip_pateikti: ["Kaip pateikti, žiūrėk įstaigos svetainėje, skiltyje apie oro keleivių teises.", "Jei skundą siunti kitos šalies įstaigai, pakeisk gavėją ir rašyk angliškai."]
+telefonai:
+  - {id: oro-linija, kai: {pabaiga: [oro_uoste, kompensacija, tik_pinigai, kitos_taisykles]}, kam: oro-linija, tikslas: Skambutis oro linijai, sakyk: ["Laba diena. Skambinu dėl atšaukto ar vėlavusio skrydžio. Mano užsakymo numeris..."], klausk: ["Kokia tiksli priežastis?", "Kur pateikti prašymą dėl kompensacijos?", "Kada gausiu atsakymą?"], uzsirasyk: [Pokalbio diena ir žmogaus vardas, Nurodyta priežastis, Prašymo numeris]}
+  - {id: ecc, kai: {pabaiga: [skundas]}, kam: ecc, tikslas: Skambutis Europos vartotojų centrui, sakyk: ["Laba diena. Oro linija nemoka kompensacijos už skrydį. Noriu paklausti, kur skųstis."], klausk: ["Kurios šalies įstaiga nagrinėja mano skrydį?", "Ar galite padėti susitarti su oro linija?", "Iki kada galiu kreiptis?"], uzsirasyk: [Įstaigos pavadinimas, Iki kada kreiptis]}
+klaidos:
+  - {tekstas: "Paimti kuponą nepagalvojus. Jį priėmus pinigų gali nebegauti."}
+  - {tekstas: "Rašyti tik bilietų pardavėjui. Kompensaciją moka oro linija, kuri skraidino.", teiginiai: [skrydis-atsakymas-2men]}
+  - {tekstas: "Patikėti žodžiais „kaltas gedimas“. Oro linija turi įrodyti ypatingas aplinkybes.", teiginiai: [skrydis-ypatingos]}
+  - {tekstas: "Atidėlioti. Iki kada vėliausiai galima reikalauti, tiksliai nepatvirtinome.", teiginiai: [skrydis-iki-kada, skrydis-naujos-taisykles]}
+teisininkas:
+  - {tekstas: "Suma didelė, pavyzdžiui, skrido visa šeima, o oro linija vis atsisako."}
+  - {tekstas: "Dėl skrydžio praradai daugiau: sumokėtą kelionę, darbą ar svarbų renginį."}
