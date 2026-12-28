@@ -730,6 +730,77 @@ vykdyti:
     - {tekstas: "Darbdavys kreipėsi į teismą dėl komisijos sprendimo."}
     - {tekstas: "Antstolis pinigų neranda, o įmonė toliau dirba."}
 
+# Įstaiga (ne teismas) nusprendė žmogaus naudai: pirma paprašyti įvykdyti, tada vykdyti priverstinai.
+ivykdyk:
+  numatyta:
+    antraste: "Sprendimas tavo naudai. Paprašyk jį įvykdyti raštu"
+    santrauka: "Duok kitai pusei tikslią dieną ir savo sąskaitą. Jei tada nieko nebus, grįžk čia: parodysime kitą žingsnį."
+    galia_teiginiai: []
+    neivykde_teiginiai: []
+    paantraste: DĖL SPRENDIMO ĮVYKDYMO
+    ko_prasau: "Pervesti {{suma}} į sąskaitą {{saskaita}}."
+  pabaiga:
+    antraste: "[[antraste]]"
+    santrauka: "[[santrauka]]"
+  veiksmai:
+    - id: "[[id]]-rasyk"
+      kada: siandien
+      tekstas: "Išsiųsk raštą: ką nusprendė, kiek priklauso ir iki kurios dienos lauksi."
+      dokumentas: prasymas-ivykdyti
+      kur: "[[inst]]"
+    - id: "[[id]]-galia"
+      kada: siandien
+      tekstas: "[[galia]]"
+      kur: "[[galia_kur]]"
+      teiginiai: "[[galia_teiginiai]]"
+    - id: "[[id]]-patikrink"
+      kada: savaite
+      tekstas: "Rašte nurodytą dieną patikrink sąskaitą. Palygink gautą sumą su suma sprendime."
+      kaip: ["Jei gavai viską, byla baigta. Raštus dar pasilik.", "Jei gavai dalį, raštu paprašyk likusios sumos."]
+    - id: "[[id]]-neivykde"
+      kada: veliau
+      tekstas: "[[neivykde]]"
+      kur: "[[neivykde_kur]]"
+      teiginiai: "[[neivykde_teiginiai]]"
+  dokumentai:
+    - id: prasymas-ivykdyti
+      pavadinimas: Prašymas įvykdyti sprendimą
+      paaiskinimas: "Raštas kitai pusei, kai sprendimas tavo naudai, bet niekas nepasikeitė."
+      laukai:
+        - "[[laukas]]"
+        - {id: atsakas_data, etikete: Kada priimtas ar gautas sprendimas, tipas: data, is: atsakas_data}
+        - {id: sprendimo_nr, etikete: Sprendimo numeris, neprivalomas: true, pvz: "Nr. 000"}
+        - {id: ka_nusprende, etikete: Ką nusprendė, tipas: ilgas, pvz: "[[nusprende_pvz]]"}
+        - {id: suma, etikete: Kiek tau priklauso (eurais), tipas: suma, pvz: "400"}
+        - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+        - {id: iki, etikete: Iki kurios dienos lauksi, tipas: data, pagalba: "Dažnai duoda 7 ar 14 dienų."}
+      gavejas: ["{{[[lauko_id]]}}"]
+      antraste: PRAŠYMAS
+      paantraste: "[[paantraste]]"
+      pastraipos:
+        - "Mūsų ginčą išnagrinėjo [[kas_nusprende]]. Sprendimo diena: {{atsakas_data}}."
+        - {jei: sprendimo_nr, tekstas: "Sprendimo numeris: {{sprendimo_nr}}."}
+        - "Sprendimo esmė: {{ka_nusprende}}"
+        - "Kol kas sprendimo neįvykdėte. Prašau iki {{iki}}:"
+        - sarasas: ["[[ko_prasau]]", "Raštu patvirtinti, kad sprendimą įvykdėte."]
+        - "Jei su sprendimu nesutinkate, iki tos pačios dienos raštu nurodykite, kodėl ir ar kreipėtės į teismą."
+        - "Jei iki nurodytos dienos sprendimo neįvykdysite, [[toliau]]."
+      priedai: ["Sprendimo kopija"]
+      kaip_pateikti: ["Siųsk registruotu laišku arba el. paštu.", "Pasilik išsiuntimo įrodymą."]
+  telefonai:
+    - id: "[[id]]"
+      kam: "[[galia_kur]]"
+      tikslas: Klausimas dėl sprendimo vykdymo
+      sakyk: ["Laba diena. Gavau man palankų sprendimą, bet kita pusė jo nevykdo."]
+      klausk: ["Ar sprendimas jau privalomas?", "Ar kita pusė jį ginčija teisme?", "Ką daryti, jei nevykdys ir toliau?"]
+      uzsirasyk: [Sprendimo numeris, Darbuotojo vardas, Ką patarė daryti toliau]
+  klaidos:
+    - {tekstas: "Laukti be galo. Rašte visada nurodyk tikslią dieną."}
+    - {tekstas: "Pasirašyti, kad viską gavai, kol pinigų sąskaitoje dar nėra."}
+    - {tekstas: "Tartis tik telefonu. Vėliau neturėsi kuo įrodyti, ką žadėjo."}
+  teisininkas:
+    - {tekstas: "Kita pusė raštu atsisako vykdyti sprendimą arba kreipėsi į teismą."}
+
 # Laimėjai: teismas ar kita institucija tavo pusėje, reikia realiai gauti pinigus.
 laimejau:
   numatyta:

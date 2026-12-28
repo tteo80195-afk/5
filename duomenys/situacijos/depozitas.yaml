@@ -56,10 +56,16 @@ pabaigos:
       antraste: "Palauk iki {data}"
       santrauka: "Nuomotojas dar turi laiko sumokėti arba atsakyti. Dokumentus gali pasiruošti jau dabar."
 eiga:
+  - kai: {pabaiga: [pasiruosk], raginta: [taip]}
+    klausimas: Ką nuomotojas atsakė į pranešimą?
+    atsakymai:
+      - {id: tyli, tekstas: "Pinigų nėra, nuomojo privatus žmogus", diena: "Kurią dieną išsiuntei pranešimą?", dienai: reikalavimo_data, i: toliau, irasyk: {rasei: taip, raginta: ne, nuomotojas: zmogus}, dokumentas: duomenys-teismui}
+      - {id: sodra, tekstas: "Pinigų nėra, nuomojo įmonė", diena: "Kurią dieną išsiuntei pranešimą?", dienai: reikalavimo_data, i: toliau, irasyk: {rasei: taip, raginta: ne, nuomotojas: imone}, dokumentas: prasymas-vvtat}
+      - {id: puse, tekstas: Siūlo grąžinti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
   - kai: {pabaiga: [pasiruosk]}
     klausimas: Kaip sekėsi atiduoti butą?
     atsakymai:
-      - {id: atsisake, tekstas: Nuomotojas nepasirašo akto arba neima raktų, diena: "Kurią dieną atsisakė?", antraste: "Nepasirašo? Užfiksuok viską be jo", santrauka: "Akto parašas nėra vienintelis įrodymas. Nufilmuok butą ir tą pačią dieną išsiųsk pranešimą.", dokumentas: pranesimas-apie-buta}
+      - {id: atsisake, tekstas: Nuomotojas nepasirašo akto arba neima raktų, diena: "Kurią dieną atsisakė?", antraste: "Nepasirašo? Užfiksuok viską be jo", santrauka: "Akto parašas nėra vienintelis įrodymas. Nufilmuok butą ir tą pačią dieną išsiųsk pranešimą.", irasyk: {raginta: taip}, dokumentas: pranesimas-apie-buta}
       - {id: puse, tekstas: "Sako, kad grąžins tik dalį depozito", diena: "Kurią dieną tai pasakė?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
   - kai: {pabaiga: [derybos]}
     klausimas: Kuo baigėsi derybos?
@@ -79,19 +85,31 @@ eiga:
       - {id: tyli, tekstas: Tyli arba vis žada, diena: "Kurią dieną išsiuntei jam raštą?", dienai: reikalavimo_data, i: toliau, irasyk: {rasei: taip}, dokumentas: prasymas-vvtat}
       - {id: puse, tekstas: Siūlo grąžinti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_imone, dokumentas: atsakymas-i-pasiulyma}
   # `raginta` ir `rasei` (iš `irasyk`) – kad tas pats etapas po atsakymo klaustų jau kito dalyko.
+  - kai: {pabaiga: [toliau], raginta: [taip], nuomotojas: [imone]}
+    klausimas: Kas nutiko toliau?
+    atsakymai:
+      - {id: sodra, tekstas: "Tarnyba nusprendė mano naudai, bet pinigų nėra", diena: "Kurią dieną tarnyba priėmė sprendimą?", i: vvtat_vykdyti, dokumentas: prasymas-ivykdyti}
+      - {id: atmete, tekstas: "Tarnyba nusprendė ne mano naudai", diena: "Kurią dieną tarnyba priėmė sprendimą?", i: teismas_vvtat, dokumentas: santrauka-teisininkui}
+      - {id: laimejau, tekstas: "Teismas išdavė įsakymą, nuomotojas neprieštaravo", diena: "Kurią dieną gavai teismo pranešimą?", i: laimejau, dokumentas: prasymas-vykdyti}
+      - {id: atsisake, tekstas: Nuomotojas paprieštaravo teismo įsakymui, diena: "Kurią dieną gavai teismo laišką?", i: teismas, dokumentas: santrauka-teisininkui}
   - kai: {pabaiga: [toliau], raginta: [taip]}
     klausimas: Kas nutiko toliau?
     atsakymai:
+      - {id: laimejau, tekstas: "Teismas išdavė įsakymą, nuomotojas neprieštaravo", diena: "Kurią dieną gavai teismo pranešimą?", i: laimejau, dokumentas: prasymas-vykdyti}
       - {id: atsisake, tekstas: Nuomotojas paprieštaravo teismo įsakymui, diena: "Kurią dieną gavai teismo laišką?", i: teismas, dokumentas: santrauka-teisininkui}
   - kai: {pabaiga: [toliau], nuomotojas: [zmogus]}
     klausimas: Kas nutiko toliau?
     atsakymai:
+      - {id: laimejau, tekstas: "Teismas išdavė įsakymą, nuomotojas neprieštaravo", diena: "Kurią dieną gavai teismo pranešimą?", i: laimejau, dokumentas: prasymas-vykdyti}
       - {id: atsisake, tekstas: Nuomotojas paprieštaravo teismo įsakymui, diena: "Kurią dieną gavai teismo laišką?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: tyli, tekstas: Nuomotojas vis dar tyli, diena: "Kurią dieną rašei paskutinį kartą?", i: paskutinis, dokumentas: antras-rastas}
       - {id: puse, tekstas: Siūlo grąžinti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_zmogus, dokumentas: atsakymas-i-pasiulyma}
   - kai: {pabaiga: [toliau], nuomotojas: [imone]}
     klausimas: Kas nutiko toliau?
     atsakymai:
+      - {id: sodra, tekstas: "Tarnyba nusprendė mano naudai, bet pinigų nėra", diena: "Kurią dieną tarnyba priėmė sprendimą?", i: vvtat_vykdyti, dokumentas: prasymas-ivykdyti}
+      - {id: atmete, tekstas: "Tarnyba nusprendė ne mano naudai", diena: "Kurią dieną tarnyba priėmė sprendimą?", i: teismas_vvtat, dokumentas: santrauka-teisininkui}
+      - {id: laimejau, tekstas: "Teismas išdavė įsakymą, nuomotojas neprieštaravo", diena: "Kurią dieną gavai teismo pranešimą?", i: laimejau, dokumentas: prasymas-vykdyti}
       - {id: atsisake, tekstas: Nuomotojas paprieštaravo teismo įsakymui, diena: "Kurią dieną gavai teismo laišką?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: tyli, tekstas: Nuomotojas vis dar tyli, diena: "Kurią dieną rašei paskutinį kartą?", i: paskutinis, dokumentas: antras-rastas}
       - {id: puse, tekstas: Siūlo grąžinti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_imone, dokumentas: atsakymas-i-pasiulyma}
@@ -102,6 +120,7 @@ eiga:
   - kai: {pabaiga: [derybos_zmogus, derybos_imone], rasei: [taip]}
     klausimas: Kuo baigėsi derybos?
     atsakymai:
+      - {id: laimejau, tekstas: "Teismas išdavė įsakymą, nuomotojas neprieštaravo", diena: "Kurią dieną gavai teismo pranešimą?", i: laimejau, dokumentas: prasymas-vykdyti}
       - {id: atsisake, tekstas: Nuomotojas paprieštaravo teismo įsakymui, diena: "Kurią dieną gavai teismo laišką?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: tyli, tekstas: Nesusitarėme arba pinigų vis dar nėra, diena: "Kurią dieną rašei paskutinį kartą?", i: paskutinis, dokumentas: antras-rastas}
   - kai: {pabaiga: [paskutinis]}
@@ -109,7 +128,84 @@ eiga:
     atsakymai:
       - {id: atsisake, tekstas: Nuomotojas paprieštaravo teismo įsakymui, diena: "Kurią dieną gavai teismo laišką?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: tyli, tekstas: "Pinigų nėra, noriu teismo įsakymo", diena: "Kurią dieną išsiuntei antrą raštą?", i: toliau, irasyk: {raginta: taip}, dokumentas: duomenys-teismui}
+  - kai: {pabaiga: [vvtat_vykdyti]}
+    klausimas: Ar nuomotojas įvykdė sprendimą?
+    atsakymai:
+      - {id: atsisake, tekstas: "Ne, pinigų vis dar nėra", diena: "Kurią dieną tarnyba priėmė sprendimą?", i: laimejau_vvtat, dokumentas: prasymas-vykdyti}
+      - {id: atmete, tekstas: Nuomotojas dėl sprendimo kreipėsi į teismą, diena: "Kurią dieną gavai teismo laišką?", i: teismas_byla, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [teismas, teismas_vvtat, teismas_byla]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: laimejau, tekstas: "Laimėjau, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau, dokumentas: prasymas-vykdyti}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
 sablonai:
+  laimejau:
+    inst: nuomotojas
+    lauko_id: nuomotojas
+    laukas: {id: nuomotojas, etikete: Nuomotojo vardas ar pavadinimas, pvz: Vardenis Pavardenis}
+    sprendimas: Teismo įsakymas arba sprendimas
+    sprendimo_ko: teismo įsakymą arba sprendimą
+    paantraste: DĖL NEGRĄŽINTO DEPOZITO IŠIEŠKOJIMO
+  pralaimejau:
+    laukas: {id: nuomotojas, etikete: Nuomotojo vardas ar pavadinimas, pvz: Vardenis Pavardenis}
+    lauko_id: nuomotojas
+    prasau_pvz: "Priteisti 500 eurų depozitą ir palūkanas."
+    atsake_pvz: "Teismas nusprendė, kad butą sugadinau."
+    kodel_pvz: "Teismas neatsižvelgė į vaizdo įrašą, kurį padariau išsikraustymo dieną."
+  vvtat_vykdyti:
+    sablonas: ivykdyk
+    inst: nuomotojas
+    lauko_id: nuomotojas
+    laukas: {id: nuomotojas, etikete: Nuomotojo pavadinimas, pvz: "UAB „Nuoma“"}
+    kas_nusprende: Valstybinė vartotojų teisių apsaugos tarnyba
+    nusprende_pvz: "Nuomotojas turi grąžinti 500 eurų depozitą."
+    galia: "Pažymėk kalendoriuje: sprendimas tampa privalomas, jei nė viena pusė {t:pardavejas-vvtat-sprendimas-30d} nesikreipia į teismą."
+    galia_kur: vvtat
+    galia_teiginiai: [pardavejas-vvtat-sprendimas-30d]
+    neivykde: "Jei sprendimas jau privalomas, o pinigų nėra, paklausk tarnybos, kaip jį vykdyti per antstolį."
+    neivykde_kur: vvtat
+    toliau: "prašysiu sprendimą vykdyti priverstinai"
+  laimejau_vvtat:
+    sablonas: laimejau
+    praleisk: [antstolis]
+    inst: nuomotojas
+    lauko_id: nuomotojas
+    laukas: {id: nuomotojas, etikete: Nuomotojo pavadinimas, pvz: "UAB „Nuoma“"}
+    antraste: "Nuomotojas nevykdo sprendimo? Klausk tarnybos dėl antstolio"
+    santrauka: "Pats nuomotojas gali ir toliau tylėti. Kai sprendimas privalomas, jį galima vykdyti priverstinai."
+    sprendimas: Tarnybos sprendimas
+    sprendimo_ko: Valstybinės vartotojų teisių apsaugos tarnybos sprendimą
+    kaip_gauti: ["Paskambink tarnybai ir paklausk, ar nuomotojas nesikreipė į teismą.", "Paklausk, kokį dokumentą ir kaip pateikti antstoliui."]
+    kur_gauti: vvtat
+  teismas_vvtat:
+    sablonas: teismas
+    laukas: {id: nuomotojas, etikete: Nuomotojo pavadinimas, pvz: "UAB „Nuoma“"}
+    lauko_id: nuomotojas
+    paantraste: DĖL NEGRĄŽINTO DEPOZITO
+    antraste: "Tarnyba nusprendė ne tavo naudai? Laikas pas teisininką"
+    santrauka: "Per tą laiką, kurį rodo terminas, į teismą gali kreiptis abi pusės. Vėliau tarnybos sprendimas tampa privalomas."
+    sprendimo_etikete: Kada tarnyba priėmė sprendimą
+    padaryta: "Raštu pareikalavau depozito ir kreipiausi į vartotojų teisių apsaugos tarnybą. Ji nusprendė ne mano naudai."
+    terminas: [teismas-po]
+    termino_veiksmas: "Paklausk teisininko, ar verta į teismą. Jei per terminą niekas nesikreips, tarnybos sprendimas taps privalomas."
+    termino_teiginiai: [pardavejas-vvtat-sprendimas-30d]
+    kodel_pvz: "Išsikrausčiau spalio 31 d., 500 eurų depozito negavau."
+    atsake_pvz: "Tarnyba nusprendė, kad butas buvo sugadintas."
+    prasau_pvz: "Atgauti 500 eurų depozitą."
+  teismas_byla:
+    sablonas: teismas
+    laukas: {id: nuomotojas, etikete: Nuomotojo pavadinimas, pvz: "UAB „Nuoma“"}
+    lauko_id: nuomotojas
+    paantraste: DĖL GINČO, KURĮ NUOMOTOJAS PERDAVĖ TEISMUI
+    antraste: "Nuomotojas kreipėsi į teismą? Šiandien skambink teisininkui"
+    santrauka: "Tarnybos sprendimas buvo tavo naudai, bet dabar spręs teismas. Teismo laiške rašoma, iki kada turi atsakyti."
+    sprendimo_etikete: Kada gavai teismo laišką
+    padaryta: "Vartotojų teisių apsaugos tarnyba nusprendė mano naudai. Nuomotojas dėl to kreipėsi į teismą."
+    termino_veiksmas: "Teismo laiške surask dieną, iki kurios turi atsakyti, ir pasakyk ją teisininkui pirmiausia."
+    termino_teiginiai: [pardavejas-vvtat-sprendimas-30d]
+    kodel_pvz: "Išsikrausčiau spalio 31 d. Tarnyba įpareigojo grąžinti 500 eurų depozitą."
+    atsake_pvz: "Nuomotojas teigia, kad butas buvo sugadintas."
+    prasau_pvz: "Kad liktų galioti tarnybos sprendimas ir atgaučiau 500 eurų."
   derybos:
     inst: nuomotojas
     lauko_id: nuomotojas
@@ -178,6 +274,14 @@ irodymai:
   - {id: pradzia, tekstas: "Surask nuotraukas ir žinutes iš tos dienos, kai įsikraustei. Jos parodo, kas jau tada buvo sena."}
   - {id: skelbimas, tekstas: "Išsaugok naują buto skelbimą, jei nuomotojas jį jau įkėlė.", kodel: "Jei nuotraukose viskas tvarkinga, „žala“ atrodys kitaip."}
 veiksmai:
+  - id: vvtat-antstolis
+    kai: {pabaiga: [laimejau_vvtat]}
+    kada: savaite
+    tekstas: "Kai tarnyba patvirtins, kad sprendimas privalomas, paduok antstoliui prašymą išieškoti pinigus."
+    kaip: ["Kuris antstolis gaus bylą ir kaip pateikti dokumentą, paklausk Antstolių rūmų: +370 5 275 0068.", "Paklausk, ar reikia ką nors mokėti iš anksto."]
+    dokumentas: prasymas-vykdyti
+    kur: antstolis
+    teiginiai: [pardavejas-vvtat-sprendimas-30d]
   - id: be-akto
     kai: {pabaiga: [pasiruosk], atsakas: [atsisake]}
     kada: dabar
@@ -281,6 +385,7 @@ veiksmai:
     kada: veliau
     tekstas: "Sumokėk visas sąskaitas iki išsikraustymo dienos ir pasilik kvitus."
 terminai:
+  - {id: teismas-po, kai: {pabaiga: [teismas_vvtat]}, pavadinimas: Kreiptis į teismą dėl tarnybos sprendimo, nuo: atsakas_data, teiginys: pardavejas-vvtat-sprendimas-30d, praleidus: "Sprendimas greičiausiai jau tapo privalomas. Paklausk teisininko, ar dar ką nors galima padaryti."}
   - {id: ieskinys, kai: {pabaiga: [teismas]}, pavadinimas: Pateikti teismui ieškinį, nuo: atsakas_data, teiginys: depozitas-isakymas-priestarauja-14d, praleidus: "Teismo įsakymas greičiausiai nustojo galioti. Ieškinį dar gali pateikti atskirai. Pasitark su teisininku."}
   - {id: sumoketi, kito: true, kai: {pabaiga: [toliau]}, pavadinimas: Nuomotojas turi sumokėti, nuo: reikalavimo_data, teiginys: depozitas-7d, praleidus: "Jei sutartyje kito termino nėra, nuomotojas jau vėluoja. Gali kreiptis toliau."}
   - {id: atsakyti, kito: true, kai: {pabaiga: [toliau], nuomotojas: [imone], priezastis: [tyli]}, pavadinimas: Įmonė turi atsakyti, nuo: reikalavimo_data, teiginys: pardavejas-atsakymas-14d, praleidus: "Jei neatsakė, jau gali kreiptis į tarnybą."}
@@ -423,7 +528,7 @@ dokumentai:
       - "Patvirtinu, kad nėra kliūčių išduoti teismo įsakymą {{str:isakymas-kliutys}}."
       - {skyrius: Prašymas}
       - "Prašau išduoti teismo įsakymą ir priteisti iš skolininko:"
-      - {sarasas: ["Negrąžintą depozitą: {{suma}}.", "Palūkanas iki sprendimo įvykdymo {{str:depozitas-palukanos-procesines}}.", "Sumokėtą žyminį mokestį."]}
+      - {sarasas: ["Negrąžintą depozitą: {{suma}}.", "5 procentų metines palūkanas nuo bylos iškėlimo iki sprendimo įvykdymo {{str:depozitas-palukanos-procesines}}.", "Sumokėtą žyminį mokestį."]}
     priedai: [Sumokėto žyminio mokesčio įrodymas]
     kaip_pateikti: ["Depozito įrodymų prie pareiškimo nepridėk, juos tik išvardyk.", "Atidaryk e.teismas.lt, prisijunk ir perrašyk duomenis į formą.", "Jei bent vieno duomens trūksta, teismas gali atsisakyti priimti."]
   - id: prasymas-vvtat
