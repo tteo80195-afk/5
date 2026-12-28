@@ -75,6 +75,18 @@ Puikus darbas: 451 + 60 testų praeina, mano nepriklausomas perėjimas per 10 58
 - **Kaip tikrinsiu:** 2026 m. rodo 11 530 Eur, 2027 m. 12 450 Eur; žyma „pasitikrink“ dėl išimčių.
 - **Svarba:** aukšta. **Būsena:** nauja
 
+### U31. Smulkios, bet teisiškai svarbios dokumentų spragos
+- **Kodėl:** rasta skaitant paruoštus raštus.
+- **Ką padaryti:** (a) skundas dėl baudos: „Nutarimą gavau {data}“ dabar įrašoma ta pati diena, kai nutarimas priimtas. Klausti abiejų datų; terminą skaičiuoti pagal tą, kurią nurodo ANK 623 str., o jei žmogus gavimo dienos nežino, sakinio nerašyti. (b) Depozito prašymas vartotojų tarnybai: pridėti nuomotojo buveinės adresą, telefoną ir „Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje“ (pardavėjo variante tai jau yra). (c) Paieška: „boss did not pay me“, „employer hasn't paid“ → nesumokėjo darbdavys.
+- **Kaip tikrinsiu:** nutarimas 12-10, gautas 12-14: dokumente abi datos; depozito rašte visi DUOMENYS/02 rekvizitai; 5 naujos angliškos frazės.
+- **Svarba:** vidutinė. **Būsena:** nauja
+
+### U32. „Patikrinta“ turi reikšti tai, ką sako
+- **Kodėl:** SPRENDIMAI.md rašo „patikrinta: puslapį atidariau ir perskaičiau“, bet dalį teiginių perskaičiau aš neoficialioje svetainėje, o žmogui rodoma e-tar.lt nuoroda, kurios nė vienas neatidarėme. Pastaba apie tai yra tik duomenų faile.
+- **Ką padaryti:** „Šaltinių“ puslapyje tokiems teiginiams rodyti: „Perskaityta kodekso tekste {svetainė}, oficialus aktas – nuoroda“. Apibrėžimą SPRENDIMAI.md pataisyti. Prie plano vieša eilutė: kada tikrinta ir kad tai ne teisininko konsultacija.
+- **Kaip tikrinsiu:** `kaimynas-bauda-pirma` ir `atleido-dgk-rekvizitai` įrašai „Šaltinių“ puslapyje.
+- **Svarba:** aukšta (pasitikėjimas). **Būsena:** nauja
+
 ## 1 ratas, 2026-12-28, patikrinta šaka claude/amazing-cerf-nbz37h, f66fc7e
 
 Pats paleidau: surinkimas gerai, 236 vieneto testai ir 46 naršyklės testai praeina, konsolės klaidų nėra. Pagrindas stiprus. Žemiau tai, ko testai nemato.
@@ -92,7 +104,7 @@ Pats paleidau: surinkimas gerai, 236 vieneto testai ir 46 naršyklės testai pra
 - **Ką padaryti:** veiksmą susieti su terminu. Jei liko 0–1 d. arba terminas praėjo, jis pirmas „Dabar pat“; 2–3 d. – „Šiandien“; kitaip kaip dabar. Galioja visoms 12 situacijų. Perskaičiuoti kas kartą atidarius išsaugotą planą, ne tik jį sukūrus.
 - **Kaip tikrinsiu:** su laikrodžiu 2026-12-28 aprašytas kelias rodo DGK veiksmą pirmą. Testas eina per visų situacijų terminus su liko = −1, 0, 1, 3, 10.
 - **Mastas:** perėjau visus kelius su 8 datomis (3 624 planai). 60 planų turi šį defektą: atleido (DGK), pardavėjas (14 d. atsisakymas), bauda (skundas ir pusė baudos), antstolis (skundas ir teismo įsakymas). „Nesusietas“ reiškia, kad veiksmas neturi to paties teiginio, kaip terminas.
-- **Svarba:** kritinė. **Būsena:** atlikta (patikrinta 14:50, b2c1677: 10 584 planų su 8 datomis, 0 klaidų)
+- **Svarba:** kritinė. **Būsena:** atlikta (patikrinta 14:45, b2c1677: 10 584 planų su 8 datomis, 0 klaidų)
 
 ### U2. Praėjęs ar abejotinas DGK terminas neturi atbaidyti
 - **Kodėl:** dažniausias tikras atvejis: įspėjo lapkričio 20 d., paskutinė diena gruodžio 21 d. Programa rodo „Praėjo prieš 7 dienas“, o antraštė vis dar sako „laiko mažai“. Žmogus numos ranka, nors atleistas prieš savaitę.
@@ -116,94 +128,94 @@ Pats paleidau: surinkimas gerai, 236 vieneto testai ir 46 naršyklės testai pra
 - **Kaip pakartoti:** pardavėjas → internetu iš Lietuvos → persigalvojau → gavau 2026-12-20 → taip, negrąžina → rašiau 2026-12-27.
 - **Ką padaryti:** jei nuo rašto nepraėjo 14 d. ir pardavėjas neatsisakė, antraštė „Palauk atsakymo iki {data}“, veiksmas VVTAT pereina į „Vėliau“ su data. Pridėti klausimą „Ką atsakė pardavėjas?“: tyli / atsisakė / pažadėjo, bet nemoka. Jei atsisakė, į VVTAT galima iškart. Kai atsisakyta internetinio pirkimo, terminuose rodyti „Pardavėjas turi grąžinti pinigus“ (14 d. nuo pranešimo gavimo).
 - **Kaip tikrinsiu:** keturi keliai su skirtingomis datomis ir atsakymais; nė vienas nesiunčia į VVTAT per anksti.
-- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 14:50, b2c1677: paspaudžiau kaip vartotojas)
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 14:45, b2c1677: paspaudžiau kaip vartotojas)
 
 ### U5. „Ar kuris nors iš šių tau tinka?“ – leisti pažymėti kelis
 - **Kodėl:** žmogus gali laukti kūdikio, auginti ketverių metų vaiką ir sirgti. „Rinkis pirmą tinkamą“ atima apsaugas. Be to, auginantis vaiką iki 3 m. automatiškai priklauso ir „iki 14 m.“ grupei, bet trigubo įspėjimo jam nerodo.
 - **Ką padaryti:** klausimo tipas „keli atsakymai“ (žymimieji langeliai ir „Niekas netinka“). Atskirti „iki pensijos mažiau nei 5 m.“ (dvigubas) nuo „mažiau nei 2 m.“ (trigubas). Trigubas taip pat nėščioms ir sergantiems sunkia liga su pažyma (DK 57 str. 7 d.).
 - **Kaip tikrinsiu:** nėščia + vaikas 4 m. + serga: plane visos trys apsaugos ir trigubas įspėjimas.
-- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 14:50, b2c1677: nėščia + vaikas + serga: visos trys)
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 14:45, b2c1677: nėščia + vaikas + serga: visos trys)
 
 ### U6. Įspėjimo laiko ir išeitinės skaičiuoklė atleidimo plane
 - **Kodėl:** dabar parašyta „patikrink, ar įspėjo laiku“. Geriausias pasaulyje produktas patikrina pats: datas jau turi.
 - **Ką padaryti:** paklausti darbo pradžios datos ir (nebūtinai) vidutinio mėnesio atlyginimo „ant popieriaus“. Parodyti: „Turėjo įspėti iki …“, „Įspėjo … dienų per trumpai“, „Išeitinė apie … Eur prieš mokesčius“ (57 str.: 2 VDU, iki metų 0,5 VDU; 59 str.: ne mažiau 6 VDU). Atlyginimo suma nesaugoma be reikalo ir niekur nesiunčiama.
 - **Kaip tikrinsiu:** 8 atvejai su ranka suskaičiuotais atsakymais, tarp jų lygiai 1 metai darbo ir įspėjimas per Kalėdas.
-- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 14:50, b2c1677: 3 atvejai sutapo)
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 14:45, b2c1677: 3 atvejai sutapo)
 
 ### U7. Pirkimo keliai, kurių trūksta
 - **Kodėl:** paieška randa „temu“, „aliexpress“, bet tarp atsakymų ne ES pardavėjo nėra. Nėra ir paslaugų (kelionė, sporto klubas, renginys) bei bankrutavusio pardavėjo.
 - **Ką padaryti:** pridėti atsakymus „Iš ne ES parduotuvės (pvz., Kinijos)“, „Tai buvo paslauga, ne prekė“ ir patarimą, kai pardavėjas bankrutavo ar dingo. Ne ES atveju pirmas kelias: platformos ginčas ir bankas; VVTAT ar ECC nežadėti.
 - **Kaip tikrinsiu:** „temu negrazina pinigu“ paieškoje → planas be pažado, kad padės ECC.
-- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 14:50, b2c1677: ne ES kelias be ECC pažado)
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 14:45, b2c1677: ne ES kelias be ECC pažado)
 
 ### U8. Darbdavio valia (DK 59 str.) netinka valstybės ir savivaldybių įstaigoms
 - **Kodėl:** 59 str. 1 d. išskiria biudžetines įstaigas, valstybės ir savivaldybės įmones, tokias viešąsias įstaigas ir Lietuvos banką. Jei mokytoją atleido „darbdavio valia“, tai stiprus argumentas, o programa jo nemini.
 - **Ką padaryti:** plane po „darbdavio valia“ pridėti: „Jei dirbi valstybės ar savivaldybės įstaigoje, taip atleisti negali“, ir jungiklį, kuris įrašo šį argumentą į DGK prašymą.
 - **Kaip tikrinsiu:** planas ir dokumentas su jungikliu ir be jo.
-- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 14:50, b2c1677)
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 14:45, b2c1677)
 
 ### U9. Teisinė klaida: vaikas iki 3 m. ir „darbdavio valia“
 - **Kodėl:** plane po „darbdavio valia“ + „auginu vaiką iki 3 metų“ rašoma „Be tavo kaltės atleisti neturėtų“, o DGK prašyme tai įrašoma kaip argumentas. DK 61 str. 3 d. vaiko iki 3 m. apsaugą sieja su **57 str. 1 d. 1–3 p.** Darbdavio valia (59 str.) draudžiama tik esantiems nėštumo ir gimdymo, tėvystės ar vaiko priežiūros atostogose. Žmogus remtųsi netinkamu argumentu.
 - **Ką padaryti:** apsaugą „vaikas iki 3 m.“ rodyti tik keliui „nebėra darbo“. Keliui „darbdavio valia“ klausti „Ar dabar esi vaiko priežiūros (ar nėštumo, tėvystės) atostogose?“; jei taip, argumentas stiprus. Keliui „priežasties nežinau“ rašyti sąlygiškai.
 - **Kaip tikrinsiu:** trys keliai, planas ir dokumentas; testas neleidžia 61 str. 3 d. argumento be tinkamo pagrindo.
-- **Svarba:** kritinė. **Būsena:** atlikta (patikrinta 14:50, b2c1677)
+- **Svarba:** kritinė. **Būsena:** atlikta (patikrinta 14:45, b2c1677)
 
 ### U10. Pasenę duomenys: netesyboms 6 mėnesių ribos nebėra
 - **Kodėl:** `nesumokejo-147-netesybos` sako „ne daugiau kaip už 6 mėnesius“. Dabartinėje redakcijoje tokios ribos nėra; ji taikoma tik jei atsiskaityti turėjo iki 2026-06-06 (DUOMENYS/01). Atleidimo kelyje „noriu visų pinigų“ apie netesybas išvis neužsimenama, nors tai dažnai didžiausia suma.
 - **Ką padaryti:** pataisyti teiginį; atleidimo plane ir prašyme pridėti reikalavimą dėl netesybų pagal 147 str. 2 d.; paprasta skaičiuoklė: skola, vidutinis atlyginimas, uždelsti mėnesiai.
 - **Kaip tikrinsiu:** VDU 2000, skola 2000, 7 mėn. → 14 000 Eur; skola 500, 2 mėn. → 1 000 Eur; terminas 2026-05-31, 8 mėn. → ne daugiau 6 × suma.
-- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 14:50, b2c1677: 14 000 / 1 000 / 12 000 sutampa)
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 14:45, b2c1677: 14 000 / 1 000 / 12 000 sutampa)
 
 ### U11. Trūksta 2 mėnesių termino pranešti apie gedimą
 - **Kodėl:** pagal CK 6.364(1) str. apie trūkumą pardavėjui reikia pranešti per 2 mėnesius nuo pastebėjimo. Broko kelyje jokio termino nėra, tad žmogus gali jį praleisti.
 - **Ką padaryti:** klausimas „Kada pastebėjai gedimą?“, terminas plane, ta pati data pretenzijoje. Jei praėjo: „Vis tiek rašyk: kad pavėlavai, turi įrodyti pardavėjas.“ Taip pat patikslinti senatį: 2 metai (1.125 str. 8 d.), ne „nepatikrinta“.
 - **Kaip tikrinsiu:** pastebėjo 2026-12-31 → 2027-03-01; pastebėjo 2026-10-31 → 2026-12-31.
-- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 14:50, b2c1677: 2026-10-31 → 2026-12-31)
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 14:45, b2c1677: 2026-10-31 → 2026-12-31)
 
 ### U12. Šaltinių būsenas atnaujinti pagal DUOMENYS
 - **Kodėl:** beveik visur geltona „pasitikrink“. Išsigandęs žmogus tai skaito kaip „jie nežino“. Daug teiginių dabar perskaityti dabartinėje redakcijoje (54–65, 146, 147, 223 str. DK; 6.228(10), 6.228(11), 6.364(1) str. CK).
 - **Ką padaryti:** pakelti į „patikrinta“ tik tuos, kurie DUOMENYS pažymėti „perskaityta“, su nuoroda iš lentelės. „Ištrauka“ lieka kaip buvo. Prie veiksmo rodyti ne daugiau kaip vieną žymą, o „patikrinta“ žymos visai nerodyti: ji nieko nekeičia.
 - **Kaip tikrinsiu:** atleidimo plane geltonų žymų sumažėja bent perpus, nė vienas „ištrauka“ teiginys nepakeltas be pagrindo.
-- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 14:50, b2c1677)
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 2 rate, b2c1677: 48 teiginiai pakelti arba nauji, „ištrauka“ 220 str. nepakeltas; geltonų žymų skaičiaus ekrane neskaičiavau; likutis U32)
 
 ### U13. VVTAT prašyme trūksta privalomų duomenų
 - **Kodėl:** tarnyba prašo telefono, pardavėjo buveinės adreso, ginčo sumos ir ar tas pats ginčas nenagrinėjamas kitur (DUOMENYS/02). Trūkumams duoda bent 7 dienas, tada atmeta.
 - **Ką padaryti:** papildyti šabloną; pridėti sakinį „Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje“; patarti, kad Vilniuje gyvai dokumentų nepriima.
 - **Kaip tikrinsiu:** dokumentą skaitau pagal DUOMENYS/02 sąrašą.
-- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 14:50, b2c1677)
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 2 rate, b2c1677: buveinė, suma, „nenagrinėjamas“ yra; depozito variante trūksta, žr. U31)
 
 ### U14. Sukčiai: naujas ES teismo sprendimas labai sustiprina žmogaus padėtį
 - **Kodėl:** 2026-10-15 ES Teisingumo Teismas (C-70/25) nusprendė, kad bankas neautorizuotą mokėjimą turi grąžinti iškart ir negali atsisakyti vien dėl kliento „didelio neatsargumo“. Programa apie tai nežino ir sako „visi nuostoliai gali tekti jam“.
 - **Ką padaryti:** kelyje „mokėjimo nepatvirtinau“ įdėti teiginį ir sakinį į skundą bankui (tekstas DUOMENYS/03). Aiškiai atskirti: kai žmogus pats patvirtino pavedimą, sprendimas tiesiogiai nepadeda. Skunde Lietuvos bankui ta pati nuoroda.
 - **Kaip tikrinsiu:** „ne aš“ kelio dokumente yra sprendimas C-70/25, „pats pervedžiau“ kelio dokumente jo nėra.
-- **Svarba:** aukšta. **Būsena:** tikrinama
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 2 rate, b2c1677: „ne aš“ dokumentuose C-70/25 yra, „pats pervedžiau“ nėra)
 
 ### U15. Mirtis: panaikintos taisyklės teiginys apie vėlesnės eilės įpėdinius
 - **Kodėl:** `mirtis-palikimas-velesnes-eiles` remiasi CK 5.50 str. 4 d., kuri panaikinta. Pasitikėjęs žmogus lauktų ir praleistų 3 mėnesius.
 - **Ką padaryti:** pakeisti: „Net jei esi ne pirmas eilėje, neteisk laiko: pareiškimą notarui paduok per 3 mėnesius nuo mirties.“ Seno teiginio niekur nerodyti.
 - **Kaip tikrinsiu:** paieška visuose duomenyse ir „Šaltinių“ puslapyje: 5.50 str. 4 d. nebėra.
-- **Svarba:** aukšta. **Būsena:** tikrinama
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 2 rate, b2c1677: 5.50 str. 4 d. duomenyse nebėra)
 
 ### U16. Atjungimas per šventes ir šaltį
 - **Kodėl:** dabar tarpušventis, tai pats aktualiausias klausimas, o programa sako, kad tokios taisyklės nerado. Ji yra (Elektros energetikos įstatymo 52 str. 2 p.), bet galioja tik pažeidžiamiems ir energijos nepriteklių patiriantiems žmonėms.
 - **Ką padaryti:** kelyje „gresia atjungimas“ ir „jau atjungė“ klausti „Ar gauni pašalpą, kompensaciją už šildymą arba turi negalią?“. Jei taip: „Penktadienį, savaitgalį, per šventes ir prieš jas ar kai šalčiau nei −15 °C, atjungti negali“ ir sakinys rašte įmonei. Jei ne: nieko nežadėti.
 - **Kaip tikrinsiu:** abu keliai; rašte yra straipsnis tik pirmu atveju.
-- **Svarba:** vidutinė. **Būsena:** tikrinama
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 2 rate, b2c1677: straipsnis rašte tik kai gauna paramą)
 
 ### U17. Bauda: neteisingas straipsnis ir trūkstamas 30 dienų terminas
 - **Kodėl:** 20 dienų terminas yra ANK 623 str., programa į skundą rašo 621. Kai vairavo kitas, policija nurodo 30 kalendorinių dienų nuo protokolo išsiuntimo, o programa to termino „nerado“.
 - **Ką padaryti:** pataisyti straipsnius (621/622/623/624); pridėti terminą ir dokumentą „Vairavo kitas asmuo“; skunde privalomas ROIK; patarti nuotraukos prašyti pirmą dieną, nes ją duoda iki 15 darbo dienų.
 - **Kaip tikrinsiu:** protokolas išsiųstas 2026-12-01 → 2026-12-31; skundas turi visus DUOMENYS/03 rekvizitus.
-- **Svarba:** aukšta. **Būsena:** tikrinama
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 2 rate, b2c1677: 12-01 → 12-31, straipsniai 610, 623, 675; skundo likutis U21 ir U31)
 
 ### U18. Kai terminas nenukeliamas, bet įstaiga nedirba
 - **Kodėl:** mirė 2026-12-14, 3 mėnesiai baigiasi 2027-03-14, sekmadienį. Programa teisingai nepažada nukėlimo, bet „nueiti pas notarą“ sekmadienį neįmanoma.
 - **Ką padaryti:** terminams, kurių veiksmą atlieka įstaigoje ir kurie nenukeliami, rodyti „Spėk iki penktadienio, kovo 12 d.“ ir smulkiai tikrą datą. `.ics` priminimas nuo ankstesnės datos.
 - **Kaip tikrinsiu:** mirties data 2026-12-14 → 03-12; 2026-12-24 → 03-24 (trečiadienis, be pakeitimo).
-- **Svarba:** vidutinė. **Būsena:** tikrinama
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 2 rate, b2c1677: 03-12 ir 03-24)
 
 ### U19. Paieška kitomis kalbomis
 - **Kodėl:** „меня уволили“ ar „fired from job“ duoda „tokios situacijos neturime“, nors turime. Dokumentai turi likti lietuviški, tačiau rasti situaciją turi ir rusiškai, ukrainietiškai, lenkiškai ar angliškai rašantis žmogus.
 - **Ką padaryti:** po 5–8 raktinius žodžius kiekvienai situacijai šiomis kalbomis ir viena eilutė ta kalba: planas lietuviškas, VDI ir teisinės pagalbos konsultacijų kalbas pasitikslinti telefonu.
 - **Kaip tikrinsiu:** 24 frazės (po 2 kiekvienai situacijai).
-- **Svarba:** žema. **Būsena:** tikrinama
+- **Svarba:** žema. **Būsena:** atlikta (patikrinta 2 rate, b2c1677: 23 iš 24 frazių; „boss did not pay me“ veda į sąskaitas, žr. U31)

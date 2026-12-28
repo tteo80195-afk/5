@@ -34,7 +34,7 @@ Siūlomas sakinys skundui bankui: „Prašau nedelsiant, ne vėliau kaip iki kit
 | Kompensacijos prašymas iki mėnesio, kurį baigėsi sezonas, paskutinės dienos; skiriama visam sezonui, taip pat ir už praėjusius jo mėnesius | ištrauka (Klaipėdos ir Ukmergės savivaldybės) | https://www.klaipeda.lt/lt/naujienos/naujienos/7655/del-busto-sildymo-islaidu-kompensaciju-gavimo-2026-2027-sildymo-sezonui:7622 ; https://www.ukzinios.lt/nuo-rugsejo-2-osios-galimybe-kreiptis-del-busto-sildymo-islaidu-kompensacijos/ |
 | Santaupų normatyvas pirmam asmeniui 30 VRP (buvo 15) | ištrauka | https://lsta.lt/wp-content/uploads/2026/10/Kompensaciju-tvarka-2026_27-1.pdf |
 
-### Papildyta 14:55 – šildymas
+### Papildyta 14:46 – šildymas
 
 | Kas | Patikra | Šaltinis |
 |---|---|---|
@@ -61,7 +61,7 @@ Siūlomas sakinys skundui bankui: „Prašau nedelsiant, ne vėliau kaip iki kit
 | Skundas dėl antstolio per 20 d., ne vėliau 90 d.; antstolis sprendžia per 5 darbo dienas | ištrauka iš ministerijos puslapio, CPK 510, 512 str. | https://tm.lrv.lt/lt/veiklos-sritys-1/teisines-institucijos/antstoliai/antstolio-procesiniu-veiksmu-ar-atsisakymo-juos-atlikti-apskundimo-tvarka/ |
 | Išskaitos 10 % iki MMA (30 / 50 % toliau) | ištrauka, CPK 736 str. | https://www.infolex.lt/ta/77554:str736 |
 
-### Papildyta 14:55 – vienintelis būstas
+### Papildyta 14:46 – vienintelis būstas
 
 | Kas | Patikra | Šaltinis |
 |---|---|---|
