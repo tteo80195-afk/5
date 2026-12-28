@@ -41,6 +41,7 @@ function isplesk(s: Mazgas, sablonai: Record<string, Mazgas>): Mazgas {
     if (v.skundo_terminas?.length === 0 || (numatyta.skundo_terminas && praleista.has(`${id}-terminas`))) {
       for (const k of ['terminas', 'skubu', 'skubu_pirmas', 'praejo', 'praejo_pirmas']) delete x.pabaiga[k];
       delete x.terminai;
+      for (const y of x.veiksmai) { delete y.iki; delete y.praejus; }
     }
     if (!x.pabaiga.terminas?.length) delete x.pabaiga.terminas;
     r.pabaigos = { ...r.pabaigos, [id]: { ...x.pabaiga, etapas: true } };

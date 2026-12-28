@@ -149,8 +149,8 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   const veiksmai: Planas['veiksmai'] = { dabar: [], siandien: [], savaite: [], veliau: [] };
   const skubus: { v: PlanoVeiksmas; kada: Kada }[] = [];
   for (const v of [...mano, ...perimti]) {
-    // Terminai surikiuoti pagal datą: rūpi artimiausias dar nepraėjęs, o jei praėjo visi, tai vėliausias.
-    const ts = datuoti(v.iki), t = ts.find((x) => liko(x.rezultatas!.data) >= 0) ?? ts.at(-1);
+    // Terminai jau surikiuoti pagal datą, todėl pirmas yra artimiausias.
+    const t = datuoti(v.iki)[0];
     const n = t && liko(t.rezultatas!.data);
     const tekstas = n !== undefined && n < 0 && v.praejus ? v.praejus : v.tekstas;
     const nauji = new Set([...(v.teiginiai ?? []), ...[tekstas, ...(v.kaip ?? [])].flatMap(teiginiaiTekste)]);
