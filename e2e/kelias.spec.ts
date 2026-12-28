@@ -310,3 +310,24 @@ test('„Sodros“ išlaikymo išmoka suskaičiuojama iki 185 eurų (U40)', asyn
   await page.locator('#isl-m').fill('200');
   await expect(page.locator('#islaikymas-sk [role=status]')).toContainText('100');
 });
+
+test('planai perkeliami į kitą įrenginį failu', async ({ page, browser }) => {
+  await suBusena(page, { bylos: [ATLEIDO] });
+  await page.goto('/#/nustatymai');
+  const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Išsaugoti į failą' }).click()]);
+  expect(f.suggestedFilename()).toMatch(/^ka-daryti-kai-.*\.json$/);
+  const turinys = readFileSync(await f.path());
+  const kitas = await (await browser.newContext({ serviceWorkers: 'block' })).newPage();
+  await kitas.goto('/#/bylos');
+  await kitas.getByRole('link', { name: 'Įkelk juos iš failo' }).click();
+  const ikelk = (buffer: Buffer) => kitas.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer });
+  await ikelk(Buffer.from('ne tas failas'));
+  await expect(kitas.getByRole('status').first()).toContainText('Šis failas netinka');
+  await ikelk(turinys);
+  await expect(kitas.getByRole('status').first()).toContainText('Įkelta: 1 planas.');
+  await ikelk(turinys);
+  await expect(kitas.getByRole('status').first()).toContainText('jų nekeitėme');
+  await kitas.goto('/#/byla/t0');
+  await expect(kitas.locator('.planas h1')).toBeVisible();
+  await kitas.context().close();
+});

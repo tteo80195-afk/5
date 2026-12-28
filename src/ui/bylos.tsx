@@ -48,6 +48,7 @@ export function Bylos() {
         <>
           <p>Čia atsiras planai, kuriuos susidarysi. Atsakyk į kelis klausimus ir planas išsisaugos pats.</p>
           <a class="mygtukas" href="#/">Pasirinkti, kas nutiko</a>
+          <p>Planus jau turi kitame įrenginyje? <a href="#/nustatymai">Įkelk juos iš failo</a></p>
         </>
       )}
       {terminai.length > 0 && (
@@ -81,7 +82,7 @@ export function Bylos() {
           );
         })}
       </ul>
-      {bylos.length > 0 && <p class="smulku">Planai yra tik šioje naršyklėje. Jei ilgai jos neatidarai arba išvalai jos duomenis, jie gali dingti. Svarbų planą atsispausdink.</p>}
+      {bylos.length > 0 && <p class="smulku">Planai yra tik šioje naršyklėje. Jei ilgai jos neatidarai arba išvalai jos duomenis, jie gali dingti. Svarbų planą atsispausdink arba <a href="#/nustatymai">išsaugok į failą</a>.</p>}
     </div>
   );
 }

@@ -54,15 +54,21 @@
 
 ## 8. Vadovo antras ratas (2026-12-28, 14:50)
 - [x] Paieška: ne mūsų temai „dar neturime“ ir arčiausia įstaiga
-- [ ] U20 pavojaus frazės, U21 terminas dokumentuose
-- [ ] U22 skaičiuoklė prašyme, U23 „jau nedirba“, U28 nedarbo išmoka po 3 mėn.
-- [ ] U26 gavimo data, U29 šildymas, U30 vienintelis būstas, U31 smulkios spragos
-- [ ] U25 kaip suspėti šiandien, U27 metų sandūra, U32 ką reiškia „patikrinta“
-- [ ] U24 trumpas planas: trys pirmi darbai
+- [x] U20 pavojaus frazės, U21 terminas dokumentuose
+- [x] U22 skaičiuoklė prašyme, U23 „jau nedirba“, U28 nedarbo išmoka po 3 mėn.
+- [x] U26 gavimo data, U29 šildymas, U30 vienintelis būstas, U31 smulkios spragos
+- [x] U25 kaip suspėti šiandien, U27 metų sandūra, U32 ką reiškia „patikrinta“
+- [x] U24 trumpas planas: trys pirmi darbai
 
 ## 9. Naujos dalys
-- [ ] B. Bylos eiga: ką atsakė kita pusė, planas ir dokumentas pasikeičia
-- [ ] C. Įrodymų sąrašas: ką išsaugoti šiandien
-- [ ] D. Pagalbininko režimas ir vieno lapo planas didelėmis raidėmis
-- [ ] A. Pamečiau dokumentus, atšaukė skrydį, skyrybos, nedarbo išmoka
+- [x] B. Bylos eiga: ką atsakė kita pusė, planas ir dokumentas pasikeičia
+- [x] C. Įrodymų sąrašas: ką išsaugoti šiandien
+- [x] D. Pagalbininko režimas ir vieno lapo planas didelėmis raidėmis
+- [x] A. Pamečiau dokumentus, atšaukė skrydį, skyrybos, išlaikymas, skola tarp žmonių, nedarbo išmoka
+- [x] Teisininko akis: visi raštai perskaityti kaip kitos pusės advokato
+
+## 10. Vadovo trečias ratas (2026-12-28, 15:30 ir vėliau)
+- [x] U33–U39: antras žingsnis be senų terminų, krizės frazės, tikslūs terminai raštuose, lapas neišlenda, skundas dėl įstaigos
+- [x] U40: „Sodros“ išlaikymo išmoka iki 185 eurų, saugus kelias bijančiam, skyrybos be mokesčio
+- [ ] Nepriklausomas patikrinimas: raštai, planai ir naršyklė dar kartą iš šalies
 - [ ] Planų kopija: išsaugoti į failą ir įkelti kitame įrenginyje

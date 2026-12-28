@@ -26,26 +26,54 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | U17 | padaryta | Straipsniai pataisyti. Pridėtas 30 dienų terminas ir raštas, kai vairavo kitas. ROIK yra lauke, bet neprivalomas eksportui: tuščia vieta lieka brūkšniu. |
 | U18 | padaryta | Jei terminas baigiasi, kai įstaiga nedirba, rodoma paskutinė darbo diena prieš jį. |
 | U19 | padaryta | Paieška rusiškai, ukrainietiškai, lenkiškai, angliškai. 36 frazės, kurių duomenyse nėra. Atpažįstamos ir pavojaus frazės. Vertimų gimtakalbis neskaitė. |
+| U20 | padaryta | Pavojaus frazės ir gedulas. Rodomi numeriai, o ne tik situacija. |
+| U21 | padaryta | Raštas sako tikrą padėtį: laiku, abejotina arba pavėluota. |
+| U22, U23 | padaryta | Suskaičiuotas įspėjimas patenka į prašymą. „Jau nedirba“ nebeliepia dirbti toliau. |
+| U24 | padaryta | Pirmi trys darbai, kita suskleista. Suskleistas planas telefone neaukštesnis kaip 3200 taškų, tai tikrina testas. |
+| U25 | padaryta | Prie telefono matyti, ar įstaiga dabar dirba. Dalį valandų matėme tik ištraukoje. |
+| U26 | padaryta | Klausiama, kada gauta prekė, nuo to priklauso tekstas ir raštas. |
+| U27 | padaryta | Teiginiai su pabaigos data po Naujųjų patys virsta „pasitikrink“. Sumos pagal įvykio metus. |
+| U28 | padaryta | Nedarbo išmoka po 3 mėnesių, kai atleista dėl kaltės. |
+| U29 | padaryta | Daugiabutyje šildymo atjungti negalima, karštą vandenį galima. Atskira pabaiga ir terminas. |
+| U30 | iš dalies | Patarimas ir raštas yra. Tikslios skolos ribos nepatvirtinau, todėl ji pažymėta „pasitikrink“. |
+| U31 | padaryta | Smulkios spragos keliose situacijose. |
+| U32 | padaryta | Prie teiginio parašyta, kurioje neoficialioje svetainėje jis perskaitytas. Plane yra tikrinimo data ir „tai ne teisininko konsultacija“. |
+| U33–U37 | padaryta | Antras žingsnis be senų terminų, krizės frazės, tikslūs terminai raštuose, jau atleistam sakoma kaip atleistam, vienas lapas neišlenda. |
+| U38 | padaryta | Įstaigai atsisakius: skundas komisijai arba „Sodros“ valdybai su tikru terminu. |
+| U39 | padaryta | Pildant už kitą aiškiai parašyta, kas pasirašo. |
+| U40 | padaryta | Išmoka iki 185 eurų, data, nuo kada galima prašyti, skaičiuoklė, saugus kelias bijančiam. Skyrybų taisykles matėme tik teisininkų svetainėse. |
+
+## Užduotys iš 15:30 žinutės
+
+| Dalis | Būklė | Pastabos |
+|---|---|---|
+| Paieškos riba | padaryta | 40 savų ir 30 svetimų sakinių tikrinami tame pačiame paleidime. |
+| Šešios naujos situacijos | padaryta | Skrydis, skyrybos, išlaikymas, skola tarp žmonių, dokumentai, netekus darbo. |
+| Bylos eiga | padaryta | „Atsisakė“, „tyli“, „siūlo pusę“ yra ten, kur toks atsakymas įmanomas. Kitur klausimas kitoks, pavyzdžiui, ką atsakė įstaiga. |
+| Įrodymų sąrašas | padaryta | Visose 18 situacijų. |
+| Pagalbininko režimas | padaryta | Raštas kito žmogaus vardu, planas vienu lapu didelėmis raidėmis. |
+| Teisininko akis | padaryta | Lentelė „silpna vieta ir pataisymas“ yra SPRENDIMAI.md. Tikras teisininkas raštų neskaitė. |
 
 ## Veikia ir patikrinta testais
 
-- 12 situacijų nuo klausimo iki dokumento. Kiekvienas medžio kelias baigiasi planu, kuriame yra veiksmų šiandien, dokumentas, telefono scenarijus, klaidos ir patarimas dėl teisininko.
+- 18 situacijų nuo klausimo iki dokumento. Kiekvienas medžio kelias baigiasi planu, kuriame yra veiksmų šiandien, telefono scenarijus, klaidos ir patarimas dėl teisininko.
 - Terminų skaičiuoklė: darbo dienos, šventės, Velykos, mėnesio pabaiga. `.ics` failas su priminimais.
 - Dokumentai į `.docx` ir PDF. Failus atidariau ir peržiūrėjau akimis.
-- Paieška be nosinių ir su klaidomis: daugiau kaip 100 sakinių testas.
-- Mano bylos: atlikti darbai, savi priminimai, trynimas. Spausdinimas.
+- Paieška be nosinių ir su klaidomis.
+- Mano bylos: atlikti darbai, savi priminimai, trynimas, planų perkėlimas į kitą įrenginį failu.
 - Darbas be interneto, įskaitant PDF ir Word.
 - Automatinė WCAG AA patikra (axe) šviesioje ir tamsioje temoje, 320 px plotis su didžiausiu tekstu, valdymas klaviatūra.
 
 ## Neveikia arba nepadaryta
 
 - Kai programa uždaryta, ji pati neprimena. Reikia įsidėti `.ics` į kalendorių.
-- Didžiosios dalies įstatymų tekstų tiesiogiai atidaryti nepavyko. Tokie teiginiai pažymėti „pasitikrink“, o jų datos vadinamos preliminariomis.
-- 31 teiginys liko „nepatikrinta“. Jų terminai datomis nerodomi.
+- Didžiosios dalies įstatymų tekstų oficialiame registre tiesiogiai atidaryti nepavyko. Tokie teiginiai pažymėti „pasitikrink“, o jų datos vadinamos preliminariomis.
+- Dalis teiginių liko „nepatikrinta“. Kiek jų, matyti programos puslapyje „Šaltiniai“. Jų terminai datomis nerodomi.
 - Turinio nepatvirtino teisininkas.
 - Neišbandyta tikrame telefone, „Safari“ ir su tikru ekrano skaitytuvu. Tikrinta tik su „Chromium“.
 - Programa niekur nepublikuota.
 - Kitomis kalbomis veikia tik paieška. Klausimai, planai ir dokumentai yra lietuviški.
+- Planų kopijos failas neužšifruotas.
 
 ## Rastos ir pataisytos klaidos
 
