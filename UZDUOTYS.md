@@ -93,3 +93,27 @@ Pats paleidau: surinkimas gerai, 236 vieneto testai ir 46 naršyklės testai pra
 - **Ką padaryti:** papildyti šabloną; pridėti sakinį „Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje“; patarti, kad Vilniuje gyvai dokumentų nepriima.
 - **Kaip tikrinsiu:** dokumentą skaitau pagal DUOMENYS/02 sąrašą.
 - **Svarba:** vidutinė. **Būsena:** nauja
+
+### U14. Sukčiai: naujas ES teismo sprendimas labai sustiprina žmogaus padėtį
+- **Kodėl:** 2026-10-15 ES Teisingumo Teismas (C-70/25) nusprendė, kad bankas neautorizuotą mokėjimą turi grąžinti iškart ir negali atsisakyti vien dėl kliento „didelio neatsargumo“. Programa apie tai nežino ir sako „visi nuostoliai gali tekti jam“.
+- **Ką padaryti:** kelyje „mokėjimo nepatvirtinau“ įdėti teiginį ir sakinį į skundą bankui (tekstas DUOMENYS/03). Aiškiai atskirti: kai žmogus pats patvirtino pavedimą, sprendimas tiesiogiai nepadeda. Skunde Lietuvos bankui ta pati nuoroda.
+- **Kaip tikrinsiu:** „ne aš“ kelio dokumente yra sprendimas C-70/25, „pats pervedžiau“ kelio dokumente jo nėra.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U15. Mirtis: panaikintos taisyklės teiginys apie vėlesnės eilės įpėdinius
+- **Kodėl:** `mirtis-palikimas-velesnes-eiles` remiasi CK 5.50 str. 4 d., kuri panaikinta. Pasitikėjęs žmogus lauktų ir praleistų 3 mėnesius.
+- **Ką padaryti:** pakeisti: „Net jei esi ne pirmas eilėje, neteisk laiko: pareiškimą notarui paduok per 3 mėnesius nuo mirties.“ Seno teiginio niekur nerodyti.
+- **Kaip tikrinsiu:** paieška visuose duomenyse ir „Šaltinių“ puslapyje: 5.50 str. 4 d. nebėra.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U16. Atjungimas per šventes ir šaltį
+- **Kodėl:** dabar tarpušventis, tai pats aktualiausias klausimas, o programa sako, kad tokios taisyklės nerado. Ji yra (Elektros energetikos įstatymo 52 str. 2 p.), bet galioja tik pažeidžiamiems ir energijos nepriteklių patiriantiems žmonėms.
+- **Ką padaryti:** kelyje „gresia atjungimas“ ir „jau atjungė“ klausti „Ar gauni pašalpą, kompensaciją už šildymą arba turi negalią?“. Jei taip: „Penktadienį, savaitgalį, per šventes ir prieš jas ar kai šalčiau nei −15 °C, atjungti negali“ ir sakinys rašte įmonei. Jei ne: nieko nežadėti.
+- **Kaip tikrinsiu:** abu keliai; rašte yra straipsnis tik pirmu atveju.
+- **Svarba:** vidutinė. **Būsena:** nauja
+
+### U17. Bauda: neteisingas straipsnis ir trūkstamas 30 dienų terminas
+- **Kodėl:** 20 dienų terminas yra ANK 623 str., programa į skundą rašo 621. Kai vairavo kitas, policija nurodo 30 kalendorinių dienų nuo protokolo išsiuntimo, o programa to termino „nerado“.
+- **Ką padaryti:** pataisyti straipsnius (621/622/623/624); pridėti terminą ir dokumentą „Vairavo kitas asmuo“; skunde privalomas ROIK; patarti nuotraukos prašyti pirmą dieną, nes ją duoda iki 15 darbo dienų.
+- **Kaip tikrinsiu:** protokolas išsiųstas 2026-12-01 → 2026-12-31; skundas turi visus DUOMENYS/03 rekvizitus.
+- **Svarba:** aukšta. **Būsena:** nauja
