@@ -125,3 +125,5 @@ Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
 - **Migracijos sprendimai.** Jiems gali galioti trumpesnis laikas nei mėnuo. Jo nepatvirtinome, todėl datos nerodome ir siunčiame pas teisininką tą pačią dieną.
 - **Įstaigos tylėjimas.** Skundo dieną žmogus skaičiuoja pats: nežinome, kada tiksliai baigėsi laikas atsakyti.
 - **Teismo mokestis.** Skaičiuojame pagal procentus ir mažiausias sumas iš šaltinių. Mažiausios sumos didinamos, todėl rašome „apie“ ir liepiame pasitikrinti.
+- **Vienas failas be serverio.** `file://` naršyklė neleidžia krauti modulių, šriftų failų ir „service worker“, todėl viskas sudėta į patį HTML. Saugumo taisyklė jame uždraudžia bet kokį tinklą.
+- **Pirmo ekrano greitis.** Tiesiogiai atvertam klausimui jo dalį užsakome puslapio viršuje, kartu su programa. Testas saugo ne laiką, o parsiunčiamą dydį: laikas priklauso nuo mašinos.
