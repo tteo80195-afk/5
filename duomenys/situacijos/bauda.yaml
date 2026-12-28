@@ -220,7 +220,7 @@ veiksmai:
     kai: {pabaiga: [nutarimas]}
     kada: siandien
     tekstas: "Paruošk ir pateik skundą. Rašyk teismui, bet paduok per įstaigą, kuri skyrė baudą."
-    kaip: ["Patogiausia internetu: epaslaugos.ird.lt, „Skundo teikimas“.", "Pridėk nuotraukas, liudytojų vardus, bilietus.", "Pasirašyk ir pasilik kopiją."]
+    kaip: ["Patogiausia internetu: epaslaugos.ird.lt, „Skundo teikimas“.", "Tame pačiame portale pažiūrėk, kurią dieną nutarimą išsiuntė. Nuo jos skaičiuojama tiksliausiai.", "Pridėk nuotraukas, liudytojų vardus, bilietus.", "Pasirašyk ir pasilik kopiją."]
     dokumentas: skundas
     kur: anr
     teiginiai: [bauda-skundas-kam, bauda-skundas-internetu, bauda-skundas-turinys, bauda-skundas-20d-pradzia]
@@ -384,7 +384,8 @@ dokumentai:
     pastraipos:
       - "Skundžiu nutarimą administracinio nusižengimo byloje, ROIK {{numeris}}. Nutarimą {{data}} priėmė {{istaiga}}."
       - {jei: gavau, tekstas: "Nutarimą gavau {{gavau}}."}
-      - {kai: {gincytina: [taip]}, tekstas: "Skundą teikiu nepraėjus skundo terminui nuo nutarimo gavimo dienos {{str:bauda-skundas-20d}}, todėl laikau, kad terminas nepraleistas."}
+      - {kai: {gincytina: [taip]}, tekstas: "Kurią dieną nutarimo kopiją išsiuntėte, nežinau. Nuo jos gavimo dienos 20 dienų terminas nepraėjo {{str:bauda-skundas-20d}}."}
+      - {kai: {nukelta: [taip]}, tekstas: "Skundo terminas baigėsi ne darbo dieną, {{f:baigesi}} Todėl skundą teikiu artimiausią darbo dieną."}
       - {kai: {kodel_nutarimas: [ne_as]}, tekstas: "Pažeidimo metu transporto priemonę vairavo kitas asmuo."}
       - {kai: {kodel_nutarimas: [klaida]}, tekstas: "Nusižengimo, dėl kurio nubaudė, nepadariau arba aplinkybės nustatytos neteisingai."}
       - {kai: {kodel_nutarimas: [per_didele]}, tekstas: "Pažeidimą pripažįstu, bet paskirta bauda per didelė."}

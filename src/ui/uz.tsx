@@ -5,10 +5,10 @@ const LAUKAI: [string, string, string][] = [
   ['padejejo_tel', 'Tavo telefonas (bus ant atspausdinto lapo)', '+370 600 00000'],
 ];
 
-export function UzKita({ uz, keisti }: { uz: Record<string, string> | undefined; keisti: (uz: Record<string, string> | undefined) => void }) {
+export function UzKita({ uz, mirtis, keisti }: { mirtis?: boolean; uz: Record<string, string> | undefined; keisti: (uz: Record<string, string> | undefined) => void }) {
   return (
     <div class="uz">
-      <label class="uz-jungiklis"><input type="checkbox" checked={!!uz} onChange={(e) => keisti(e.currentTarget.checked ? {} : undefined)} /><span>Pildau už kitą žmogų<small>Pavyzdžiui, už močiutę ar senelį</small></span></label>
+      <label class="uz-jungiklis"><input type="checkbox" checked={!!uz} onChange={(e) => keisti(e.currentTarget.checked ? {} : undefined)} /><span>Pildau už kitą žmogų<small>{mirtis ? 'Už tą, kuris tvarko reikalus. Mirusio žmogaus vardo čia nerašyk' : 'Pavyzdžiui, už močiutę ar senelį'}</small></span></label>
       {uz && (
         <div class="uz-laukai">
           <p class="smulku">Dokumentai bus šio žmogaus vardu, o tavo duomenys kituose planuose nepasikeis.</p>

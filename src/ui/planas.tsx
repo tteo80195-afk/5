@@ -37,7 +37,7 @@ const slink = (id: string) => (e: Event) => {
 };
 
 function ivykiai(b: Byla, p: Planas): IcsIvykis[] {
-  const pastaba = (t: PlanoTerminas) => (busenaDabar(t.teiginys, siandien()) === 'patikrinta' ? '' : '\nDėmesio: data preliminari, pasitikrink įstaigoje.');
+  const pastaba = (t: PlanoTerminas) => (t.gincytina ? '\nAbejotina data: skaičiuojant nuo ankstesnės dienos, terminas jau praėjo. Nelauk ir pateik šiandien.' : '') + (busenaDabar(t.teiginys, siandien()) === 'patikrinta' ? '' : '\nDėmesio: data preliminari, pasitikrink įstaigoje.');
   return [
     ...p.terminai.filter((t) => t.tipas === 'data').map((t) => ({
       uid: `${b.id}-${t.aprasas.id}`, data: t.rezultatas!.data, pavadinimas: `${t.aprasas.kito ? 'Pasitikrink' : 'Paskutinė diena'}: ${t.aprasas.pavadinimas}`,
@@ -128,7 +128,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
           <a class="artimiausias" href={`#/byla/${b.id}`} onClick={slink('terminai')}>
             <span>{artimiausias.aprasas.pavadinimas}</span>
             <strong>{artimiausias.rezultatas!.data < siandien() ? 'Buvo iki' : 'Iki'} {dataEkranui(artimiausias.rezultatas!.data)}</strong>
-            <span>{likoZodziais(terminoBukle(artimiausias.rezultatas!.data, siandien()).liko)}{busenaDabar(artimiausias.teiginys, siandien()) !== 'patikrinta' && '. Preliminari data, pasitikrink'}</span>
+            <span>{likoZodziais(terminoBukle(artimiausias.rezultatas!.data, siandien()).liko)}{artimiausias.gincytina ? '. Abejotina data, pateik šiandien' : busenaDabar(artimiausias.teiginys, siandien()) !== 'patikrinta' && '. Preliminari data, pasitikrink'}</span>
           </a>
         )}
       </header>
@@ -227,7 +227,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
           <button type="button" class="mygtukas antrinis" onClick={() => print()}><Ikona v="spausdinti" />Spausdinti visą planą</button>
           <a class="mygtukas antrinis" href={`#/byla/${b.id}/lapas`}><Ikona v="spausdinti" />Vienas lapas didelėmis raidėmis</a>
         </div>
-        <UzKita uz={b.uz} keisti={(uz) => keiskByla(b.id, () => ({ uz }))} />
+        <UzKita mirtis={s.id === 'mirtis'} uz={b.uz} keisti={(uz) => keiskByla(b.id, () => ({ uz }))} />
       </div>
     </article>
   );
@@ -290,7 +290,7 @@ function TerminoKortele({ t, b }: { t: PlanoTerminas; b: Byla }) {
       <p class="data"><time dateTime={r.data}>{dataEkranui(r.data)}</time> <span>{dienosPavadinimas(r.data)}</span></p>
       <p class="liko">{atlikta ? 'Padaryta' : aprasas.kito && liko === 0 ? 'Tai šiandien' : likoZodziais(liko)}</p>
       {(aprasas.paaiskinimas || aprasas.kito) && <p class="smulku">{aprasas.paaiskinimas ?? 'Tai terminas kitai pusei. Tau reikia tik pasitikrinti.'}</p>}
-      {t.gincytina && <p class="smulku">Kita pusė gali skaičiuoti nuo ankstesnės dienos ir sakyti, kad pavėlavai. Dėl to dokumente įrašėme prašymą atnaujinti terminą. Nelauk ir pateik šiandien.</p>}
+      {t.gincytina && <p class="smulku"><strong>Abejotina data.</strong> Kita pusė gali skaičiuoti nuo ankstesnės dienos ir sakyti, kad pavėlavai. Dėl to dokumente įrašėme prašymą atnaujinti terminą. Nelauk ir pateik šiandien.</p>}
       {busenaDabar(teiginys, siandien()) === 'is_istraukos' && <p class="smulku"><strong>Preliminari data.</strong> Pasitikrink įstaigoje ir nelauk paskutinės dienos.</p>}
       {r.anksciau && <p class="smulku">Tikroji paskutinė diena yra {dataEkranui(r.pradine)}, {dienosPavadinimas(r.pradine)}. Tada įstaigos nedirba, todėl spėk anksčiau.</p>}
       {r.perkelta && <p class="smulku">Terminas baigtųsi {dataEkranui(r.pradine)} ({r.priezastis}), todėl nukėlėme į kitą darbo dieną.</p>}

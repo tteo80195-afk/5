@@ -45,6 +45,7 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
   const reiksmes = { ...pradines, ...b.dokumentai[dokId], ...zmogus, ...jautrus };
   const paruostas = uzpildyk(d, reiksmes, p.atsakymai, p.pabaigosId, duomenys.teiginiai, siandien());
   const truksta = trukstami(d, reiksmes);
+  const pasiraso = `Pasirašyti turi ${b.uz?.vardas?.trim() || 'tas žmogus'}. Jei pasirašai tu, reikia įgaliojimo. Jį pridėk.`;
 
   const rasyk = (l: Laukas, v: string) => {
     if (l.nesaugoti) setJautrus((x) => ({ ...x, [l.id]: v }));
@@ -77,7 +78,7 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
       <p class="kelrodis"><a href={`#/byla/${b.id}`}><Ikona v="atgal" />Grįžti į planą</a></p>
       <Antraste pavadinimas={d.pavadinimas}>{d.pavadinimas}</Antraste>
       <p class="paaiskinimas">{d.paaiskinimas}</p>
-      {b.uz && <p class="uz-zyma">Raštas bus šio žmogaus vardu: <strong>{b.uz.vardas?.trim() || 'įrašyk vardą žemiau'}</strong>. Pasirašyti turi tas žmogus. Jei negali, teisininko paklausk, kokio įgaliojimo reikia.</p>}
+      {b.uz && <p class="uz-zyma">Raštas bus šio žmogaus vardu: <strong>{b.uz.vardas?.trim() || 'įrašyk vardą žemiau'}</strong>. {pasiraso}</p>}
       <div class="dok-tinklelis">
         <form class="dok-forma" onSubmit={(e) => e.preventDefault()}>
           <h2>Įrašyk duomenis</h2>
@@ -100,7 +101,7 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
           <p class={pranesimas.klaida ? 'klaida' : 'pranesimas'} role="status">{ruosiama ? 'Ruošiama...' : pranesimas.tekstas}</p>
           <section class="pateikti">
             <h2>Kaip pateikti</h2>
-            <ol>{d.kaip_pateikti.map((x) => <li key={x}>{x}</li>)}</ol>
+            <ol>{b.uz && <li>{pasiraso}</li>}{d.kaip_pateikti.map((x) => <li key={x}>{x}</li>)}</ol>
           </section>
         </div>
       </div>

@@ -130,7 +130,7 @@ export interface TerminoAprasas {
   id: string;
   kai?: Salyga;
   pavadinimas: string;
-  /** Datos klausimo id arba `siandien` – diena, kai žmogus atsakė į klausimus. Jei keli, imama vėliausia data. */
+  /** Datos klausimo id, `siandien` – diena, kai žmogus atsakė į klausimus, arba `dabar` – tikroji šiandiena. Jei keli, imama vėliausia data. */
   nuo: string | string[];
   /** Vėlesnė diena, nuo kurios terminą irgi galima skaičiuoti: naudojama tik saugesnei datai praėjus. */
   velesne?: string;

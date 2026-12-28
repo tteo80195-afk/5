@@ -10,7 +10,7 @@ const SIANDIEN = '2026-12-28';
 const DATA = '2026-12-15';
 
 /** Suskaičiuojami faktai (`src/variklis/faktai.ts`). */
-const FAKTAI: Record<string, string[]> = { atsakas: ['atsisake', 'tyli', 'puse', 'atmete'], atsakas_data: ['nezinau'], ispejo: ['veluota', 'laiku'], gincytina: ['taip', 'ne'] };
+const FAKTAI: Record<string, string[]> = { atsakas: ['atsisake', 'tyli', 'puse', 'atmete'], atsakas_data: ['nezinau'], ispejo: ['veluota', 'laiku'], gincytina: ['taip', 'ne'], nukelta: ['taip'] };
 
 /** Visi naudotojui rodomi situacijos tekstai. */
 function tekstai(x: unknown, raktas = ''): string[] {
@@ -71,7 +71,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
     for (const t of s.telefonai) expect(d.institucijos, t.id).toHaveProperty([t.kam]);
     for (const t of s.terminai) {
       expect(d.teiginiai, t.id).toHaveProperty([t.teiginys]);
-      for (const nuo of [t.nuo].flat()) if (nuo !== 'siandien' && nuo !== 'atsakas_data') expect(s.klausimai[nuo]?.tipas, `${t.id} nuo ${nuo}`).toBe('data');
+      for (const nuo of [t.nuo].flat()) if (!['siandien', 'dabar', 'atsakas_data'].includes(nuo)) expect(s.klausimai[nuo]?.tipas, `${t.id} nuo ${nuo}`).toBe('data');
       const teig = d.teiginiai[t.teiginys]!;
       if (teig.busena !== 'nepatikrinta') expect(teig.terminas, `${t.teiginys} be termino`).toBeTruthy();
     }
@@ -117,7 +117,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
     planai.forEach((p, i) => p.terminai.forEach((t) => {
       const { id, nuo } = t.aprasas;
       // Kitai pusei atsakius terminas gali remtis jos atsakymo diena.
-      if (![nuo].flat().includes('siandien')) expect([nuo].flat().some((x) => x in p.padetis.atsakymai), `${p.pabaigosId}: ${id} ${JSON.stringify(keliai[i])}`).toBe(true);
+      if (![nuo].flat().some((x) => x === 'siandien' || x === 'dabar')) expect([nuo].flat().some((x) => x in p.padetis.atsakymai), `${p.pabaigosId}: ${id} ${JSON.stringify(keliai[i])}`).toBe(true);
     }));
   });
 

@@ -85,7 +85,12 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   const panaudoti = new Set<string>();
   const rodyk = (tekstas: string) => {
     teiginiaiTekste(tekstas).forEach((id) => panaudoti.add(id));
-    return irasykTerminus(tekstas, d.teiginiai);
+    return irasykTerminus(tekstas, d.teiginiai).replace(/\{(d|f):([a-z0-9_-]+)\}/g, (_, rusis: string, id: string) => {
+      const x = rusis === 'f' ? atsakymai[`f:${id}`] : terminai.find((t) => t.aprasas.id === id)?.rezultatas?.data;
+      if (rusis === 'd') return x ? `apie ${dataZodziais(x)}` : 'gerokai vėliau';
+      if (!x) throw new Error(`${s.id}: „{f:${id}}“ neturi reikšmės`);
+      return x;
+    });
   };
 
   const liko = (data: string) => terminoBukle(data, dabar).liko;
@@ -96,7 +101,7 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
     panaudoti.add(teiginys.id);
     if (!arRodytiData(teiginys)) return { aprasas, teiginys, tipas: 'nepatikrinta' };
     // Kelios galimos pradžios: imama vėliausia žinoma (pvz., apie atleidimą sužinota anksčiau, nei jis įvyko).
-    const datos = (ids: string | string[]) => [ids].flat().map((id) => (id === 'siandien' ? atsakyta : atsakymai[id])).filter((x): x is string => !!x && arData(x)).sort();
+    const datos = (ids: string | string[]) => [ids].flat().map((id) => (id === 'siandien' ? atsakyta : id === 'dabar' ? dabar : atsakymai[id])).filter((x): x is string => !!x && arData(x)).sort();
     const pradzios = datos(aprasas.nuo), iki = (x: string) => skaiciuokTermina(x, teiginys.terminas!, !aprasas.neperkelti).data;
     let nuo = pradzios.at(-1);
     if (!nuo) return { aprasas, teiginys, tipas: 'be_datos' };
@@ -127,6 +132,8 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   atsakymai = { ...atsakymai, bukle, gincytina: pagrindinis?.gincytina ? 'taip' : 'ne' };
   if (pagrindinis?.nuo) atsakymai['f:nuo'] = dataZodziais(pagrindinis.nuo);
   if (pagrindinis?.rezultatas) atsakymai['f:iki'] = dataZodziais(pagrindinis.rezultatas.data);
+  // Terminas baigėsi nedarbo dieną ir prašymas teikiamas jau po jos: raštas tai turi pasakyti tiesiai.
+  if (pagrindinis?.rezultatas?.perkelta && bukle !== 'praejo' && dabar > pagrindinis.rezultatas.pradine) Object.assign(atsakymai, { nukelta: 'taip', 'f:baigesi': dataZodziais(pagrindinis.rezultatas.pradine) });
 
   // Perimtas terminas be veiksmo klaidintų: tada paliekamas ir pradinio plano veiksmas, kuris jį įvykdo.
   const mano = s.veiksmai.filter(savas);

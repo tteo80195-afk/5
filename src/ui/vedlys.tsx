@@ -67,7 +67,7 @@ export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number
             ))}
           </ul>
         )}
-      {n === 0 && <UzKita uz={juodrastis.uz} keisti={(uz) => keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: { atsakymai: juodrastis.atsakymai, byla: juodrastis.byla, uz } } }))} />}
+      {n === 0 && <UzKita mirtis={id === 'mirtis'} uz={juodrastis.uz} keisti={(uz) => keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: { atsakymai: juodrastis.atsakymai, byla: juodrastis.byla, uz } } }))} />}
       <p class="pazanga">{liko === 1 ? 'Tai paskutinis klausimas.' : `Liko daugiausia ${liko} ${liko < 10 ? 'klausimai' : 'klausimų'}.`}</p>
     </div>
   );

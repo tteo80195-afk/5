@@ -263,6 +263,7 @@ dokumentai:
       - {kai: {atsakas: [atsisake], ne: {atsakas_data: [nezinau]}}, tekstas: "Prašiau darbdavio sumokėti raštu. Atsisakymą gavau {{f:kada_atsake}}"}
       - {kai: {atsakas: [tyli], ne: {atsakas_data: [nezinau]}}, tekstas: "Sumokėti raštu paprašiau {{f:kada_atsake}} Atsakymo ir pinigų negavau."}
       - {jei: ka_atsake, tekstas: "Darbdavys atsakė taip: {{ka_atsake}}"}
+      - {kai: {nukelta: [taip]}, tekstas: "Trijų mėnesių terminas nuo {{f:nuo}} baigėsi ne darbo dieną, {{f:baigesi}} Todėl prašymą teikiu artimiausią darbo dieną."}
       - {skyrius: Reikalavimas}
       - "Prašau:"
       - sarasas:
