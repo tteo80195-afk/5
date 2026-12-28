@@ -96,6 +96,12 @@ describe('U43: teismo įsakymas dėl skolos', () => {
     for (const id of ['asmens_kodas', 'skolininko_gimimas']) expect(x.laukai.find((l) => l.id === id)!.nesaugoti).toBe(true);
     expect(x.kaip_pateikti.join(' ')).toContain('nepridėk');
   });
+  it.each([['zmogus', /gimimo data arba asmens kodas: 1990-01-01/], ['imone', /įmonės kodas: 000000000/]])('depozito pareiškime taip pat visi duomenys: %s', (nuomotojas, kas) => {
+    const p = plan('depozitas', { issikraustei: 'taip', nuomotojas, priezastis: 'zala', rasei: 'taip', reikalavimo_data: '2026-12-01' });
+    const { tekstas } = dok(p, 'duomenys-teismui', { asmens_kodas: '00000000000', nuomotojo_gimimas: '1990-01-01', nuomotojo_kodas: '000000000' });
+    expect(tekstas).toMatch(kas);
+    for (const y of ['ne iš vartojimo kredito', '431 straipsnio 2 dalis', 'Sumokėto žyminio mokesčio įrodymas']) expect(tekstas).toContain(y);
+  });
   it('nežinant adreso ar gyvenant užsienyje siūlomas ieškinys su teisininku', () => {
     const p = plan('skola', { ...a, vieta: 'ne' });
     expect(p.antraste).toContain('Reikia ieškinio');
@@ -107,4 +113,22 @@ describe('U42: pavojaus ir vienatvės žodžiai', () => {
   it.each(['noriu užmigti ir neatsibusti', 'noriu neatsibusti', 'noriu užmigti ir nebeatsibusti', 'norėčiau nepabusti', 'noriu užmigti amžinai', 'noriu užmigti amžiams', 'kad rytojus neateitų'])('gyvybė: %s', (t) => expect(atpazinkKrize(t)).toBe('gyvybe'));
   it.each(['nebeturiu su kuo pasikalbėti', 'niekas manęs nesupranta', 'perdegiau darbe', 'niekam nerūpiu', 'neturiu draugų', 'jaučiuosi pervargusi', 'niekas nesupranta manęs', 'pervargau'])('pokalbis: %s', (t) => expect(atpazinkKrize(t)).toBe('pokalbis'));
   it.each(['perdegė lemputė laiptinėje', 'perdegė naujas televizorius', 'niekas nesupranta šios sutarties', 'negaliu užmigti nes triukšmauja kaimynas'])('kortelės nerodo: %s', (t) => expect(atpazinkKrize(t)).toBeUndefined());
+});
+
+describe('U50: užliejimas ir atsakomybė be kaltės', () => {
+  const a = { kas: 'uzliejo', is_kur: 'butas', uzliejimo_data: '2026-12-10', draustas: 'ne' };
+  it.each([['iranga', /net tada, jei nesate/, /pagal bendras taisykles|atsuktas vanduo/], ['ciaupas', /atsuktas vanduo/, /6\.266/], ['nezinau', /6\.266[\s\S]*pagal bendras taisykles/, /atsuktas vanduo/]])('pretenzija: %s', (kas_virsuje, yra, nera) => {
+    const t = dok(plan('kaimynas', { ...a, kas_virsuje }), 'pretenzija').tekstas;
+    expect(t).toMatch(yra);
+    expect(t).not.toMatch(nera);
+  });
+  it('antras raštas atsako į „aš nekaltas“, tylinčiam šito nerašo', () => {
+    const t = (atsakas: string, kas_virsuje = 'iranga') => dok(plan('kaimynas', { ...a, kas_virsuje, atsakas, atsakas_data: '2026-12-20' }), 'antras-rastas').tekstas;
+    expect(t('atsisake')).toContain('buto savininkas atsako ir be kaltės (Civilinio kodekso 6.266 straipsnio 1 dalis)');
+    expect(t('atsisake', 'ciaupas')).toContain('Atsuktas čiaupas yra neatsargumas');
+    expect(t('tyli')).not.toContain('be kaltės');
+  });
+  it('sena byla be naujo atsakymo grįžta į klausimą, o ne lūžta', () => {
+    expect(sudarykPlana(d.situacijos.find((s) => s.id === 'kaimynas')!, a, d, DABAR)).toBeUndefined();
+  });
 });

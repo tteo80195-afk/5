@@ -6,6 +6,7 @@ import type { Duomenys, Grupe, Institucija, Kalba, KitaTema, Krize, Situacija, T
 import { grupesSchema, institucijosSchema, kalbosSchema, kitosTemosSchema, krizesSchema, situacijaSchema, teiginiaiSchema } from './schema.ts';
 
 export const APLANKAS = join(import.meta.dirname, '..', 'duomenys');
+const KODAS = join(import.meta.dirname, '..', 'src');
 /** Tvarka paieškoje ir šaltinių puslapyje. Pradžios ekrano tvarka – `pradzia.yaml`. */
 const TVARKA = ['atleido', 'nesumokejo', 'pardavejas', 'bauda', 'depozitas', 'kaimynas', 'eismo-ivykis', 'mirtis', 'gime', 'sukciai', 'saskaita', 'antstolis', 'nedarbas', 'dokumentai', 'skrydis', 'skyrybos', 'islaikymas', 'skola', 'istaiga'];
 
@@ -72,4 +73,26 @@ export function ikelkDuomenis(): Duomenys {
   const sugrupuotos = grupes.flatMap((g) => g.situacijos).sort().join();
   if (sugrupuotos !== situacijos.map((s) => s.id).sort().join()) throw new Error(`pradzia.yaml: kiekviena situacija turi būti lygiai vienoje grupėje (dabar: ${sugrupuotos})`);
   return { grupes, kitosTemos, kalbos, krizes, situacijos, teiginiai, institucijos: Object.fromEntries(inst.map((i) => [i.id, i])) };
+}
+
+/** Situacijos dalis: visas jos aprašas ir teiginiai, kuriais ji remiasi. */
+export interface Dalis { situacija: Situacija; teiginiai: Record<string, Teiginys> }
+
+/**
+ * Pirmam ekranui užtenka situacijų pavadinimų ir paieškos žodžių, todėl visa kita atskiriama į dalis.
+ * Bendroje dalyje lieka teiginiai, kuriuos mini pats kodas arba nemini jokia situacija.
+ */
+export function padalink(d: Duomenys): { bendra: Duomenys; dalys: Record<string, Dalis> } {
+  const kodas = readdirSync(KODAS, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f)).map((f) => readFileSync(join(KODAS, f), 'utf8')).join('\n');
+  const imk = (tinka: (id: string) => boolean) => Object.fromEntries(Object.entries(d.teiginiai).filter(([id]) => tinka(id)));
+  const minimi = new Set<string>();
+  const dalys = Object.fromEntries(d.situacijos.map((s): [string, Dalis] => {
+    // Teiginiai minimi ir sąrašuose, ir tekste ({t:id}), todėl ieškome visame apraše.
+    const zodziai = new Set(JSON.stringify(s).match(/[a-z0-9]+(?:[-_][a-z0-9]+)*/g));
+    const teiginiai = imk((id) => id.startsWith(`${s.id}-`) || zodziai.has(id));
+    Object.keys(teiginiai).forEach((id) => minimi.add(id));
+    return [s.id, { situacija: s, teiginiai }];
+  }));
+  const lengvos = d.situacijos.map(({ id, pavadinimas, trumpai, ikona, paieska, raktai }) => ({ id, pavadinimas, trumpai, ikona, paieska, raktai }) as unknown as Situacija);
+  return { bendra: { ...d, situacijos: lengvos, teiginiai: imk((id) => kodas.includes(`'${id}'`) || !minimi.has(id)) }, dalys };
 }

@@ -1,23 +1,29 @@
 import { createHash } from 'node:crypto';
 import { defineConfig, type Plugin } from 'vitest/config';
 import preact from '@preact/preset-vite';
-import { APLANKAS, ikelkDuomenis } from './irankiai/duomenys.ts';
+import { APLANKAS, ikelkDuomenis, padalink } from './irankiai/duomenys.ts';
 
-/** `virtual:duomenys` – patikrinti ir sujungti YAML failai. */
+/** `virtual:duomenys` – patikrinti YAML failai: bendra dalis pirmam ekranui ir po vieną `virtual:situacija/<id>` kiekvienai situacijai. */
 function duomenys(): Plugin {
-  const V = 'virtual:duomenys', R = '\0' + V;
+  const V = 'virtual:duomenys', R = '\0' + V, S = 'virtual:situacija/';
+  const json = (x: unknown) => `JSON.parse(${JSON.stringify(JSON.stringify(x))})`;
+  let padalinta: ReturnType<typeof padalink> | undefined;
+  const imk = () => padalinta ??= padalink(ikelkDuomenis());
   return {
     name: 'duomenys',
-    resolveId: (id) => (id === V ? R : undefined),
+    buildStart() { padalinta = undefined; },
+    resolveId: (id) => (id === V || id.startsWith(S) ? '\0' + id : undefined),
     load(id) {
-      if (id !== R) return;
-      return `export default JSON.parse(${JSON.stringify(JSON.stringify(ikelkDuomenis()))})`;
+      if (id === R) return `export default ${json(imk().bendra)};export const dalys={${Object.keys(imk().dalys).map((k) => `${JSON.stringify(k)}:()=>import(${JSON.stringify(S + k)})`).join()}}`;
+      if (id.startsWith('\0' + S)) return `export default ${json(imk().dalys[id.slice(S.length + 1)])}`;
     },
     configureServer(s) {
       s.watcher.add(APLANKAS);
       s.watcher.on('change', (f) => {
-        const m = s.moduleGraph.getModuleById(R);
-        if (f.startsWith(APLANKAS) && m) { s.moduleGraph.invalidateModule(m); s.ws.send({ type: 'full-reload' }); }
+        if (!f.startsWith(APLANKAS)) return;
+        padalinta = undefined;
+        for (const [id, m] of s.moduleGraph.idToModuleMap) if (id === R || id.startsWith('\0' + S)) s.moduleGraph.invalidateModule(m);
+        s.ws.send({ type: 'full-reload' });
       });
     },
   };

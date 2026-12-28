@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 import { ATLEIDO, suBusena } from './pagalba.ts';
 
@@ -36,4 +37,43 @@ for (const plotis of [390, 360, 320]) test(`didžiausias tekstas ${plotis} px ek
     expect(await luzta(page), adresas).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), adresas).toBeLessThanOrEqual(plotis);
   }
+});
+
+test('pirmam ekranui užtenka 120 KB kodo', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+  const failai = [...html.matchAll(/(?:src|href)="([^"]+\.js)"/g)].map((m) => m[1]!);
+  expect(failai.length).toBeGreaterThan(0);
+  let dydis = 0;
+  for (const f of failai) dydis += gzipSync(await (await request.get(f)).body()).length;
+  expect(dydis).toBeLessThan(120 * 1024);
+});
+
+test('pradžia atsidaro nelaukdama planų, o jų neatsiuntus pasako, ką daryti', async ({ page }) => {
+  await page.route(/assets\/(atleido|sukciai)-.*\.js/, (r) => r.abort());
+  await suBusena(page, { bylos: [ATLEIDO] });
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'Situacijos' })).toBeVisible();
+  await page.goto('/#/s/sukciai');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Šio plano įkelti nepavyko');
+  await page.unroute(/assets\/(atleido|sukciai)-.*\.js/);
+  await page.getByRole('button', { name: 'Bandyti dar kartą' }).click();
+  await expect(page.locator('.atsakymai button').first()).toBeVisible();
+});
+
+test.describe('su atmintimi', () => {
+  test.use({ serviceWorkers: 'allow' });
+  test('be interneto atsidaro visos 19 situacijų', async ({ page, context }) => {
+    await page.goto('/');
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+    const nuorodos = await page.locator('.lenta a').evaluateAll((a) => a.map((x) => x.getAttribute('href')!));
+    expect(nuorodos).toHaveLength(19);
+    await context.setOffline(true);
+    for (const n of nuorodos) {
+      // Perkrovus iš naujo atmintyje nelieka nieko: viskas turi ateiti iš išsaugotų failų.
+      await page.goto('/' + n);
+      await page.reload();
+      await expect(page.locator('.atsakymai button, .datos-forma').first(), n).toBeVisible();
+    }
+  });
 });

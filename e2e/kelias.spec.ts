@@ -85,7 +85,7 @@ test('atlikti darbai, savas priminimas ir ištrynimas', async ({ page }) => {
 test('visų situacijų pirmas klausimas atsidaro iš pradžios', async ({ page }) => {
   await page.goto('/');
   const nuorodos = await page.locator('.lenta a').evaluateAll((a) => a.map((x) => x.getAttribute('href')!));
-  expect(nuorodos).toHaveLength(18);
+  expect(nuorodos).toHaveLength(19);
   for (const n of nuorodos) {
     await page.goto('/' + n);
     await expect(page.locator('.atsakymai button, .datos-forma').first()).toBeVisible();
@@ -95,6 +95,7 @@ test('visų situacijų pirmas klausimas atsidaro iš pradžios', async ({ page }
 test('spausdinant matosi ir „Vėliau“, o mygtukų nėra', async ({ page }) => {
   await suBusena(page, { bylos: [ATLEIDO] });
   await page.goto('/#/byla/t0');
+  await page.locator('.planas h1').waitFor();
   await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.stotele.veliau li').first()).toBeVisible();

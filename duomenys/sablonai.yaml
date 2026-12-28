@@ -88,6 +88,7 @@ derybos:
 # Antras, griežtesnis raštas tai pačiai pusei.
 paskutinis:
   numatyta:
+    argumentas: []
     toliau_iki: []
     toliau_teiginiai: []
     prasau_pvz: "Sumokėti 500 eurų į mano sąskaitą."
@@ -160,6 +161,7 @@ paskutinis:
         - {kai: {atsakas: [atsisake, puse]}, tekstas: "Su tuo nesutinku: {{kodel_nesutinku}}"}
         - {kai: {atsakas: [tyli]}, tekstas: "Mano prašymo iki šiol neįvykdėte."}
         - {kai: {atsakas: [tyli]}, tekstas: "Primenu, kodėl kreipiausi: {{kodel_nesutinku}}"}
+        - "[[argumentas]]"
         - "Iki {{iki}} prašau: {{prasau}}"
         - "[[atsakymo_prasymas]]"
         - "Jei iki nurodytos dienos klausimo neišspręsime, [[toliau]]."

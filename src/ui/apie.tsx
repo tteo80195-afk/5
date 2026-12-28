@@ -2,10 +2,9 @@ import duomenys from 'virtual:duomenys';
 import type { Busena } from '../variklis/tipai.ts';
 import { Antraste, TeiginioTekstas, Zyma } from './bendra.tsx';
 
-const visi = Object.values(duomenys.teiginiai);
-const kiek = (b: Busena) => visi.filter((t) => t.busena === b).length;
-
 export function Saltiniu() {
+  const visi = Object.values(duomenys.teiginiai);
+  const kiek = (b: Busena) => visi.filter((t) => t.busena === b).length;
   const grupes: [string, string][] = [['bendra', 'Bendros taisyklės'], ...duomenys.situacijos.map((s): [string, string] => [s.id, s.pavadinimas])];
   return (
     <div class="siauras">

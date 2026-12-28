@@ -61,7 +61,7 @@ const netesybuDiena = (b: Byla): string | undefined => {
   // Kol darbas nesibaigė, vėluoti dar nėra ko.
   return arData(diena) && diena >= siandien() ? undefined : diena;
 };
-const skaiciuokles = (b: Byla) => ({ atleidimas: b.situacija === 'atleido' && !!atleidimoDuomenys(b.atsakymai), netesybos: netesybuDiena(b) !== undefined, islaikymas: b.situacija === 'islaikymas' && b.atsakymai.antstolis === 'taip', mokestis: b.situacija === 'skola' });
+const skaiciuokles = (b: Byla) => ({ atleidimas: b.situacija === 'atleido' && !!atleidimoDuomenys(b.atsakymai), netesybos: netesybuDiena(b) !== undefined, islaikymas: b.situacija === 'islaikymas' && b.atsakymai.antstolis === 'taip', mokestis: b.situacija === 'skola' || b.situacija === 'depozitas' });
 const SKAICIUOKLES = {
   atleidimas: { id: 'skaiciuokle', skyrius: 'Įspėjimas ir išeitinė', nuoroda: 'Mes jau suskaičiavome: žiūrėk rezultatą' },
   netesybos: { id: 'netesybos', skyrius: 'Kiek priklauso už vėlavimą', nuoroda: 'Suskaičiuok, kiek priklauso' },

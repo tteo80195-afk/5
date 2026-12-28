@@ -114,3 +114,14 @@ Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
 | Ieškinys dėl išlaikymo | „Aš mokėjau“ | Parašoma, kiek per tą laiką gauta |
 | Prašymas sumažinti išlaikymą | „Vengia mokėti“ | Parašoma, kiek moka dabar ir kad vėl mokės daugiau |
 | Antras raštas bet kurioje situacijoje | „Jau susitarėme“ | Raštas nėra sutikimas baigti ginčą, pridedamas pirmojo išsiuntimo įrodymas |
+
+## Ketvirtas ratas
+
+- **Mediacijos laukimo data.** Skaičiuojame vėliausią galimą: 6 darbo dienos mediatoriui paskirti ir 14 dienų kitai pusei atsakyti. Geriau palaukti dieną ilgiau, nei nueiti be pažymos.
+- **Smurtas.** Tokiame kelyje mediacijos nesiūlome, o adreso ir telefono raštuose nerodome.
+- **Teismo įsakymas ir mediacija.** Ar prieš teismo įsakymą dėl išlaikymo reikia mediacijos, praktika skiriasi. Todėl pirmas kelias yra mediacija, įsakymas tik antras.
+- **Kai laukimo datos nežinome**, sakome „palauk atsakymo“ ir datos neišgalvojame.
+- **Užliejimas.** Kai trūko vamzdis ar žarnelė, remiamės atsakomybe be kaltės. Kai paliktas čiaupas, bendromis taisyklėmis. Kai priežasties nežinome, rašome abi.
+- **Migracijos sprendimai.** Jiems gali galioti trumpesnis laikas nei mėnuo. Jo nepatvirtinome, todėl datos nerodome ir siunčiame pas teisininką tą pačią dieną.
+- **Įstaigos tylėjimas.** Skundo dieną žmogus skaičiuoja pats: nežinome, kada tiksliai baigėsi laikas atsakyti.
+- **Teismo mokestis.** Skaičiuojame pagal procentus ir mažiausias sumas iš šaltinių. Mažiausios sumos didinamos, todėl rašome „apie“ ir liepiame pasitikrinti.

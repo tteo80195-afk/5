@@ -197,6 +197,15 @@
   citata: ieškovui pakanka įrodyti jo buto užliejimo židinį iš viršuje esančio atsakovo buto
   pastaba: Teismų praktika (LAT byla 3K-3-560/2012); naujesnė LAT byla e3K-3-97-378/2023 minima Kauno savivaldybės
     2023 m. medžiagoje.
+- id: kaimynas-zala-be-kaltes
+  teiginys: Jei kaimyno bute trūko vamzdis, žarnelė ar sugedo prietaisas, jo savininkas atsako net tada, kai nėra kaltas. Išimtis – pavyzdžiui, nenugalima jėga.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.266 str. 1 d.
+  nuoroda: https://www.lat.lt/data/public/uploads/2025/09/teismu_praktika_nr_62.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Ištraukas iš kodekso ir LAT biuletenio Nr. 62 surinko projekto vadovas (DUOMENYS/08). Paties biuletenio neatvėrėme. Teismai kartais taiko ir bendras taisykles (6.263 str.).
 - id: kaimynas-zala-visa
   teiginys: 'Kaltas asmuo turi atlyginti visą žalą: remontą, sugadintus daiktus ir kitus įrodytus nuostolius.'
   aktas: Civilinis kodeksas

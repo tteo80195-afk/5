@@ -22,9 +22,15 @@ klausimai:
   is_kur:
     klausimas: Iš kur atbėgo vanduo?
     atsakymai:
-      - {id: butas, tekstas: Iš kaimyno buto, i: uzliejimo_data}
+      - {id: butas, tekstas: Iš kaimyno buto, i: kas_virsuje}
       - {id: bendras, tekstas: "Iš stogo ar bendro namo vamzdžio", i: uzliejimo_data}
       - {id: neaisku, tekstas: Nežinau, i: uzliejimo_data}
+  kas_virsuje:
+    klausimas: Kas nutiko viršuje?
+    atsakymai:
+      - {id: iranga, tekstas: "Trūko vamzdis, žarnelė ar sugedo prietaisas", i: uzliejimo_data}
+      - {id: ciaupas, tekstas: Paliko atsuktą čiaupą, i: uzliejimo_data}
+      - {id: nezinau, tekstas: Nežinau, i: uzliejimo_data}
   uzliejimo_data:
     klausimas: Kurią dieną užliejo?
     tipas: data
@@ -98,6 +104,10 @@ sablonai:
     toliau_teiginiai: [kaimynas-zala-senatis]
   paskutinis:
     inst: kaimynas
+    argumentas:
+      - {kai: {atsakas: [atsisake], kas_virsuje: [iranga]}, tekstas: "Atsakymas „ne mano kaltė“ jūsų neatleidžia. Kai trūksta vamzdis, žarnelė ar sugenda prietaisas, buto savininkas atsako ir be kaltės {{str:kaimynas-zala-be-kaltes}}."}
+      - {kai: {atsakas: [atsisake], kas_virsuje: [ciaupas]}, tekstas: "Žalą turi atlyginti tas, kas ją padarė neatsargiai {{str:kaimynas-zala-kas-moka}}. Atsuktas čiaupas yra neatsargumas."}
+      - {kai: {atsakas: [atsisake], kas_virsuje: [nezinau]}, tekstas: "Jei trūko vamzdis, žarnelė ar sugedo prietaisas, atsakote ir be kaltės {{str:kaimynas-zala-be-kaltes}}. Jei manote, kad priežastis kita, prašau ją raštu nurodyti."}
     lauko_id: kam
     laukas: {id: kam, etikete: "Kam rašai (kaimynas ar įmonė)", pvz: Vardenis Pavardenis}
     paantraste: DĖL UŽLIEJIMO ŽALOS ATLYGINIMO
@@ -221,7 +231,7 @@ veiksmai:
   - {id: neremontuok, kai: {pabaiga: [uzliejo], draustas: [taip, nezinau]}, kada: siandien, tekstas: "Nepradėk remonto ir neišmesk sugadintų daiktų, kol draudikas neapžiūrėjo ir nesutiko.", teiginiai: [kaimynas-uzliejimas-neremontuoti]}
   - {id: neremontuok-ne, kai: {pabaiga: [uzliejo], draustas: [ne]}, kada: siandien, tekstas: "Nepradėk remonto ir neišmesk sugadintų daiktų, kol nėra akto, nuotraukų ir sąmatos."}
   - {id: samata, kai: {pabaiga: [uzliejo]}, kada: savaite, tekstas: "Sužinok, kiek kainuos remontas. Paprašyk meistro sąmatos raštu arba samdyk vertintoją.", teiginiai: [kaimynas-zala-visa]}
-  - {id: pretenzija-kaimynui, kai: {pabaiga: [uzliejo], is_kur: [butas]}, kada: savaite, tekstas: "Nusiųsk kaimynui pretenziją su suma. Paklausk, ar jo butas apdraustas.", dokumentas: pretenzija, teiginiai: [kaimynas-zala-kas-moka]}
+  - {id: pretenzija-kaimynui, kai: {pabaiga: [uzliejo], is_kur: [butas]}, kada: savaite, tekstas: "Nusiųsk kaimynui pretenziją su suma. Paklausk, ar jo butas apdraustas.", dokumentas: pretenzija, teiginiai: [kaimynas-zala-be-kaltes, kaimynas-zala-kas-moka]}
   - {id: issiaiskink-kaltininka, kai: {pabaiga: [uzliejo], is_kur: [neaisku]}, kada: siandien, tekstas: "Paklausk avarinės tarnybos ir administratoriaus, iš kur bėgo vanduo. Paprašyk tai parašyti.", kur: administratorius, teiginiai: [kaimynas-uzliejimas-avarijos-aktas]}
   - {id: pretenzija-neaisku, kai: {pabaiga: [uzliejo], is_kur: [neaisku]}, kada: savaite, tekstas: "Kai žinosi, iš kur bėgo vanduo, nusiųsk pretenziją su suma tam, kas atsako.", kaip: ["Jei iš kito buto, atsako jo savininkas. Jei iš bendro vamzdžio ar stogo, rašyk administratoriui ar bendrijai."], dokumentas: pretenzija, teiginiai: [kaimynas-zala-kas-moka, kaimynas-zala-bendri-vamzdziai]}
   - {id: pretenzija-adm, kai: {pabaiga: [uzliejo], is_kur: [bendras]}, kada: savaite, tekstas: "Nusiųsk pretenziją namo administratoriui ar bendrijai.", dokumentas: pretenzija, kur: administratorius, teiginiai: [kaimynas-zala-bendri-vamzdziai]}
@@ -311,7 +321,11 @@ dokumentai:
     paantraste: DĖL ŽALOS ATLYGINIMO UŽLIEJUS BUTĄ
     pastraipos:
       - "{{data}} buvo užlietas mano butas adresu {{butas}}."
-      - {kai: {is_kur: [butas]}, tekstas: "Vanduo atbėgo iš jūsų buto. Už žalą atsako buto savininkas {{str:kaimynas-zala-kas-moka}}."}
+      - {kai: {is_kur: [butas]}, tekstas: "Vanduo atbėgo iš jūsų buto."}
+      - {kai: {kas_virsuje: [iranga]}, tekstas: "Jūsų bute trūko vamzdis ar žarnelė arba sugedo prietaisas. Už tokią žalą atsakote net tada, jei nesate dėl jos kaltas (-a) {{str:kaimynas-zala-be-kaltes}}."}
+      - {kai: {kas_virsuje: [ciaupas]}, tekstas: "Jūsų bute liko atsuktas vanduo. Žalą turi atlyginti tas, kas ją padarė neatsargiai {{str:kaimynas-zala-kas-moka}}."}
+      - {kai: {kas_virsuje: [nezinau]}, tekstas: "Jei trūko vamzdis, žarnelė ar sugedo prietaisas, už žalą atsakote net tada, jei nesate dėl jos kaltas (-a) {{str:kaimynas-zala-be-kaltes}}."}
+      - {kai: {kas_virsuje: [nezinau]}, tekstas: "Jei priežastis kita, už žalą atsakote pagal bendras taisykles {{str:kaimynas-zala-kas-moka}}. Prašau raštu parašyti, kas nutiko jūsų bute."}
       - {kai: {is_kur: [bendras]}, tekstas: "Vanduo atbėgo iš bendro naudojimo įrangos ar stogo, kurį jūs prižiūrite {{str:kaimynas-zala-bendri-vamzdziai}}."}
       - {kai: {is_kur: [neaisku]}, tekstas: "Prašau raštu atsakyti, ar vanduo atbėgo iš jūsų buto ar jūsų prižiūrimos įrangos. Jei manote, kad ne, prašau paaiškinti kodėl."}
       - "Sugadinta: {{zala}}"

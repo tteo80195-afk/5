@@ -9,7 +9,7 @@ const byla = (o) => ({ id: 'x1', sukurta: '2026-12-28', atlikta: [], dokumentai:
 const BYLOS = {
   atleido: byla({ situacija: 'atleido', atsakymai: { kaip: 'kalte', kada: '2026-12-21', pradzia_darbo: '2021-03-01', apsauga: 'ne', paskutine: '2026-12-30', tikslas: 'gincyti' }, atlikta: ['rastas'], priminimai: [{ id: '1', data: '2027-01-04', tekstas: 'Patikrinti, ar atsakė' }] }),
   sukciai: byla({ id: 'x2', situacija: 'sukciai', atsakymai: { kas: 'ne_as', kada_ne_as: '2026-12-27', bankas_ne_as: 'nesikreipiau' } }),
-  kaimynas: byla({ situacija: 'kaimynas', atsakymai: { kas: 'uzliejo', is_kur: 'butas', uzliejimo_data: '2026-12-26', draustas: 'taip' } }),
+  kaimynas: byla({ situacija: 'kaimynas', atsakymai: { kas: 'uzliejo', is_kur: 'butas', kas_virsuje: 'iranga', uzliejimo_data: '2026-12-26', draustas: 'taip' } }),
   avarija: byla({ situacija: 'eismo-ivykis', atsakymai: { kada: 'vietoje', suzeisti: 'taip' } }),
   mirtis: byla({ situacija: 'mirtis', atsakymai: { kada: 'anksciau', mirties_data: '2026-12-22', rupestis: 'palikimas', skolos: 'nezinau' } }),
   praejo: byla({ situacija: 'atleido', atsakymai: { kaip: 'nera_darbo', kada: '2026-11-20', pradzia_darbo: '2019-05-06', apsauga: 'nestumas,vaikas14,sergu', paskutine: '2026-12-21', tikslas: 'gincyti' } }),

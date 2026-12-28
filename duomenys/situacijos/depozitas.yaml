@@ -190,10 +190,11 @@ veiksmai:
     kai: {pabaiga: [toliau]}
     kada: savaite
     tekstas: "Pasiruošk prašyti teismo įsakymo. Tai pigesnis ir greitesnis kelias, dažniausiai be posėdžio."
-    kaip: ["Formą užpildyk e.teismas.lt arba nunešk į apylinkės teismą.", "Reikės žinoti nuomotojo vardą, pavardę ir adresą.", "Teks sumokėti nedidelį teismo mokestį. Tikslią sumą pasakys teismo raštinė."]
+    kaip: ["Formą užpildyk e.teismas.lt arba nunešk į apylinkės teismą.", "Reikės žinoti nuomotojo vardą, pavardę ir adresą.", "Reikės ir nuomotojo gimimo datos arba asmens kodo. Įmonei užtenka įmonės kodo.", "Jei nuomotojas gyvena užsienyje arba nežinai nei adreso, nei darbovietės, reikia ieškinio. Eik pas teisininką."]
+    skaiciuokle: mokestis
     dokumentas: duomenys-teismui
     kur: teismas
-    teiginiai: [depozitas-isakymas-kas, depozitas-isakymas-kur, depozitas-isakymas-kaina]
+    teiginiai: [depozitas-isakymas-kas, isakymas-turinys, isakymas-kliutys, depozitas-isakymas-kur, depozitas-isakymas-kaina]
   - id: priestarauja
     kai: {pabaiga: [toliau]}
     kada: veliau
@@ -327,11 +328,17 @@ dokumentai:
   - id: duomenys-teismui
     kai: {pabaiga: [toliau]}
     pavadinimas: Pareiškimo dėl teismo įsakymo juodraštis
-    paaiskinimas: "Trumpas skolos aprašymas. Jį perrašysi į teismo formą. Pati forma yra e.teismas.lt."
+    paaiskinimas: "Visi duomenys, kurių reikia teismui. Perrašysi į formą e.teismas.lt."
+    siuntejo_vaidmuo: Kreditorius (-ė)
     laukai:
       - {id: teismas, etikete: Apylinkės teismo pavadinimas, pvz: Kauno apylinkės teismas, pagalba: "Kuriam teismui teikti, paklausk teismo raštinės."}
+      - {id: asmens_kodas, etikete: Tavo asmens kodas, pvz: "00000000000", nesaugoti: true, apie_tave: true, pagalba: "Reikia teismui. Neišsaugosime."}
+      - {id: saskaita, etikete: Tavo banko sąskaita, pvz: LT00 0000 0000 0000 0000}
       - {id: nuomotojas, etikete: Nuomotojo vardas ar pavadinimas, pvz: Vardenis Pavardenis}
       - {id: nuomotojo_adresas, etikete: Nuomotojo adresas, pvz: "Gatvės g. 5, Miestas"}
+      - {id: nuomotojo_gimimas, kai: {nuomotojas: [zmogus]}, etikete: Nuomotojo gimimo data arba asmens kodas, nesaugoti: true, pvz: "1990-01-01", pagalba: "Reikia bent vieno, kad teismas atpažintų žmogų. Dažnai yra sutartyje. Neišsaugosime."}
+      - {id: nuomotojo_kodas, kai: {nuomotojas: [imone]}, etikete: Įmonės kodas, pvz: "000000000", pagalba: "Rasi sutartyje arba Registrų centro puslapyje."}
+      - {id: darboviete, kai: {nuomotojas: [zmogus]}, etikete: Kur dirba nuomotojas, neprivalomas: true, pvz: UAB „Pavyzdys“}
       - {id: butas, etikete: Nuomoto būsto adresas, pvz: "Gatvės g. 1-2, Miestas"}
       - {id: sutartis, etikete: Nuomos sutarties data, tipas: data}
       - {id: iskelei, etikete: Kada išsikraustei, tipas: data}
@@ -342,12 +349,21 @@ dokumentai:
     antraste: PAREIŠKIMAS
     paantraste: DĖL TEISMO ĮSAKYMO IŠDAVIMO
     pastraipos:
+      - "Mano banko sąskaita: {{saskaita}}."
+      - {kai: {nuomotojas: [zmogus]}, tekstas: "Skolininko (-ės) gimimo data arba asmens kodas: {{nuomotojo_gimimas}}."}
+      - {kai: {nuomotojas: [imone]}, tekstas: "Skolininko įmonės kodas: {{nuomotojo_kodas}}."}
+      - {jei: darboviete, tekstas: "Skolininko (-ės) darbovietė: {{darboviete}}."}
+      - {skyrius: Aplinkybės}
       - "Pagal nuomos sutartį (data: {{sutartis}}) nuomojausi būstą adresu {{butas}}. Sumokėjau depozitą {{suma}}. Tai patvirtina: {{irodo}}."
       - "Išsikrausčiau {{iskelei}}. Skolininkas depozito negrąžino."
       - "Raštu grąžinti pinigus pareikalavau {{reikalavau}}. Skola nesumokėta."
+      - "Reikalavimas kyla iš būsto nuomos sutarties, ne iš vartojimo kredito sutarties."
+      - "Patvirtinu, kad nėra kliūčių išduoti teismo įsakymą {{str:isakymas-kliutys}}."
+      - {skyrius: Prašymas}
       - "Prašau išduoti teismo įsakymą ir priteisti iš skolininko:"
       - {sarasas: ["Negrąžintą depozitą: {{suma}}.", "Palūkanas iki sprendimo įvykdymo {{str:depozitas-palukanos-procesines}}.", "Sumokėtą žyminį mokestį."]}
-    kaip_pateikti: ["Atidaryk e.teismas.lt, prisijunk ir perrašyk duomenis į formą.", "Teismo formoje gali prašyti papildomų duomenų, pavyzdžiui, asmens kodo. Čia jo nerašyk.", "Prieš siunčiant parodyk teisininkui. Pirma konsultacija savivaldybėje nemokama."]
+    priedai: [Sumokėto žyminio mokesčio įrodymas]
+    kaip_pateikti: ["Depozito įrodymų prie pareiškimo nepridėk, juos tik išvardyk.", "Atidaryk e.teismas.lt, prisijunk ir perrašyk duomenis į formą.", "Jei bent vieno duomens trūksta, teismas gali atsisakyti priimti."]
   - id: prasymas-vvtat
     kai: {pabaiga: [toliau], nuomotojas: [imone]}
     pavadinimas: Prašymas vartotojų teisių tarnybai
