@@ -640,7 +640,7 @@ veiksmai:
     teiginiai: [nesumokejo-147-netesybos, nesumokejo-147-netesybos-maza-suma]
   - id: dgk-pinigai
     iki: [dgk-pinigai, dgk-susitarimas]
-    kai: {pabaiga: [atsiskaitymas, susitarimas], ne: {atsakas: [atsisake, tyli]}}
+    kai: {pabaiga: [atsiskaitymas, susitarimas], ne: {atsakas: [atsisake, tyli], ne: {pasirasei: [priverte]}}}
     kada: veliau
     tekstas: "Jei nesumokėjo visko, kreipkis į darbo ginčų komisiją {t:atleido-dgk-terminas-kiti} nuo paskutinės darbo dienos."
     praejus: "Vis tiek kreipkis į darbo ginčų komisiją dėl nesumokėtų pinigų. Terminas praėjo, todėl paprašyk jį atnaujinti ir paaiškink, kodėl nespėjai."
