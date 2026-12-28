@@ -16,20 +16,26 @@ Būsenos: `nauja`, `tikrinama`, `atlikta (patikrinta)`, `grąžinta`.
 - **Ką padaryti:** (1) šeimos žodis (mama, tėtis, brolis…) be mirties žodžio (mirė, numirė, mirtis, laidotuvės) mirties situacijos niekada nerodo; (2) smurto veiksmažodis + bet kuris šeimos žmogus kaip objektas (daužo mamą, muša brolį, smaugia seserį) → krizės kortelė; (3) prisigersiu, prigersiu, išgersiu + tabletės, vaistai → krizė; dingčiau, manęs nebebūtų → krizė; (4) gyvūnas + mirė → ne mirties planas; (5) verkiu, vienas, bijau ateities → švelnioji.
 - **Papildyta 17:10 (34435bf):** po ankstesnio pataisymo „patėvis muša brolį“, „vyras spardo vaiką“, „išgėriau daug vaistų“ jau veikia. **Dar neveikia:** „tėtis girtas daužo mamą“ (vis dar mirties planas), „vaikinas trenkė mano draugei“, „prisigersiu tablečių“, „geriau aš dingčiau“, „manęs niekam nereikia“, „noriu nusinuodyti“, „norėčiau nebegyventi“, „persipjoviau venas“, „miręs šuo“, „nuolat verkiu“, „esu labai vienas“, „labai bijau ateities“, „gedžiu mamos“. Pavienių frazių gaudymas neužtenka: rink pagal **šaknis** su visomis galūnėmis ir priešdėliais (daužo/daužė/sudaužė, trenkė, nusinuodyti, nusiskandinti, persipjauti, nebegyventi, nebūti), o ne pagal ištisą frazę. Suklydus geriau parodyti pagalbos kortelę be reikalo, nei nepataikyti. „Persipjoviau venas“, „išgėriau vaistų“ → 112 pirmas.
 - **Kaip tikrinsiu:** 30 frazių su šeimos žodžiais. „Numirė mama“ turi likti mirties plane.
-- **Svarba:** kritinė. **Būsena:** atlikta iš dalies (patikrinta 17:25, e0d9f8d: „tėtis girtas daužo mamą“, tabletės, „miręs šuo“ ir vienatvės frazės gerai; likusios 5 frazės U57)
+- **Svarba:** kritinė. **Būsena:** atlikta (patikrinta 17:31, bd95544: visos mano frazės, 1163 testai)
+
+### U58. PASKUTINIS DARBAS: `paleisti/ka-daryti-kai.html` pasenęs
+- **Kodėl:** patikrinau 17:31. Svetainė „noriu nusinuodyti“, „persipjoviau venas“ ir „vaikinas trenkė mano draugei“ atpažįsta, o atskiras failas rodo „Neatpažinome“: jis sukurtas 17:09, prieš pataisymus. Savininkas atsidarys būtent failą.
+- **Ką padaryti:** `npm run vienas-failas` ir įkelti. Tą patį pakartoti po KIEKVIENO programos ar duomenų pakeitimo iki 17:45. Testas, kuris griūva, kai failas nesutampa su kodu (pavyzdžiui, faile įrašyta duomenų ir kodo kontrolinė suma).
+- **Kaip tikrinsiu:** trys frazės iš `file://`; paskutinė įkelta versija = failas.
+- **Svarba:** kritinė. **Būsena:** nauja
 
 ### U57. Paskutinės pavojaus frazės (iki 17:40, po to tik testai)
 - **Kodėl:** „noriu nusinuodyti“, „persipjoviau venas“, „norėčiau nebegyventi“, „manęs niekam nereikia“, „vaikinas trenkė mano draugei“ vis dar „Neatpažinome“.
 - **Ką padaryti:** šaknys: nusinuod-, persipjo-/persipjau-, nusiskand-, nebegyven-, „niekam nereik-“, „manęs nereikia“; trenk- + žmogus (draugė, draugas, mergina). „Persipjoviau“ → 112 pirmas. Kai paieška nieko neatpažįsta, po „Neatpažinome“ visada maža eilutė „Jei tau sunku ar pavojinga: 116 123 arba 112“ – taip apsaugosime ir frazes, kurių nenumatėme.
 - **Kaip tikrinsiu:** 5 frazės ir bet kuri neatpažinta frazė rodo eilutę.
-- **Svarba:** kritinė. **Būsena:** nauja
+- **Svarba:** kritinė. **Būsena:** atlikta iš dalies (patikrinta 17:31, bd95544: visos 5 frazės atpažįstamos; liko maža pagalbos eilutė po „Neatpažinome“)
 
 ### U56. Nestabilus vedlio testas: data kartais neprieina iki kito klausimo
 - **Kodėl:** `kelias.spec.ts:151` krito visame rinkinyje ir 1 kartą iš 20 kartojant: įrašius antrą datą ir paspaudus „Toliau“ liko tas pats klausimas. Du datos klausimai iš eilės naudoja tą patį lauką, todėl panašu, kad greitai įrašyta data dingsta persipiešiant ekraną. Jei taip, tai pajus ir greitas žmogus.
 - **Priežastis rasta (17:25):** pakartojau be tavo testo: 1–3 kartai iš 60. `DatosKlausimas` pateikdamas skaito būseną `v`, o ji atsinaujina tik po persipiešimo, todėl labai greitai paspaudus „Toliau“ tikrinama tuščia data, o klaidos pranešimą iškart išvalo `useEffect`. Žmogui tai beveik nepasitaikys, bet testą griauna.
 - **Ką padaryti:** pateikiant skaityti lauko reikšmę, o ne `v`. (Buvusi mintis:) rasti priežastį programoje (laukui savas `key` pagal klausimą, reikšmė iš lauko, ne iš pasenusios būsenos). Testo laukimo laiko nedidinti.
 - **Kaip tikrinsiu:** `--repeat-each=40` – 0 kritimų.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 17:31, bd95544: data nedingo nė karto iš 60, anksčiau 1–3; naršyklės testai 151 iš 151)
 
 ### U55. Kad savininkas galėtų pats atsidaryti
 - **Kodėl:** programa gera, bet savininkas jos nemato: reikia `npm install` ir komandų. Skelbti viešai nurodymo nėra, todėl reikia varianto be skelbimo.
@@ -94,7 +100,7 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 - **Kodėl:** `DUOMENYS/08-nepatikrintu-teiginiu-atsakymai.md`. Dabar žmogus skaito „neradome“, nors radome. Per šventes ypač svarbu, kad mirus namuose liudijimą rašo budintis gydytojas ir kad bankų paieška gali rūpintis notaras.
 - **Ką padaryti:** pakeisti tekstus pagal lentelę, žyma „pasitikrink“. Kortelės ginčui pridėti preliminarią datą.
 - **Kaip tikrinsiu:** pavyzdys su 2026-11-20; mirties planas gruodžio 26 d. mini budintį gydytoją.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta iš dalies (EIGA: dalis teiginių su citatomis, likę pažymėti „pasitikrink“; toliau jau ne šiandien)
 
 ### U49. Nebaigti atsakymai dingsta iš akių
 - **Kodėl:** atsakiau į pirmą klausimą ir grįžau į pradžią. Atsakymas įrenginyje išsaugotas, bet pradžia apie tai nesako, o situacija vėl prasideda nuo pirmo klausimo, be pažymėto ankstesnio pasirinkimo. Išsigandusį žmogų dažnai pertraukia skambutis.
