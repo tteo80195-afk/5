@@ -53,7 +53,7 @@ export function laukoPastaba(l: Pick<Laukas, 'id'>, reiksme: string | undefined)
     case 'asmens_kodas': case 'vairuotojo_kodas': case 'skolininko_gimimas': case 'nuomotojo_gimimas':
       return arAsmensKodas(r) || arGimimoData(r) ? undefined
         : /^\d{11}$/.test(be(r)) ? 'Patikrink asmens kodą: bent vienas skaitmuo neteisingas.' : 'Patikrink: asmens kode turi būti 11 skaitmenų. Gali rašyti ir gimimo datą, pavyzdžiui, 1990-01-31.';
-    case 'darbdavio_kodas': return /^\d{9}$/.test(be(r)) ? undefined : 'Patikrink: įmonės kode turi būti 9 skaitmenys.';
+    case 'darbdavio_kodas': case 'nuomotojo_kodas': return /^\d{9}$/.test(be(r)) ? undefined : 'Patikrink: įmonės kode turi būti 9 skaitmenys.';
     case 'pastas': return arPastas(r) ? undefined : 'Patikrink el. paštą: turi būti @ ir taškas, pavyzdžiui, vardas@pastas.lt.';
     case 'telefonas': case 'padejejo_tel': return arTelefonas(r) ? undefined : 'Patikrink telefono numerį: po +370 turi būti 8 skaitmenys.';
     case 'nuomotojo_telefonas': return arTelefonas(r) || arPastas(r) ? undefined : 'Patikrink: čia turi būti telefono numeris arba el. paštas.';
