@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
 import { siandien } from '../variklis/datos.ts';
-import { kaipTekstas, SIUNTEJAS, trukstami, uzpildyk, type ParuostasDokumentas } from '../variklis/dokumentas.ts';
+import { kaipTekstas, SIUNTEJAS, siuntejoLaukai, trukstami, uzpildyk, type ParuostasDokumentas } from '../variklis/dokumentas.ts';
 import { dokumentoPlanas } from '../variklis/planas.ts';
 import type { Laukas } from '../variklis/tipai.ts';
 import { NEZINAU } from '../variklis/medis.ts';
@@ -83,7 +83,7 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
         <form class="dok-forma" onSubmit={(e) => e.preventDefault()}>
           <h2>Įrašyk duomenis</h2>
           <p class="smulku">Tekstas dokumente keičiasi iškart. Duomenys lieka tik šiame įrenginyje.</p>
-          <fieldset><legend>{b.uz ? 'Apie žmogų, kuriam padedi' : 'Apie tave'}</legend>{[...SIUNTEJAS.map((l) => ({ ...l, ...(b.uz ? { etikete: UZ_KITA[l.id]! } : {}), ...(d.butini?.includes(l.id) ? { neprivalomas: false } : {}) })), ...d.laukai.filter((l) => l.apie_tave)].map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
+          <fieldset><legend>{b.uz ? 'Apie žmogų, kuriam padedi' : 'Apie tave'}</legend>{[...siuntejoLaukai(d).map((l) => ({ ...l, ...(b.uz ? { etikete: UZ_KITA[l.id]! } : {}), ...(d.butini?.includes(l.id) ? { neprivalomas: false } : {}) })), ...d.laukai.filter((l) => l.apie_tave)].map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
           <fieldset><legend>Apie tai, kas nutiko</legend>{d.laukai.filter((l) => !l.apie_tave).map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
         </form>
         <div class="dok-puse">

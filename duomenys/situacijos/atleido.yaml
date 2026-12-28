@@ -128,7 +128,7 @@ eiga:
     klausimas: Kas nutiko toliau?
     atsakymai:
       - {id: atsisake, tekstas: Pasiūlymo raštu neduoda ir toliau spaudžia, diena: "Kurią dieną spaudė paskutinį kartą?", antraste: "Toliau spaudžia? Parašyk, kad išeiti nesutinki", santrauka: "Kol nieko nepasirašei, tu dirbi. Eik į darbą kaip visada ir viską rašyk raštu.", dokumentas: nesutinku-iseiti}
-      - {id: puse, tekstas: Siūlo per mažą išmoką, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+      - {id: puse, tekstas: Siūlo per mažą išmoką, diena: "Kurią dieną gavai pasiūlymą?", antraste: "Siūlo per mažai? Nepasirašyk ir parašyk savo sumą", santrauka: "Išeiti neprivalai, todėl gali derėtis. Kol susitarimo nepasirašei, darbas tęsiasi.", dokumentas: atsakymas-i-iseitine}
 sablonai:
   derybos:
     inst: darbdavys
@@ -201,6 +201,14 @@ veiksmai:
     tekstas: "Skambink darbo inspekcijai ir papasakok, kaip spaudžia. Paklausk, ką dar užsirašyti."
     kur: vdi
     teiginiai: [atleido-inst-vdi]
+  - id: siulo-per-mazai
+    kai: {pabaiga: [nepasirasyk], atsakas: [puse]}
+    kada: siandien
+    tekstas: "Parašyk, kad su tokia suma nesutinki, ir nurodyk savo."
+    kaip: ["Įstatymas tokios išmokos dydžio nenustato, todėl dėl jos deriesi.", "Palygink, kiek gautum, jei atleistų darbdavys. Tai pasakys darbo inspekcija."]
+    dokumentas: atsakymas-i-iseitine
+    kur: darbdavys
+    teiginiai: [atleido-54-iseitine]
   - id: nepasirasyk
     kai: {pabaiga: [nepasirasyk]}
     kada: dabar
@@ -521,7 +529,7 @@ dokumentai:
       - {id: posedis, etikete: Kaip nori dalyvauti, tipas: pasirinkimas, neprivalomas: true, variantai: [{id: nuotoliu, tekstas: Noriu prisijungti vaizdo skambučiu}, {id: atvyksiu, tekstas: Atvyksiu į posėdį}, {id: rastu, tekstas: "Nedalyvausiu, spręskite pagal dokumentus"}]}
       - {id: valstybes, kai: {kaip: [valia]}, etikete: Ar darbdavys yra valstybės ar savivaldybės įstaiga, tipas: pasirinkimas, neprivalomas: true, pagalba: "Pavyzdžiui, mokykla, poliklinika, savivaldybės įmonė.", variantai: [{id: taip, tekstas: Taip}, {id: ne, tekstas: Ne arba nežinau}]}
       - {id: grizti, kai: {pabaiga: [gincyk]}, etikete: Ar nori grįžti į šį darbą, tipas: pasirinkimas, variantai: [{id: taip, tekstas: Noriu grįžti}, {id: ne, tekstas: "Nenoriu, prašau kompensacijos"}]}
-      - {id: uz_ka, kai: {pabaiga: [atsiskaitymas, susitarimas]}, etikete: Už ką nesumokėjo, tipas: ilgas, pvz: "alga už gruodį, 12 nepanaudotų atostogų dienų"}
+      - {id: uz_ka, neprivalomas: {pabaiga: [gincyk]}, etikete: Už ką nesumokėjo, tipas: ilgas, pvz: "alga už gruodį, 12 nepanaudotų atostogų dienų"}
       - {id: netesybos, kai: {pabaiga: [atsiskaitymas, susitarimas]}, etikete: Kiek netesybų susidarė (eurais), tipas: suma, neprivalomas: true, pvz: "1500", pagalba: "Sumą parodys plano skaičiuoklė „Kiek dar priklauso už vėlavimą“."}
     gavejas: [Darbo ginčų komisijai, "prie Valstybinės darbo inspekcijos", "Atsakovas: {{darbdavys}}, juridinio asmens kodas {{darbdavio_kodas}}, {{darbdavio_adresas}}"]
     antraste: PRAŠYMAS
@@ -532,11 +540,13 @@ dokumentai:
       - "Paskutinė darbo diena: {{atleidimas}}."
       - {jei: suzinojau, tekstas: "Apie atleidimą sužinojau {{suzinojau}}."}
       - "Kas nutiko: {{aplinkybes}}"
+      - {kai: {pabaiga: [susitarimas]}, tekstas: "Darbo sutartis baigėsi šalių susitarimu. Pasirašytą susitarimą pridedu."}
       - {kai: {pasirasei: [prasyma]}, tekstas: "Prašymą išeiti savo noru raštu atsiėmiau, bet darbdavys to nepripažįsta {{str:atleido-55-atsaukimas}}."}
       - {kai: {atsakas: [atsisake], ne: {atsakas_data: [nezinau]}}, tekstas: "Raštu kreipiausi į darbdavį. Jo atsisakymą gavau {{f:kada_atsake}}"}
-      - {kai: {atsakas: [tyli], ne: {atsakas_data: [nezinau]}}, tekstas: "Raštu į darbdavį kreipiausi {{f:kada_atsake}} Atsakymo ir pinigų negavau."}
+      - {kai: {atsakas: [tyli], ne: {atsakas_data: [nezinau]}}, tekstas: "Raštu į darbdavį kreipiausi {{f:kada_atsake}} Pinigų iki šiol negavau."}
       - {jei: ka_atsake, tekstas: "Darbdavys atsakė taip: {{ka_atsake}}"}
       - {kai: {pabaiga: [gincyk]}, tekstas: "Manau, kad mane atleido neteisėtai."}
+      - {kai: {pabaiga: [gincyk]}, jei: uz_ka, tekstas: "Be to, darbdavys nesumokėjo už: {{uz_ka}}"}
       - {kai: {pabaiga: [gincyk], kaip: [kalte]}, tekstas: "Prašau patikrinti, ar darbdavys tinkamai paprašė mano pasiaiškinimo {{str:atleido-58-pasiaiskinimas}}."}
       - {kai: {pabaiga: [gincyk], kaip: [valia]}, tekstas: "Prašau patikrinti, ar darbdavys turėjo pagrįstą priežastį mane atleisti {{str:atleido-59-darbdavio-valia}}."}
       - {kai: {pabaiga: [gincyk], kaip: [valia], valstybes: [taip]}, tekstas: "Darbdavys yra valstybės ar savivaldybės įstaiga arba įmonė, todėl darbdavio valia manęs atleisti negalėjo {{str:atleido-59-kam-negalima}}."}
@@ -564,7 +574,8 @@ dokumentai:
           - {kai: {pabaiga: [gincyk], ne: {grizti: [taip, ne]}}, tekstas: "Grąžinti mane į darbą, o jei negrąžinate, priteisti kompensaciją, kurią nustato Darbo kodeksas."}
           - {kai: {pabaiga: [gincyk]}, tekstas: "Priteisti vidutinį darbo užmokestį už laiką, kurį dėl neteisėto atleidimo negaliu dirbti."}
           - {kai: {pabaiga: [gincyk]}, jei: suma, tekstas: "Priteisti nesumokėtą sumą: {{suma}}."}
-          - {kai: {pabaiga: [atsiskaitymas, susitarimas]}, tekstas: "Priteisti {{suma}}. Tai pinigai, kuriuos turėjau gauti paskutinę darbo dieną {{str:atleido-146-atsiskaitymas}}. Darbdavys nesumokėjo už: {{uz_ka}}"}
+          - {kai: {pabaiga: [atsiskaitymas]}, tekstas: "Priteisti {{suma}}. Tai pinigai, kuriuos turėjau gauti paskutinę darbo dieną {{str:atleido-146-atsiskaitymas}}. Darbdavys nesumokėjo už: {{uz_ka}}"}
+          - {kai: {pabaiga: [susitarimas]}, tekstas: "Priteisti {{suma}}. Šią sumą darbdavys turėjo sumokėti pagal mūsų susitarimą ir įstatymą {{str:atleido-146-atsiskaitymas}}. Darbdavys nesumokėjo už: {{uz_ka}}"}
           - {kai: {pabaiga: [atsiskaitymas, susitarimas]}, tekstas: "Priteisti netesybas už tai, kad vėluoja atsiskaityti {{str:nesumokejo-147-netesybos}}."}
           - {kai: {pabaiga: [atsiskaitymas, susitarimas]}, jei: netesybos, tekstas: "Netesybas skaičiuoti iki visiško atsiskaitymo. Šio prašymo dieną jos sudaro {{netesybos}}."}
           - "Įpareigoti darbdavį pateikti komisijai mano darbo sutartį, įsakymą dėl atleidimo ir sumų skaičiavimą."
@@ -573,7 +584,7 @@ dokumentai:
       - {kai: {posedis: [rastu]}, tekstas: "Prašau ginčą nagrinėti rašytine tvarka, man nedalyvaujant."}
       - {kai: {posedis: [nuotoliu]}, tekstas: "Prašau leisti dalyvauti posėdyje vaizdo skambučiu."}
       - {jei: pastas, tekstas: "Prašau dokumentus man siųsti el. paštu {{pastas}}."}
-    priedai: [Darbo sutarties kopija, Pranešimo apie atleidimą kopija, Susirašinėjimas su darbdaviu]
+    priedai: [Darbo sutarties kopija, {kai: {ne: {pabaiga: [susitarimas]}}, tekstas: Pranešimo apie atleidimą kopija}, {kai: {pabaiga: [susitarimas]}, tekstas: Šalių susitarimo kopija}, Susirašinėjimas su darbdaviu]
     kaip_pateikti: ["Atsispausdink ir pasirašyk ranka arba pasirašyk el. parašu.", "Pateik per „Mano VDI“, el. paštu, registruotu laišku arba artimiausiame inspekcijos skyriuje.", "Pasilik įrodymą, kurią dieną išsiuntei."]
   - id: prasymas-darbdaviui
     kai: {ne: {pabaiga: [nepasirasyk, atsiimk]}}
@@ -593,7 +604,9 @@ dokumentai:
       - {kai: {pabaiga: [susitarimas]}, sarasas: ["Sumokėti visas susitarime nurodytas sumas.", "Atsiųsti skaičiavimą: darbo užmokestis, pinigai už nepanaudotas atostogas, išeitinė.", "Atsiųsti pasirašyto susitarimo kopiją."]}
       - {kai: {ne: {pabaiga: [susitarimas]}}, sarasas: ["Raštu nurodyti, kodėl baigiasi mano darbo sutartis.", "Atsiųsti įsakymo dėl atleidimo ir darbo sutarties kopijas.", "Atsiųsti skaičiavimą: darbo užmokestis, pinigai už nepanaudotas atostogas, išeitinė.", "Sumokėti visas man priklausančias sumas {{str:atleido-146-atsiskaitymas}}."]}
       - {jei: saskaita, tekstas: "Pinigus prašau pervesti į sąskaitą {{saskaita}}."}
-      - "Prašau atsakyti raštu per 5 darbo dienas. Šis raštas nereiškia, kad su atleidimu sutinku."
+      - "Prašau atsakyti raštu per 5 darbo dienas."
+      - {kai: {ne: {pabaiga: [susitarimas, atsiskaitymas]}}, tekstas: "Šis raštas nereiškia, kad su atleidimu sutinku."}
+      - {kai: {pabaiga: [susitarimas, atsiskaitymas]}, tekstas: "Šis raštas nereiškia, kad atsisakau kitų man priklausančių sumų."}
     kaip_pateikti: ["Išsiųsk el. paštu iš savo asmeninio adreso. Darbo paštas gali būti išjungtas.", "Jei atneši ranka, paprašyk parašo ir datos ant tavo kopijos."]
   - id: pasiaiskinimas
     kai: {kaip: [kalte], ne: {paskutine_jau: [taip]}}
@@ -628,11 +641,33 @@ dokumentai:
     antraste: PRANEŠIMAS
     paantraste: DĖL PRAŠYMO NUTRAUKTI DARBO SUTARTĮ ATŠAUKIMO
     pastraipos:
-      - "{{prasymas}} pateikiau prašymą nutraukti darbo sutartį mano iniciatyva. Mano pareigos: {{pareigos}}."
-      - "Šį prašymą atšaukiu {{str:atleido-55-atsaukimas}}. Noriu dirbti toliau."
+      - "{{prasymas}} pateikiau prašymą nutraukti darbo sutartį savo iniciatyva. Mano pareigos: {{pareigos}}."
+      - {kai: {ne: {bukle: [praejo]}}, tekstas: "Šį prašymą atšaukiu {{str:atleido-55-atsaukimas}}. Noriu dirbti toliau."}
+      - {kai: {bukle: [praejo]}, tekstas: "Prašau sutikti, kad šį prašymą atšaukčiau {{str:atleido-55-atsaukimas}}. Noriu dirbti toliau."}
       - {jei: priezastis, tekstas: "{{priezastis}}"}
-      - "Prašau raštu patvirtinti, kad gavote šį pranešimą ir kad darbo sutartis tęsiasi. Į darbą ateisiu kaip įprasta."
+      - {kai: {ne: {bukle: [praejo]}}, tekstas: "Prašau raštu patvirtinti, kad gavote šį pranešimą ir kad darbo sutartis tęsiasi. Į darbą ateisiu kaip įprasta."}
+      - {kai: {bukle: [praejo]}, tekstas: "Prašau raštu atsakyti, ar sutinkate. Kol darbo sutartis nesibaigė, į darbą ateisiu kaip įprasta."}
     kaip_pateikti: ["Išsiųsk šiandien el. paštu, kad matytųsi laikas.", "Rytoj ateik į darbą kaip įprasta, nebent darbdavys raštu nurodė kitaip."]
+  - id: atsakymas-i-iseitine
+    kai: {pabaiga: [nepasirasyk], atsakas: [puse]}
+    pavadinimas: Atsakymas į per mažą išmoką
+    paaiskinimas: "Raštas, kad išeiti nesutinki, bet deriesi, jei išmoka bus didesnė."
+    laukai:
+      - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+      - {id: atsakas_data, etikete: Kada gavai pasiūlymą, tipas: data, is: atsakas_data}
+      - {id: siulo, etikete: Kiek siūlo (eurais), tipas: suma, pvz: "800"}
+      - {id: suma, etikete: Už kiek sutiktum kalbėtis (eurais), tipas: suma, pvz: "3000", pagalba: "Dėl sumos deriesi pats ar pati, įstatymas jos nenustato. Pagalvok, kiek mėnesių galėtum ieškoti darbo."}
+      - {id: kodel, etikete: Kodėl tiek, tipas: ilgas, neprivalomas: true, pvz: "Dirbu 6 metus, o naujo darbo paieška užtruks."}
+    gavejas: ["{{darbdavys}} vadovui"]
+    antraste: ATSAKYMAS
+    paantraste: DĖL SIŪLYMO NUTRAUKTI DARBO SUTARTĮ
+    pastraipos:
+      - "{{atsakas_data}} gavau jūsų pasiūlymą nutraukti darbo sutartį ir sumokėti {{siulo}}. Su šiomis sąlygomis nesutinku."
+      - "Susitarimą svarstyčiau, jei išeitinė būtų ne mažesnė kaip {{suma}}."
+      - {jei: kodel, tekstas: "{{kodel}}"}
+      - "Naują pasiūlymą prašau atsiųsti raštu. Jame nurodykite paskutinę darbo dieną, visas sumas ir mokėjimo dieną."
+      - "Šis raštas nėra sutikimas išeiti. Kol susitarimo nepasirašėme, dirbu toliau."
+    kaip_pateikti: ["Siųsk el. paštu iš asmeninio adreso.", "Toliau eik į darbą. Neatėjimas gali tapti priežastimi atleisti."]
   - id: atsakymas-i-siulyma
     kai: {pabaiga: [nepasirasyk]}
     pavadinimas: Atsakymas į siūlymą išeiti

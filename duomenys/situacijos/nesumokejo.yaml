@@ -76,7 +76,7 @@ sablonai:
     laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
     dalykas: už mano darbą
     kodel_pvz: "Neįskaičiuoti pinigai už 12 nepanaudotų atostogų dienų."
-    toliau: kreipsiuosi į darbo ginčų komisiją
+    toliau: ginčą spręs darbo ginčų komisija
     toliau_tau: "kreipkis į darbo ginčų komisiją, o jei jau kreipeisi, lauk jos sprendimo"
     toliau_kur: dgk
     toliau_iki: [dgk]
@@ -242,6 +242,7 @@ dokumentai:
       - {id: suma, etikete: Kiek skolingas (eurais), tipas: suma, pvz: "850"}
       - {id: turejo, etikete: Kada turėjo sumokėti, tipas: data, is: diena}
       - {id: darba_rodo, kai: {padetis: [be_sutarties]}, etikete: "Kas rodo, kad tikrai dirbai", tipas: ilgas, pvz: "Žinutės su vadovu, nuotraukos iš statybų, kolega Vardenis.", pagalba: "Be sutarties darbdavys gali sakyti, kad pas jį nedirbai. Todėl tai svarbiausia vieta."}
+      - {id: baigesi, kai: {padetis: [isejau]}, etikete: Paskutinė darbo diena, tipas: data}
       - {id: netesybos, kai: {padetis: [isejau]}, etikete: Kiek netesybų susidarė (eurais), tipas: suma, neprivalomas: true, pvz: "1500", pagalba: "Sumą parodys plano skaičiuoklė „Kiek dar priklauso už vėlavimą“."}
       - {id: aplinkybes, etikete: "Kas nutiko, savais žodžiais", tipas: ilgas, pvz: "Vadovas kelis kartus žadėjo sumokėti, bet nesumokėjo."}
       - {id: ka_atsake, kai: {atsakas: [atsisake]}, neprivalomas: true, etikete: Ką atsakė darbdavys, tipas: ilgas, pvz: "Parašė, kad pinigų nėra ir nebus."}
@@ -256,12 +257,13 @@ dokumentai:
       - "Pas darbdavį {{darbdavys}} pradėjau dirbti {{pradzia}}. Mano darbas: {{pareigos}}."
       - {kai: {padetis: [be_sutarties]}, tekstas: "Darbo sutarties raštu su manimi nesudarė."}
       - {kai: {padetis: [be_sutarties]}, tekstas: "Kad ten dirbau, rodo: {{darba_rodo}}"}
+      - {kai: {padetis: [isejau]}, tekstas: "Darbo santykiai baigėsi {{baigesi}}. Darbdavys su manimi iki galo neatsiskaitė."}
       - "Už {{uz_ka}} darbdavys man nesumokėjo {{suma}}. Pinigus turėjau gauti {{turejo}}."
       - "Kas nutiko: {{aplinkybes}}"
       - {kai: {prasei: [laukiu, atsisake], ne: {atsakas: [atsisake, tyli]}}, tekstas: "Prašiau darbdavio sumokėti raštu, bet pinigų negavau."}
       - {kai: {atsakas: [atsisake, tyli], atsakas_data: [nezinau]}, tekstas: "Prašiau darbdavio sumokėti raštu, bet pinigų negavau."}
       - {kai: {atsakas: [atsisake], ne: {atsakas_data: [nezinau]}}, tekstas: "Prašiau darbdavio sumokėti raštu. Atsisakymą gavau {{f:kada_atsake}}"}
-      - {kai: {atsakas: [tyli], ne: {atsakas_data: [nezinau]}}, tekstas: "Sumokėti raštu paprašiau {{f:kada_atsake}} Atsakymo ir pinigų negavau."}
+      - {kai: {atsakas: [tyli], ne: {atsakas_data: [nezinau]}}, tekstas: "Sumokėti raštu paprašiau {{f:kada_atsake}} Pinigų iki šiol negavau."}
       - {jei: ka_atsake, tekstas: "Darbdavys atsakė taip: {{ka_atsake}}"}
       - {kai: {nukelta: [taip]}, tekstas: "Trijų mėnesių terminas nuo {{f:nuo}} baigėsi ne darbo dieną, {{f:baigesi}} Todėl prašymą teikiu artimiausią darbo dieną."}
       - {skyrius: Reikalavimas}
@@ -272,6 +274,7 @@ dokumentai:
           - {kai: {padetis: [dirbu, bankrotas]}, tekstas: "Priteisti nesumokėtą darbo užmokestį: {{suma}}."}
           - {kai: {padetis: [dirbu, bankrotas]}, tekstas: "Priteisti delspinigius už pavėluotą mokėjimą {{str:nesumokejo-147-delspinigiai}}."}
           - {kai: {padetis: [isejau, be_sutarties]}, tekstas: "Priteisti nesumokėtas sumas: {{suma}}."}
+          - {kai: {padetis: [be_sutarties]}, tekstas: "Jei nustatys, kad dirbau nelegaliai, priteisti ne mažiau kaip 3 minimalias mėnesines algas {{str:nesumokejo-nelegalus-teise}}."}
           - {kai: {padetis: [isejau, be_sutarties]}, tekstas: "Priteisti netesybas už uždelstą atsiskaitymą {{str:nesumokejo-147-netesybos}}."}
           - {kai: {padetis: [isejau]}, jei: netesybos, tekstas: "Netesybas skaičiuoti iki visiško atsiskaitymo. Šio prašymo dieną jos sudaro {{netesybos}}."}
           - "Įpareigoti darbdavį pateikti darbo laiko ir darbo užmokesčio dokumentus."

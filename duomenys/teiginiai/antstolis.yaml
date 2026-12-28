@@ -402,8 +402,18 @@
   nuoroda: https://avnt.lrv.lt/lt/duk/
   busena: is_istraukos
   data: *id001
+  galioja_iki: 2026-12-31
   citata: kurių mokėjimo terminai suėję ir kurių suma viršija 25 MMA
-  pastaba: '25 × 1153 = 28 825 Eur 2026 m.; 25 × 1245 = 31 125 Eur nuo 2027-01-01. Įstatymas keičiamas nuo 2027-01-01 (XV-987): ar riba išlieka, nepatikrinta.'
+  pastaba: '25 × 1153 = 28 825 Eur 2026 m. Nuo 2027-01-01 mažiausios skolos ribos neturi likti, žiūrėk antstolis-bankrotas-2027.'
+- id: antstolis-bankrotas-2027
+  teiginys: Nuo 2027 m. bankroto prašančiam žmogui nebereikia, kad skola siektų 25 minimalias algas.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://infoerdve.lt/lietuvoje-keisis-bankroto-ir-nemokumo-taisykles/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: atsisakoma reikalavimo, kad fizinio asmens bankroto procesui inicijuoti skola turėtų siekti ne mažiau kaip 25 minimalias mėnesines algas
+  pastaba: Naujienų svetainė, ne įstatymo tekstas. Pasitikrink teisinės pagalbos tarnyboje.
 - id: antstolis-bankrotas-planas
   teiginys: Bankroto bylą gali pradėti tik pats žmogus per teismą. Skolos grąžinamos pagal planą, kuris trunka iki 3 metų.
   aktas: Fizinių asmenų bankroto įstatymas

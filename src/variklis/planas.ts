@@ -123,8 +123,12 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   const pagrindinis = p.terminas?.map((id) => terminai.find((t) => t.aprasas.id === id)).find((t) => t);
   const kitos = p.laukia && tinka(p.laukia.kai, atsakymai, p.id) ? datuoti([p.laukia.terminas].flat()).at(-1) : undefined;
   const laukiamaIki = kitos && liko(kitos.rezultatas!.data) >= 0 ? kitos.rezultatas!.data : undefined;
+  // Laukimo laikas nepatvirtintas: datos nerodome, bet ir per anksti eiti toliau neliepiame.
+  const spejama = !kitos && p.laukia && tinka(p.laukia.kai, atsakymai, p.id) ? terminai.find((t) => t.tipas === 'nepatikrinta' && [p.laukia!.terminas].flat().includes(t.aprasas.id) && t.teiginys.terminas) : undefined;
+  const spejamaNuo = spejama && [spejama.aprasas.nuo].flat().map((id) => atsakymai[id]).filter((x): x is string => !!x && arData(x)).sort().at(-1);
+  const laukia = !!laukiamaIki || (!!spejamaNuo && liko(skaiciuokTermina(spejamaNuo, spejama!.teiginys.terminas!, !spejama!.aprasas.neperkelti).data) >= 0);
   const bukle = ((): PlanoBukle => {
-    if (laukiamaIki) return 'laukia';
+    if (laukia) return 'laukia';
     if (pagrindinis?.tipas !== 'data') return 'nezinoma';
     const b = terminoBukle(pagrindinis.rezultatas!.data, dabar).bukle;
     return b === 'praejo' ? 'praejo' : b === 'yra_laiko' ? 'yra' : 'skubu';
@@ -150,7 +154,7 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
     const nauji = new Set([...(v.teiginiai ?? []), ...[tekstas, ...(v.kaip ?? [])].flatMap(teiginiaiTekste)]);
     nauji.forEach((id) => panaudoti.add(id));
     const x: PlanoVeiksmas = { ...v, tekstas: rodyk(tekstas), kaip: v.kaip?.map(rodyk), teiginiai: [...nauji] };
-    if (v.palauk && laukiamaIki) { veiksmai.veliau.push({ ...x, pastaba: `Palauk iki ${dataZodziais(laukiamaIki)}` }); continue; }
+    if (v.palauk && laukia) { veiksmai.veliau.push({ ...x, pastaba: laukiamaIki ? `Palauk iki ${dataZodziais(laukiamaIki)}` : 'Dabar dar per anksti. Kiek tiksliai laukti, patvirtinti nepavyko, todėl pasitikslink telefonu.' }); continue; }
     if (t && n! <= SIANDIEN_IKI) {
       x.pastaba = n! >= 0 ? `${likoZodziais(n!)}.` : v.praejus ? undefined : `Terminas praėjo. ${t.aprasas.praleidus}`;
       const kada: Kada = n! <= DABAR_IKI || v.kada === 'dabar' ? 'dabar' : 'siandien';
@@ -168,9 +172,9 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   }
 
   const kitaip = p.kitaip?.find((x) => tinka(x.kai, atsakymai, p.id));
-  const antraste = laukiamaIki ? p.laukia!.antraste.replace('{data}', dataZodziais(laukiamaIki))
+  const antraste = laukia ? p.laukia!.antraste.replace('{data}', laukiamaIki ? dataZodziais(laukiamaIki) : '')
     : kitaip?.antraste ?? (bukle === 'skubu' || bukle === 'praejo' ? p[bukle] : undefined) ?? p.antraste;
-  const santrauka = laukiamaIki ? p.laukia!.santrauka
+  const santrauka = laukia ? p.laukia!.santrauka
     : bukle === 'praejo' && p.praejo ? pagrindinis!.aprasas.praleidus
     : kitaip?.santrauka ?? p.santrauka;
 
@@ -182,7 +186,7 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   const teisininkas = tekstai(s.teisininkas);
 
   const paruosk = (dok: Dokumentas): Dokumentas => ({
-    ...dok, laukai: dok.laukai.filter(ar).map((l) => ({ ...l, neprivalomas: typeof l.neprivalomas === 'object' ? tinka(l.neprivalomas, atsakymai, p.id) : l.neprivalomas })),
+    ...dok, ...(typeof dok.slepti === 'object' ? { slepti: tinka(dok.slepti, atsakymai, p.id) } : {}), laukai: dok.laukai.filter(ar).map((l) => ({ ...l, neprivalomas: typeof l.neprivalomas === 'object' ? tinka(l.neprivalomas, atsakymai, p.id) : l.neprivalomas })),
   });
   const pirmasRastas = (x: Dokumentas) => (x.id === pad.zingsniai.at(-1)?.atsakas.dokumentas ? 0 : 1);
   const dokumentai = s.dokumentai.filter(savas).map(paruosk).sort((a, b) => pirmasRastas(a) - pirmasRastas(b));

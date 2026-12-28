@@ -10,11 +10,12 @@
   teiginys: Jei grąžinimo diena nesutarta, paskolą reikia grąžinti per 30 dienų nuo tada, kai pareikalauji.
   aktas: Civilinis kodeksas
   straipsnis: 6.873 str. 2 d.
-  nuoroda: https://web.vu.lt/tf/v.mizaras/dokumentai/161.pdf
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=821b0891-07c0-405a-ad97-f9742fafe97f
   busena: is_istraukos
   data: 2026-12-28
+  citata: per trisdešimt dienų nuo tos dienos, kai paskolos davėjas pareiškė reikalavimą įvykdyti sutartį
   terminas: {kiek: 30, vienetas: dienos}
-  pastaba: Šaltinis – Vilniaus universiteto paskaitos skaidrės, neoficialus ir senas. Pasitikslink su teisininku.
+  pastaba: Straipsnis perpasakotas Vilniaus apygardos teismo 2021-09-21 sprendime (perskaityta). Dabartinės kodekso redakcijos neatsidariau.
 - id: skola-palukanos
   teiginys: Už pavėluotą skolą gali prašyti 5 procentų metinių palūkanų, jei nesutarta kitaip.
   aktas: Civilinis kodeksas

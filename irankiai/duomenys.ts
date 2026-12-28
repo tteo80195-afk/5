@@ -19,7 +19,8 @@ function irasyk(x: unknown, r: Mazgas, kur: string): unknown {
     const visas = /^\[\[([a-z_]+)\]\]$/.exec(x);
     return visas ? imk(visas[1]!) : x.replace(/\[\[([a-z_]+)\]\]/g, (_, k: string) => imk(k));
   }
-  if (Array.isArray(x)) return x.map((y) => irasyk(y, r, kur));
+  // Sąrašas vietoj eilutės įterpiamas kaip kelios eilutės.
+  if (Array.isArray(x)) return x.flatMap((y) => { const z = irasyk(y, r, kur); return typeof y === 'string' && Array.isArray(z) ? z : [z]; });
   if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, irasyk(v, r, kur)]));
   return x;
 }
@@ -32,13 +33,15 @@ function isplesk(s: Mazgas, sablonai: Record<string, Mazgas>): Mazgas {
     const sablonas = sablonai[v.sablonas];
     if (!sablonas) throw new Error(`${s.id}: nėra šablono „${v.sablonas}“`);
     const { numatyta = {}, pabaiga, ...dalys } = sablonas;
+    /** `praleisk: [trukumai]` – šablono veiksmai, kurie šiai situacijai netinka. */
+    const praleista = new Set((v.praleisk ?? []).map((y: string) => `${id}-${y}`));
     const x = irasyk({ pabaiga, ...dalys }, { ...numatyta, ...v }, `${s.id}/${id}`) as Mazgas;
     if (!x.pabaiga.terminas?.length) delete x.pabaiga.terminas;
     r.pabaigos = { ...r.pabaigos, [id]: { ...x.pabaiga, etapas: true } };
     // Su kuriais atsakymais į šį etapą patenkama: kitiems skirtos eilutės šioje situacijoje nereikalingos.
     const atsakymai = r.eiga.flatMap((e: Mazgas) => e.atsakymai).filter((a: Mazgas) => a.i === id).map((a: Mazgas) => a.id);
     const reikia = (y: Mazgas) => !y.kai?.atsakas || y.kai.atsakas.some((a: string) => atsakymai.includes(a));
-    for (const d of DALYS) if (x[d]) r[d] = [...r[d], ...x[d].filter(reikia).map((y: Mazgas) => ({ ...y, kai: { ...y.kai, pabaiga: [id] } }))];
+    for (const d of DALYS) if (x[d]) r[d] = [...r[d], ...x[d].filter((y: Mazgas) => reikia(y) && !praleista.has(y.id)).map((y: Mazgas) => ({ ...y, kai: { ...y.kai, pabaiga: [id] } }))];
   }
   // Tuščias `iki` reiškia, kad situacija termino neturi.
   r.veiksmai = r.veiksmai.map(({ iki, ...v }: Mazgas) => (iki?.length ? { ...v, iki } : v));

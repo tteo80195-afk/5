@@ -187,7 +187,9 @@ export interface Dokumentas {
   /** Siuntėjo laukai, kurie šiame dokumente būtini. */
   butini?: string[];
   laukai: Laukas[];
-  gavejas: string[];
+  gavejas: SarasoEilute[];
+  /** Kada rašančio žmogaus adreso ir telefono rašte nerodyti: jį perskaitys tas, kurio žmogus bijo. */
+  slepti?: Salyga | boolean;
   antraste: string;
   paantraste: string;
   pastraipos: Pastraipa[];

@@ -10,6 +10,9 @@ export const SIUNTEJAS: Laukas[] = [
   { id: 'pastas', etikete: 'Tavo el. paštas', pvz: 'vardas@pastas.lt', neprivalomas: true },
 ];
 
+/** Kurių siuntėjo duomenų reikia šiam raštui. */
+export const siuntejoLaukai = (d: Dokumentas) => SIUNTEJAS.filter((l) => d.slepti !== true || l.id === 'vardas');
+
 export interface ParuostasDokumentas {
   siuntejas: string[];
   gavejas: string[];
@@ -98,12 +101,14 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
     if (p.sarasas) turinys.push({ tipas: 'sarasas', eilutes: p.sarasas.filter((e) => typeof e === 'string' || rodyti(e)).map((e) => t(typeof e === 'string' ? e : e.tekstas)) });
   }
   const yra = (id: string) => reiksmes[id]?.trim();
+  const slepti = typeof d.slepti === 'object' ? tinka(d.slepti, atsakymai, pabaigosId) : d.slepti;
   return {
     siuntejas: [`${d.siuntejo_vaidmuo ? `${d.siuntejo_vaidmuo}: ` : ''}${yra('vardas') ?? TUSCIA}`,
       ...(laukai.has('asmens_kodas') ? [`Asmens kodas arba gimimo data: ${yra('asmens_kodas') ?? TUSCIA}`] : []),
-      `${d.siuntejo_vaidmuo ? 'Adresas: ' : ''}${yra('adresas') ?? TUSCIA}`,
-      ...[yra('telefonas') && `Tel. ${yra('telefonas')}`, yra('pastas') && `El. paštas ${yra('pastas')}`].filter((x): x is string => !!x)],
-    gavejas: d.gavejas.map(t), antraste: d.antraste, paantraste: t(d.paantraste), data: dataZodziais(siandiena),
+      ...(slepti ? ['Adresas ir telefonas teismui pateikiami atskirai'] : []),
+      ...(slepti ? [] : [`${d.siuntejo_vaidmuo ? 'Adresas: ' : ''}${yra('adresas') ?? TUSCIA}`]),
+      ...slepti ? [] : [yra('telefonas') && `Tel. ${yra('telefonas')}`, yra('pastas') && `El. paštas ${yra('pastas')}`].filter((x): x is string => !!x)],
+    gavejas: d.gavejas.filter((e) => typeof e === 'string' || rodyti(e)).map((e) => t(typeof e === 'string' ? e : e.tekstas)), antraste: d.antraste, paantraste: t(d.paantraste), data: dataZodziais(siandiena),
     // Skyrius be nė vienos eilutės (niekas nepažymėta) dokumente atrodytų kaip klaida.
     turinys: turinys.filter((b, i) => b.tipas !== 'skyrius' || (turinys[i + 1] && turinys[i + 1]!.tipas !== 'skyrius')), priedai: (d.priedai ?? []).filter((e) => typeof e === 'string' || rodyti(e)).map((e) => t(typeof e === 'string' ? e : e.tekstas)), parasas: yra('vardas') ?? TUSCIA,
   };
@@ -111,7 +116,7 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
 
 /** Kurių privalomų laukų dar trūksta. */
 export const trukstami = (d: Dokumentas, reiksmes: Record<string, string>) =>
-  [...SIUNTEJAS, ...d.laukai].filter((l) => (!l.neprivalomas || d.butini?.includes(l.id)) && !reiksmes[l.id]?.trim());
+  [...siuntejoLaukai(d), ...d.laukai].filter((l) => (!l.neprivalomas || d.butini?.includes(l.id)) && !reiksmes[l.id]?.trim());
 
 export function kaipTekstas(p: ParuostasDokumentas): string {
   return [

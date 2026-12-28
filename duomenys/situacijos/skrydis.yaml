@@ -49,7 +49,7 @@ pabaigos:
   skundas:
     antraste: "Oro linija nesutinka? Skųskis priežiūros įstaigai"
     santrauka: "Skundas įstaigai nieko nekainuoja. Ji patikrina, ar oro linija tikrai turėjo rimtą priežastį."
-    laukia: {terminas: atsakymas, kai: {atsakas: [tyli]}, antraste: "Oro linija dar turi laiko atsakyti. Pasiruošk skundą", santrauka: "Jei iki nurodytos dienos neatsakys, siųsk skundą. Paruošk jį jau dabar."}
+    laukia: {terminas: atsakymas, kai: {atsakas: [tyli]}, antraste: "Oro linija dar turi laiko atsakyti. Pasiruošk skundą", santrauka: "Jei ir toliau tylės, siųsk skundą. Paruošk jį jau dabar."}
 eiga:
   - kai: {pabaiga: [oro_uoste, kompensacija, tik_pinigai]}
     klausimas: Ką atsakė oro linija?

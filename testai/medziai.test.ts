@@ -136,7 +136,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
     };
     planai.forEach((p, i) => p.dokumentai.forEach((x) => bandyk(x, planai[i]!.atsakymai, p.pabaigosId)));
     for (const dok of s.dokumentai) {
-      const visas = [...dok.gavejas, dok.paantraste, ...dok.pastraipos.flatMap(pastraipos), ...(dok.priedai ?? []).map((x) => (typeof x === 'string' ? x : x.tekstas + JSON.stringify(x.kai)))].join(' ');
+      const visas = [...dok.gavejas.map((x) => (typeof x === 'string' ? x : x.tekstas + JSON.stringify(x.kai))), dok.paantraste, ...dok.pastraipos.flatMap(pastraipos), ...(dok.priedai ?? []).map((x) => (typeof x === 'string' ? x : x.tekstas + JSON.stringify(x.kai)))].join(' ');
       for (const l of dok.laukai) {
         expect(visas.includes(`{{${l.id}}}`) || l.id === 'asmens_kodas' || visas.includes(`"${l.id}":`), `${dok.id}: laukas „${l.id}“ nenaudojamas`).toBe(true);
         for (const is of [l.is ?? []].flat()) if (is !== 'atsakas_data') expect(s.klausimai[is]?.tipas, `${dok.id}.${l.id}`).toBe('data');

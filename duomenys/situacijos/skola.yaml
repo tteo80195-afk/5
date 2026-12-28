@@ -51,8 +51,8 @@ eiga:
   - kai: {pabaiga: [palauk]}
     klausimas: Ar patvirtino skolą raštu?
     atsakymai:
-      - {id: atsisake, tekstas: "Ne, atsisakė", diena: "Kurią dieną atsisakė?", i: paskutinis, dokumentas: antras-rastas}
-      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei?", i: paskutinis, dokumentas: antras-rastas}
+      - {id: atsisake, tekstas: "Ne, atsisakė", diena: "Kurią dieną atsisakė?", antraste: "Nepatvirtina? Paprašyk raštu ir kaupk įrodymus", santrauka: "Reikalauti pinigų dar anksti, bet raštas parodys, kad apie skolą kalbėjote.", dokumentas: patvirtinimas}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei?", antraste: "Tyli? Paprašyk raštu ir kaupk įrodymus", santrauka: "Reikalauti pinigų dar anksti, bet raštas parodys, kad apie skolą kalbėjote.", dokumentas: patvirtinimas}
   - kai: {pabaiga: [toliau]}
     klausimas: Kas nutiko toliau?
     atsakymai:
@@ -106,7 +106,8 @@ irodymai:
 veiksmai:
   - {id: irodymai, kai: {pabaiga: [pareikalauk, toliau, palauk]}, kada: siandien, tekstas: "Susirink viską, kas rodo skolą: kiek, kada ir kam davei, kada žadėjo grąžinti.", teiginiai: [skola-rastu]}
   - {id: zodziu, kai: {irodymas: [zodziu], pabaiga: [pareikalauk, toliau, palauk]}, kada: siandien, tekstas: "Pabandyk gauti raštišką patvirtinimą. Mandagiai paklausk žinute, kada grąžins, ir įrašyk sumą.", kaip: ["Negrasink ir nemeluok. Užtenka klausimo.", "Jei sutinka, paprašyk pasirašyti raštelį."], teiginiai: [skola-rastu]}
-  - {id: rastelis, kai: {pabaiga: [palauk]}, kada: siandien, tekstas: "Paprašyk pasirašyti raštelį su suma ir grąžinimo diena.", dokumentas: rastelis, kur: skolininkas}
+  - {id: p-patvirtink, kai: {pabaiga: [palauk], atsakas: [atsisake, tyli]}, kada: siandien, tekstas: "Išsiųsk raštą: paprašyk patvirtinti skolos sumą ir grąžinimo dieną.", kaip: ["Siųsk taip, kad liktų įrodymas: registruotu laišku arba el. paštu."], dokumentas: patvirtinimas, kur: skolininkas, teiginiai: [skola-rastu]}
+  - {id: rastelis, kai: {pabaiga: [palauk], ne: {atsakas: [atsisake, tyli]}}, kada: siandien, tekstas: "Paprašyk pasirašyti raštelį su suma ir grąžinimo diena.", dokumentas: rastelis, kur: skolininkas}
   - {id: reikalavimas, kai: {pabaiga: [pareikalauk]}, kada: siandien, tekstas: "Išsiųsk skolininkui reikalavimą grąžinti pinigus.", kaip: ["Siųsk taip, kad liktų įrodymas: registruotu laišku arba el. paštu.", "Jei grąžinimo dienos nesutarėte, duok 30 dienų."], dokumentas: reikalavimas, kur: skolininkas, teiginiai: [skola-30d, skola-palukanos]}
   - {id: dalimis, kai: {pabaiga: [pareikalauk, palauk]}, kada: savaite, tekstas: "Pagalvok, ar tiktų mokėjimas dalimis. Dažnai taip atgaunama daugiau nei per ginčą.", kaip: ["Viską surašykite raštu: sumas ir dienas."]}
   - {id: grizk, kai: {pabaiga: [pareikalauk, palauk]}, kada: veliau, tekstas: "Jei atsisakys arba tylės, grįžk čia ir pažymėk, ką atsakė. Paruošime kitą raštą."}
@@ -145,10 +146,32 @@ dokumentai:
       - "Jei pinigų ar pasiūlymo negausiu, prašysiu teismo įsakymo, palūkanų ir išlaidų atlyginimo."
     priedai: ["Skolos įrodymai: raštelis, išrašas ar žinutės"]
     kaip_pateikti: ["Siųsk registruotu laišku ir dar el. paštu ar žinute.", "Pasilik išsiuntimo įrodymą."]
+  - id: patvirtinimas
+    kai: {pabaiga: [palauk], atsakas: [atsisake, tyli]}
+    pavadinimas: Prašymas patvirtinti skolą
+    paaiskinimas: "Pinigų dar nereikalauji, tik prašai raštu patvirtinti sumą ir dieną."
+    laukai:
+      - {id: skolininkas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: suma, etikete: Kiek paskolinai ir dar negrąžino, tipas: suma, pvz: "800"}
+      - {id: kada, etikete: Kada paskolinai, tipas: data}
+      - {id: grazins, etikete: Kurią dieną sutarėte grąžinti, tipas: data}
+      - {id: irodo, etikete: Kas rodo skolą, tipas: ilgas, neprivalomas: true, pvz: "Banko pavedimas ir tavo žinutė gegužės 3 d."}
+      - {id: iki, etikete: Iki kurios dienos lauksi atsakymo, tipas: data, pagalba: "Užtenka 7 ar 14 dienų."}
+    gavejas: ["{{skolininkas}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL PASKOLOS PATVIRTINIMO
+    pastraipos:
+      - "{{kada}} jums paskolinau pinigų. Dar negrąžinta {{suma}}. Sutarėme, kad grąžinsite iki {{grazins}}."
+      - {jei: irodo, tekstas: "Tai patvirtina: {{irodo}}"}
+      - "Sutarta grąžinimo diena dar neatėjo, todėl pinigų anksčiau nereikalauju."
+      - "Prašau iki {{iki}} raštu patvirtinti skolos sumą ir grąžinimo dieną. Jei su jomis nesutinkate, parašykite, kodėl."
+      - "Jei sutartą dieną pinigų negausiu, kreipsiuosi į teismą."
+    kaip_pateikti: ["Siųsk registruotu laišku ir dar el. paštu ar žinute.", "Pasilik išsiuntimo įrodymą. Atsakymas, net neigiamas, bus įrodymas."]
   - id: rastelis
     kai: {pabaiga: [palauk]}
     pavadinimas: Skolos raštelis
     paaiskinimas: "Lapas, kurį pasirašo skolininkas. Jis patvirtina, kad skola tikra."
+    siuntejo_vaidmuo: Skolintojas (-a)
     laukai:
       - {id: skolininkas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
       - {id: adresas_skol, etikete: Skolininko adresas, pvz: "Gatvės g. 5, Miestas"}
@@ -161,7 +184,8 @@ dokumentai:
     antraste: SKOLOS PATVIRTINIMAS
     paantraste: DĖL GAUTOS PASKOLOS
     pastraipos:
-      - "Skolininkas patvirtina, kad gavo iš skolintojo pinigų. Paskolos diena: {{kada}}. Dar negrąžinta suma: {{suma}}."
+      - "Pinigus paskolino {{vardas}}, gyvenamoji vieta: {{adresas}}."
+      - "Skolininkas patvirtina, kad iš šio žmogaus gavo pinigų. Paskolos diena: {{kada}}. Dar negrąžinta suma: {{suma}}."
       - "Suma žodžiais: {{suma_zodziais}}."
       - "Skolininko gimimo data: {{gimimo_data}}."
       - "Šie pinigai yra paskola, o ne dovana ar atlygis."

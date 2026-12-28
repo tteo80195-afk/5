@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { siandien } from '../variklis/datos.ts';
 import { suma } from '../variklis/dokumentas.ts';
-import { ISMOKOS_RIBA, sodrosIsmoka } from '../variklis/islaikymas.ts';
+import { ismokosRiba, sodrosIsmoka } from '../variklis/islaikymas.ts';
 import { Saltiniai } from './bendra.tsx';
 
 const skaicius = (x: string) => Number(x.replace(/[\s\u00a0€]/g, '').replace(',', '.'));
@@ -12,7 +12,7 @@ export function IslaikymoSkaiciuokle() {
   const [moka, setMoka] = useState('');
   const [p, m] = [skaicius(priteista), moka.trim() ? skaicius(moka) : 0];
   const klaida = (priteista.trim() && !(p > 0)) || !(m >= 0) ? 'Sumą rašyk skaičiais, pavyzdžiui, 210.' : '';
-  const r = !klaida && p > 0 ? sodrosIsmoka(p, m) : undefined;
+  const r = !klaida && p > 0 ? sodrosIsmoka(p, m, siandien()) : undefined;
   return (
     <div class="skaiciuokle">
       <h3>Kiek vienam vaikui gali mokėti „Sodra“</h3>
@@ -29,7 +29,7 @@ export function IslaikymoSkaiciuokle() {
           <div role="status">
             {klaida ? <p>{klaida}</p> : r === undefined ? <p>Įrašyk priteistą sumą. Suskaičiuosime iškart.</p> : r === 0 ? <p>Gauni tiek, kiek priteista, todėl išmoka nepriklausytų.</p> : <>
               <p class="isvada">Apie {suma(String(r))}</p>
-              <p>{r === ISMOKOS_RIBA ? `Daugiau kaip ${ISMOKOS_RIBA} eurų per mėnesį „Sodra“ nemoka. Likusią dalį vis tiek išieško antstolis.` : m > 0 ? 'Tai skirtumas tarp priteistos sumos ir to, ką gauni.' : 'Tiek, kiek priteisė teismas.'}</p>
+              <p>{r === ismokosRiba(siandien()) ? `Daugiau kaip ${ismokosRiba(siandien())} eurų per mėnesį „Sodra“ nemoka. Likusią dalį vis tiek išieško antstolis.` : m > 0 ? 'Tai skirtumas tarp priteistos sumos ir to, ką gauni.' : 'Tiek, kiek priteisė teismas.'}</p>
             </>}
           </div>
           {siandien() >= '2027' && <p><strong>Tai 2026 metų riba.</strong> Šiemet ji gali būti didesnė, todėl paklausk „Sodros“.</p>}

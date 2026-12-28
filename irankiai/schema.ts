@@ -57,7 +57,7 @@ export const situacijaSchema = z.strictObject({
       id, kai: salyga.optional(), nesaugoti: z.boolean().optional(), apie_tave: z.boolean().optional(), etikete: tekstas, tipas: z.enum(['tekstas', 'ilgas', 'data', 'suma', 'pasirinkimas']).optional(), pvz: tekstas.optional(), pagalba: tekstas.optional(),
       neprivalomas: z.union([z.boolean(), salyga]).optional(), is: z.union([id, z.array(id).min(2)]).optional(), variantai: z.array(z.strictObject({ id, tekstas })).min(2).optional(),
     }).refine((l) => (l.tipas === 'pasirinkimas') === !!l.variantai, 'variantai tik pasirinkimui')),
-    gavejas: z.array(tekstas).min(1), antraste: tekstas, paantraste: tekstas,
+    slepti: salyga.optional(), gavejas: z.array(z.union([tekstas, z.strictObject({ kai: salyga, tekstas })])).min(1), antraste: tekstas, paantraste: tekstas,
     pastraipos: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), skyrius: tekstas.optional(), tekstas: tekstas.optional(),
       sarasas: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), tekstas })])).optional() })])).min(2),
     priedai: z.array(z.union([tekstas, z.strictObject({ kai: salyga, tekstas })])).optional(), kaip_pateikti: z.array(tekstas).min(1),

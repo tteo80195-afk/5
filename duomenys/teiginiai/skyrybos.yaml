@@ -112,9 +112,11 @@
   data: 2026-12-28
   pastaba: Taip rašo dvi teisininkų svetainės (DUOMENYS/06), oficialaus šaltinio nemačiau. Advokatas, jei jo reikia, kainuoja atskirai.
 - id: skyrybos-mokestis
-  teiginys: Kiek 2026 m. kainuoja skyrybų byla teisme ir pas notarą, patikimo šaltinio neradome.
-  aktas: null
-  straipsnis: null
-  nuoroda: null
-  busena: nepatikrinta
+  teiginys: Pas notarą sutartis dėl skyrybų kainuoja 120 eurų, jei dalijamo turto nėra. Jei turto yra, imama 0,17 procento jo vertės, bet ne mažiau kaip 72 ir ne daugiau kaip 2500 eurų. Prašymo patvirtinimas dar 10 eurų.
+  aktas: Notarų atlyginimų dydžiai
+  straipsnis: 31 p.
+  nuoroda: https://kaunonotaras.lt/ikainiai/
+  busena: is_istraukos
   data: 2026-12-28
+  citata: kai sutuoktiniai neturi dalijamo turto 120 eurų
+  pastaba: Įkainiai perskaityti vieno notarų biuro svetainėje. Prie sumos gali prisidėti PVM ir mokestis už registrus. Teismo mokesčio dydžio neradau.

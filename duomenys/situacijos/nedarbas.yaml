@@ -69,9 +69,9 @@ sablonai:
   skundas_lagk:
     inst: uzt
     istaiga_pvz: Užimtumo tarnyba
-    ko_pvz: "skirti nedarbo išmoką"
-    atsake_pvz: "Trūksta stažo."
-    kodel_pvz: "Per paskutinius 2 metus dirbau 14 mėnesių, darbo sutartis pridedu."
+    ko_pvz: "suteikti bedarbio statusą"
+    atsake_pvz: "Pateikti ne visi dokumentai."
+    kodel_pvz: "Visus dokumentus pateikiau lapkričio 30 d., patvirtinimą pridedu."
   skundas_sodra:
     inst: sodra
     ko_pvz: "skirti nedarbo išmoką"
@@ -126,8 +126,9 @@ dokumentai:
     paaiskinimas: "Patogiausia pildyti „Sodros“ paskyroje. Šis raštas tinka, kai internetu nepavyksta."
     laukai:
       - {id: statusas, etikete: Kada gavai bedarbio statusą, tipas: data, is: statuso_data}
-      - {id: darbdavys, etikete: Paskutinis darbdavys, pvz: "UAB „Pavyzdys“"}
-      - {id: atleido, etikete: Paskutinė darbo diena, tipas: data}
+      - {id: asmens_kodas, nesaugoti: true, apie_tave: true, neprivalomas: true, etikete: Tavo asmens kodas, pvz: "00000000000", pagalba: "Pagal jį „Sodra“ tave atpažįsta. Čia jo neišsaugome: uždarius langą jis dings. Gali įrašyti ir ranka."}
+      - {id: darbdavys, kai: {ne: {kaip: [kita]}}, etikete: Paskutinis darbdavys, pvz: "UAB „Pavyzdys“"}
+      - {id: atleido, kai: {ne: {kaip: [kita]}}, etikete: Paskutinė darbo diena, tipas: data}
       - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
     gavejas: [„Sodrai“]
     antraste: PRAŠYMAS
@@ -136,11 +137,12 @@ dokumentai:
       - "Prašau skirti man nedarbo išmoką."
       - "Bedarbio statuso data: {{statusas}}."
       - "Išmokos prašau nuo pirmos dienos, nuo kurios ji man priklauso."
-      - "Paskutinis mano darbdavys: {{darbdavys}}. Paskutinė darbo diena: {{atleido}}."
+      - {kai: {ne: {kaip: [kita]}}, tekstas: "Paskutinis mano darbdavys: {{darbdavys}}. Paskutinė darbo diena: {{atleido}}."}
+      - {kai: {kaip: [kita]}, tekstas: "Prieš registraciją pagal darbo sutartį nedirbau. Prašau mano draudimo laiką patikrinti „Sodros“ duomenyse."}
       - "Išmoką prašau pervesti į sąskaitą {{saskaita}}."
       - "Jei trūksta stažo ar dokumentų, prašau raštu nurodyti, kurių laikotarpių ar dokumentų trūksta."
       - "Jei išmokos neskirsite, prašau atsiųsti sprendimą su priežastimi ir nurodyti, kaip bei iki kada galiu jį skųsti."
-    priedai: [Atleidimo įsakymo ar pranešimo kopija]
+    priedai: [{kai: {ne: {kaip: [kita]}}, tekstas: Atleidimo įsakymo ar pranešimo kopija}]
     kaip_pateikti: ["Greičiausia per paskyrą sodra.lt arba Užimtumo tarnyboje registruojantis.", "Nunešus popierinį, paprašyk ant kopijos pažymėti gavimo dieną."]
   - id: prasymas-darbdaviui
     kai: {pabaiga: [prasyk, be_stazo], kaip: [darbdavys, pats, baigesi, kalte]}

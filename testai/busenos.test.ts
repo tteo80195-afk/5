@@ -181,7 +181,7 @@ describe('U4, U7, U11, U13: pardavėjas', () => {
     const { d, tekstas } = dok(p, 'prasymas-vvtat', { reikalauju: '59,90', kitur: 'ne', atsakymas: 'Per vėlu' });
     expect(trukstami(d, {}).map((l) => l.id)).toEqual(expect.arrayContaining(['telefonas', 'adresas', 'buveine', 'reikalauju', 'kitur']));
     for (const x of ['Reikalavimo suma: 59,90', 'Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje.', 'Pardavėjas atsisakė. Jo atsakymas: Per vėlu.']) expect(tekstas).toContain(x);
-    expect(dok(g('2026-12-01', 'tyli'), 'prasymas-vvtat').tekstas).toContain('Atsakymo negavau.');
+    expect(dok(g('2026-12-01', 'tyli'), 'prasymas-vvtat').tekstas).toContain('Pardavėjas mano prašymo iki šiol neįvykdė.');
   });
 });
 
@@ -558,6 +558,7 @@ describe('U32: kur iš tikrųjų skaityta', () => {
 describe('U40: naujų situacijų pataisos', () => {
   it('„Sodros“ išmoka: kiek priteista, bet ne daugiau kaip 185', () => {
     expect([[150], [300], [300, 200], [300, 50], [150, 150], [150, 200]].map(([p, m]) => sodrosIsmoka(p!, m))).toEqual([150, 185, 100, 185, 0, 0]);
+    expect(['2026-12-31', '2027-01-01'].map((d) => sodrosIsmoka(300, 0, d))).toEqual([185, 195]);
     expect(duomenys.teiginiai['islaikymas-sodra-dydis']!.teiginys).toContain('185');
     expect(Object.values(duomenys.teiginiai).filter((t) => t.teiginys.includes('1,8 BSI')).map((t) => t.id)).toEqual([]);
   });

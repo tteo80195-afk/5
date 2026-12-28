@@ -38,7 +38,16 @@
   data: 2026-12-28
   galioja_iki: 2026-12-31
   citata: Jeigu iš teismo sprendimu nustatyto vaiko išlaikymo lėšų dydžio atėmus skolininko mokamą išlaikymo sumą, šis skirtumas viršija 185 Eur, mokama 185 eurai
-  pastaba: Riba yra 2,5 bazinės socialinės išmokos nuo 2026-07-01, anksčiau buvo 133,20 Eur. 2027 m. ji turėtų didėti, bet oficialios sumos nemačiau.
+  pastaba: Riba yra 2,5 bazinės socialinės išmokos nuo 2026-07-01, anksčiau buvo 133,20 Eur. Nuo 2027-01-01 – 195 Eur, žiūrėk islaikymas-sodra-2027.
+- id: islaikymas-sodra-2027
+  teiginys: Nuo 2027 m. „Sodra“ vienam vaikui moka ne daugiau kaip 195 eurus per mėnesį.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.lpsk.lt/2026/12/28/kas-keiciasi-nuo-2027-metu-didesne-minimali-alga-pensijos-ir-socialines-ismokos/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: maksimali vaiko išlaikymo išmoka didėja iki 195 eurų per mėnesį
+  pastaba: Profesinių sąjungų konfederacijos apžvalga, ne „Sodros“ puslapis.
 - id: islaikymas-sodra-kada
   teiginys: Į „Sodrą“ kreipkis praėjus 1 mėnesiui nuo kreipimosi į antstolį. Gali ir tada, kai antstolis atsisakė pradėti bylą, nes skolininkas gyvena užsienyje.
   aktas: null
@@ -57,16 +66,21 @@
   data: 2026-12-28
   pastaba: Matyta „Sodros“ puslapio ištrauka. Pilną dokumentų sąrašą pasakys „Sodra“.
 - id: islaikymas-atgal
-  teiginys: Už kiek praėjusio laiko teismas gali priteisti nesumokėtą išlaikymą, patikimo šaltinio neradome.
+  teiginys: Teismas gali priteisti ir nesumokėtą išlaikymą, bet ne daugiau kaip už 3 metus iki ieškinio pateikimo dienos.
   aktas: Civilinis kodeksas
   straipsnis: 3.200 str.
-  nuoroda: null
-  busena: nepatikrinta
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=da7e8840-169b-4234-afab-782ff3fb3b55
+  busena: is_istraukos
   data: 2026-12-28
+  citata: negali būti išieškotas daugiau kaip už trejus metus iki ieškinio pareiškimo dienos
+  terminas: {kiek: 3, vienetas: metai}
+  pastaba: Straipsnis perpasakotas teismo sprendime (perskaityta). Dabartinės kodekso redakcijos neatsidariau.
 - id: islaikymas-mazinti
   teiginys: Jei iš esmės pasikeitė pajamos ar vaiko poreikiai, teismo galima prašyti išlaikymą sumažinti arba padidinti. Kol teismas nepakeitė, galioja senas dydis.
   aktas: Civilinis kodeksas
   straipsnis: 3.201 str.
-  nuoroda: null
-  busena: nepatikrinta
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=a1121e09-ae7a-42ab-b67d-7c3b202b3f09
+  busena: is_istraukos
   data: 2026-12-28
+  citata: sumažinti arba padidinti priteisto išlaikymo dydį, jei po teismo sprendimo, kuriuo buvo priteistas išlaikymas, priėmimo iš esmės pasikeitė šalių turtinė padėtis
+  pastaba: Straipsnis perpasakotas teismo sprendime (perskaityta).

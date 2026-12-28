@@ -271,7 +271,7 @@ dokumentai:
       - {jei: pastabos, tekstas: "{{pastabos}}"}
       - {kai: {priezastis: [zala]}, tekstas: "Žalos nepripažįstu. Jei teigiate, kad kažkas sugadinta, prašau atsiųsti nuotraukas ir taisymo sąskaitas. Už normalų nusidėvėjimą nuomininkas nemoka {{str:depozitas-nusidevejimas}}."}
       - {kai: {priezastis: [anksti]}, tekstas: "Prašau nurodyti, kuriuo sutarties punktu remdamiesi pasiliekate depozitą."}
-      - {kai: {priezastis: [mokesciai]}, tekstas: "Prašau atsiųsti neapmokėtų sąskaitų kopijas. Sutinku tik su ta dalimi, kurią patvirtina sąskaitos už laiką, kai bute gyvenau. Likutį prašau grąžinti."}
+      - {kai: {priezastis: [mokesciai]}, tekstas: "Skolos nepripažįstu, kol nematau sąskaitų. Prašau atsiųsti jų kopijas už laiką, kai bute gyvenau. Atskaityti galite tik sąskaitomis įrodytą sumą."}
       - "Prašau per 7 dienas nuo šio rašto gavimo pervesti {{suma}} į sąskaitą {{saskaita}} {{str:depozitas-7d}}."
       - "Jei pinigų negausiu, kreipsiuosi į teismą arba kitą ginčus sprendžiančią įstaigą. Prašysiu ir palūkanų {{str:depozitas-palukanos-5}}."
     priedai: [Nuomos sutarties kopija, Depozito sumokėjimo įrodymas]
