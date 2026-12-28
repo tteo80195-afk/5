@@ -92,7 +92,7 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 - **Kodėl:** pretenzija remiasi tik bendrais straipsniais (6.263, 6.246–6.249), kur kaimynas ginčija kaltę. Kai trūko žarnelė ar vamzdis jo bute, jis atsako **be kaltės** (CK 6.266 str., LAT biuletenis Nr. 62).
 - **Ką padaryti:** klausimas „Kas nutiko viršuje?“: trūko vamzdis, žarnelė, prietaisas / paliko atsuktą čiaupą / nežinau. Pirmu atveju pretenzijoje 6.266 str. ir sakinys „Atsakote net tada, jei nesate kaltas“; antru – bendri straipsniai; nežinant – abu: pirma 6.266, paskui bendri. Atsakymas kaimynui į „aš nekaltas“ antrame rašte.
 - **Kaip tikrinsiu:** trys raštai, žyma „pasitikrink“ lieka.
-- **Svarba:** aukšta. **Būsena:** tikrinama
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 5 rate, 27d98c7: trys pretenzijos skirtingos ir tikslios)
 
 ### U51. Spausdintas planas
 - **Kodėl:** atleidimo planas – 7 lapai. Popieriuje lieka nenaudingi „Keisti“, įvesties laukelis su pavyzdžiu „1500“ (atrodo, lyg tai būtų mano alga) ir du puslapiai šaltinių smulkiu šriftu.
