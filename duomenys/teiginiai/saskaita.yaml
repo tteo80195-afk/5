@@ -35,7 +35,7 @@
   citata: Valstybės remiamų pajamų dydis auga 5,2 proc. iki 245 eurų (dabar – 233 eurai)
   pastaba: Galioja nuo 2027-01-01. 735 ir 490 Eur suskaičiuota iš 3 × 245 ir 2 × 245.
 - id: saskaita-kompensacija-terminas
-  teiginys: 'Kreipkitės dabar, kol trunka šildymo sezonas: tada kompensacija skiriama už visą sezoną.'
+  teiginys: 'Kreipkis dabar, kol trunka šildymo sezonas: tada kompensacija skiriama už visą sezoną.'
   aktas: Piniginės socialinės paramos nepasiturintiems gyventojams įstatymas
   straipsnis: null
   nuoroda: https://socmin.lrv.lt/lt/naujienos/prasideda-prasymu-busto-sildymo-islaidu-kompensacijoms-gauti-teikimas-uztenka-kreiptis-karta-per-sezona-SiB/
@@ -44,7 +44,7 @@
   citata: likus vienam mėnesiui iki šildymo sezono pradžios arba šildymo sezono metu
   pastaba: Tikslią sezono pabaigos datą skelbia savivaldybė; 2025–2026 m. sezonui buvo nurodyta balandžio 30 d. 2026–2027 m. sezono datos nepatvirtinau.
 - id: saskaita-kompensacija-po-sezono
-  teiginys: Jei kreipsitės jau pasibaigus šildymo sezonui, kompensaciją gausite tik už 2 paskutinius mėnesius.
+  teiginys: Jei kreipsiesi jau pasibaigus šildymo sezonui, kompensaciją gausi tik už 2 paskutinius mėnesius.
   aktas: Piniginės socialinės paramos nepasiturintiems gyventojams įstatymas
   straipsnis: null
   nuoroda: https://vilnius.lt/savivaldybe/sveikata-ir-socialine-parama/socialines-ismokos/kompensacija-uz-sildyma-ir-vandeni
@@ -56,7 +56,7 @@
     vienetas: menesiai
   pastaba: Tai atgalinis laikotarpis, ne terminas veiksmui.
 - id: saskaita-kompensacija-kur
-  teiginys: Prašymą teikite internetu per spis.lt arba savo savivaldybėje ar seniūnijoje. Reikės pastarųjų 3 mėnesių pajamų duomenų.
+  teiginys: Prašymą teik internetu per spis.lt arba savo savivaldybėje ar seniūnijoje. Reikės pastarųjų 3 mėnesių pajamų duomenų.
   aktas: null
   straipsnis: null
   nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/kompensacija-uz-busto-sildyma/
@@ -65,7 +65,7 @@
   citata: null
   pastaba: null
 - id: saskaita-kompensacija-skaiciuokle
-  teiginys: Kiek maždaug gausite, galima pasitikrinti spis.lt skaičiuoklėje.
+  teiginys: Kiek maždaug gausi, galima pasitikrinti spis.lt skaičiuoklėje.
   aktas: null
   straipsnis: null
   nuoroda: https://www.spis.lt/skaiciuokles
@@ -74,7 +74,7 @@
   citata: null
   pastaba: null
 - id: saskaita-pretenzija-terminas
-  teiginys: Jei manote, kad sąskaita neteisinga, parašykite tiekėjui. Tai padarykite per 3 mėnesius nuo tada, kai sužinojote apie pažeidimą.
+  teiginys: Jei manai, kad sąskaita neteisinga, parašyk tiekėjui. Tai padaryk per 3 mėnesius nuo tada, kai sužinojai apie pažeidimą.
   aktas: Vartotojų teisių apsaugos įstatymas
   straipsnis: null
   nuoroda: https://vert.lt/Puslapiai/bendra/vartotojams/energijos%20vartotoju%20bendroji%20informacija/Iskilus-nesutarimams-su-tiekeju-kuri-institucija-gali-padeti-isspresti-ginca.aspx
@@ -86,7 +86,7 @@
     vienetas: menesiai
   pastaba: Ištrauka iš VERT puslapio; puslapio data nežinoma.
 - id: saskaita-tiekejas-atsako
-  teiginys: Elektros, dujų ar šilumos įmonė į jūsų raštą turi nemokamai atsakyti per 30 dienų nuo jo gavimo.
+  teiginys: Elektros, dujų ar šilumos įmonė į tavo raštą turi nemokamai atsakyti per 30 dienų nuo jo gavimo.
   aktas: Energetikos įstatymas
   straipsnis: 34 str. 2 d.
   nuoroda: https://vert.lt/Puslapiai/bendra/vartotojams/energijos%20vartotoju%20bendroji%20informacija/Iskilus-nesutarimams-su-tiekeju-kuri-institucija-gali-padeti-isspresti-ginca.aspx
@@ -140,7 +140,7 @@
   citata: null
   pastaba: 2022 m. taisyklių pakeitimas. Internetu teikiamas prašymas turi būti su el. parašu arba per Elektroninius valdžios vartus.
 - id: saskaita-moketi-gincijant
-  teiginys: Ginčas pats savaime neatleidžia nuo pareigos laiku sumokėti sąskaitą. Bent neginčijamą dalį sumokėkite.
+  teiginys: Ginčas pats savaime neatleidžia nuo pareigos laiku sumokėti sąskaitą. Bent neginčijamą dalį sumokėk.
   aktas: Energetikos ministro įsakymas dėl elektros taisyklių
   straipsnis: null
   nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/084ec5813f3811ea983cd4e02103c255/
@@ -170,7 +170,7 @@
     vienetas: dienos
   pastaba: Perskaityta „Ignitis“ puslapyje; tą patį rašo ESO ir 2025-06-01 taisyklių redakcija. Taisyklių redakcijos nuo 2026-01-30 neatsidariau. Terminą skaičiuoti nuo įspėjimo gavimo.
 - id: saskaita-elektra-alternatyvos
-  teiginys: Likus bent 30 dienų iki atjungimo dėl skolos, jums turi pranešti, kaip jo išvengti (pvz., mokėti dalimis).
+  teiginys: Likus bent 30 dienų iki atjungimo dėl skolos, tau turi pranešti, kaip jo išvengti (pvz., mokėti dalimis).
   aktas: Elektros energijos tiekimo ir naudojimo taisyklės
   straipsnis: 19¹ p.
   nuoroda: https://e-seimas.lrs.lt/rs/actualedition/f3575c72bb0911ea9a12d0dada3ca61b/EleDyIoxSo/
@@ -212,7 +212,7 @@
   citata: neapmokėjusiam sąskaitos už šilumą daugiau kaip 30 kalendorinių dienų
   pastaba: Matyta senos redakcijos tekste, galiojanti nepatikrinta. Termino nerodyti.
 - id: saskaita-skaitiklis-patikra
-  teiginys: Jei įtariate, kad elektros skaitiklis rodo neteisingai, praneškite ESO ir prašykite patikrinti. Jei skaitiklis pasirodys tvarkingas, patikros išlaidas gali tekti sumokėti jums.
+  teiginys: Jei įtari, kad elektros skaitiklis rodo neteisingai, pranešk ESO ir prašyk patikrinti. Jei skaitiklis pasirodys tvarkingas, patikros išlaidas gali tekti sumokėti tau.
   aktas: null
   straipsnis: null
   nuoroda: https://www.vert.lt/Docs/2023_O3E-1674.pdf
@@ -221,7 +221,7 @@
   citata: null
   pastaba: 'Iš 2023 m. VERT sprendimų. Kainos nerasta: prieš prašydami paklauskite ESO.'
 - id: saskaita-rodmenys
-  teiginys: Pirmiausia palyginkite sąskaitos rodmenis su skaitikliu. Jei rodmenų ilgai nepranešėte, sąskaita galėjo būti išrašyta pagal vidurkį.
+  teiginys: Pirmiausia palygink sąskaitos rodmenis su skaitikliu. Jei rodmenų ilgai nepranešei, sąskaita galėjo būti išrašyta pagal vidurkį.
   aktas: null
   straipsnis: null
   nuoroda: https://ignitis.lt/duk/nepriklausomas-elektros-tiekimas
@@ -242,7 +242,7 @@
     vienetas: darbo_dienos
   pastaba: 'Vilniaus savivaldybės puslapyje minimas 15 darbo dienų terminas: skirtumo išsiaiškinti nepavyko. Terminas administratoriui.'
 - id: saskaita-administratorius-skundas
-  teiginys: 'Jei administratorius neatsako ar blogai dirba, skųskitės savo savivaldybei: ji prižiūri administratorius.'
+  teiginys: 'Jei administratorius neatsako ar blogai dirba, skųskis savo savivaldybei: ji prižiūri administratorius.'
   aktas: null
   straipsnis: null
   nuoroda: https://am.lrv.lt/uploads/am/documents/files/4D_2021_2-1257%20(1).pdf
@@ -278,7 +278,7 @@
   citata: Pažeidžiami visuomeninio tiekimo klientai, pasirinkę populiariausią „Standartinį“ vienos laiko zonos tarifo planą, už elektros energiją mokės 25,50 ct/kWh
   pastaba: Galioja 2027-01-01 – 2027-06-30. Tik visuomeninio tiekimo klientams.
 - id: saskaita-pazeidziamas-perejimas-2027
-  teiginys: Nuo 2027-01-01 pažeidžiamą vartotoją iš nepriklausomo tiekėjo į pigesnį visuomeninį tiekimą perkelia tik jam sutikus. Atsakykite į tiekėjo pranešimą.
+  teiginys: Nuo 2027-01-01 pažeidžiamą vartotoją iš nepriklausomo tiekėjo į pigesnį visuomeninį tiekimą perkelia tik jam sutikus. Atsakyk į tiekėjo pranešimą.
   aktas: null
   straipsnis: null
   nuoroda: https://enmin.lrv.lt/lt/naujienos/seimas-patvirtino-pokycius-kurie-pades-pazeidziamiems-vartotojams-sutaupyti-uz-elektros-energija-yrZD/

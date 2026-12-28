@@ -1,5 +1,5 @@
 - id: sukciai-pirmas-zingsnis
-  teiginys: Nedelsdami nutraukite pokalbį su sukčiais ir skambinkite savo bankui. Jei nutekėjo kortelės duomenys, tuoj pat blokuokite kortelę.
+  teiginys: Nedelsdamas nutrauk pokalbį su sukčiais ir skambink savo bankui. Jei nutekėjo kortelės duomenys, tuoj pat blokuok kortelę.
   aktas: null
   straipsnis: null
   nuoroda: https://www.lb.lt/lt/pakliuvau-sukciams-ka-daryti
@@ -8,7 +8,7 @@
   citata: nutraukite su jais bet kokį bendravimą ir nedelsdami kreipkitės į savo mokėjimo paslaugų teikėją
   pastaba: 'Daryti iškart: pavedimą kartais dar galima sustabdyti.'
 - id: sukciai-nemoketi-dar
-  teiginys: 'Nemokėkite niekam, kas už mokestį žada grąžinti jūsų prarastus pinigus: dažnai tai tie patys sukčiai.'
+  teiginys: 'Nemokėk niekam, kas už mokestį žada grąžinti tavo prarastus pinigus: dažnai tai tie patys sukčiai.'
   aktas: null
   straipsnis: null
   nuoroda: https://www.lb.lt/lt/pakliuvau-sukciams-ka-daryti
@@ -17,7 +17,7 @@
   citata: už kelių šimtų eurų mokestį pasiūlo savo paslaugas
   pastaba: null
 - id: sukciai-pranesti-bankui
-  teiginys: Apie mokėjimą, kurio nepatvirtinote, bankui praneškite iš karto, kai pastebite. Vėliausiai – per 13 mėnesių nuo pinigų nurašymo dienos.
+  teiginys: Apie mokėjimą, kurio nepatvirtinai, bankui pranešk iš karto, kai pastebi. Vėliausiai – per 13 mėnesių nuo pinigų nurašymo dienos.
   aktas: Mokėjimų įstatymas
   straipsnis: 36 str. 1 d.
   nuoroda: https://www.lb.lt/lt/mokejimai-negrynaisiais
@@ -41,7 +41,7 @@
     vienetas: darbo_dienos
   pastaba: Terminas bankui, ne žmogui. Bankas gali negrąžinti, jei pagrįstai įtaria paties kliento sukčiavimą arba įrodo didelį neatsargumą. Iš Lietuvos banko sprendimų ir vartotojų puslapio. Naujausia įstatymo redakcija galioja nuo 2026-07-02 (XV-858, pagal e-TAR keitė tik 76, 80 str. ir priedą); viso teksto neatsidariau.
 - id: sukciai-50-eur
-  teiginys: Jei kortelė ar kita mokėjimo priemonė buvo pamesta ar pavogta, jums gali tekti ne daugiau kaip 50 Eur nuostolių.
+  teiginys: Jei kortelė ar kita mokėjimo priemonė buvo pamesta ar pavogta, tau gali tekti ne daugiau kaip 50 Eur nuostolių.
   aktas: Mokėjimų įstatymas
   straipsnis: 39 str. 1 d.
   nuoroda: https://www.lb.lt/lt/frd/view_dispute?id=5595
@@ -59,7 +59,7 @@
   citata: pareiga įrodyti mokėtojo sukčiavimą arba didelį neatsargumą tenka mokėtojo mokėjimo paslaugų teikėjui
   pastaba: Yra Lietuvos banko sprendimų ir žmonių, ir bankų naudai. Nerašyti, kad PIN įvedimas savaime reiškia pralaimėjimą.
 - id: sukciai-pin-nereiskia-sutikimo
-  teiginys: Net jei buvo panaudoti jūsų „Smart-ID“ kodai, mokėjimas gali būti pripažintas neautorizuotu, jei jūs jam nedavėte sutikimo.
+  teiginys: Net jei buvo panaudoti tavo „Smart-ID“ kodai, mokėjimas gali būti pripažintas neautorizuotu, jei tu jam nedavei sutikimo.
   aktas: Mokėjimų įstatymas
   straipsnis: 29 str. 1–2 d.
   nuoroda: https://www.lb.lt/en/frd/view_dispute?id=10873
@@ -68,7 +68,7 @@
   citata: null
   pastaba: Lietuvos banko ginčo byla Nr. 2024-02199 (paieškos santraukoje).
 - id: sukciai-pats-pervede
-  teiginys: 'Jei pinigus pervedėte patys (nors ir apgauti), bankas paprastai neprivalo jų grąžinti. Vis tiek tuoj pat skambinkite: gali pavykti sustabdyti ar atšaukti pavedimą.'
+  teiginys: 'Jei pinigus pervedei pats (nors ir apgautas), bankas paprastai neprivalo jų grąžinti. Vis tiek tuoj pat skambink: gali pavykti sustabdyti ar atšaukti pavedimą.'
   aktas: Mokėjimų įstatymas
   straipsnis: null
   nuoroda: https://www.lb.lt/lt/frd/view_dispute?id=10729
@@ -77,7 +77,7 @@
   citata: neturi imperatyvios pareigos grąžinti mokėtojui jos sumos
   pastaba: Galiojanti praktika. Svarstomos pataisos, žr. sukciai-pataisos-kompensacija.
 - id: sukciai-pataisos-kompensacija
-  teiginys: Svarstomos taisyklės, pagal kurias bankai turėtų atlyginti nuostolius, jei sukčiai apsimetė jūsų banku. Ar jos jau galioja, nepatvirtinta.
+  teiginys: Svarstomos taisyklės, pagal kurias bankai turėtų atlyginti nuostolius, jei sukčiai apsimetė tavo banku. Ar jos jau galioja, nepatvirtinta.
   aktas: Mokėjimų įstatymas
   straipsnis: null
   nuoroda: https://lrv.lt/lt/naujienos/stiprinama-kova-su-finansiniu-sukciavimu-yAAw/
@@ -86,7 +86,7 @@
   citata: kompensuoti vartotojų nuostolius, jeigu jų pinigai buvo išvilioti apsimetant kliento banku
   pastaba: 'Planuota įsigaliojimo data: dalis 2026-11, dalis 2027-11. Priėmimo Seime patvirtinimo neradau; verslas prašė stabdyti. ES mokėjimo paslaugų reglamentas taip pat dar netaikomas. Vartotojui nerodyti kaip teisės.'
 - id: sukciai-pretenzija-bankui-terminas
-  teiginys: Jei bankas atsisako grąžinti pinigus, parašykite jam skundą (pretenziją) per 3 mėnesius nuo tada, kai sužinojote apie savo teisių pažeidimą.
+  teiginys: Jei bankas atsisako grąžinti pinigus, parašyk jam skundą (pretenziją) per 3 mėnesius nuo tada, kai sužinojai apie savo teisių pažeidimą.
   aktas: null
   straipsnis: null
   nuoroda: https://www.lb.lt/lt/spreskite-nesutarima-su-finansiniu-paslaugu-teikeju
@@ -134,7 +134,7 @@
     vienetas: dienos
   pastaba: Terminas institucijai, ne žmogui. Po sprendimo vis tiek galima kreiptis į teismą.
 - id: sukciai-policija
-  teiginys: Pateikite pareiškimą policijai per epolicija.lt arba artimiausiame komisariate. Jei tai vyksta dabar ar gresia pavojus – skambinkite 112.
+  teiginys: Pateik pareiškimą policijai per epolicija.lt arba artimiausiame komisariate. Jei tai vyksta dabar ar gresia pavojus – skambink 112.
   aktas: null
   straipsnis: null
   nuoroda: https://policija.lrv.lt/lt/naujienos/kaip-isvengti-sukciavimu-internete/
@@ -143,7 +143,7 @@
   citata: null
   pastaba: Įstatyminio termino pareiškimui neradau; kuo greičiau, tuo geriau. Išsaugokite žinutes, numerius, sąskaitos numerį (IBAN), mokėjimo išrašą.
 - id: sukciai-pranesti-bandyma
-  teiginys: Apie bandymą apgauti galima pranešti, net jei nieko nepraradote.
+  teiginys: Apie bandymą apgauti galima pranešti, net jei nieko nepraradai.
   aktas: null
   straipsnis: null
   nuoroda: https://policija.lrv.lt/lt/naujienos/pranesk-apie-sukciavima/
@@ -152,7 +152,7 @@
   citata: null
   pastaba: null
 - id: sukciai-vop
-  teiginys: Nuo 2025-10-09 bankas prieš pavedimą eurais patikrina, ar gavėjo vardas sutampa su sąskaitos numeriu. Jei rodo, kad nesutampa, nemokėkite.
+  teiginys: Nuo 2025-10-09 bankas prieš pavedimą eurais patikrina, ar gavėjo vardas sutampa su sąskaitos numeriu. Jei rodo, kad nesutampa, nemokėk.
   aktas: null
   straipsnis: null
   nuoroda: https://www.lb.lt/lt/naujienos/visa-informacija-apie-gavejo-tikrinimo-paslauga-lietuvos-banko-interneto-svetaineje
@@ -161,7 +161,7 @@
   citata: null
   pastaba: Taikoma paprastiems ir momentiniams SEPA pavedimams. Patikrinimas tik įspėja, sprendžia mokėtojas.
 - id: sukciai-stop-kreditams
-  teiginys: Kad niekas jūsų vardu nepaimtų greitojo kredito, nemokamai įsirašykite į Lietuvos banko sąrašą „STOP vartojimo kreditams“.
+  teiginys: Kad niekas tavo vardu nepaimtų greitojo kredito, nemokamai įsirašyk į Lietuvos banko sąrašą „STOP vartojimo kreditams“.
   aktas: null
   straipsnis: null
   nuoroda: https://www.lb.lt/lt/stop-vartojimo-kreditams
@@ -179,7 +179,7 @@
   citata: null
   pastaba: null
 - id: sukciai-dokumentas
-  teiginys: 'Jei sukčiams atidavėte ar pametėte pasą arba asmens tapatybės kortelę, kuo greičiau paskelbkite dokumentą negaliojančiu: internetu, migracijos skyriuje ar policijoje.'
+  teiginys: 'Jei sukčiams atidavei ar pametei pasą arba asmens tapatybės kortelę, kuo greičiau paskelbk dokumentą negaliojančiu: internetu, migracijos skyriuje ar policijoje.'
   aktas: null
   straipsnis: null
   nuoroda: https://policija.lrv.lt/lt/informacija/asmens-tapatybes-kortele-ir-lietuvos-respublikos-pasas/prarasti-dokumentai/
@@ -188,7 +188,7 @@
   citata: null
   pastaba: Kalbama apie prarastus dokumentus. Ar keisti dokumentą, kai nutekėjo tik jo kopija ar numeris, šaltinio neradau.
 - id: sukciai-vdai-skundas
-  teiginys: Dėl neteisėto jūsų asmens duomenų naudojimo galima skųstis Valstybinei duomenų apsaugos inspekcijai. Nuo pažeidimo turi būti praėję ne daugiau kaip 2 metai.
+  teiginys: Dėl neteisėto tavo asmens duomenų naudojimo galima skųstis Valstybinei duomenų apsaugos inspekcijai. Nuo pažeidimo turi būti praėję ne daugiau kaip 2 metai.
   aktas: null
   straipsnis: null
   nuoroda: https://vdai.lrv.lt/uploads/vdai/documents/files/01%20SolPriPa%20Asmens%20duomenu%20apsaugos%20gaires%20DUOMENU%20SUBJEKTAMS%202019-10-16.pdf

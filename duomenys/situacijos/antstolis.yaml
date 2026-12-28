@@ -1,0 +1,280 @@
+id: antstolis
+pavadinimas: Antstolis arba skola
+trumpai: "Raginimas, areštuota sąskaita, išskaitos, skolų įmonė"
+ikona: svarstykles
+paieska: [antstolis, antstolio laiškas, antstolis areštavo sąskaitą, užblokavo sąskaitą, areštuota sąskaita, nuskaitė pinigus, skola, skolų išieškojimas, skolos, raginimas sumokėti, teismo įsakymas, išskaito iš algos, skolininkas, greitasis kreditas, neturiu iš ko grąžinti skolos, išieškotojai skambina, bankrotas]
+pradzia: kas
+klausimai:
+  kas:
+    klausimas: Kas nutiko?
+    atsakymai:
+      - {id: raginimas, tekstas: Gavau antstolio raginimą ar laišką, i: rag_data}
+      - {id: saskaita, tekstas: "Areštavo sąskaitą arba nuskaitė pinigus", i: ar_data}
+      - {id: alga, tekstas: Išskaito iš algos per daug, i: vaikai}
+      - {id: isakymas, tekstas: Gavau teismo įsakymą dėl skolos, i: is_data}
+      - {id: imone, tekstas: Skambina ar rašo skolų išieškojimo įmonė, i: sutinki_i}
+  rag_data:
+    klausimas: Kurią dieną gavai laišką?
+    pagalba: "Skaičiuojame nuo dienos, kai laiškas pasiekė tave."
+    tipas: data
+    riba: praeitis
+    i: sutinki
+    nezinau: sutinki
+  sutinki:
+    klausimas: Ar sutinki su skola?
+    atsakymai:
+      - {id: taip, tekstas: "Taip, bet neturiu visos sumos", i: "pabaiga:dalimis"}
+      - {id: ne, tekstas: "Ne, čia klaida arba ne mano skola", i: "pabaiga:nesutinku"}
+      - {id: nezinau, tekstas: "Nežinau, iš kur ta skola", i: "pabaiga:nesutinku"}
+  ar_data:
+    klausimas: Kurią dieną sužinojai apie areštą ar nuskaitymą?
+    tipas: data
+    riba: praeitis
+    i: "pabaiga:saskaita"
+    nezinau: "pabaiga:saskaita"
+  vaikai:
+    klausimas: Ar išlaikai vaikų ar kitų šeimos narių, kurie nedirba?
+    atsakymai:
+      - {id: taip, tekstas: Taip, i: "pabaiga:alga"}
+      - {id: ne, tekstas: Ne, i: "pabaiga:alga"}
+  is_data:
+    klausimas: Kurią dieną tau įteikė teismo įsakymą?
+    tipas: data
+    riba: praeitis
+    i: sutinki_t
+    nezinau: sutinki_t
+  sutinki_t:
+    klausimas: Ar sutinki su visa skola?
+    atsakymai:
+      - {id: taip, tekstas: "Taip, viskas teisinga", i: "pabaiga:isakymas_sutinku"}
+      - {id: ne, tekstas: "Ne, su dalimi arba su visa nesutinku", i: "pabaiga:isakymas"}
+  sutinki_i:
+    klausimas: Ar pripažįsti šią skolą?
+    atsakymai:
+      - {id: taip, tekstas: "Taip, bet neturiu visos sumos", i: "pabaiga:imone_moku"}
+      - {id: ne, tekstas: Ne arba nesu tikras, i: "pabaiga:imone"}
+pabaigos:
+  dalimis:
+    antraste: Skambink antstoliui ir siūlyk mokėti dalimis
+    santrauka: "Sumokėti ar susitarti reikia iki raginime nurodytos dienos. Tada neaugs papildomos išlaidos."
+  nesutinku:
+    antraste: "Išsiaiškink, iš kur skola, ir paduok skundą"
+    santrauka: "Pirma pažiūrėk savo bylą portale antstoliai.lt. Skundą paduok {t:antstolis-skundas-terminas} nuo dienos, kai sužinojai."
+  saskaita:
+    antraste: "Susigrąžink neliečiamus pinigus: siųsk išrašą antstoliui"
+    santrauka: "Dalis pinigų sąskaitoje turi likti tau. Antstolis nemato, iš kur pinigai, todėl jam reikia parodyti."
+  alga:
+    antraste: "Patikrink, ar išskaito teisingai"
+    santrauka: "Iš mažos algos paprastai galima išskaityti tik dešimtadalį. Jei išlaikai vaikų, galima prašyti mažiau."
+  isakymas:
+    antraste: "Parašyk teismui, kad nesutinki"
+    santrauka: "Tai padaryk {t:antstolis-teismo-isakymas-terminas} nuo įteikimo. Nieko nedarant, skolą galės išieškoti antstolis."
+  isakymas_sutinku:
+    antraste: "Susitark dėl skolos, kol neatėjo antstolis"
+    santrauka: "Jei sutinki su skola, rašyk tam, kam skoloje esi. Antstolio išlaidos skolą tik padidintų."
+  imone:
+    antraste: Skolų įmonė nėra antstolis. Reikalauk įrodymų
+    santrauka: "Ji negali areštuoti sąskaitos ar ateiti atimti daiktų. Bet laiškų neignoruok."
+  imone_moku:
+    antraste: Susitark dėl mokėjimo dalimis raštu
+    santrauka: "Skolų įmonė nėra antstolis ir negali atimti daiktų. Bet delsiant skola gali patekti į teismą."
+veiksmai:
+  - {id: perziurek, kai: {pabaiga: [dalimis, nesutinku]}, kada: siandien, tekstas: "Laiške surask bylos numerį, sumą, kam esi skoloje, ir iki kada mokėti.", teiginiai: [antstolis-raginimas-terminas, antstolis-raginimas-nauda]}
+  - {id: portalas, kai: {pabaiga: [dalimis, nesutinku, saskaita, alga]}, kada: siandien, tekstas: "Prisijunk prie antstoliai.lt ir pažiūrėk visas savo bylas. Tai nemokama.", kur: antstoliai-lt, teiginiai: [antstolis-inst-portalas]}
+  - {id: dalimis, kai: {pabaiga: [dalimis]}, kada: siandien, tekstas: "Paskambink antstoliui ir nusiųsk prašymą mokėti dalimis. Tą patį pasiūlyk tam, kam esi skoloje.", dokumentas: dalimis, kur: antstolis, teiginiai: [antstolis-dalimis-susitarimas]}
+  - {id: mokek, kai: {pabaiga: [dalimis]}, kada: savaite, tekstas: "Sumokėk tiek, kiek gali, iki raginime nurodytos dienos. Pasilik kvitą.", teiginiai: [antstolis-raginimas-nauda]}
+  - {id: isdestymas, kai: {pabaiga: [dalimis]}, kada: veliau, tekstas: "Jei skolą priteisė teismas, gali prašyti jo leisti mokėti dalimis. Prašyk kuo anksčiau.", kur: teisine-pagalba, teiginiai: [antstolis-isdestymas-teisme]}
+  - {id: paklausk, kai: {pabaiga: [nesutinku]}, kada: siandien, tekstas: "Paprašyk antstolio dokumento, pagal kurį jis išieško skolą.", kur: antstolis}
+  - {id: skundas, kai: {pabaiga: [nesutinku]}, kada: siandien, tekstas: "Jei antstolis suklydo, paduok skundą jam pačiam. Kartu prašyk sustabdyti bylą.", kaip: ["Pats skundas išieškojimo nesustabdo.", "Jei antstolis nesutinka, jis pats persiunčia skundą teismui."], dokumentas: skundas, kur: antstolis, teiginiai: [antstolis-skundas-terminas, antstolis-skundas-riba, antstolis-skundas-kam, antstolis-skundas-nestabdo]}
+  - {id: skola-ne-ta, kai: {pabaiga: [nesutinku]}, kada: savaite, tekstas: "Jei neteisingas pats teismo sprendimas ar bauda, antstolis jo nepakeis. Kreipkis į nemokamą teisininką.", kur: teisine-pagalba, teiginiai: [antstolis-pirmine-pagalba]}
+  - {id: israsas, kai: {pabaiga: [saskaita]}, kada: siandien, tekstas: "Nusiųsk antstoliui 2 mėnesių sąskaitos išrašą. Paprašyk palikti neliečiamą sumą.", kaip: ["2026 metais neliečiama suma yra bent 468 eurai per mėnesį, 2027 metais bent 488 eurai.", "Jei gauni algą, vaiko pinigus ar pašalpas, suma gali būti didesnė."], dokumentas: neliesti, kur: antstolis, teiginiai: [antstolis-suma-saskaitoje-2026, antstolis-suma-saskaitoje-2027, antstolis-suma-didesne]}
+  - {id: neliestinos, kai: {pabaiga: [saskaita]}, kada: siandien, tekstas: "Patikrink, ar nenuskaitė vaiko pinigų, pašalpų ar vaiko priežiūros išmokų. Jų skolai imti negalima.", teiginiai: [antstolis-negalima-isieskoti-ismoku]}
+  - {id: skundas-s, kai: {pabaiga: [saskaita]}, kada: savaite, tekstas: "Jei antstolis atsisako grąžinti, paduok skundą {t:antstolis-skundas-terminas} nuo dienos, kai sužinojai.", dokumentas: skundas, kur: antstolis, teiginiai: [antstolis-skundas-kam, antstolis-skundas-nestabdo]}
+  - {id: susitark-s, kai: {pabaiga: [saskaita, alga]}, kada: savaite, tekstas: "Pasiūlyk antstoliui mokėti dalimis. Taip gali greičiau atlaisvinti sąskaitą.", kur: antstolis, teiginiai: [antstolis-dalimis-susitarimas]}
+  - id: patikrink-alga
+    kai: {pabaiga: [alga]}
+    kada: siandien
+    tekstas: "Pasiimk algos lapelį ir patikrink, kiek išskaitė."
+    kaip: ["Skaičiuok nuo algos į rankas.", "Iš dalies iki minimalios algos: 10 procentų.", "Iš dalies tarp 1 ir 2 minimalių algų: 30 procentų. Iš dalies virš 2 minimalių algų: 50 procentų.", "Už alimentus ir žalą sveikatai išskaito daugiau."]
+    teiginiai: [antstolis-iskaitos-i-rankas, antstolis-iskaitos-iki-mma, antstolis-iskaitos-iki-2mma, antstolis-iskaitos-virs-2mma, antstolis-iskaitos-alimentai, antstolis-mma-2027]
+  - {id: mazinti-vaikai, kai: {pabaiga: [alga], vaikai: [taip]}, kada: siandien, tekstas: "Raštu paprašyk antstolio mažinti išskaitas. Pats jis to nepadarys.", dokumentas: mazinti, kur: antstolis, teiginiai: [antstolis-iskaitos-islaikytiniai]}
+  - {id: mazinti-ne, kai: {pabaiga: [alga], vaikai: [ne]}, kada: siandien, tekstas: "Jei išskaito per daug, raštu paprašyk antstolio perskaičiuoti.", dokumentas: mazinti, kur: antstolis, teiginiai: [antstolis-iskaitos-iki-mma]}
+  - {id: atostogos, kai: {pabaiga: [alga]}, kada: veliau, tekstas: "Jei ką tik įsidarbinai po bent 6 mėnesių nedarbo, paklausk apie skolų atostogas. Pusę metų iš algos neišskaito.", kur: uzt, teiginiai: [antstolis-skolu-atostogos]}
+  - {id: priestaravimai, kai: {pabaiga: [isakymas]}, kada: siandien, tekstas: "Parašyk teismui, kad nesutinki. Priežasčių rašyti nebūtina.", dokumentas: priestaravimai, kur: teismas, teiginiai: [antstolis-teismo-isakymas-terminas, antstolis-teismo-isakymas-pasekme]}
+  - {id: vokas, kai: {pabaiga: [isakymas, isakymas_sutinku]}, kada: siandien, tekstas: "Pasilik voką ir užsirašyk, kurią dieną gavai laišką."}
+  - {id: po-priestaravimu, kai: {pabaiga: [isakymas]}, kada: veliau, tekstas: "Lauk teismo atsakymo. Kitai pusei gali tekti pateikti ieškinį, tada reikės teisininko.", kur: teisine-pagalba, teiginiai: [antstolis-teismo-isakymas-pasekme]}
+  - {id: senatis, kai: {pabaiga: [isakymas, imone]}, kada: savaite, tekstas: "Patikrink, ar skola nėra labai sena. Teismas į senumą atsižvelgia tik tada, kai to paprašai.", kur: teisine-pagalba, teiginiai: [antstolis-senatis-prasyti, antstolis-senatis-bendra, antstolis-senatis-periodines, antstolis-senatis-netesybos]}
+  - {id: susitark-k, kai: {pabaiga: [isakymas_sutinku, imone_moku]}, kada: siandien, tekstas: "Parašyk ir pasiūlyk mokėti dalimis. Siūlyk tiek, kiek tikrai pajėgsi.", dokumentas: planas, kur: kreditorius}
+  - {id: rastu, kai: {pabaiga: [isakymas_sutinku, imone_moku]}, kada: savaite, tekstas: "Prašyk susitarimo raštu. Mokėk tik į ten nurodytą sąskaitą ir saugok kvitus."}
+  - {id: isdestymas-t, kai: {pabaiga: [isakymas_sutinku]}, kada: savaite, tekstas: "Jei nesusitarsite, prašyk teismo leisti mokėti dalimis.", kur: teismas, teiginiai: [antstolis-isdestymas-teisme]}
+  - {id: neprisipazink, kai: {pabaiga: [imone]}, kada: siandien, tekstas: "Telefonu nepripažink skolos ir nieko nemokėk, kol negavai dokumentų.", teiginiai: [antstolis-isieskojimo-imone]}
+  - {id: irodymai, kai: {pabaiga: [imone]}, kada: siandien, tekstas: "Raštu paprašyk įrodymų: sutarties, sumos skaičiavimo ir kas perdavė skolą.", dokumentas: irodymai, kur: kreditorius, teiginiai: [antstolis-isieskojimo-imone]}
+  - {id: tikrink-sukcius, kai: {pabaiga: [imone, imone_moku]}, kada: siandien, tekstas: "Pasitikrink, ar tai ne sukčiai. Įmonės numerį susirask pats, ne iš gautos žinutės."}
+  - {id: skustis, kai: {pabaiga: [imone, imone_moku]}, kada: veliau, tekstas: "Jei įmonė grasina, žemina ar pasakoja apie skolą kitiems, skųskis vartotojų tarnybai.", kur: vvtat, teiginiai: [antstolis-isieskojimo-imone-elgesys]}
+  - {id: bankrotas, kai: {pabaiga: [dalimis, isakymas_sutinku, imone_moku, saskaita, alga]}, kada: veliau, tekstas: "Jei skolų daug ir jų niekaip negrąžinsi, pasitark su teisininku dėl asmens bankroto. Taisyklės keičiasi 2027 metais.", kur: teisine-pagalba, teiginiai: [antstolis-bankrotas-riba, antstolis-bankrotas-planas, antstolis-bankrotas-pakeitimai-2027]}
+terminai:
+  - {id: raginimas, kai: {pabaiga: [dalimis, nesutinku]}, pavadinimas: Sumokėti ar susitarti pagal raginimą, nuo: rag_data, teiginys: antstolis-raginimas-terminas, praleidus: "Skambink antstoliui šiandien. Susitarti dar galima, bet gali augti išlaidos.", neperkelti: true}
+  - {id: skundas-r, kai: {pabaiga: [nesutinku]}, pavadinimas: Paduoti skundą antstoliui, nuo: rag_data, teiginys: antstolis-skundas-terminas, praleidus: "Paduok skundą su prašymu atnaujinti terminą. Paaiškink, kodėl pavėlavai."}
+  - {id: skundas-s, kai: {pabaiga: [saskaita]}, pavadinimas: Paduoti skundą antstoliui, nuo: ar_data, teiginys: antstolis-skundas-terminas, praleidus: "Paduok skundą su prašymu atnaujinti terminą. Paaiškink, kodėl pavėlavai."}
+  - {id: isakymas, kai: {pabaiga: [isakymas]}, pavadinimas: Pateikti teismui prieštaravimus, nuo: is_data, teiginys: antstolis-teismo-isakymas-terminas, praleidus: "Nedelsdamas kreipkis į teisininką. Jei vėlavai dėl svarbios priežasties, teismas gali terminą atnaujinti."}
+dokumentai:
+  - id: dalimis
+    kai: {pabaiga: [dalimis]}
+    pavadinimas: Prašymas antstoliui mokėti dalimis
+    paaiskinimas: "Tavo pasiūlymas, kiek ir kada mokėsi."
+    laukai:
+      - {id: antstolis, etikete: Antstolio vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: byla, etikete: Bylos numeris (iš laiško), pvz: "0000/26/00000"}
+      - {id: skola, etikete: Skolos suma (eurais), tipas: suma, pvz: "800"}
+      - {id: priezastis, etikete: Kodėl negali sumokėti iš karto, tipas: ilgas, pvz: "Netekau darbo, auginu du vaikus."}
+      - {id: planas, etikete: Kaip siūlai mokėti, tipas: ilgas, pvz: "Po 100 eurų kas mėnesį, iki mėnesio 15 dienos."}
+    gavejas: ["Antstoliui (-ei) {{antstolis}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL SKOLOS MOKĖJIMO DALIMIS
+    pastraipos:
+      - "Vykdomosios bylos numeris: {{byla}}. Skolos suma: {{skola}}."
+      - "Visos sumos iš karto sumokėti negaliu. Priežastis: {{priezastis}}"
+      - "Siūlau mokėti taip: {{planas}}"
+      - "Prašau perduoti šį pasiūlymą išieškotojui. Kol mokėsiu pagal planą, prašau netaikyti kitų priverstinių priemonių."
+      - "Prašau atsakyti raštu."
+    priedai: [Pajamų dokumentai]
+    kaip_pateikti: ["Siųsk antstolio el. paštu, kuris nurodytas laiške.", "Pirmą įmoką sumokėk nelaukdamas atsakymo."]
+  - id: skundas
+    kai: {pabaiga: [nesutinku, saskaita]}
+    pavadinimas: Skundas dėl antstolio veiksmų
+    paaiskinimas: "Paduodamas pačiam antstoliui."
+    laukai:
+      - {id: antstolis, etikete: Antstolio vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: byla, etikete: Bylos numeris (iš laiško), pvz: "0000/26/00000"}
+      - {id: suzinojau_r, etikete: Kada sužinojai apie antstolio veiksmą, tipas: data}
+      - {id: veiksmas, etikete: Ką padarė antstolis, tipas: ilgas, pvz: "Nuskaitė 300 eurų vaiko pinigų."}
+      - {id: kodel, etikete: Kodėl tai neteisinga, tipas: ilgas, pvz: "Šių pinigų skolai imti negalima. Pridedu išrašą."}
+      - {id: prasymas, etikete: Ko prašai, tipas: ilgas, pvz: "Grąžinti 300 eurų ir panaikinti areštą."}
+    gavejas: ["Antstoliui (-ei) {{antstolis}}"]
+    antraste: SKUNDAS
+    paantraste: DĖL ANTSTOLIO VEIKSMŲ
+    pastraipos:
+      - "Vykdomosios bylos numeris: {{byla}}."
+      - "Skundžiu šį veiksmą: {{veiksmas}}"
+      - "Apie jį sužinojau {{suzinojau_r}}. Skundą paduodu laiku {{str:antstolis-skundas-terminas}}."
+      - "Kodėl tai neteisinga: {{kodel}}"
+      - "Prašau: {{prasymas}}"
+      - "Taip pat prašau sustabdyti vykdomąją bylą, kol skundas bus išnagrinėtas."
+      - "Jei su skundu nesutinkate, prašau jį persiųsti teismui {{str:antstolis-skundas-kam}}."
+    priedai: [Antstolio laiško kopija, Sąskaitos išrašas ar kiti įrodymai]
+    kaip_pateikti: ["Paduok antstolio kontoroje arba siųsk registruotu laišku.", "Išsaugok įrodymą, kurią dieną padavei.", "Prieš siųsdamas parodyk teisininkui. Pirma konsultacija savivaldybėje nemokama."]
+  - id: neliesti
+    kai: {pabaiga: [saskaita]}
+    pavadinimas: Prašymas palikti neliečiamą sumą
+    paaiskinimas: "Raštas antstoliui su sąskaitos išrašu."
+    laukai:
+      - {id: antstolis, etikete: Antstolio vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: byla, etikete: Bylos numeris (iš laiško), pvz: "0000/26/00000"}
+      - {id: saskaita, etikete: Areštuotos sąskaitos numeris, pvz: LT00 0000 0000 0000 0000}
+      - {id: pajamos, etikete: Kokius pinigus gauni į sąskaitą, tipas: ilgas, pvz: "Alga 900 eurų, vaiko pinigai 129,50 euro."}
+    gavejas: ["Antstoliui (-ei) {{antstolis}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL PINIGŲ, IŠ KURIŲ NEGALIMA IŠIEŠKOTI
+    pastraipos:
+      - "Vykdomosios bylos numeris: {{byla}}. Areštuota sąskaita: {{saskaita}}."
+      - "Į šią sąskaitą gaunu: {{pajamos}}"
+      - "Prašau:"
+      - {sarasas: ["Nustatyti sumą, kuria galiu laisvai naudotis kiekvieną mėnesį {{str:antstolis-suma-saskaitoje-2026}}.", "Grąžinti pinigus, kurių skolai imti negalima, jei jie jau nuskaityti {{str:antstolis-negalima-isieskoti-ismoku}}.", "Atsakyti raštu."]}
+    priedai: [Sąskaitos išrašas už 2 paskutinius mėnesius]
+    kaip_pateikti: ["Siųsk antstolio el. paštu ir paskambink, kad gavo.", "Bankas čia nepadės. Sprendžia antstolis."]
+  - id: mazinti
+    kai: {pabaiga: [alga]}
+    pavadinimas: Prašymas mažinti išskaitas iš algos
+    paaiskinimas: "Raštas antstoliui."
+    laukai:
+      - {id: antstolis, etikete: Antstolio vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: byla, etikete: Bylos numeris (iš laiško), pvz: "0000/26/00000"}
+      - {id: alga, etikete: Mėnesio alga į rankas (eurais), tipas: suma, pvz: "950"}
+      - {id: iskaito, etikete: Kiek išskaito per mėnesį (eurais), tipas: suma, pvz: "250"}
+      - {id: islaikau, etikete: Ką išlaikai, pvz: "Du vaikai, 5 ir 9 metų", neprivalomas: true}
+    gavejas: ["Antstoliui (-ei) {{antstolis}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL IŠSKAITŲ IŠ DARBO UŽMOKESČIO
+    pastraipos:
+      - "Vykdomosios bylos numeris: {{byla}}."
+      - "Mano mėnesio alga į rankas yra {{alga}}. Iš jos išskaitoma {{iskaito}}."
+      - {jei: islaikau, tekstas: "Išlaikau: {{islaikau}}."}
+      - {kai: {vaikai: [taip]}, tekstas: "Prašau sumažinti išskaitas, nes turiu išlaikytinių {{str:antstolis-iskaitos-islaikytiniai}}."}
+      - "Prašau patikrinti, ar išskaitų dydis teisingas {{str:antstolis-iskaitos-iki-mma}}, ir raštu pateikti skaičiavimą."
+      - "Jei išskaityta per daug, prašau permoką grąžinti."
+    priedai: [Algos lapelis, Vaikų gimimo ar išlaikymo dokumentai]
+    kaip_pateikti: ["Siųsk antstolio el. paštu, kuris nurodytas laiške.", "Kopiją duok savo buhalterijai."]
+  - id: priestaravimai
+    kai: {pabaiga: [isakymas]}
+    pavadinimas: Prieštaravimai dėl teismo įsakymo
+    paaiskinimas: "Trumpas raštas tam teismui, kuris atsiuntė įsakymą."
+    laukai:
+      - {id: teismas, etikete: Teismas (iš laiško), pvz: "Miesto apylinkės teismui"}
+      - {id: byla, etikete: Bylos numeris, pvz: "eL2-0000-000/2026"}
+      - {id: kreditorius, etikete: Kas reikalauja pinigų, pvz: UAB „Pavyzdys“}
+      - {id: data, etikete: Kada gavai įsakymą, tipas: data, is: is_data}
+      - {id: dalis, etikete: Su kuo nesutinki, tipas: pasirinkimas, variantai: [{id: visa, tekstas: "Su visu reikalavimu"}, {id: dalis, tekstas: "Su reikalavimo dalimi"}]}
+      - {id: kodel, etikete: Kodėl nesutinki, tipas: ilgas, pvz: "Skolą sumokėjau, pridedu kvitą.", neprivalomas: true}
+    gavejas: ["{{teismas}}"]
+    antraste: PRIEŠTARAVIMAI
+    paantraste: DĖL TEISMO ĮSAKYMO
+    pastraipos:
+      - "Bylos numeris: {{byla}}. Kreditorius: {{kreditorius}}."
+      - "Teismo įsakymą gavau {{data}}."
+      - "Nesutinku su reikalavimu ir pateikiu prieštaravimus {{str:antstolis-teismo-isakymas-terminas}}. Nesutikimo apimtis: {{dalis}}."
+      - {jei: kodel, tekstas: "Kodėl: {{kodel}}"}
+      - "Prašau teismo įsakymą panaikinti."
+    kaip_pateikti: ["Pateik per e.teismas.lt arba siųsk registruotu laišku.", "Išsaugok įrodymą, kurią dieną išsiuntei."]
+  - id: planas
+    kai: {pabaiga: [isakymas_sutinku, imone_moku]}
+    pavadinimas: Pasiūlymas grąžinti skolą dalimis
+    paaiskinimas: "Raštas tam, kam esi skoloje."
+    laukai:
+      - {id: kreditorius, etikete: Kam rašai, pvz: UAB „Pavyzdys“}
+      - {id: sutartis, etikete: Sutarties ar bylos numeris, pvz: "123456"}
+      - {id: skola, etikete: Skolos suma (eurais), tipas: suma, pvz: "800"}
+      - {id: planas, etikete: Kaip siūlai mokėti, tipas: ilgas, pvz: "Po 80 eurų kas mėnesį, iki mėnesio 20 dienos."}
+    gavejas: ["{{kreditorius}}"]
+    antraste: PASIŪLYMAS
+    paantraste: DĖL SKOLOS GRĄŽINIMO DALIMIS
+    pastraipos:
+      - "Sutarties ar bylos numeris: {{sutartis}}. Skolos suma: {{skola}}."
+      - "Skolą noriu grąžinti, bet visos sumos dabar neturiu."
+      - "Siūlau mokėti taip: {{planas}}"
+      - "Kol laikausi plano, prašau neskaičiuoti papildomų delspinigių ir neperduoti skolos antstoliui."
+      - "Prašau atsakyti raštu ir atsiųsti susitarimą bei tikslų skolos skaičiavimą."
+    kaip_pateikti: ["Siųsk el. paštu, kad liktų įrodymas.", "Nemokėk į sąskaitą, kurią kas nors padiktavo telefonu."]
+  - id: irodymai
+    kai: {pabaiga: [imone]}
+    pavadinimas: Prašymas pagrįsti skolą
+    paaiskinimas: "Raštas skolų išieškojimo įmonei. Juo skolos nepripažįsti."
+    laukai:
+      - {id: imone, etikete: Skolų išieškojimo įmonė, pvz: UAB „Pavyzdys“}
+      - {id: numeris, etikete: Bylos ar rašto numeris, pvz: "123456"}
+      - {id: skola, etikete: Kokios sumos reikalauja (eurais), tipas: suma, pvz: "430"}
+      - {id: kodel, etikete: Kodėl abejoji, tipas: ilgas, pvz: "Su šia įmone sutarties neturėjau.", neprivalomas: true}
+    gavejas: ["{{imone}}"]
+    antraste: PRAŠYMAS
+    paantraste: PAGRĮSTI REIKALAUJAMĄ SKOLĄ
+    pastraipos:
+      - "Gavau jūsų reikalavimą Nr. {{numeris}}. Reikalaujama suma: {{skola}}."
+      - "Šios skolos nepripažįstu, kol nepateikėte įrodymų."
+      - {jei: kodel, tekstas: "Kodėl abejoju: {{kodel}}"}
+      - "Prašau atsiųsti:"
+      - {sarasas: ["Sutartį ar kitą dokumentą, iš kurio kilo skola.", "Skaičiavimą: kiek yra skola, palūkanos ir delspinigiai.", "Dokumentą, kad turite teisę reikalauti šios skolos."]}
+      - "Prašau bendrauti raštu ir neskambinti mano artimiesiems bei darbdaviui."
+    kaip_pateikti: ["Siųsk el. paštu, kad liktų įrodymas.", "El. pašto adresą imk iš oficialios įmonės svetainės."]
+telefonai:
+  - {id: antstoliui, kai: {pabaiga: [dalimis, nesutinku, saskaita, alga]}, kam: antstolis, tikslas: Skambutis antstoliui, sakyk: ["Laba diena. Skambinu dėl savo bylos. Jos numeris toks.", "Noriu suprasti, kokia skola, ir susitarti."], klausk: ["Kam ir už ką esu skoloje?", "Ar galiu mokėti dalimis?", "Kokiu el. paštu siųsti prašymą ir išrašą?"], uzsirasyk: [Bylos numeris, Su kuo kalbėjai, Ką sutarėte]}
+  - {id: teismui, kai: {pabaiga: [isakymas]}, kam: teismas, tikslas: Skambutis teismo raštinei, sakyk: ["Laba diena. Gavau teismo įsakymą. Bylos numeris toks.", "Noriu pateikti prieštaravimus."], klausk: ["Kurią dieną laikoma, kad man jį įteikė?", "Kaip pateikti prieštaravimus: internetu ar paštu?"], uzsirasyk: [Įteikimo diena, Su kuo kalbėjai]}
+  - {id: imonei, kai: {pabaiga: [imone, imone_moku, isakymas_sutinku]}, kam: kreditorius, tikslas: Kai skambina dėl skolos, sakyk: ["Prašau pasakyti įmonės pavadinimą ir savo vardą.", "Telefonu nieko nepatvirtinsiu. Viską atsiųskite raštu."], klausk: ["Iš kokios sutarties ši skola?", "Kokiu el. paštu jums rašyti?"], uzsirasyk: [Įmonės pavadinimas, Skambučio laikas, Ką sakė]}
+klaidos:
+  - {tekstas: "Neatsiimti laiškų. Terminas vis tiek prasideda.", teiginiai: [antstolis-raginimas-iteiktas, antstolis-teismo-isakymas-pasekme]}
+  - {tekstas: "Imti naują greitąjį kreditą senai skolai padengti. Dažniausiai skola tik išauga."}
+  - {tekstas: "Pažadėti mokėti daugiau, nei gali. Praleidus įmoką susitarimas dažnai nustoja galioti."}
+  - {kai: {pabaiga: [saskaita]}, tekstas: "Ginčytis su banku. Dėl neliečiamos sumos sprendžia antstolis.", teiginiai: [antstolis-inst-plais]}
+teisininkas:
+  - {tekstas: "Gresia netekti būsto arba tave iškeldina."}
+  - {kai: {pabaiga: [isakymas, nesutinku, imone]}, tekstas: "Nesutinki su didele skola arba ji labai sena."}
+  - {tekstas: "Skolų daug ir galvoji apie asmens bankrotą."}
+  - {kai: {pabaiga: [saskaita, alga]}, tekstas: "Antstolis atmetė tavo prašymą, o pinigų nelieka pragyventi."}

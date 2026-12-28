@@ -92,7 +92,7 @@
   citata: ne trumpesnį kaip 12 mėnesių per paskutinius 24 mėnesius motinystės socialinio draudimo stažą
   pastaba: Tai stažo sąlyga, ne terminas ką nors padaryti.
 - id: gime-motinystes-kreiptis
-  teiginys: Dėl motinystės išmokos į „Sodrą“ kreipkitės ne vėliau kaip per 12 mėnesių nuo nėštumo ir gimdymo atostogų pabaigos.
+  teiginys: Dėl motinystės išmokos į „Sodrą“ kreipkis ne vėliau kaip per 12 mėnesių nuo nėštumo ir gimdymo atostogų pabaigos.
   aktas: null
   straipsnis: null
   nuoroda: https://sodra.lt/ismokos/seimos-ismokos/laukiuosi
@@ -134,7 +134,7 @@
   citata: ne trumpesnį kaip 6 mėnesių per paskutinius 24 mėnesius motinystės socialinio draudimo stažą
   pastaba: null
 - id: gime-tevystes-ismoka-kreiptis
-  teiginys: Dėl tėvystės išmokos į „Sodrą“ kreipkitės ne vėliau kaip per 12 mėnesių nuo tėvystės atostogų (ar jų dalies) pabaigos.
+  teiginys: Dėl tėvystės išmokos į „Sodrą“ kreipkis ne vėliau kaip per 12 mėnesių nuo tėvystės atostogų (ar jų dalies) pabaigos.
   aktas: null
   straipsnis: null
   nuoroda: https://sodra.lt/ismokos/seimos-ismokos/tevystes-ismoka
@@ -164,7 +164,7 @@
   citata: null
   pastaba: Trečiaisiais metais „Sodros“ išmoka nemokama.
 - id: gime-prieziuros-atostogos-ispejimas
-  teiginys: Apie vaiko priežiūros atostogas darbdaviui raštu praneškite bent prieš 14 kalendorinių dienų. Taip pat ir apie grįžimą anksčiau laiko.
+  teiginys: Apie vaiko priežiūros atostogas darbdaviui raštu pranešk bent prieš 14 kalendorinių dienų. Taip pat ir apie grįžimą anksčiau laiko.
   aktas: Darbo kodeksas
   straipsnis: 134 str.
   nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/
@@ -257,7 +257,7 @@
   citata: vienkartinė išmoka gimus vaikui 2027 m. didės nuo 1 036 eurų iki 1092 eurų
   pastaba: Galioja nuo 2027-01-01 (BSI 78 Eur). Išmoka skaičiuojama pagal dydį, galiojusį teisės atsiradimo dieną.
 - id: gime-vienkartine-terminas
-  teiginys: Dėl vienkartinės išmokos kreipkitės per 12 mėnesių nuo vaiko gimimo dienos.
+  teiginys: Dėl vienkartinės išmokos kreipkis per 12 mėnesių nuo vaiko gimimo dienos.
   aktas: null
   straipsnis: null
   nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/auginu-vaika-naujas/ismokos/vienkartine-ismoka-vaikui/
@@ -269,7 +269,7 @@
     vienetas: menesiai
   pastaba: null
 - id: gime-vienkartine-kur
-  teiginys: Prašymą dėl vienkartinės išmokos teikite savo savivaldybei arba internetu per spis.lt.
+  teiginys: Prašymą dėl vienkartinės išmokos teik savo savivaldybei arba internetu per spis.lt.
   aktas: null
   straipsnis: null
   nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/auginu-vaika-naujas/ismokos/vienkartine-ismoka-vaikui/
@@ -344,7 +344,7 @@
   citata: į PSD valstybės lėšomis turi teisę tik vienas iš tėvų – mama arba tėtis
   pastaba: null
 - id: gime-gydytojas
-  teiginys: Užregistruokite kūdikį pas šeimos gydytoją ar vaikų gydytoją pasirinktoje poliklinikoje.
+  teiginys: Užregistruok kūdikį pas šeimos gydytoją ar vaikų gydytoją pasirinktoje poliklinikoje.
   aktas: null
   straipsnis: null
   nuoroda: https://ligoniukasa.lrv.lt/lt/veiklos-sritys/informacija-gyventojams/prasymu-formos-1/

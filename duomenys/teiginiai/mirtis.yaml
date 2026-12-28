@@ -1,5 +1,5 @@
 - id: mirtis-112-be-samones
-  teiginys: Jei nesate tikri, ar žmogus mirė, tuoj pat skambinkite 112 ir darykite, ką sako operatorius.
+  teiginys: Jei nesi tikras, ar žmogus mirė, tuoj pat skambink 112 ir daryk, ką sako operatorius.
   aktas: null
   straipsnis: null
   nuoroda: https://112.lt/skambinimas-numeriu-112/kada-skambinti
@@ -8,8 +8,7 @@
   citata: matote sukniubusį ar gulintį žmogų ir įtariate, kad jis gali būti be sąmonės
   pastaba: null
 - id: mirtis-smurtas-112
-  teiginys: Jei radote mirusį žmogų ar įtariate smurtą, skambinkite 112 ir kvieskite policiją. Nieko nelieskite
-    ir nejudinkite.
+  teiginys: Jei radai mirusį žmogų ar įtari smurtą, skambink 112 ir kviesk policiją. Nieko neliesk ir nejudink.
   aktas: null
   straipsnis: null
   nuoroda: https://112.lt/kada-skambinti-policija/
@@ -18,8 +17,7 @@
   citata: Kai randamas žmogaus lavonas; Kai vartojamas smurtas ar prievarta prieš asmenį
   pastaba: „Nieko nelieskite“ – bendras patarimas, šaltinyje jo nėra.
 - id: mirtis-namuose-kam-skambinti
-  teiginys: Jei žmogus mirė namuose po ligos ir smurto neįtariate, skambinkite greitajai (112) arba jo šeimos gydytojo
-    įstaigai. Mirtį turi patvirtinti medikas.
+  teiginys: Jei žmogus mirė namuose po ligos ir smurto neįtari, skambink greitajai (112) arba jo šeimos gydytojo įstaigai. Mirtį turi patvirtinti medikas.
   aktas: Žmogaus mirties nustatymo ir kritinių būklių įstatymas
   straipsnis: null
   nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAP/b0b25790e6d111e6be918a531b2126ab/
@@ -50,8 +48,7 @@
   citata: vadovaudamasis asmens sveikatos priežiūros įstaigos sudarytu medicininiu mirties liudijimu
   pastaba: Savivaldybės DUK, atnaujinta 2022-06-15. Mirtis dar gali būti registruojama pagal teismo sprendimą.
 - id: mirtis-registravimas-automatinis
-  teiginys: Mirtį civilinės metrikacijos skyrius užregistruoja pats, gavęs medicininį mirties liudijimą. Jums kreiptis
-    nereikia.
+  teiginys: Mirtį civilinės metrikacijos skyrius užregistruoja pats, gavęs medicininį mirties liudijimą. Tau kreiptis nereikia.
   aktas: Civilinės būklės aktų registravimo įstatymas
   straipsnis: null
   nuoroda: https://www.siauliai.lt/en/faq
@@ -62,8 +59,7 @@
   pastaba: Šiaulių savivaldybės DUK (2022-06-15); tą patį rodo Vilniaus paslaugų portalo ir Registrų centro metrikacijos
     portalo santraukos. Senas „3 parų“ terminas – iš nebegaliojančios tvarkos, jo nerodyti.
 - id: mirtis-israsas
-  teiginys: Jei reikia dokumento apie mirtį (bankui, notarui), užsakykite mirties įrašą liudijantį išrašą bet kuriame
-    civilinės metrikacijos skyriuje arba Registrų centro savitarnoje.
+  teiginys: Jei reikia dokumento apie mirtį (bankui, notarui), užsakyk mirties įrašą liudijantį išrašą bet kuriame civilinės metrikacijos skyriuje arba Registrų centro savitarnoje.
   aktas: null
   straipsnis: null
   nuoroda: https://www.registrucentras.lt/duk/atsakymas/kaip-uzsakyti-mirties-liudijima-israsa
@@ -73,8 +69,7 @@
   pastaba: 'Šiaulių savivaldybės DUK (atidaryta): galima kreiptis į bet kurį metrikacijos skyrių. Vilniaus puslapyje
     minima 4,3 euro kaina – jos nepatvirtinau. Popierinių „mirties liudijimų“ nebėra, vietoj jų – išrašas.'
 - id: mirtis-mirtis-uzsienyje
-  teiginys: 'Jei Lietuvos pilietis mirė užsienyje, mirtį reikia įtraukti į apskaitą Lietuvoje: kreipkitės į civilinės
-    metrikacijos skyrių su užsienio dokumentu apie mirtį.'
+  teiginys: 'Jei Lietuvos pilietis mirė užsienyje, mirtį reikia įtraukti į apskaitą Lietuvoje: kreipkis į civilinės metrikacijos skyrių su užsienio dokumentu apie mirtį.'
   aktas: null
   straipsnis: null
   nuoroda: https://www.siauliai.lt/en/faq
@@ -103,7 +98,7 @@
   citata: Laidojimo pašalpa – nuo 592 iki 624 eurų
   pastaba: Įsigalioja 2027-01-01. Ministerijos naujiena; Vyriausybės nutarimo teksto neatsidariau.
 - id: mirtis-pasalpa-terminas
-  teiginys: Dėl laidojimo pašalpos kreipkitės per 12 mėnesių nuo mirties dienos.
+  teiginys: Dėl laidojimo pašalpos kreipkis per 12 mėnesių nuo mirties dienos.
   aktas: Paramos mirties atveju įstatymas
   straipsnis: null
   nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/netekau-artimo-zmogaus/
@@ -126,8 +121,7 @@
   citata: Dėl laidojimo pašalpos galima kreiptis ir elektroniniu būdu spis.lt.
   pastaba: null
 - id: mirtis-pasalpa-kada-ismoka
-  teiginys: Jei kreipsitės per 10 darbo dienų nuo mirties, pašalpą turi išmokėti per 24 valandas nuo prašymo su
-    visais dokumentais. Jei vėliau – per mėnesį.
+  teiginys: Jei kreipsiesi per 10 darbo dienų nuo mirties, pašalpą turi išmokėti per 24 valandas nuo prašymo su visais dokumentais. Jei vėliau – per mėnesį.
   aktas: Paramos mirties atveju įstatymas
   straipsnis: null
   nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/netekau-artimo-zmogaus/
@@ -149,8 +143,7 @@
   citata: Laidojimo pašalpa nemokama, kai laidojama valstybės biudžeto ar savivaldybių biudžetų lėšomis.
   pastaba: null
 - id: mirtis-atostogos
-  teiginys: Darbdavys privalo jums suteikti iki 5 kalendorinių dienų nemokamų atostogų artimo šeimos nario laidotuvėms,
-    jei jų paprašysite.
+  teiginys: Darbdavys privalo tau suteikti iki 5 kalendorinių dienų nemokamų atostogų artimo šeimos nario laidotuvėms, jei jų paprašysi.
   aktas: Darbo kodeksas
   straipsnis: 137 str. 1 d.
   nuoroda: https://vdi.lrv.lt/lt/naujienos/mire-artimasis-kada-darbuotojui-priklauso-ismoka-is-darbdavio-063/
@@ -163,8 +156,7 @@
   pastaba: 'Tai atostogų trukmė, ne terminas kreiptis. VDI: įstatymas nereikalauja darbdavio mokėti pašalpos, bet
     ji gali būti numatyta darbovietės tvarkoje ar kolektyvinėje sutartyje.'
 - id: mirtis-palikimas-3-menesiai
-  teiginys: 'Palikimą reikia priimti per 3 mėnesius nuo mirties dienos: kreipkitės į notarą pagal paskutinę mirusiojo
-    gyvenamąją vietą.'
+  teiginys: 'Palikimą reikia priimti per 3 mėnesius nuo mirties dienos: kreipkis į notarą pagal paskutinę mirusiojo gyvenamąją vietą.'
   aktas: Civilinis kodeksas
   straipsnis: 5.50 str. 3 d.
   nuoroda: https://www.vmi.lt/evmi/5895
@@ -176,9 +168,7 @@
     vienetas: menesiai
   pastaba: VMI DUK, paskelbta 2026-10-14; tą patį sako ES e. teisingumo portalas.
 - id: mirtis-palikimas-kaip
-  teiginys: 'Priimti galima dviem būdais: paduoti pareiškimą notarui arba pradėti rūpintis palikimu kaip savo (valdyti,
-    mokėti mokesčius). Atsargiai: pradėję naudotis net vienu daiktu galite būti laikomi priėmę visą palikimą kartu
-    su skolomis.'
+  teiginys: 'Priimti galima dviem būdais: paduoti pareiškimą notarui arba pradėti rūpintis palikimu kaip savo (valdyti, mokėti mokesčius). Atsargiai: pradėjęs naudotis net vienu daiktu gali būti laikomas priėmęs visą palikimą kartu su skolomis.'
   aktas: Civilinis kodeksas
   straipsnis: 5.50–5.51 str.
   nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
@@ -188,8 +178,7 @@
   pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
     atsidaryti nepavyko (403).
 - id: mirtis-palikimas-praleistas
-  teiginys: Praleidote 3 mėnesius? Terminą gali pratęsti teismas, jei priežastis svarbi. Teismo nereikia, jei sutinka
-    visi kiti palikimą priėmę įpėdiniai.
+  teiginys: Praleidai 3 mėnesius? Terminą gali pratęsti teismas, jei priežastis svarbi. Teismo nereikia, jei sutinka visi kiti palikimą priėmę įpėdiniai.
   aktas: Civilinis kodeksas
   straipsnis: 5.57 str.
   nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
@@ -201,8 +190,7 @@
     atsidaryti nepavyko (403). Buvo įstatymo projektas, pagal kurį teismas termino nebegalėtų pratęsti praėjus 3
     metams nuo mirties; ar tai galioja, nepatvirtinau. Reikia teisininko.
 - id: mirtis-palikimas-velesnes-eiles
-  teiginys: Jei paveldite tik todėl, kad kiti įpėdiniai palikimo nepriėmė, 3 mėnesiai skaičiuojami nuo dienos, kai
-    jums atsirado teisė paveldėti.
+  teiginys: Jei paveldi tik todėl, kad kiti įpėdiniai palikimo nepriėmė, 3 mėnesiai skaičiuojami nuo dienos, kai tau atsirado teisė paveldėti.
   aktas: Civilinis kodeksas
   straipsnis: 5.50 str. 4 d.
   nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
@@ -213,7 +201,7 @@
     atsidaryti nepavyko (403). Buvo siūloma visiems įpėdiniams skaičiuoti nuo mirties dienos (CK 5.50, 5.57, 5.63
     str. pakeitimas), todėl rodyti tik „pasitarkite su notaru“.
 - id: mirtis-skolos-visu-turtu
-  teiginys: Priėmę palikimą be apyrašo, už mirusiojo skolas atsakote visu savo turtu.
+  teiginys: Priėmęs palikimą be apyrašo, už mirusiojo skolas atsakai visu savo turtu.
   aktas: Civilinis kodeksas
   straipsnis: 5.52 str.
   nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
@@ -223,8 +211,7 @@
   pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
     atsidaryti nepavyko (403).
 - id: mirtis-skolos-apyrasas
-  teiginys: Jei nežinote, ar mirusysis turėjo skolų, notarui sakykite, kad palikimą priimate pagal turto apyrašą.
-    Tada už skolas atsakysite tik paveldėtu turtu.
+  teiginys: Jei nežinai, ar mirusysis turėjo skolų, notarui sakyk, kad palikimą priimi pagal turto apyrašą. Tada už skolas atsakysi tik paveldėtu turtu.
   aktas: Civilinis kodeksas
   straipsnis: 5.53 str.
   nuoroda: https://www.antstoliurumai.lt/index.php?id=3060
@@ -238,7 +225,7 @@
   pastaba: Dėl apyrašo į notarą reikia kreiptis per tuos pačius 3 mėnesius nuo mirties. Apyraše nurodykite visą
     žinomą turtą ir skolas, kitaip apsauga dingsta.
 - id: mirtis-apyrasas-antstolis
-  teiginys: Notaras duos vykdomąjį pavedimą sudaryti apyrašą. Ne vėliau kaip per 2 savaites nuneškite jį antstoliui.
+  teiginys: Notaras duos vykdomąjį pavedimą sudaryti apyrašą. Ne vėliau kaip per 2 savaites nunešk jį antstoliui.
   aktas: Civilinis kodeksas
   straipsnis: 5.53 str.
   nuoroda: https://www.notarurumai.lt/data/public/uploads/2024/01/testamentai-ir-paveldejimai_3.pdf
@@ -281,8 +268,7 @@
   pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
     atsidaryti nepavyko (403).
 - id: mirtis-atsisakyti-negalima
-  teiginys: Jei jau padavėte notarui pareiškimą, kad palikimą priimate, atsisakyti nebegalima. Todėl pirma išsiaiškinkite
-    skolas.
+  teiginys: Jei jau padavei notarui pareiškimą, kad palikimą priimi, atsisakyti nebegalima. Todėl pirma išsiaiškink skolas.
   aktas: Civilinis kodeksas
   straipsnis: 5.60 str. 4 d.
   nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
@@ -368,8 +354,7 @@
   pastaba: 'VMI terminas. Tvarka pasikeitė nuo 2026-10-01: turto vertė imama palikimo atsiradimo metų, pažyma nebeturi
     galiojimo termino (anksčiau 90 dienų), prašymo forma PRC916.'
 - id: mirtis-mokestis-uzsienis
-  teiginys: Jei paveldėjote turtą užsienyje ir turite mokėti mokestį, deklaruokite ir sumokėkite iki kitų metų kovo
-    1 dienos (forma FR0585).
+  teiginys: Jei paveldėjai turtą užsienyje ir turi mokėti mokestį, deklaruok ir sumokėk iki kitų metų kovo 1 dienos (forma FR0585).
   aktas: Paveldimo turto mokesčio įstatymas
   straipsnis: null
   nuoroda: https://www.vmi.lt/evmi/5895
@@ -378,8 +363,7 @@
   citata: iki kalendorinių metų, einančių po kalendorinių metų, kuriais buvo paveldėtas turtas, kovo 1 d.
   pastaba: Artimiesiems, kurie atleisti nuo mokesčio, deklaracijos teikti nereikia.
 - id: mirtis-nasliu-pensija
-  teiginys: Našlių pensija priklauso, jei esate sulaukę senatvės pensijos amžiaus arba dėl negalios netekote darbingumo
-    per 5 metus po sutuoktinio mirties. Jei bendrų vaikų neturėjote, santuoka turėjo trukti bent 1 metus.
+  teiginys: Našlių pensija priklauso, jei esi sulaukęs senatvės pensijos amžiaus arba dėl negalios netekai darbingumo per 5 metus po sutuoktinio mirties. Jei bendrų vaikų neturėjai, santuoka turėjo trukti bent 1 metus.
   aktas: Socialinio draudimo pensijų įstatymas
   straipsnis: null
   nuoroda: https://sodra.lt/pensijos/naslio-nasles-pensija
@@ -407,8 +391,7 @@
   citata: iki 18 metų (nuo 2018 m. sausio 1 d. skiriamoms pensijoms); iki 24 metų sukakties dienos
   pastaba: null
 - id: mirtis-naslaiciu-pensija-atgal
-  teiginys: 'Dėl našlaičių pensijos kreipkitės į Sodrą kuo greičiau: pavėlavus už praeitį sumokama ne daugiau kaip
-    už 12 mėnesių.'
+  teiginys: 'Dėl našlaičių pensijos kreipkis į Sodrą kuo greičiau: pavėlavus už praeitį sumokama ne daugiau kaip už 12 mėnesių.'
   aktas: Socialinio draudimo pensijų įstatymas
   straipsnis: null
   nuoroda: https://sodra.lt/pensijos/naslaicio-naslaites-pensija
@@ -442,7 +425,7 @@
   citata: null
   pastaba: Mokama papildomai prie savivaldybės laidojimo pašalpos. Sprendimas per 10 darbo dienų.
 - id: mirtis-neismoketos-sodros
-  teiginys: Dėl mirusiajam neišmokėtų Sodros pinigų kreipkitės per 3 metus. Automatiškai jų neišmoka.
+  teiginys: Dėl mirusiajam neišmokėtų Sodros pinigų kreipkis per 3 metus. Automatiškai jų neišmoka.
   aktas: null
   straipsnis: null
   nuoroda: https://sodra.lt/naujienos/jei-netekote-artimo-jums-gali-priklausyti-jam-neismoketos-sodros-ismokos
@@ -454,8 +437,7 @@
     vienetas: metai
   pastaba: 3 metai – nuo teisės į išmoką atsiradimo dienos. Dalį sumų moka tik su paveldėjimo teisės liudijimu.
 - id: mirtis-pinigai-banke
-  teiginys: Sužinojęs apie mirtį bankas sąskaitą ir korteles užblokuoja. Pinigus išmoka įpėdiniams pagal notaro
-    dokumentus. Nesinaudokite mirusiojo kortele.
+  teiginys: Sužinojęs apie mirtį bankas sąskaitą ir korteles užblokuoja. Pinigus išmoka įpėdiniams pagal notaro dokumentus. Nesinaudok mirusiojo kortele.
   aktas: null
   straipsnis: null
   nuoroda: null
