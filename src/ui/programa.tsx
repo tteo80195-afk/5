@@ -96,10 +96,12 @@ function matuokPloti() {
 }
 
 export function Programa() {
-  const [k, setK] = useState(kelias);
+  const [, perpiesk] = useState({});
   const { nustatymai, bylos } = useBusena();
+  // Kelias skaitomas piešiant, o ne iš būsenos: kitaip atsakius ekranas būtų perpiešiamas dar kartą po `hashchange` ir greitai įrašyta data dingtų.
+  const k = kelias();
   useEffect(() => {
-    const f = () => { document.body.dataset.narsyta = '1'; setK(kelias()); };
+    const f = () => { document.body.dataset.narsyta = '1'; perpiesk({}); };
     addEventListener('hashchange', f);
     return () => removeEventListener('hashchange', f);
   }, []);

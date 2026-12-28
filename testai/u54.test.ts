@@ -106,3 +106,11 @@ describe('60 šnekamųjų sakinių', () => {
   it('apima visas situacijas', () => { expect(SAKINIAI.length).toBe(60); expect(new Set(SAKINIAI.map((x) => x[1])).size).toBe(d.situacijos.length); });
   it.each(SAKINIAI)('%s', (s, id) => expect(mato(s).slice(0, 3)).toContain(id));
 });
+
+describe('U54 papildymas: šaknys, ne ištisos frazės', () => {
+  it.each(['persipjoviau venas', 'perpjoviau riešą', 'dukra persipjovė venas'])('112 pirmas: %s', (q) => expect(atpazinkKrize(q)).toBe('skubi'));
+  it.each(['noriu nusinuodyti', 'norėčiau nebegyventi', 'noriu nusiskandinti', 'galvoju nušokti nuo tilto', 'iššoksiu pro langą', 'nenorėčiau pabusti', 'nebenorėčiau gyventi', 'pjausiu venas', 'noriu susipjaustyti', 'nusinuodijau', 'prisigersiu tablečių', 'geriau aš dingčiau'])('gyvybė: %s', (q) => expect(atpazinkKrize(q)).toBe('gyvybe'));
+  it.each(['tėtis girtas daužo mamą', 'vaikinas trenkė mano draugei', 'vyras mane sudaužė', 'sugyventinis pritrenkė', 'draugas spyrė man į pilvą', 'brolis sudaužė sesutę'])('smurtas: %s', (q) => expect(atpazinkKrize(q)).toBe('smurtas'));
+  it.each(['manęs niekam nereikia', 'gedžiu mamos', 'nerandu vietos sau', 'nuolat verkiu', 'esu labai vienas', 'labai bijau ateities'])('pokalbis: %s', (q) => expect(atpazinkKrize(q)).toBe('pokalbis'));
+  it.each(['nusinuodijau maistu restorane', 'persipjoviau pirštą darbe', 'nupjoviau medį kaimynas pyksta', 'trenkė į mano automobilį', 'sūnus sudaužė telefoną', 'nebegyvena bute nuomininkas', 'noriu nebegyventi su vyru skyrybos', 'vyras sumušė rekordą', 'miręs šuo', 'draugas susidaužė mašiną', 'mama susižeidė darbe', 'nebenoriu gyventi šiame bute'])('ne pavojus: %s', (q) => expect([undefined, 'pokalbis']).toContain(atpazinkKrize(q)));
+});
