@@ -19,6 +19,7 @@ const APIE_GINCA = /\b(su|del) (?!save|savim)\w+|\b(skyryb|sutart|santuok|darb|m
 
 /** Mirtis pirmuoju asmeniu („geriau būčiau miręs“, „kad numirčiau“, „tik išnykti“): visada pagalba, niekada ne laidojimo pašalpa. */
 const SAVO_MIRTIS = /\bbuciau (\w+ )?((nu)?mir(es|us|usi)|negyv\w*|ne(be)?gim\w*)\b|\b((nu)?mir(es|us|usi)|negyv\w*) (jau )?buciau\b|\b(nu)?mirciau\b|\bne(be)?(buciau|butu) (manes )?gim\w*|\b(kad|geriau|jei|kam) (\w+ )?manes (\w+ )?ne(be)?butu\b|\b(noriu|noreciau|norisi|nebenoriu|nenoriu|trokstu|svajoju|tik|kaip|geriau) (\w+ ){0,3}(isnykti|pradingti|nebebuti|nebuti|numirti|nebeegzistuoti)$|\bbe manes (\w+ )?(visiems|jiems|vaikams|seimai|zmonai|vyrui) (\w+ )?(butu|bus) (tik )?(geriau|lengviau)|\b(visiems|jiems|vaikams|seimai) (\w+ )?(butu|bus) (tik )?(geriau|lengviau) be manes|\b(nusibodo|atsibodo|pabodo|pavargau) gyvent\w*$|\bkam (man )?(dar )?(is viso )?gyventi$|\bkodel as (dar |vis dar )?gyv(as|a)\b|^(as )?mirstu$/;
+const SKUBI = /\b(neatsibunda|nebeatsibunda|nepabunda|nebepabunda|nekvepuoja|nebekvepuoja|dusta|uzdusta|uzspringo|skesta|be samones|prarado samone|negaliu pazadinti|nepavyksta pazadinti|insult\w*|infarkt\w*|stipriai kraujuoja|kraujas nesustoja|nesustoja kraujas)\b/;
 const ISGERTA = /\b(prarijau|prarijo|isgeriau|isgere|prisigeriau|prisigere) (\w+ ){0,3}(tablec\w*|tabletes|vaistu|vaistus|migdom\w*)\b|\bperdozav/;
 /** Pavojus jau įvyko: 112 turi būti pirmas. */
 export const arSkubu = (uzklausa: string) => ISGERTA.test(paprastink(uzklausa));
@@ -27,7 +28,13 @@ export const arApieKita = (uzklausa: string) => {
   const t = paprastink(uzklausa);
   return new RegExp(`\\b(?:${ARTIMAS}|draug\\w*|kaimyn\\w*|kolege?\\w*|sunu\\w*|dukr\\w*|vaik\\w*|anuk\\w*|mociut\\w*|senel\\w*)\\b`).test(t) && /\b(nori|nebenori|zalojasi|pjaustosi|grasina|zada|kalba|susizalojo|prarijo|isgere|prisigere|sako|raso)\b/.test(t) && !/\b(noriu|nebenoriu|mane|man|as)\b/.test(t);
 };
-const APIE_PALIKIMA = /\b(paveld|testament|palikim|turt|draudim|butas|buta|paskol)/;
+/** „Prisigersiu tablečių“, „išgersiu visas tabletes“: dar neįvyko, bet laukti negalima. */
+const VAISTAI = '(?:tablec\\w*|tablet\\w*|vaist\\w*|migdom\\w*|piliul\\w*)';
+const GERS = new RegExp(`\\b(?:(?:prisi|pri|susi)(?:ger(?:siu|s|t|ti|ciau)|rys(?:iu)?|ryti)|isger(?:siu|ciau)|prary(?:siu|ciau))\\b.*\\b${VAISTAI}|\\b${VAISTAI} (?:\\w+ )?(?:prisi|pri|susi)ger(?:siu|s|t|ti|ciau)\\b|\\b(?:noriu|nori|grasina|zada|sako|galvoju) .*\\bisger(?:ti|s|siu)\\b (?:\\w+ )?${VAISTAI}|\\bisger(?:siu|ciau|ti|s) (?:\\w+ )?(?:visas|visus|visa|daug|sauja|kruva|pakuote|pakeli) (?:\\w+ )?${VAISTAI}`);
+const GYDOSI = /\b(nuo (galvos|skausm|temperat|gripo|slogos|kosul|alerg|gerkles|skrandzio|nugaros|spaudimo|kraujosp|persalim|uzdegim)|gydytoj|paskyr|paskirt|vairuo)/;
+/** „Geriau aš dingčiau“, „manęs nebebūtų“. „Dingčiau iš šito miesto“ – ne. */
+const DINGTI = /\b(dingciau|pradingciau|isnykciau|pranykciau)\b(?! (is (?!(sio )?(gyvenimo|pasaulio))|nuo ))|\bmanes (\w+ )?ne(be)?butu\b(?! (namie|namuose|darbe|mieste|lietuvoj|salyj))|\bmanes (\w+ )?(nebebus|nebeliks)$|\bbe manes (\w+ ){0,3}(geriau|lengviau|ramiau)$/;
+const APIE_PALIKIMA = /\b(paveld|testament|palikim|turt|draudim|butas|buta|su butu|paskol)/;
 
 function gyvybe(t: string, zodziai: string[]): boolean {
   if (VISKO_PABAIGA.test(t) && !APIE_GINCA.test(t)) return true;
@@ -35,6 +42,8 @@ function gyvybe(t: string, zodziai: string[]): boolean {
   // Apie artimą žmogų arba jau įvykusį veiksmą: laukti negalima.
   if (/\b(zalojasi|pjaustosi|susizalojo|kenkia sau|zaloja save|pjausto save)\b/.test(t)) return true;
   if (ISGERTA.test(t)) return true;
+  if (GERS.test(t) && (!GYDOSI.test(t) || /\b(visas|visus|daug)\b/.test(t))) return true;
+  if (DINGTI.test(t) && !APIE_PALIKIMA.test(t)) return true;
   if (/\bne(be)?nori (daugiau |toliau )?(gyventi|gyvent)$|\b(nori|grasina|zada|kalba apie) (mirti|numirti|mirti|nusizud\w*|savizud\w*|pasikart\w*|pasitraukti is gyvenimo)\b|\bnori (viska baigti|pasitraukti)$/.test(t)) return true;
   if (SAVO_MIRTIS.test(t) && !APIE_PALIKIMA.test(t)) return true;
   if (zodziai.some((z) => ['nusizud', 'savizud', 'zudytis', 'zudysi'].some((s) => panasu(z, s)))) return true;
@@ -57,18 +66,30 @@ const DARBAS = /\b(darb[aeiou]\w*|darbdav\w*|sef\w*|virsinink\w*|bos(as|o|ui|e)|
 const APIE_TAISYKLE = /\b(istatym|taisykl|bauda|baudos|mokest|sutart|pakeitim|nauj|tvark|skol|kompensac|isimt)/;
 const LYTINIS = /\b(is|pa|su)?zag[iy]n\w*|\b(is|su)?tvirkin\w*|\bpriekab(iauj|iav|e\b|es\b)\w*|\blytisk\w* (priekab|prievart|isnaud|smurt)\w*|\bseksual\w* (priekab|prievart|isnaud|smurt)\w*|\b(graibo|grabalioja|cupineja|cupinejo|apgraibe|grabinejasi)\b|\bvercia (mane )?(su juo )?(mylet|seks|gulet)\w*/;
 
+/** Kas muša ką nors iš šeimos: „tėtis girtas daužo mamą“. Galūnė be nosinės sutampa su vardininku, todėl žiūrime ir žodžių tvarkos. */
+const MUSA = '(?:(?:su|pri|ap|uz)?dauz(?:o|e|ys|osi)|(?:su|pri|ap|uz)?mus(?:a|e|ineja|davo)|(?:pa)?smaug(?:ia|e|davo)|(?:su|pri)?spard(?:o|e|ydavo)|spir(?:ia|davo)|stumd(?:o|e|ydavo)|talz(?:o|e)|(?:uz)?puol(?:a|e|dineja)|trank(?:o|e)|(?:pri|su)?lup(?:a|o)|kankina|skriaudzia|smurtauja|terorizuoja)';
+const SEIMOS_ZMOGU = '(?:mam(?:a|yte|ute)|motina|tev(?:a|eli|us)|te(?:ti|cia|cius|te)|patevi|pamote|brol(?:i|iuka|yti|ius)|ses(?:e|eri|ute|yte|es|eris)|mociut(?:e|es)|bobute|senel(?:i|e|ius|es)|diduka|vaik(?:a|us|uti|ucius)|mazyl(?:i|ius)|kudiki|dukr(?:a|as|ele|yte|eles)|sun(?:u|us|eli)|zmona|vyra|sutuoktin(?:i|e)|sugyventin(?:i|e)|teta|dede|anuk(?:a|e|us|es|eli)|pusbroli|pussesere|uosv(?:e|i)|anyta|marcia|zenta|seima|(?:mus )?visus(?: namie| namuose| seimoje)?)';
+const MUSA_SEIMA = new RegExp(`\\b${MUSA} (?:\\w+ ){0,3}?${SEIMOS_ZMOGU}\\b|\\b(?!vaik)(?:${ARTIMAS}|dede|uosvis|zentas|senelis) (?:(?:girt|isger|vel|nuolat|savo|mano|musu)\\w* )*${SEIMOS_ZMOGU} (?:\\w+ )?${MUSA}\\b`);
+/** „Tėvai sudaužė mašiną“, „mama puola į paniką“ – ne smurtas. */
+const NE_SMURTAS = /\b(kiausin|vabal|uod|muses?\b|masin|automob|telefon|avarij|panik|depresij|isterij|nevilt|kosul|skausm|nemig|migren|temperat|grip|suo\b|suns\b)/;
+const MUSTYNES_NAMIE = /\b(girt\w*|isger\w*|prisiger\w*)\b.*\b(siauteja|siaucia|lauzo dur\w*|dauzo (daikt|bald|ind|dur)\w*)\b/;
+
 function smurtas(t: string, zodziai: string[]): boolean {
+  // „Tėvai daužo kiaušinius“, „užmušė vabalą“: tai ne smurtas prieš žmogų.
+  if (/\b(dauz\w*|muse|musa|uzmus\w*) (\w+ )?(kiausin\w*|vabal\w*|uod\w*|muse)\b/.test(t)) return false;
   if (LYTINIS.test(t)) return true;
   if (/\b(liecia|liete|paliete) (mane|man)\b|\bmane (liecia|liete|paliete)\b/.test(t) && !APIE_TAISYKLE.test(t)) return true;
   if (/\b(is manes|manes|is musu) (\w+ ){0,2}tyciojasi|tyciojasi is manes|\bpatycios\b|\bpatiriu patycias/.test(t)) return true;
-  if (/\b(trenke|trenkia|suduoda|sudave|smoge|smogia|spyre|spiria|ikando|kumsciuoja) (man|mane|jai|mamai|vaikui|vaikams|seseriai|broliui)\b(?! i (masin|automob|gal|sona|dur|bamper))|\b(kumsci\w*|uz plauku|tampo mane|su peiliu|grasina peiliu)\b/.test(t) && !/\b(masin|automob)/.test(t)) return true;
+  if (/\b(trenke|trenkia|suduoda|sudave|smoge|smogia|spyre|spiria|ikando|kumsciuoja) (man|mane|jai|mamai|motinai|vaikui|vaikams|seseriai|sesei|sesutei|broliui|broliukui|tevui|teciui|mociutei|seneliui|dukrai|sunui|zmonai|vyrui)\b(?! i (masin|automob|gal|sona|dur|bamper))|\b(kumsci\w*|uz plauku|tampo mane|su peiliu|grasina peiliu)\b/.test(t) && !/\b(masin|automob|suo\b|suns\b|kate\b)/.test(t)) return true;
   // „Tėvas geria ir mušasi“, „tėvai daužosi“: ne prieš mane, bet namuose nesaugu.
   if (new RegExp(`\\b(?:${ARTIMAS}|namuose|namie|seimoje)\\b`).test(t) && /\b(mus(asi|esi|tis|davosi|asis)|(ap|su)simus\w*|dauzosi|smaug(iasi|esi)|stumdosi|pes(asi|esi|tynes)|spardosi)\b/.test(t) && !SVETIMAS.test(t)) return true;
   if (new RegExp(`\\b${ARTIMAS} .*\\b(?:bijau|bijome|bijom)\\b`).test(t) && !/\b(mir[et]|numir|ligon|serg|operac|vez)/.test(t) && !SVETIMAS.test(t)) return true;
   if (/prievart\w* (pasiras|rasy|ises|isei)|prievartin/.test(t)) return false;
   // Matančiam smurtą pas kaimynus tinka kaimyno situacija: joje pirmas žingsnis – 112.
-  if (/^kaimyn\w* (musa|muse|smurtau\w*) \w+/.test(t) && !/\b(mane|man|mus)\b/.test(t)) return false;
+  if (new RegExp(`^kaimyn\\w* (?:\\w+ )?(?:${MUSA}|smurtau\\w*) \\w+`).test(t) && !/\b(mane|man|mus)\b/.test(t)) return false;
   if (zodziai.some((z) => panasu(z, 'smurta') || /^(is)?prievart/.test(z) || /^(su|pri|ap)?mus(a|e|es|dav\w*|ti|im\w*|am\w*|sit\w*)$/.test(z) || /^(pa)?smaug/.test(z) || /^uzmus(iu|ti|ia|e|siu|s)?$/.test(z) || /^nuzud/.test(z))) return true;
+  if ((MUSA_SEIMA.test(t) && !NE_SMURTAS.test(t)) || MUSTYNES_NAMIE.test(t)) return true;
+  if (/\bkel(ia|e) ranka (pries|ant|i) (mam|motin|tev|broli|ses|vaik|dukr|sun|zmon|vyr|mociut|senel)/.test(t)) return true;
   if (new RegExp(`\\bbij(au|o|ome|om) (?:\\w+ ){0,2}?(?:${ARTIMAS}|jo|grizti namo|eiti namo|buti namie|buti namuose)\\b`).test(t) && !SVETIMAS.test(t)) return true;
   if (/\b(grasin|grasym|persekioj|skriaudz|terorizuoj)/.test(t)) return !SVETIMAS.test(t);
   if (new RegExp(`\\b${ARTIMAS} (?:\\w+ ){0,2}?(?:zemina|kontroliuoja|dauzo|uzdaro|uzrakina|neisleidzia|spardo|stumdo|atima telefona|atima dokumentus|atima pasa|tikrina telefona|seka mane|neduoda telefono|kelia ranka|persekioja|sekioja|atima pinigus|neduoda pinigu|neleidzia iseiti|terorizuoja)`).test(t) && !SVETIMAS.test(t) && !ISLAIKYMAS.test(t)) return true;
@@ -77,6 +98,9 @@ function smurtas(t: string, zodziai: string[]): boolean {
 
 /** Liūdesys, vienatvė, nerimas: ne pavojus, bet žmogui gali padėti pokalbis. */
 const SUNKU = /\b(liudna|liudesys|liudesi\w*|vienis\w*|vienatv\w*|depresij\w*|panikos atak\w*|ne(be)?turiu su kuo (pa)?(si)?(kalbeti|sneketi)|ne(be)?turiu (nei vieno |ne vieno )?draug(u|o)$|niekam ne(be)?reikaling\w*|niekam ne(be)?rupiu|niekam manes ne(be)?reikia|niekam (as )?ne(be)?reikia manes|visi mane paliko|neturiu uz ko (uz)?sikabinti|niekas manes ne(be)?(supranta|isklauso)|niekas ne(be)?(supranta|isklauso) manes|niekas ne(be)?(supranta|isklauso)$|perdegiau|perdegimas|pervargau|issekau|jauciuosi (perdeg\w*|pervarg\w*|issek\w*)|nemiga|(is|nuo|del) (nerimo|streso|minciu|itampos)|(negaliu|nebegaliu|nepavyksta) (naktimis )?(uzmigti|miegoti)( naktimis| nakti)?$|bijau mirti|(nieko ne(be)?noriu|ne(be)?noriu nieko)$|mano gyvenimas (baigtas|baigesi|sugriuvo|zlugo)|jauciuosi (labai )?(blogai|prastai|tuscia\w*|bejeg\w*))\b|\b(apem\w*|jauciu|kankina|didelis|nuolatinis|turiu) nerim\w*|\bnerimas\b|\bnuolat nerimauju\b|\b(labai|sunku|pavargau nuo) (visko|ant dusios|sirdyje)\b|\bsunku (ant sirdies|dvasiskai|emociskai|psichologiskai)\b|^(as )?(jau )?nebegaliu( daugiau| taip| visko| istverti| pakelti| jau)*$|\b(noriu|reikia) (su kuo nors )?(pasikalbeti|issikalbeti|pasisneketi)( su (kuo nors|zmogumi|psichologu))?$/;
+
+/** „Nuolat verkiu“, „esu labai vienas“, „bijau ateities“. „Esu vienas savininkas“ ar „vaikas verkia“ – ne. */
+const VIENAS_VERKIU = /\b(verkiu|apsiverkiu|raudu|(noriu|noris|norisi|pradedu) verkti)\b|\b(esu|likau|jauciuosi|as) (\w+ )?(labai|visai|visiskai|tok(s|ia)) vien(as|a|ut\w*)\b|\b(esu|likau|jauciuosi) (\w+ ){0,2}?vien(as|a|ut\w*)( pasauly\w*| namie| namuose)?$|^(as )?(labai |visai |visiskai )?vien(as|a) (esu|likau|jauciuosi)$|\bbijau (labai )?(del )?(savo )?(ateities|rytojaus|visko|kas bus( toliau| su manim| rytoj)?$)|\bateitis (mane )?(labai )?(gasdina|baugina)\b|\bnezinau kaip (man )?(toliau )?gyventi( toliau)?$/;
 
 type KalbosId = Kalba['id'];
 const SAVAS_RU = '(?:муж|жена|отец|отчим|мать|мама|папа|парень|партнер|сын|брат|он|она)', SAVAS_UK = '(?:чоловік|дружина|батько|вітчим|мати|мама|тато|хлопець|партнер|син|брат|він|вона)';
@@ -107,15 +131,16 @@ export function atpazinkKrize(uzklausa: string): Krize['id'] | undefined {
   const kita = kitaKalba(t);
   if (kita) return kita[1];
   // Kažkas jau mirė: žmogui reikia ir užuojautos, ir plano.
+  if (SKUBI.test(t) && !/\b(suo|suns\w*|kat(e|in\w*)|zmogzud\w*|kompiuter\w*|telefon\w*|masin\w*|automobil\w*)\b/.test(t)) return 'skubi';
   if (/\bnusizud(e|ziusi\w*|zius\w*)\b/.test(t) && !/\b(noriu|galiu|bandau|bandz|bande)/.test(t)) return 'netektis';
   if (gyvybe(t, zodziai)) return 'gyvybe';
   if (smurtas(t, zodziai)) return 'smurtas';
-  return SUNKU.test(t) ? 'pokalbis' : undefined;
+  return SUNKU.test(t) || VIENAS_VERKIU.test(t) ? 'pokalbis' : undefined;
 }
 
 /** Rašo vaikas arba apie vaiką: pirmas numeris turi būti Vaikų linija. */
 export const arVaikas = (uzklausa: string) =>
-  /\b(mokyk\w*|mokytoj\w*|klas(e|es|ej|eje|iok\w*)|patev\w*|pamot\w*|vaik(a|o|ui|e|us|ams|as|ai)|paaugl\w*|darzel\w*|dukr\w*|sunu\w*|patyc\w*|tyciojasi|globej\w*)\b|\b(mama|motina|tevas|tetis|tevai|mamos|tevu|tevo|tecio)\b.*\b(mane|manes|mus|musa|musasi|bijau)\b|\bman (\d|1\d) met/.test(paprastink(uzklausa));
+  /\b(mokyk\w*|mokytoj\w*|klas(e|es|ej|eje|iok\w*)|patev\w*|pamot\w*|vaik(a|o|ui|e|us|ams|as|ai)|paaugl\w*|darzel\w*|dukr\w*|sunu\w*|patyc\w*|tyciojasi|globej\w*)\b|\b(mama|motina|tevas|tetis|tevai|mamos|tevu|tevo|tecio)\b.*\b(mane|manes|mus|musa|musasi|bijau)\b|\b(tetis|tete|tevas|mama)\b.*\b(dauzo|smaugia|spardo|puola|talzo|stumdo)\b.*\b(mam|tet|tev|broli|ses)\w*|\bman (\d|1\d) met/.test(paprastink(uzklausa));
 /** Rašo suaugęs apie skriaudžiamą savo vaiką: jam reikia kitokių žodžių nei pačiam vaikui. */
 export const arApieVaika = (uzklausa: string) => {
   const t = paprastink(uzklausa);

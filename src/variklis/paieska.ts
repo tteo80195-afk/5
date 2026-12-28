@@ -47,6 +47,21 @@ function panasumas(q: string, z: string): number {
 interface Irasas { zodziai: Map<string, number>; frazes: { f: string; z: string[] }[]; raktai: string[][] }
 /** Bet kas, ką galima rasti: situacija arba tema, kuriai plano neturime. */
 interface Tema { id: string; paieska: string[]; raktai?: string[] | undefined; pavadinimas?: string; trumpai?: string }
+
+/** „Tėtis girtas“, „mama atsisakė mokėti“: šeimos žodis dar nereiškia mirties. Be mirties ar palikimo žodžio to plano nerodome. */
+const SEIMA = /\b(mam|motin|tev[aoui]|tevel|tet(is|i|e|a|uk)|teci|brol|ses(e|uo|er|ut|yt)|vyr(as|o|ui|a|u|ai)\b|zmon(a|os|ai|u)\b|mociut|bobut|senel|diduk|vaik|dukr|sun(us|aus|ui|u|el)|dede|anuk|uosv|anyt|pusbrol|pusseser|patev|pamot|krikst|seim|gimin|sutuokt|sugyvent)/;
+const MIRTIES = /\b(nu)?mir(e|es|us\w*|si\w*|t(?!in)\w*|st\w*|s|siu)\b|\bzuv(o|us\w*)\b|\bnegyv(as|a|i)\b|\bne(be)?turiu (mam|tec|tev)|\b(pa)?laidoj|\blaidot|\bpaveld|\bpalikim|\btestament|\bvelion|\bkapin|\bkap[aou]\b|\bnotar|\bnasl|\bkremav|\burn[aou]\b|\bkarst|\bne(be)?tek(au|om|ome|o)\b|\bne(be)?ra gyv|\b(jau |nebe)nebera\b|\bnebera\b|\banapil|\buzmerke akis|\buzgeso|\b(paliko|liko) (\w+ )?(skol|but|nam[ao]s?\b|turt|zem|sod)|\b(skol|but|nam|turt|zem|santaup|pinig|saskait|dalyb)\w* po (\w+ )?(mamos|tevo|tecio|tevu|vyro|zmonos|brolio|sesers|mociutes|senel\w*)\b/;
+const MIRTIES_ZODZIAI = ['mire', 'mirus', 'mires', 'numire', 'mirtis', 'mirties', 'laidotuves', 'palikimas', 'paveldejimas'];
+const GYVUNAS = /\b(suo|suni|suns|sunes|suniuk\w*|sunyt\w*|kat(e|es|ei|yte|ytes|in\w*)|kaciuk\w*|papug\w*|triusi\w*|ziurken\w*|arkl\w*|zirg\w*|karve\w*|gyvun\w*|augintin\w*|zuvyt\w*)\b/;
+const ZMOGUS = /\b(mama|motina|tetis|tevas|tete|brolis|sese|sesuo|vyras|zmona|mociute|senelis|senele|sunus|dukra|vaikas|dede|teta|uosv\w+|anyta|kaimynas|draug(as|e)|zmogus|artimas\w*|velion\w*|\w+ mirt(is|ies)|laidotuv\w*|testament\w*|paveld\w*)\b/;
+const apieMirti = (uzklausa: string) => {
+  const t = paprastink(uzklausa);
+  if (GYVUNAS.test(t) && (!ZMOGUS.test(t) || /\b(mirtis|laidotuves) (\w+ )?(suns|kates|katino)\b|\b(suns|kates|katino|gyvuno) (mirtis|laidotuves)\b/.test(t))) return false;
+  // „Netekau darbo“ neturi rodyti laidotuvių, nors „netekau brolio“ – turi.
+  if (/\b(netek\w*|nebetur\w*|nebera) (\w+ )?(darb|pajam|alg|pinig|but)/.test(t) && !/\b(nu)?mir[eusti]|\bpaveld|\bpalikim|\blaidot/.test(t)) return false;
+  return !SEIMA.test(t) || MIRTIES.test(t) || t.split(' ').some((z) => z.length >= 4 && MIRTIES_ZODZIAI.some((m) => z[0] === m[0] && atstumas(z, m, 1) <= 1));
+};
+
 export interface Rastas { situacija: Situacija; balai: number }
 export interface Atsakymas { rasta: Rastas[]; kitaTema?: KitaTema }
 
@@ -103,11 +118,12 @@ function sukurkVertinima<T extends Tema>(temos: T[]) {
 }
 
 /** Geriau pasakyti „neturime“, nei pasimetusiam žmogui parodyti ne tą situaciją. */
-export function sukurkPaieska(situacijos: Situacija[], kitosTemos: KitaTema[] = [], riba = RIBA): (uzklausa: string) => Atsakymas {
+export function sukurkPaieska(situacijos: Situacija[], kitosTemos: KitaTema[] = [], riba = RIBA, lietuviskai = true): (uzklausa: string) => Atsakymas {
   const vertink = sukurkVertinima<Situacija | KitaTema>([...situacijos, ...kitosTemos]);
   const musu = new Set<unknown>(situacijos);
   return (uzklausa) => {
-    const visi = vertink(uzklausa).map((r) => ({ ...r, gryni: r.balai, balai: r.balai * (0.5 + r.tikrumas) })).sort((a, b) => b.balai - a.balai);
+    const beMirties = lietuviskai && !apieMirti(uzklausa);
+    const visi = vertink(uzklausa).filter((r) => !(beMirties && r.tema.id === 'mirtis')).map((r) => ({ ...r, gryni: r.balai, balai: r.balai * (0.5 + r.tikrumas) })).sort((a, b) => b.balai - a.balai);
     const [pirmas] = visi;
     if (pirmas && musu.has(pirmas.tema) && pirmas.gryni >= DAUG && pirmas.gryni >= LENKIA * Math.max(0, ...visi.filter((r) => r !== pirmas).map((r) => r.gryni))) pirmas.tikrumas = Math.max(pirmas.tikrumas, riba);
     const savi = visi.filter((r) => musu.has(r.tema)), kiti = visi.filter((r) => !musu.has(r.tema));
@@ -128,7 +144,7 @@ export interface KitaKalba { kalba: Kalba; rasta: Rastas[] }
 export function sukurkKalbuPaieska(situacijos: Situacija[], kalbos: Kalba[]): (uzklausa: string, lietuviskai: Rastas[]) => KitaKalba | undefined {
   const tikros = new Map(situacijos.map((s) => [s.id, s]));
   const ieskikliai = kalbos.map((kalba) => ({
-    kalba, ieskok: sukurkPaieska(situacijos.map((s) => ({ ...s, pavadinimas: kalba.situacijos[s.id]![0]!, trumpai: '', raktai: [], paieska: kalba.situacijos[s.id]! })), [], 0.45),
+    kalba, ieskok: sukurkPaieska(situacijos.map((s) => ({ ...s, pavadinimas: kalba.situacijos[s.id]![0]!, trumpai: '', raktai: [], paieska: kalba.situacijos[s.id]! })), [], 0.45, false),
   }));
   return (uzklausa, lietuviskai) => {
     const mazosios = uzklausa.toLowerCase();

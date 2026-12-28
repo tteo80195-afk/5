@@ -99,6 +99,7 @@ export function padetis(s: Situacija, atsakymai: Atsakymai): Padetis | undefined
         // Sava antraštė nustelbia ir „laikas baigiasi“ variantus: tai pasakys pats terminas.
         ...(atsakas.antraste ? { antraste: atsakas.antraste, skubu: undefined, praejo: undefined, laukia: undefined, kitaip: undefined } : {}),
         ...(atsakas.santrauka ? { santrauka: atsakas.santrauka } : {}),
+        ...(atsakas.laukia ? { laukia: atsakas.laukia } : {}),
       },
       atsakymai: { ...sena.atsakymai, ...irasyta, ...(atsakas.dienai ? { [atsakas.dienai]: diena } : {}), [ATSAKAS]: atsakas.id, [ATSAKO_DIENA]: diena },
     };

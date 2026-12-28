@@ -16,6 +16,9 @@ const UZ_KITA: Record<string, string> = { vardas: 'Vardas ir pavardė to, kuriam
 const uzKita = (l: Laukas): Laukas => ({ ...l, etikete: UZ_KITA[l.id] ?? l.etikete.replace(/^Tavo (.)/, (_, r: string) => `Šio žmogaus ${r}`) });
 
 async function sriftas(vardas: string) {
+  // Vieno failo versijoje (irankiai/vienas-failas.ts) šriftas guli pačiame puslapyje: iš file:// atsisiųsti nieko negalima.
+  const vietoje = document.getElementById(`sriftas-${vardas}`)?.textContent;
+  if (vietoje) return Uint8Array.from(atob(vietoje), (z) => z.charCodeAt(0));
   const a = await fetch(`./sriftai/dokumentas-${vardas}.ttf`);
   if (!a.ok) throw new Error('Nepavyko įkelti šrifto');
   return a.arrayBuffer();

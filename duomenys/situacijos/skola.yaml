@@ -3,7 +3,7 @@ pavadinimas: Žmogus negrąžina man skolos
 trumpai: "Paskolinau draugui, giminaičiui ar pažįstamam"
 ikona: skola
 paieska: [draugas skolingas ir negrąžina, paskolinau pinigų ir negrąžina, draugas negrąžina skolos, man skolingas, skolininkas slepiasi, paskolinau draugui, brolis negrąžina pinigų, neatiduoda skolos, kaip atgauti skolą, skolos raštelis, vekselis, paskola draugui, pažįstamas neatiduoda pinigų, paskolinau be raštelio, giminaitis skolingas]
-raktai: [paskolinau, skolinau, skolingas man, draugas skolingas, skolingas negrąžina, negrąžina skolos, negrąžina paskolos, neatiduoda skolos, atgauti skolą, skolininkas, vekselis, vekselį, skolos raštelis, draugas negrąžina, brolis negrąžina, pažįstamas negrąžina, man skolinga]
+raktai: [paskolinau, skolinau, skolingas man, draugas skolingas, skolingas negrąžina, negrąžina skolos, negrąžina paskolos, neatiduoda skolos, atgauti skolą, skolininkas, vekselis, vekselį, skolos raštelis, draugas negrąžina, brolis negrąžina, pažįstamas negrąžina, man skolinga, pasiėmė tūkstantį tyli, pasiėmė pinigus tyli, pasiėmė pinigus neatiduoda, daviau pinigų draugei, daviau pinigų draugui, daviau pinigų neatsiliepia, daviau pinigų nebeatsiliepia]
 pradzia: irodymas
 klausimai:
   irodymas:
@@ -65,8 +65,21 @@ eiga:
     klausimas: Kas nutiko toliau?
     atsakymai:
       - {id: atsisake, tekstas: Paprieštaravo teismo įsakymui, diena: "Kurią dieną gavai teismo laišką?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: tyli, tekstas: "Vis dar tyli, į teismą dar nesikreipiau", diena: "Kurią dieną rašei paskutinį kartą?", i: paskutinis, dokumentas: antras-rastas}
+      - {id: laimejau, tekstas: "Teismas išdavė įsakymą, skolininkas neprieštaravo", diena: "Kurią dieną gavai teismo pranešimą?", i: laimejau, dokumentas: prasymas-vykdyti}
       - {id: puse, tekstas: "Siūlo dalį arba mokėti dalimis", diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+  - kai: {pabaiga: [derybos], rasei: [taip]}
+    klausimas: Kuo baigėsi derybos?
+    atsakymai:
+      - {id: atsisake, tekstas: Nesusitarėme arba pinigų vis dar nėra, diena: "Kurią dieną tai paaiškėjo?", i: toliau, dokumentas: duomenys-teismui}
+  - kai: {pabaiga: [derybos]}
+    klausimas: Kuo baigėsi derybos?
+    atsakymai:
+      - {id: atsisake, tekstas: Nesusitarėme arba pinigų vis dar nėra, diena: "Kurią dieną išsiuntei skolininkui pirmą raštą?", dienai: reikalavimo_data, i: toliau, irasyk: {rasei: taip}, dokumentas: duomenys-teismui}
+  - kai: {pabaiga: [teismas, ieskinys_reikia]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: laimejau, tekstas: "Laimėjau, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau, dokumentas: prasymas-vykdyti}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
 sablonai:
   ieskinys_reikia:
     sablonas: teismas
@@ -92,19 +105,19 @@ sablonai:
     toliau_tau: "prašyk teismo įsakymo"
     toliau_kur: teismas
     toliau_teiginiai: [skola-isakymas]
-  paskutinis:
+  laimejau:
     inst: skolininkas
     lauko_id: skolininkas
     laukas: {id: skolininkas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
-    paantraste: DĖL PASKOLOS
-    dalykas: dėl paskolos
-    atsake_pvz: "Pinigų dabar neturi ir nieko nepasirašys."
-    kodel_pvz: "Gegužės 3 d. pervedžiau 800 eurų, o žinutėje pažadėjai grąžinti iki Kalėdų."
-    prasau_pvz: "Grąžinti 800 eurų arba atsiųsti pasirašytą raštelį su grąžinimo dienomis."
-    toliau: kreipsiuosi į teismą ir prašysiu palūkanų bei išlaidų atlyginimo
-    toliau_tau: "prašyk teismo įsakymo. Tam reikia skolininko adreso"
-    toliau_kur: teismas
-    toliau_teiginiai: [skola-isakymas, skola-palukanos]
+    sprendimas: Teismo įsakymas arba sprendimas
+    sprendimo_ko: teismo įsakymą arba sprendimą
+    paantraste: DĖL NEGRĄŽINTOS PASKOLOS IŠIEŠKOJIMO
+  pralaimejau:
+    laukas: {id: skolininkas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
+    lauko_id: skolininkas
+    prasau_pvz: "Priteisti 800 eurų ir palūkanas."
+    atsake_pvz: "Teismas nusprendė, kad paskola neįrodyta."
+    kodel_pvz: "Teismas neatsižvelgė į žinutę, kurioje skolininkas prašo palaukti."
   teismas:
     laukas: {id: skolininkas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
     lauko_id: skolininkas

@@ -15,8 +15,9 @@ export function KitaPuse({ b, p, atverta }: { b: Byla; p: Planas; atverta: boole
   const antraste = useRef<HTMLHeadingElement>(null), sarasas = useRef<HTMLUListElement>(null), buvo = useRef(false);
   // Paspaustas mygtukas dingsta, todėl fokusą perkeliame ten, kur žmogus tęsia.
   useEffect(() => { if (id) antraste.current?.focus(); else if (buvo.current) sarasas.current?.querySelector('button')?.focus(); buvo.current = !!id; }, [id]);
-  // Atsakymas negali būti ankstesnis už tai, kas jau įvyko.
-  const ankstesnes = zingsniai.length ? [zingsniai.at(-1)!.diena] : Object.values(b.atsakymai);
+  // Atsakymas negali būti ankstesnis už tai, kas jau įvyko. Bet kai klausiame pirmo rašto dienos (`dienai`), ji visada ankstesnė už atsakymą į jį.
+  const medzio = Object.entries(b.atsakymai).filter(([k]) => !k.startsWith('atsakas')).map(([, v]) => v);
+  const ankstesnes = zingsniai.length && !a?.dienai ? [zingsniai.at(-1)!.diena] : medzio;
   const nuo = ankstesnes.filter((x) => arData(x) && x <= siandien()).sort()[0];
   const irasyk = (diena: string) => {
     fokusasAntrastei();

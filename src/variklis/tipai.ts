@@ -106,6 +106,8 @@ export interface EigosAtsakymas {
   santrauka?: string;
   /** Antrasis raštas: jį siūlome pirmiausia. */
   dokumentas: string;
+  /** Kitos pusės laikas atsakyti dar gali būti nepasibaigęs: tada pirma laukiame. */
+  laukia?: Pabaiga['laukia'];
 }
 export interface Eiga { kai: Salyga; klausimas: string; atsakymai: EigosAtsakymas[] }
 
@@ -244,7 +246,7 @@ export type Atsakymai = Record<string, string>;
 
 /** Žmogui gali grėsti pavojus: vietoj situacijų rodome, kam paskambinti. */
 export interface Krize {
-  id: 'gyvybe' | 'smurtas' | 'netektis' | 'pokalbis';
+  id: 'skubi' | 'gyvybe' | 'smurtas' | 'netektis' | 'pokalbis';
   antraste: string;
   tekstas: string;
   dabar: string;

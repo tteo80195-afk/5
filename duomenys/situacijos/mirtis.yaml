@@ -3,7 +3,7 @@ pavadinimas: Mirė artimas žmogus
 trumpai: "Ką daryti pirmą dieną, pašalpa, palikimas"
 ikona: zvake
 paieska: [mirė artimas, mirė mama, mirė tėtis, mirė vyras, mirė žmona, mirė močiutė, mirė senelis, numirė, mirtis namuose, laidotuvės, laidojimo pašalpa, palikimas, paveldėjimas, skolos po mirties, testamentas, notaras palikimas, mirties liudijimas, našlių pensija, paveldėjau skolas, paveldėti butą, mirė brolis sesuo, velionis, numirė artimas, kremavimas, kapinės, mirusio tėvo skolos, mirusio žmogaus butas]
-raktai: [mirė, miršta, numirė, mirtis, laidotuvės, laidojimo, palikimas, paveldėjimas, testamentas, velionis, kapinės]
+raktai: [mirė, numyrė, myrė, miršta, numirė, mirtis, laidotuvės, laidojimo, palikimas, paveldėjimas, testamentas, velionis, kapinės, netekome tėčio, netekome tėvo, netekome mamos, netekau tėčio, netekau tėvo, netekau mamos, netekau vyro, netekau žmonos, netekau brolio, netekau sesers, netekome močiutės, netekome senelio, palaidojom mamą, palaidojom tėtį, palaidojom tėvą, palaidojau vyrą, palaidojau žmoną, palaidojom močiutę, palaidojom senelį, tėčio nebėra, mamos nebėra, brolis žuvo, tėtis žuvo, tėvas žuvo, mama žuvo, vyras žuvo, žmona žuvo, sūnus žuvo, dukra žuvo, sesė žuvo, draugas žuvo, mama negyva, tėtis negyvas, vyras negyvas, netekau vaiko, nebeturiu mamos, nebeturiu tėčio]
 pavojus: "Jei abejoji, ar žmogus mirė, tuoj pat skambink 112 ir daryk, ką sako operatorius."
 pavojus_kai: {pabaiga: [namuose, neaisku]}
 pradzia: kada

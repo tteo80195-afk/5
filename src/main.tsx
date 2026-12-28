@@ -13,6 +13,6 @@ render(<Programa />, document.getElementById('app')!);
 const tyliai = () => setTimeout(() => void ikelkLikusias(), 1500);
 if (document.readyState === 'complete') tyliai(); else addEventListener('load', tyliai);
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+if (import.meta.env.PROD && import.meta.env.MODE !== 'vienas-failas' && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => { /* veikia ir be jo, tik ne be interneto */ });
 }

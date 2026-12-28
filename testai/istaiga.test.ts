@@ -65,3 +65,8 @@ describe('kortelės žodžiai pagal tai, kas rašo', () => {
     for (const q of ['nebenoriu gyventi', 'noriu mirti', 'geriau būčiau miręs']) expect(arApieKita(q), q).toBe(false);
   });
 });
+
+describe('žmogui bloga dabar: tik 112', () => {
+  it.each(['mama neatsibunda', 'radau tėtį, nebekvėpuoja', 'senelis be sąmonės', 'vaikas užspringo', 'močiutei turbūt insultas', 'draugas dūsta'])('%s', (q) => expect(atpazinkKrize(q)).toBe('skubi'));
+  it.each(['šuo nekvėpuoja', 'tėvai daužo kiaušinius per Velykas', 'vyras užmušė vabalą', 'mirė mama'])('ne: %s', (q) => expect(['skubi', 'smurtas']).not.toContain(atpazinkKrize(q)));
+});
