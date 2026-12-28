@@ -25,3 +25,4 @@
 - {is: kaimynas, i: depozitas, kai: {kas: [uzliejo]}, tekstas: Butą nuomojiesi ir dėl žalos negrąžina depozito, irasyk: {priezastis: zala}, laukai: [butas, saskaita]}
 - {is: saskaita, i: antstolis, kai: {beda: [pinigai, atjungs, vanduo, atjunge]}, tekstas: Dėl skolos jau rašo antstolis}
 - {is: antstolis, i: saskaita, kai: {sutinki: [taip]}, tekstas: Neturi iš ko mokėti už šildymą ar elektrą, irasyk: {beda: pinigai}}
+- {is: istaiga, i: saskaita, kai: {kas: [savivaldybe]}, tekstas: Neturi iš ko mokėti už šildymą ar elektrą, irasyk: {beda: pinigai}}

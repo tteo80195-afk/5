@@ -534,7 +534,7 @@ describe('U27: metų sandūra', () => {
     expect(p('nezinau', '2027-01-05')).toMatch(/592[\s\S]*624/);
   });
   it('vienkartinė pagal gimimo metus, mėnesinės pagal šiandieną', () => {
-    const p = (d: string, dabar: string) => kaip(plan('gime', { ar_gime: 'taip', gimimo_data: d, santuoka: 'taip', kas_tu: 'mama', darbas: 'ne' }, dabar));
+    const p = (d: string, dabar: string) => kaip(plan('gime', { ar_gime: 'taip', gimimo_data: d, uzregistruotas: 'ne', santuoka: 'taip', kas_tu: 'mama', darbas: 'ne' }, dabar));
     expect(p('2027-01-02', '2027-01-05')).toMatch(/1092 eurai, nes[\s\S]*136,50 euro per mėnesį\./);
     expect(p('2026-12-30', '2027-01-05')).toMatch(/1036 eurai, nes/);
     expect(p('2027-01-02', '2027-01-05')).toContain('Dabar tai 468 eurai');
