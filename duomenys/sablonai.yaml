@@ -318,6 +318,7 @@ teismas:
       praejus: "Terminas greičiausiai praėjo. Skambink teisininkui dabar ir paklausk, ar jį galima atnaujinti."
       tekstas: "Paskambink ir užsirašyk į nemokamą teisininko konsultaciją savo savivaldybėje. Ji priklauso visiems."
       kaip: ["[[konsultacijos_klausk]]"]
+      dokumentas: santrauka-teisininkui
       kur: teisine-pagalba
       teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]
     - id: "[[id]]-santrauka"
@@ -1030,8 +1031,10 @@ pralaimejau:
       kaip: ["Jei tokio sakinio nėra, paskambink ten, kur priėmė sprendimą, ir paklausk.", "[[skusti_sakinys]]"]
     - id: "[[id]]-santrauka"
       kada: siandien
+      iki: ["[[id]]-skundas"]
+      praejus: "Skambink teisininkui šiandien. Paklausk, ar skundo laiką dar galima atnaujinti."
       tekstas: "Skambink ir užsirašyk pas teisininką dar šiandien, paruošk jam vieno lapo santrauką. Pirma konsultacija nemokama."
-      kaip: ["Jei laikas jau praėjo, klausk, ar jį galima atnaujinti."]
+      kaip: ["Paimk sprendimą, savo raštus ir santrauką."]
       dokumentas: santrauka-skundui
       kur: teisine-pagalba
       teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]

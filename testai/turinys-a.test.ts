@@ -96,7 +96,7 @@ describe('skrydis', () => {
     expect(ids(plan('skrydis', { ...A, kas: 'velavo' }))).not.toContain('ir-bilietas');
   });
   it('kur ES taisyklės negalioja, apie kompensaciją nekalbama', () => {
-    const p = plan('skrydis', { kas: 'atsauke', kryptis: 'kitur' });
+    const p = plan('skrydis', { kas: 'atsauke', pranese: 'velai', kryptis: 'kitur' });
     expect(p.klaidos.map((k) => k.tekstas).join(' ')).not.toMatch(/ompensacij|ypatingas/);
   });
   it('tyli: rašymo diena į skundą persikelia, atsisakius jos klausiama', () => {
