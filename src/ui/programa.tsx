@@ -1,6 +1,7 @@
 import { Component, type ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
-import { arSaugo, useBusena } from '../saugykla.ts';
+import { ikelkDalis, truksta, visosDalys } from '../dalys.ts';
+import { arSaugo, useBusena, type Byla } from '../saugykla.ts';
 import { Pradzia } from './pradzia.tsx';
 import { Vedlys } from './vedlys.tsx';
 import { PlanoEkranas } from './planas.tsx';
@@ -32,6 +33,37 @@ class Apsauga extends Component<{ children: ComponentChildren }, { klaida: boole
       </div>
     );
   }
+}
+
+/** Kurių situacijų aprašų reikia šiam ekranui. */
+function reikia([a, b]: string[], bylos: Byla[]): string[] {
+  if (a === 's' && b) return [b];
+  if (a === 'byla') return bylos.filter((x) => x.id === b).map((x) => x.situacija);
+  if (a === 'saltiniai') return visosDalys;
+  return !a || a === 'bylos' ? bylos.map((x) => x.situacija) : [];
+}
+
+/** Palaukia, kol atkeliaus ekranui reikalingos dalys. Be ryšio pradžia vis tiek atsidaro: 112 ir pagalbos numeriai svarbiausi. */
+function Laukia({ k }: { k: string[] }) {
+  const { bylos } = useBusena();
+  const ids = truksta(reikia(k, bylos)), raktas = ids.join();
+  const [klaida, setKlaida] = useState(false);
+  const [, perpiesk] = useState({});
+  useEffect(() => {
+    if (!raktas) return;
+    let gyvas = true;
+    ikelkDalis(raktas.split(',')).then(() => gyvas && perpiesk({}), () => gyvas && setKlaida(true));
+    return () => { gyvas = false; };
+  }, [raktas]);
+  if (!raktas || (klaida && !k.length)) return <Ekranas k={k} />;
+  if (klaida) return (
+    <div class="siauras">
+      <Antraste pavadinimas="Nepavyko įkelti">Šio plano įkelti nepavyko</Antraste>
+      <p>Greičiausiai dingo internetas. Tavo duomenys neištrinti. Kai ryšys atsiras, bandyk dar kartą.</p>
+      <button type="button" class="mygtukas" onClick={() => location.reload()}>Bandyti dar kartą</button>
+    </div>
+  );
+  return <p class="kraunama" role="status">Kraunama...</p>;
 }
 
 function Ekranas({ k }: { k: string[] }) {
@@ -102,7 +134,7 @@ export function Programa() {
       </header>
       <main id="turinys" tabIndex={-1}>
         {!arSaugo && <p class="klaida" role="alert">Naršyklė neleidžia saugoti duomenų. Uždarius langą planai dings, todėl atsispausdink arba atsisiųsk, ko reikia.</p>}
-        <Apsauga key={k.join('/')}><Ekranas k={k} /></Apsauga>
+        <Apsauga key={k.join('/')}><Laukia k={k} /></Apsauga>
       </main>
       <footer class="apacia">
         {/* Plane tą patį, tik su patikros data, pasako pats planas. */}

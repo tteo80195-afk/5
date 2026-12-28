@@ -95,6 +95,7 @@ test('visų situacijų pirmas klausimas atsidaro iš pradžios', async ({ page }
 test('spausdinant matosi ir „Vėliau“, o mygtukų nėra', async ({ page }) => {
   await suBusena(page, { bylos: [ATLEIDO] });
   await page.goto('/#/byla/t0');
+  await page.locator('.planas h1').waitFor();
   await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.stotele.veliau li').first()).toBeVisible();
