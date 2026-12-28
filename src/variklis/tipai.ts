@@ -106,6 +106,8 @@ export interface EigosAtsakymas {
   santrauka?: string;
   /** Antrasis raštas: jį siūlome pirmiausia. */
   dokumentas: string;
+  /** Kitos pusės laikas atsakyti dar gali būti nepasibaigęs: tada pirma laukiame. */
+  laukia?: Pabaiga['laukia'];
 }
 export interface Eiga { kai: Salyga; klausimas: string; atsakymai: EigosAtsakymas[] }
 
