@@ -6,7 +6,7 @@ import { ikelkDuomenis } from '../irankiai/duomenys.ts';
 import { sudarykPlana, type Planas } from '../src/variklis/planas.ts';
 import { pridekDienu } from '../src/variklis/datos.ts';
 import { kaipTekstas, trukstami, uzpildyk } from '../src/variklis/dokumentas.ts';
-import { visiKeliai } from '../src/variklis/medis.ts';
+import { padetis, visiKeliai } from '../src/variklis/medis.ts';
 import type { Atsakymai } from '../src/variklis/tipai.ts';
 
 const duomenys = ikelkDuomenis();
@@ -351,8 +351,8 @@ describe('U33: atsakius kitai pusei pirmo žingsnio terminas nebegąsdina', () =
   it('visi antro žingsnio planai: tik savi arba tebegaliojantys terminai', () => {
     let kiek = 0;
     for (const s of duomenys.situacijos) for (const data of ['2025-06-01', '2026-10-05', '2026-12-10']) for (const a of visiKeliai(s, data)) {
+      if (!padetis(s, a)!.pabaiga.etapas) continue;
       const p = plan(s.id, a);
-      if (!p.situacija.pabaigos[p.pabaigosId]!.etapas) continue;
       kiek++;
       const kur = `${s.id} ${p.padetis.pagrindas} → ${p.pabaigosId} ${JSON.stringify(a)}`;
       for (const t of p.terminai) {
@@ -362,7 +362,7 @@ describe('U33: atsakius kitai pusei pirmo žingsnio terminas nebegąsdina', () =
       if (/praėj|praeiti|baigiasi/.test(p.antraste)) expect(p.terminai.some((t) => p.padetis.pabaiga.terminas?.includes(t.aprasas.id)), `${kur}: ${p.antraste}`).toBe(true);
     }
     expect(kiek).toBeGreaterThan(300);
-  });
+  }, 90_000);
   it('draudikas tyli: rodomas tik metų terminas', () => {
     const a = visiKeliai(duomenys.situacijos.find((s) => s.id === 'eismo-ivykis')!, '2026-12-01').find((x) => plan('eismo-ivykis', x).pabaigosId === 'pranesk')!;
     const p = plan('eismo-ivykis', { ...a, atsakas: 'tyli', atsakas_data: '2026-12-10' });

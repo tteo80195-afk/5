@@ -650,7 +650,7 @@ skundas_sodra:
 vykdyti:
   numatyta: {}
   pabaiga:
-    antraste: "Komisija tavo pusėje, bet nemoka? Kreipkis į antstolį"
+    antraste: "Komisija tavo pusėje, bet pinigų nėra? Kreipkis į antstolį"
     santrauka: "Įsigaliojęs komisijos sprendimas tinka antstoliui. Atskiro teismo dokumento nereikia."
     laukia:
       terminas: isigalioja

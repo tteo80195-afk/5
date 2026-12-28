@@ -80,7 +80,6 @@ eiga:
   - kai: {pabaiga: [derybos_dgk]}
     klausimas: Kuo baigėsi derybos?
     atsakymai:
-      - {id: atsisake, tekstas: "Nesusitarėme, ginčą spręs komisija", diena: "Kurią dieną gavai jo atsakymą?", i: komisijoje, dokumentas: paaiskinimas-komisijai}
       - {id: atmete, tekstas: Komisija nusprendė ne mano naudai, diena: "Kurią dieną komisija priėmė sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: sodra, tekstas: "Nusprendė mano naudai, bet darbdavys nemoka", diena: "Kurią dieną komisija priėmė sprendimą?", i: vykdyti, dokumentas: prasymas-antstoliui}
   - kai: {pabaiga: [derybos]}

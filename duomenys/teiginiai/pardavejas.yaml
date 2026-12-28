@@ -461,15 +461,15 @@
   pastaba: 'Tai ne įstatymo teisė: sąlygas nustato „Visa“ / „Mastercard“ taisyklės, bankas gali atsisakyti (Lietuvos banko sprendimas 2025-02585).'
 
 - id: pardavejas-chargeback-terminas
-  teiginys: Bankai prašymus dėl kortelės mokėjimo ginčo priima ribotą laiką (dažnai minima apie 120 dienų). Kreipkis kuo greičiau.
+  teiginys: Dėl kortelės mokėjimo kreipkis į banką iškart, geriausia per 30 dienų. Kortelių taisyklėse dažniausia riba yra 120 dienų, o negavus prekės ji skaičiuojama nuo žadėtos pristatymo dienos.
   aktas: null
   straipsnis: null
-  nuoroda: null
-  busena: nepatikrinta
+  nuoroda: https://redo.com/resources/articles/chargebacks/chargeback-time-limit
+  busena: is_istraukos
   data: 2026-12-28
-  citata: null
-  terminas: null
-  pastaba: Konkretaus termino oficialiame šaltinyje nerasta. Vartotojui skaičiaus nerodyti, tik „kuo greičiau, paklausk savo banko“.
+  citata: A cardholder generally gets 120 days to file a chargeback
+  terminas: {kiek: 120, vienetas: dienos}
+  pastaba: 'Ne įstatymas, o „Visa“ ir „Mastercard“ taisyklės, aprašytos užsienio svetainėje (perskaityta). Lietuvos bankai dažnai prašo kreiptis per 30–60 dienų (novatech.lt). Tikrą datą pasakys tik tavo bankas.'
 
 - id: pardavejas-inst-vvtat
   teiginys: 'Valstybinė vartotojų teisių apsaugos tarnyba (VVTAT): konsultacijos tel. +370 5 262 6760, adresas A. Goštauto g. 12, 01108 Vilnius.'

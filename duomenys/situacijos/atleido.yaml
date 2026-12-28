@@ -90,6 +90,8 @@ pabaigos:
     skubu: "Jei sumokėjo ne viską, kreipkis dabar: laikas baigiasi"
     praejo: "Laikas dėl pinigų praėjo, bet paprašyk jį atnaujinti"
     santrauka: "Tau priklauso alga ir pinigai už nepanaudotas atostogas, o dažnai ir išeitinė. Jei ko nors nesumoka, gali kreiptis į darbo ginčų komisiją."
+    kitaip:
+      - {kai: {kaip: [kalte, isbandymas]}, santrauka: "Tau priklauso alga ir pinigai už nepanaudotas atostogas. Jei ko nors nesumoka, gali kreiptis į darbo ginčų komisiją."}
   nepasirasyk:
     antraste: Nieko nepasirašyk šiandien
     santrauka: Pasirašyti neprivalai. Paprašyk pasiūlymo raštu ir ramiai pagalvok namuose.
@@ -339,7 +341,7 @@ veiksmai:
     kai: {apsauga: [nestumas], paskutine_jau: [taip], ne: {kaip: [isbandymas]}}
     kada: siandien
     tekstas: "Parašyk darbdaviui, kad atleidimo dieną laukeisi arba auginai kūdikį. Pridėk pažymą ir paprašyk atleidimą atšaukti."
-    kaip: ["Jo atsakymo nelauk: prašymą komisijai pateik vis tiek, nes laikas nesustoja."]
+    kaip: ["Jei kūdikis dar negimė, rašyk, kad laukeisi. Jei jau gimė, parašyk jo gimimo dieną.", "Jo atsakymo nelauk: prašymą komisijai pateik vis tiek, nes laikas nesustoja."]
     teiginiai: [atleido-61-nestumas]
   - id: apsauga-vaikas-jau
     kai: {apsauga: [vaikas3], kaip: [nera_darbo], paskutine_jau: [taip]}
