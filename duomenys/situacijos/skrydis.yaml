@@ -64,12 +64,113 @@ eiga:
     atsakymai:
       - {id: atsisake, tekstas: Atsisakė grąžinti pinigus, diena: "Kurią dieną gavai atsakymą?", i: paskutinis, dokumentas: antras-rastas}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei oro linijai?", i: paskutinis, dokumentas: antras-rastas}
+      - {id: puse, tekstas: "Siūlo mažiau arba tik kuponą", diena: "Kurią dieną gavai pasiūlymą?", i: derybos_kitur, dokumentas: atsakymas-i-pasiulyma}
+  - kai: {pabaiga: [derybos_kitur]}
+    klausimas: Kuo baigėsi derybos?
+    atsakymai:
+      - {id: atsisake, tekstas: Nesusitarėme arba pinigų vis dar nėra, diena: "Kurią dieną gavai paskutinį atsakymą?", i: paskutinis, dokumentas: antras-rastas}
+  - kai: {pabaiga: [paskutinis]}
+    klausimas: Kas nutiko po antro rašto?
+    atsakymai:
+      - {id: atsisake, tekstas: Oro linija vis tiek nesutinka, diena: "Kurią dieną gavai atsakymą?", i: teismas_kitur, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Oro linija tyli, diena: "Kurią dieną išsiuntei antrą raštą?", i: teismas_kitur, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [derybos]}
+    klausimas: Kuo baigėsi derybos?
+    atsakymai:
+      - {id: atsisake, tekstas: Nesusitarėme arba pinigų vis dar nėra, diena: "Kurią dieną gavai paskutinį atsakymą?", i: skundas, dokumentas: skundas-ltsa}
   - kai: {pabaiga: [skundas]}
     klausimas: Kuo baigėsi skundas?
     atsakymai:
-      - {id: atsisake, tekstas: "Nusprendė ne mano naudai arba oro linija vis tiek nemoka", diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: puse, tekstas: Oro linija siūlo mažiau, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+      - {id: laimejau, tekstas: "Įstaiga mano pusėje, bet pinigų nėra", diena: "Kurią dieną gavai sprendimą?", i: istaigos_sprendimas, dokumentas: prasymas-ivykdyti}
+      - {id: atsisake, tekstas: "Nusprendė ne mano naudai", diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: puse, tekstas: Oro linija siūlo mažiau, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_skundas, dokumentas: atsakymas-i-pasiulyma}
+  - kai: {pabaiga: [derybos_skundas]}
+    klausimas: Kuo baigėsi derybos ir skundas?
+    atsakymai:
+      - {id: laimejau, tekstas: "Nesusitarėme, įstaiga mano pusėje", diena: "Kurią dieną gavai sprendimą?", i: istaigos_sprendimas, dokumentas: prasymas-ivykdyti}
+      - {id: atsisake, tekstas: "Nesusitarėme, įstaiga nusprendė ne mano naudai", diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [istaigos_sprendimas]}
+    klausimas: Ar oro linija sumokėjo?
+    atsakymai:
+      - {id: atsisake, tekstas: "Ne, pinigų vis dar nėra", diena: "Kurią dieną gavai paskutinį atsakymą?", i: teismas_nemoka, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [teismas, teismas_nemoka, teismas_kitur]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: laimejau, tekstas: "Laimėjau, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau, dokumentas: prasymas-vykdyti}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
 sablonai:
+  derybos_skundas:
+    sablonas: derybos
+    inst: oro-linija
+    lauko_id: oro_linija
+    laukas: {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+    dalykas: dėl skrydžio
+    kodel_pvz: "Skrydis buvo ilgesnis nei 1500 kilometrų, todėl vienam keleiviui priklauso 400 eurų. Kupono neprašiau."
+    toliau: "lauksiu priežiūros įstaigos sprendimo, o prireikus kreipsiuosi į teismą"
+    laikas_bega: " Skundo neatsiimk, kol pinigų nėra sąskaitoje."
+    toliau_tau: "lauk įstaigos sprendimo, skundas jau pateiktas"
+    toliau_kur: ltsa
+    toliau_teiginiai: [skrydis-ltsa, skrydis-dydis]
+  derybos_kitur:
+    sablonas: derybos
+    inst: oro-linija
+    lauko_id: oro_linija
+    laukas: {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+    dalykas: dėl skrydžio
+    kodel_pvz: "Skrydį atšaukėte jūs, todėl prašau visų pinigų už bilietą, o ne kupono."
+    toliau: "kreipsiuosi į Europos vartotojų centrą, o dėl kortelės mokėjimo į savo banką"
+    toliau_tau: "grįžk čia ir pasirink „Nesusitarėme“: paruošime griežtesnį raštą"
+    toliau_kur: oro-linija
+    toliau_teiginiai: [skrydis-kada-galioja]
+  istaigos_sprendimas:
+    sablonas: ivykdyk
+    inst: oro-linija
+    lauko_id: oro_linija
+    laukas: {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+    kas_nusprende: keleivių teises prižiūrinti įstaiga
+    nusprende_pvz: "Keleiviui priklauso 400 eurų kompensacija, ypatingų aplinkybių nebuvo."
+    galia: "Paskambink įstaigai. Paklausk, ar jos sprendimas oro linijai privalomas ir ką įstaiga darys, jei ji nemokės."
+    galia_kur: ltsa
+    galia_teiginiai: [skrydis-ltsa]
+    neivykde: "Jei pinigų nėra, su įstaigos sprendimu eik pas teisininką. Teisme jis bus stiprus įrodymas."
+    neivykde_kur: teisine-pagalba
+    toliau: kreipsiuosi į teismą
+  laimejau:
+    inst: oro-linija
+    lauko_id: oro_linija
+    laukas: {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+    kaip_gauti: ["Teismo raštinėje ar svetainėje e.teismas.lt paprašyk vykdomojo rašto. Jo reikia antstoliui.", "Paklausk, kurią dieną sprendimas įsigaliojo.", "Jei oro linija yra kitoje šalyje, paklausk, kokio dokumento reikia vykdyti ten."]
+  pralaimejau:
+    laukas: {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+    lauko_id: oro_linija
+    prasau_pvz: "Priteisti 400 eurų kompensaciją."
+    atsake_pvz: "Teismas nusprendė, kad skrydis vėlavo dėl oro."
+    kodel_pvz: "Tuo pačiu metu kiti lėktuvai kilo laiku, bet teismas to nevertino."
+  teismas_nemoka:
+    sablonas: teismas
+    laukas: {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+    lauko_id: oro_linija
+    paantraste: DĖL KOMPENSACIJOS UŽ SKRYDĮ
+    antraste: "Įstaiga tavo pusėje, bet oro linija nemoka? Liko teismas"
+    santrauka: "Įstaigos sprendimas yra stiprus įrodymas. Teisininkas pasakys, ar dėl šios sumos verta ir koks kelias pigiausias."
+    sprendimo_etikete: Kada gavai paskutinį atsakymą
+    padaryta: "Priežiūros įstaiga nusprendė mano naudai. Oro linijos raštu prašiau sprendimą įvykdyti, bet pinigų negavau."
+    kodel_pvz: "Lapkričio 20 d. skrydis iš Vilniaus į Romą atvyko 5 valandomis vėliau."
+    atsake_pvz: "Oro linija rašo, kad su įstaigos sprendimu nesutinka."
+    prasau_pvz: "Gauti 400 eurų kompensaciją."
+  teismas_kitur:
+    sablonas: teismas
+    laukas: {id: oro_linija, etikete: Oro linijos pavadinimas, pvz: "AB „Oro linija“"}
+    lauko_id: oro_linija
+    paantraste: DĖL PINIGŲ UŽ NEĮVYKUSĮ SKRYDĮ
+    antraste: "Raštai nepadėjo? Paklausk, ar verta į teismą"
+    santrauka: "Oro linija ne iš ES arba skrydis ne iš ES, todėl bylinėtis gali tekti kitoje šalyje. Pirma pasverk sumą."
+    sprendimo_etikete: Kada gavai atsakymą
+    padaryta: "Oro linijai raštu rašiau du kartus. Pinigų negavau."
+    termino_veiksmas: "Paklausk, kurios šalies teismas spręstų ginčą. Mažai sumai dažnai geriau tinka banko kortelės ginčas arba kelionės draudimas."
+    kodel_pvz: "Skrydį iš Stambulo į Bankoką atšaukė, pinigų už bilietą negrąžina."
+    atsake_pvz: "Oro linija rašo, kad bilietas negrąžinamas."
+    prasau_pvz: "Atgauti 320 eurų už bilietą."
   derybos:
     inst: oro-linija
     lauko_id: oro_linija
@@ -77,7 +178,7 @@ sablonai:
     dalykas: dėl skrydžio
     kodel_pvz: "Skrydis buvo ilgesnis nei 1500 kilometrų, todėl vienam keleiviui priklauso 400 eurų. Kupono neprašiau."
     toliau: "prašysiu, kad ginčą spręstų keleivių teises prižiūrinti įstaiga arba teismas"
-    toliau_tau: "skųskis keleivių teises prižiūrinčiai įstaigai. Jei skridai iš Lietuvos, tai Lietuvos transporto saugos administracija. Jei jau pasiskundei, skundo neatsiimk"
+    toliau_tau: "skųskis keleivių teises prižiūrinčiai įstaigai. Jei skridai iš Lietuvos, tai Lietuvos transporto saugos administracija"
     toliau_kur: ltsa
     toliau_teiginiai: [skrydis-ltsa, skrydis-dydis]
   paskutinis:
