@@ -133,14 +133,14 @@
   teiginys: Konsultuoti turi iš karto. Jei tą dieną negali, turi paskirti laiką per 5 darbo dienas.
   aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
   straipsnis: 15 str.
-  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/f415f3527f8411e89188e16a6495e98c/format/ISO_PDF/
-  busena: nepatikrinta
+  nuoroda: https://www.klaipeda.lt/lt/-2/teisine-informacija/nemokama-teisine-pagalba/269
+  busena: is_istraukos
   data: 2026-12-28
-  citata: null
+  citata: pagalba suteikiama ne vėliau kaip per 5 darbo dienas nuo kreipimosi dienos
   terminas:
     kiek: 5
     vienetas: darbo_dienos
-  pastaba: 'Šaltiniai skiriasi: įstatymo pakeitime – „5 darbo dienos“, senesnėje redakcijoje ir VGTPT puslapyje – „5 dienos“. Dabartinės suvestinės redakcijos nemačiau.'
+  pastaba: 'Klaipėdos savivaldybės puslapis (perskaityta). Kai kur dar rašoma „5 dienos“. Dabartinės suvestinės įstatymo redakcijos nemačiau.'
 - id: bendra-tp-antrine-kas
   teiginys: Nemokamą ar iš dalies nemokamą advokatą (antrinę teisinę pagalbą) gauna mažas pajamas ir nedaug turto turintys žmonės. Kai kurioms žmonių grupėms pajamos ir turtas nevertinami.
   aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
