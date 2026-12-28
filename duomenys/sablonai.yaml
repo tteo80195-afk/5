@@ -469,7 +469,7 @@ istaiga:
 
 # Skundas dėl savivaldybės ar kitos įstaigos sprendimo (LAGK). DUOMENYS/05.
 skundas_lagk:
-  numatyta: {}
+  numatyta: {nuo: atsakas_data}
   pabaiga:
     kartu: true
     terminas: ["[[id]]-iki"]
@@ -504,7 +504,7 @@ skundas_lagk:
   terminai:
     - id: "[[id]]-iki"
       pavadinimas: "Skundas administracinių ginčų komisijai"
-      nuo: atsakas_data
+      nuo: "[[nuo]]"
       teiginys: lagk-terminas
       neperkelti: true
       istaigoje: true
@@ -520,7 +520,7 @@ skundas_lagk:
         - {id: istaiga, etikete: Kas atsisakė, pvz: "[[istaiga_pvz]]"}
         - {id: istaigos_adresas, etikete: Įstaigos adresas, pvz: "Gatvės g. 1, Miestas"}
         - {id: numeris, etikete: Sprendimo numeris ir data, pvz: "Nr. 000, 2026 m. gruodžio 8 d.", pagalba: "Jei atsisakė žodžiu, parašyk: „žodinis atsisakymas“ ir dieną."}
-        - {id: atsakas_data, etikete: Kada gavai sprendimą, tipas: data, is: atsakas_data}
+        - {id: atsakas_data, etikete: Kada gavai sprendimą, tipas: data, is: "[[nuo]]"}
         - {id: ko_prasei, etikete: Ko prašei, pvz: "[[ko_pvz]]"}
         - {id: ka_atsake, etikete: Kokią priežastį nurodė, tipas: ilgas, pvz: "[[atsake_pvz]]"}
         - {id: kodel_nesutinku, etikete: Kodėl sprendimas neteisingas ir kas tai rodo, tipas: ilgas, pvz: "[[kodel_pvz]]"}
@@ -560,7 +560,7 @@ skundas_lagk:
 
 # Skundas dėl „Sodros“ skyriaus sprendimo. DUOMENYS/05.
 skundas_sodra:
-  numatyta: {}
+  numatyta: {nuo: atsakas_data}
   pabaiga:
     kartu: true
     terminas: ["[[id]]-iki"]
@@ -595,7 +595,7 @@ skundas_sodra:
   terminai:
     - id: "[[id]]-iki"
       pavadinimas: "Skundas „Sodros“ valdybai"
-      nuo: atsakas_data
+      nuo: "[[nuo]]"
       teiginys: sodra-skundas-terminas
       paaiskinimas: "Skaičiuojame darbo dienas nuo dienos, kai gavai atsisakymą."
       praleidus: "Pateik skundą kartu su prašymu atnaujinti terminą. Nurodyk svarbią priežastį."
@@ -610,7 +610,7 @@ skundas_sodra:
         - {id: istaiga, etikete: Kas atsisakė, pvz: "„Sodros“ Vilniaus skyrius"}
         - {id: istaigos_adresas, etikete: Įstaigos adresas, pvz: "Gatvės g. 1, Miestas"}
         - {id: numeris, etikete: Sprendimo numeris ir data, pvz: "Nr. 000, 2026 m. gruodžio 8 d.", pagalba: "Jei atsisakė žodžiu, parašyk: „žodinis atsisakymas“ ir dieną."}
-        - {id: atsakas_data, etikete: Kada gavai sprendimą, tipas: data, is: atsakas_data}
+        - {id: atsakas_data, etikete: Kada gavai sprendimą, tipas: data, is: "[[nuo]]"}
         - {id: ko_prasei, etikete: Ko prašei, pvz: "[[ko_pvz]]"}
         - {id: ka_atsake, etikete: Kokią priežastį nurodė, tipas: ilgas, pvz: "[[atsake_pvz]]"}
         - {id: kodel_nesutinku, etikete: Kodėl sprendimas neteisingas ir kas tai rodo, tipas: ilgas, pvz: "[[kodel_pvz]]"}

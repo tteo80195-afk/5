@@ -1,0 +1,182 @@
+id: istaiga
+pavadinimas: Įstaiga atsisakė arba tyli
+trumpai: "„Sodra“, savivaldybė, Užimtumo tarnyba, migracija"
+ikona: istaiga
+paieska: [sodra atsisakė mokėti išmoką, sodra atsisakė, sodra nedavė išmokos, sodra tyli, sodra neatsako, savivaldybė atsisakė kompensacijos, savivaldybė atsisakė, savivaldybė nedavė pašalpos, savivaldybė neatsako į prašymą, savivaldybė tyli, užimtumo tarnyba atsisakė, užimtumo tarnyba neatsako, migracija atsisakė, migracija nedavė leidimo, migracija neatsako, įstaiga atsisakė, įstaiga neatsako į prašymą, valdininkai neatsako, atmetė mano prašymą, apskųsti įstaigos sprendimą, skundas dėl savivaldybės, nepaskyrė pašalpos, neskyrė išmokos]
+raktai: [sodra atsisakė, sodra nedavė, sodra neskyrė, sodra tyli, sodra neatsako, sodra atmetė, savivaldybė atsisakė, savivaldybė nedavė, savivaldybė neskyrė, savivaldybė tyli, savivaldybė neatsako, savivaldybė atmetė, tarnyba atsisakė, tarnyba nedavė, tarnyba neatsako, tarnyba tyli, migracija atsisakė, migracija nedavė, migracija neatsako, migracija tyli, migracija atmetė, įstaiga atsisakė, įstaiga tyli, įstaiga neatsako, valdininkai neatsako]
+pradzia: kas
+klausimai:
+  kas:
+    klausimas: Kuri įstaiga?
+    pagalba: "Jei gavai baudą, atidaryk situaciją „Gavau baudą ir nesutinku“."
+    atsakymai:
+      - {id: sodra, tekstas: "„Sodra“", i: ka_sodra}
+      - {id: savivaldybe, tekstas: Savivaldybė, i: ka}
+      - {id: uzt, tekstas: Užimtumo tarnyba, i: ka}
+      - {id: migracija, tekstas: Migracijos departamentas, i: "pabaiga:migracija"}
+      - {id: kita, tekstas: Kita valstybės įstaiga, i: ka}
+  ka_sodra:
+    klausimas: Ką ji padarė?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė arba davė mažiau, i: gauta_sodra}
+      - {id: tyli, tekstas: Tyli, i: "pabaiga:laukiu"}
+  ka:
+    klausimas: Ką ji padarė?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė arba davė mažiau, i: gauta}
+      - {id: tyli, tekstas: Tyli, i: "pabaiga:laukiu"}
+  gauta_sodra:
+    klausimas: Kurią dieną gavai atsisakymą?
+    tipas: data
+    riba: praeitis
+    i: "pabaiga:skundas_sodra"
+    nezinau: "pabaiga:skundas_sodra"
+  gauta:
+    klausimas: Kurią dieną gavai atsisakymą?
+    tipas: data
+    riba: praeitis
+    i: "pabaiga:skundas_lagk"
+    nezinau: "pabaiga:skundas_lagk"
+pabaigos:
+  laukiu:
+    antraste: "Paprašyk atsakymo raštu"
+    santrauka: "Pirma sužinok, ar tavo prašymą užregistravo. Įstaiga turi atsakyti {t:bendra-institucija-atsakymas}."
+  tyli:
+    etapas: true
+    antraste: "Vis dar tyli? Dėl tylėjimo gali skųstis"
+    santrauka: "Tylėjimas taip pat skundžiamas. Laikas tam ribotas, todėl nelauk trečio priminimo."
+  migracija:
+    antraste: "Pirma sužinok, kur ir iki kada skųsti šį sprendimą"
+    santrauka: "Migracijos sprendimams gali galioti kitos taisyklės ir trumpesnis laikas. Skambink teisininkui šiandien."
+eiga:
+  - kai: {pabaiga: [laukiu], kas: [sodra]}
+    klausimas: Ką atsakė „Sodra“?
+    atsakymai:
+      - {id: sodra, tekstas: Atsisakė, diena: "Kurią dieną gavai atsisakymą?", dienai: gauta_sodra, i: skundas_sodra, dokumentas: skundas-istaigai}
+      - {id: tyli, tekstas: Vis dar tyli, diena: "Kurią dieną pateikei pirmą prašymą?", i: tyli, dokumentas: skundas-del-tylejimo}
+  - kai: {pabaiga: [laukiu], ne: {kas: [sodra]}}
+    klausimas: Ką atsakė įstaiga?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė, diena: "Kurią dieną gavai atsisakymą?", dienai: gauta, i: skundas_lagk, dokumentas: skundas-istaigai}
+      - {id: tyli, tekstas: Vis dar tyli, diena: "Kurią dieną pateikei pirmą prašymą?", i: tyli, dokumentas: skundas-del-tylejimo}
+  - kai: {pabaiga: [skundas_sodra, skundas_lagk]}
+    klausimas: Kuo baigėsi skundas?
+    atsakymai:
+      - {id: atsisake, tekstas: Skundą atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
+sablonai:
+  skundas_sodra:
+    nuo: gauta_sodra
+    inst: sodra
+    ko_pvz: "skirti ligos išmoką"
+    atsake_pvz: "Trūksta stažo."
+    kodel_pvz: "Per paskutinius metus dirbau 8 mėnesius, darbo sutartį pridedu."
+  skundas_lagk:
+    nuo: gauta
+    inst: istaiga
+    istaiga_pvz: Savivaldybės administracija
+    ko_pvz: "skirti būsto šildymo kompensaciją"
+    atsake_pvz: "Viršytos pajamos."
+    kodel_pvz: "Įskaitė buvusio sutuoktinio pajamas, nors gyvename atskirai."
+  teismas:
+    laukas: {id: istaiga, etikete: Kas priėmė sprendimą, pvz: Savivaldybės administracija}
+    lauko_id: istaiga
+    paantraste: DĖL ĮSTAIGOS SPRENDIMO
+    antraste: "Skundą atmetė? Paklausk teisininko apie teismą"
+    santrauka: "Laikas kreiptis į teismą trumpas. Jis turi būti parašytas pačiame sprendime."
+    sprendimo_etikete: Kada gavai paskutinį sprendimą
+    padaryta: "Prašiau įstaigos, gavau neigiamą atsakymą ir jį apskundžiau."
+    termino_veiksmas: "Surask sprendime sakinį, kaip ir iki kada jį skųsti. Jei jo nėra, paskambink ir paklausk."
+    termino_teiginiai: [sodra-valdyba-teismas]
+    kodel_pvz: "Prašiau kompensacijos, bet įskaitė ne mano pajamas."
+    atsake_pvz: "Viršytos pajamos."
+    prasau_pvz: "Gauti kompensaciją nuo prašymo dienos."
+irodymai:
+  - {id: sprendimas, tekstas: "Nufotografuok visą sprendimą ir voką. Išsaugok el. laišką ar pranešimą su data.", kodel: "Nuo gavimo dienos skaičiuojamas skundo laikas."}
+  - {id: prasymas, tekstas: "Susirask savo prašymą ir jo registracijos numerį.", kodel: "Jis parodo, ko ir kada prašei."}
+  - {id: priedai, tekstas: "Išsaugok visus dokumentus, kuriuos pridėjai prie prašymo."}
+  - {id: pokalbiai, tekstas: "Užsirašyk, kada skambinai, su kuo kalbėjai ir ką pasakė."}
+veiksmai:
+  - {id: l-klausk, kai: {pabaiga: [laukiu]}, kada: siandien, tekstas: "Paskambink ir sužinok prašymo registracijos numerį. Paklausk, iki kurios dienos turi atsakyti.", kur: istaiga, teiginiai: [bendra-institucija-atsakymas]}
+  - {id: l-rasyk, kai: {pabaiga: [laukiu]}, kada: siandien, tekstas: "Parašyk priminimą ir paprašyk sprendimo raštu.", dokumentas: priminimas, kur: istaiga}
+  - {id: l-skaiciuok, kai: {pabaiga: [laukiu], ne: {kas: [sodra]}}, kada: savaite, tekstas: "Pažymėk kalendoriuje dieną, kai baigiasi laikas atsakyti. Nuo jos skaičiuojamas laikas skųstis dėl tylėjimo.", kur: lagk, teiginiai: [lagk-tyli]}
+  - {id: l-skaiciuok-s, kai: {pabaiga: [laukiu], kas: [sodra]}, kada: savaite, tekstas: "Pažymėk kalendoriuje dieną, kai baigiasi laikas atsakyti. Nuo jos skaičiuojamas laikas skųstis dėl tylėjimo.", kur: sodros-valdyba, teiginiai: [sodra-skundas-tyli]}
+  - {id: l-truksta, kai: {pabaiga: [laukiu]}, kada: savaite, tekstas: "Paklausk, ar netrūksta dokumento. Jei trūksta, pristatyk jį iškart.", kur: istaiga}
+  - {id: t-diena, kai: {pabaiga: [tyli]}, kada: siandien, tekstas: "Suskaičiuok, kada baigėsi laikas atsakyti. Jei dar nesibaigė, skundą pasiruošk ir palauk tos dienos.", teiginiai: [bendra-institucija-atsakymas]}
+  - {id: t-skundas, kai: {pabaiga: [tyli], ne: {kas: [sodra]}}, kada: siandien, tekstas: "Pateik skundą dėl tylėjimo administracinių ginčų komisijai.", kaip: ["Nunešk pats, siųsk paštu arba per E. pristatymą.", "Paprasto el. laiško neužtenka: reikia kvalifikuoto elektroninio parašo."], dokumentas: skundas-del-tylejimo, kur: lagk, teiginiai: [lagk-tyli, lagk-kaip, lagk-nemokamai]}
+  - {id: t-skundas-s, kai: {pabaiga: [tyli], kas: [sodra]}, kada: siandien, tekstas: "Pateik skundą dėl tylėjimo „Sodros“ valdybai.", kaip: ["Siųsk per „Sodros“ paskyrą, paštu arba atnešk į skyrių.", "Paprašyk registracijos numerio."], dokumentas: skundas-del-tylejimo, kur: sodros-valdyba, teiginiai: [sodra-skundas-tyli, sodra-valdyba-atsako]}
+  - {id: t-konsultacija, kai: {pabaiga: [tyli]}, kada: savaite, tekstas: "Parodyk skundą teisininkui nemokamoje konsultacijoje savivaldybėje.", kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]}
+  - {id: t-nueik, kai: {pabaiga: [tyli]}, kada: savaite, tekstas: "Nueik į įstaigą su prašymo kopija. Paprašyk ant jos uždėti gavimo datą."}
+  - {id: m-sprendimas, kai: {pabaiga: [migracija]}, kada: siandien, tekstas: "Surask sprendime sakinį, kam ir iki kada gali jį skųsti. Jei jo nėra, paskambink ir paklausk.", kur: migracija}
+  - {id: m-teisininkas, kai: {pabaiga: [migracija]}, kada: siandien, tekstas: "Paskambink dėl nemokamos teisininko pagalbos. Pasakyk, kad sprendimas yra migracijos ir laikas gali baigtis.", kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]}
+  - {id: m-rasyk, kai: {pabaiga: [migracija]}, kada: siandien, tekstas: "Jei atsisakė tik žodžiu arba tyli, paprašyk sprendimo raštu.", kaip: ["Šis prašymas skundo laiko gali nestabdyti."], dokumentas: priminimas, kur: migracija, teiginiai: [bendra-institucija-atsakymas]}
+  - {id: m-neisvyk, kai: {pabaiga: [migracija]}, kada: savaite, tekstas: "Jei leidimas gyventi baigiasi, paklausk, ar gali likti Lietuvoje, kol skundas nagrinėjamas.", kur: migracija}
+terminai: []
+dokumentai:
+  - id: priminimas
+    kai: {pabaiga: [laukiu, migracija]}
+    pavadinimas: Priminimas įstaigai
+    paaiskinimas: "Prašymas atsakyti raštu ir pasakyti, kur skųsti."
+    laukai:
+      - {id: istaiga, etikete: Įstaigos pavadinimas, pvz: Savivaldybės administracija}
+      - {id: ko_prasei, etikete: Ko prašei, pvz: "skirti būsto šildymo kompensaciją"}
+      - {id: pirmas_rastas, etikete: Kada pateikei prašymą, tipas: data}
+      - {id: numeris, etikete: Prašymo numeris, neprivalomas: true, pvz: "Nr. 000"}
+    gavejas: ["{{istaiga}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL RAŠTIŠKO SPRENDIMO
+    pastraipos:
+      - "{{pirmas_rastas}} pateikiau prašymą. Jo esmė: {{ko_prasei}}."
+      - {jei: numeris, tekstas: "Registracijos numeris: {{numeris}}."}
+      - "Rašytinio sprendimo iki šiol neturiu."
+      - "Prašau:"
+      - sarasas:
+          - "Mano prašymą išnagrinėti {{str:bendra-institucija-atsakymas}}."
+          - "Sprendimą atsiųsti raštu, su priežastimis ir teisės akto straipsniu."
+          - "Nurodyti, kam ir iki kurios dienos galiu sprendimą skųsti."
+          - "Jei trūksta dokumentų, parašyti, kokių tiksliai."
+      - "Šis prašymas nereiškia, kad atsisakau teisės skųstis dėl sprendimo ar dėl jo nebuvimo."
+    priedai: ["Pirmojo prašymo kopija"]
+    kaip_pateikti: ["Siųsk per e. pristatymą, el. paštu arba atnešk.", "Paprašyk registracijos numerio."]
+  - id: skundas-del-tylejimo
+    kai: {pabaiga: [tyli]}
+    pavadinimas: Skundas dėl tylėjimo
+    paaiskinimas: "Raštas, kuriuo prašai įpareigoti įstaigą priimti sprendimą."
+    siuntejo_vaidmuo: Pareiškėjas (-a)
+    butini: [telefonas]
+    laukai:
+      - {id: asmens_kodas, nesaugoti: true, apie_tave: true, etikete: Tavo asmens kodas, pvz: "00000000000", pagalba: "Skunde jis reikalingas. Šioje programoje jo neišsaugome. Gali palikti tuščią ir įrašyti ranka."}
+      - {id: istaiga, etikete: Kas neatsako, pvz: Savivaldybės administracija}
+      - {id: istaigos_adresas, etikete: Įstaigos adresas, pvz: "Gatvės g. 1, Miestas"}
+      - {id: ko_prasei, etikete: Ko prašei, pvz: "skirti būsto šildymo kompensaciją"}
+      - {id: atsakas_data, etikete: Kada pateikei prašymą, tipas: data, is: atsakas_data}
+      - {id: numeris, etikete: Prašymo numeris, neprivalomas: true, pvz: "Nr. 000"}
+      - {id: priminiau, etikete: Kada priminei, neprivalomas: true, tipas: data}
+    gavejas:
+      - {kai: {kas: [sodra]}, tekstas: "Valstybinio socialinio draudimo fondo valdybai"}
+      - {kai: {ne: {kas: [sodra]}}, tekstas: "Lietuvos administracinių ginčų komisijai"}
+      - "Atsakovas: {{istaiga}}, {{istaigos_adresas}}"
+    antraste: SKUNDAS
+    paantraste: DĖL ĮSTAIGOS NEVEIKIMO
+    pastraipos:
+      - "{{atsakas_data}} pateikiau prašymą. Jo esmė: {{ko_prasei}}. Įstaiga: {{istaiga}}."
+      - {jei: numeris, tekstas: "Prašymo registracijos numeris: {{numeris}}."}
+      - {jei: priminiau, tekstas: "Apie prašymą raštu priminiau {{priminiau}}."}
+      - "Įstatymas nustato, per kiek laiko įstaiga turi atsakyti {{str:bendra-institucija-atsakymas}}. Šis laikas baigėsi, o sprendimo negavau."
+      - "Prašau:"
+      - sarasas:
+          - "Pripažinti, kad įstaiga laiku nepriėmė sprendimo."
+          - "Įpareigoti ją išnagrinėti mano prašymą ir atsakyti raštu."
+          - {kai: {ne: {kas: [sodra]}}, tekstas: "Bylą nagrinėti rašytiniu būdu."}
+    priedai: ["Prašymo kopija ir jo pateikimo įrodymas", "Priminimo kopija, jei priminei"]
+    kaip_pateikti: ["Nunešk, siųsk paštu arba per E. pristatymą. Siunčiant el. paštu reikia kvalifikuoto elektroninio parašo.", "Pasilik kopiją ir išsiuntimo įrodymą."]
+telefonai:
+  - {id: istaiga, kam: istaiga, kai: {pabaiga: [laukiu, tyli]}, tikslas: Skambutis įstaigai, sakyk: ["Laba diena. Pateikiau prašymą ir vis dar neturiu atsakymo raštu. Noriu sužinoti, kas jį nagrinėja."], klausk: ["Koks registracijos numeris?", "Kurią dieną bus sprendimas?", "Ar trūksta kokio dokumento?"], uzsirasyk: [Registracijos numeris, Atsakymo diena, Darbuotojo vardas]}
+  - {id: migracija, kam: migracija, kai: {pabaiga: [migracija]}, tikslas: Skambutis migracijai, sakyk: ["Laba diena. Skambinu dėl savo prašymo. Noriu sužinoti sprendimą ir kaip jį skųsti."], klausk: ["Kam ir iki kurios dienos galiu skųsti?", "Ar galiu likti Lietuvoje, kol skundas nagrinėjamas?"], uzsirasyk: [Prašymo numeris, Skundo terminas, Darbuotojo vardas]}
+klaidos:
+  - {kai: {pabaiga: [laukiu, tyli, migracija]}, tekstas: "Patikėti žodiniu „jums nepriklauso“. Paprašyk to raštu."}
+  - {kai: {pabaiga: [laukiu, tyli, migracija]}, tekstas: "Siųsti prašymą be registracijos numerio. Tada sunku įrodyti, kad jį gavo."}
+  - {kai: {pabaiga: [laukiu, tyli]}, tekstas: "Priminti vėl ir vėl, kol praeina laikas skųstis dėl tylėjimo."}
+  - {kai: {pabaiga: [migracija]}, tekstas: "Laukti kito prašymo rezultato ir praleisti skundo laiką."}
+teisininkas:
+  - {kai: {pabaiga: [laukiu, tyli]}, tekstas: "Suma tau didelė arba be išmokos negali pragyventi."}
+  - {kai: {pabaiga: [migracija]}, tekstas: "Gavai sprendimą išvykti arba baigiasi leidimas gyventi. Skambink šiandien."}

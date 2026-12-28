@@ -41,6 +41,7 @@
 - {id: oro-linija, pavadinimas: Oro linija, ka_daro: "Įmonė, kuri skraidino. Prašymo formos ieškok jos svetainės pagalbos skiltyje.", telefonas: null, nuoroda: null, busena: patikrinta, data: 2026-12-28}
 - {id: ltsa, pavadinimas: Lietuvos transporto saugos administracija, ka_daro: "Nagrinėja oro keleivių skundus dėl skrydžių iš Lietuvos.", telefonas: null, nuoroda: "https://ltsa.lrv.lt/en/sector-activities/civil-aviation/air-passenger-rights", busena: is_istraukos, data: 2026-12-28}
 - {id: konsulatas, pavadinimas: Lietuvos ambasada ar konsulatas, ka_daro: "Padeda Lietuvos piliečiams užsienyje. Numerį rasi ambasados svetainėje.", telefonas: null, nuoroda: "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/consular-protection/index_lt.htm", busena: is_istraukos, data: 2026-12-28}
+- {id: istaiga, pavadinimas: "Įstaiga, į kurią kreipeisi", ka_daro: "Telefoną ir adresą rasi jos rašte arba svetainėje.", telefonas: null, nuoroda: null, busena: patikrinta, data: 2026-12-28}
 - {id: skolininkas, pavadinimas: Skolininkas, ka_daro: "Žmogus, kuriam paskolinai. Rašyk taip, kad liktų įrodymas.", telefonas: null, nuoroda: null, busena: patikrinta, data: 2026-12-28}
 - {id: kitas-tevas, pavadinimas: Kitas vaiko tėvas ar mama, ka_daro: "Turi prisidėti prie vaiko išlaikymo. Kreipkis raštu.", telefonas: null, nuoroda: null, busena: patikrinta, data: 2026-12-28}
 - {id: kaimynas, pavadinimas: Kaimynas, ka_daro: "Žmogus, su kuriuo tariesi. Rašyk trumpai ir ramiai, kopiją pasilik.", telefonas: null, nuoroda: null, busena: patikrinta, data: 2026-12-28}

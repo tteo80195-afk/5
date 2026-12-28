@@ -7,7 +7,7 @@ import { institucijosSchema, kalbosSchema, kitosTemosSchema, krizesSchema, situa
 
 export const APLANKAS = join(import.meta.dirname, '..', 'duomenys');
 /** Tvarka pirmame ekrane. */
-const TVARKA = ['atleido', 'nesumokejo', 'pardavejas', 'bauda', 'depozitas', 'kaimynas', 'eismo-ivykis', 'mirtis', 'gime', 'sukciai', 'saskaita', 'antstolis', 'nedarbas', 'dokumentai', 'skrydis', 'skyrybos', 'islaikymas', 'skola'];
+const TVARKA = ['atleido', 'nesumokejo', 'pardavejas', 'bauda', 'depozitas', 'kaimynas', 'eismo-ivykis', 'mirtis', 'gime', 'sukciai', 'saskaita', 'antstolis', 'nedarbas', 'dokumentai', 'skrydis', 'skyrybos', 'islaikymas', 'skola', 'istaiga'];
 
 type Mazgas = Record<string, any>;
 const DALYS = ['veiksmai', 'dokumentai', 'telefonai', 'klaidos', 'teisininkas', 'terminai'] as const;

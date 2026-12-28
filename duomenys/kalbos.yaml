@@ -22,6 +22,7 @@
     skyrybos: [Развод, хочу развестись, муж не дает развод, раздел имущества, развод через нотариуса, расторгнуть брак]
     islaikymas: [Не получаю алименты на ребенка, алименты, отец не платит алименты, подать на алименты, бывший муж не платит на детей, уменьшить алименты]
     skola: [Человек не возвращает мне долг, друг не отдает долг, одолжил деньги другу, вернуть долг, долговая расписка, должник не платит]
+    istaiga: [Учреждение отказало или молчит, содра отказала, самоуправление отказало, миграция отказала, учреждение не отвечает на заявление, обжаловать решение учреждения]
 - id: uk
   rasta: "Знайдено: {n}. Виберіть найближче."
   eilute: "Запитання, плани й документи литовською мовою. Якою мовою вам відповість інспекція праці (VDI) або безоплатна юридична допомога, запитайте телефоном."
@@ -45,6 +46,7 @@
     skyrybos: [Розлучення, хочу розлучитися, чоловік не дає розлучення, поділ майна, розлучення через нотаріуса, розірвати шлюб]
     islaikymas: [Не отримую аліменти на дитину, аліменти, батько не платить аліменти, подати на аліменти, колишній чоловік не платить на дітей, зменшити аліменти]
     skola: [Людина не повертає мені борг, друг не віддає борг, позичив гроші другу, повернути борг, боргова розписка, боржник не платить]
+    istaiga: [Установа відмовила або мовчить, содра відмовила, самоврядування відмовило, міграція відмовила, установа не відповідає на заяву, оскаржити рішення установи]
 - id: pl
   rasta: "Znaleziono: {n}. Wybierz najbliższe."
   eilute: "Pytania, plany i dokumenty są po litewsku. W jakim języku odpowie inspekcja pracy (VDI) albo bezpłatna pomoc prawna, zapytaj przez telefon."
@@ -68,6 +70,7 @@
     skyrybos: [Rozwód, chcę się rozwieść, mąż nie chce rozwodu, podział majątku, rozwód u notariusza, rozwiązać małżeństwo]
     islaikymas: [Nie dostaję alimentów na dziecko, alimenty, ojciec nie płaci alimentów, pozew o alimenty, były mąż nie płaci na dzieci, zmniejszyć alimenty]
     skola: [Ktoś nie oddaje mi długu, kolega nie oddaje długu, pożyczyłem pieniądze koledze, odzyskać dług, dłużnik nie płaci, pożyczka dla znajomego]
+    istaiga: [Urząd odmówił albo milczy, sodra odmówiła, samorząd odmówił, urząd nie odpowiada na wniosek, odwołać się od decyzji urzędu, migracja odmówiła]
 - id: en
   rasta: "Found: {n}. Choose the closest one."
   eilute: "The questions, plans and documents are in Lithuanian. Ask by phone which languages the labour inspectorate (VDI) or free legal aid can answer in."
@@ -91,3 +94,4 @@
     skyrybos: [Divorce, i want a divorce, my husband refuses divorce, split property, divorce at a notary, end my marriage]
     islaikymas: [I get no child support, child maintenance, father does not pay child support, alimony for my child, ex husband does not pay for kids, reduce child support]
     skola: [Someone owes me money, friend owes me money, friend will not pay me back, i lent money to a friend, get my loan back, personal loan not repaid]
+    istaiga: [An office refused or does not answer, sodra refused, municipality refused, migration department refused, office does not reply to my application, appeal a government office decision]
