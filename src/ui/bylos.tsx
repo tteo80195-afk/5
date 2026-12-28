@@ -3,7 +3,7 @@ import { siandien } from '../variklis/datos.ts';
 import { sudarykPlana, type Planas } from '../variklis/planas.ts';
 import { likoZodziais, terminoBukle, type TerminoBukle } from '../variklis/terminai.ts';
 import { istrinkByla, useBusena, type Byla } from '../saugykla.ts';
-import { Antraste, dataEkranui, situacija } from './bendra.tsx';
+import { Antraste, dataEkranui, fokusasAntrastei, situacija } from './bendra.tsx';
 import { Ikona } from './ikonos.tsx';
 
 /** Duomenims atsinaujinus senos bylos atsakymai gali nebetikti – tada plano nėra. */
@@ -75,7 +75,7 @@ export function Bylos() {
               </a>
               {p?.padetis.eiga && <a class="mygtukas antrinis" href={`#/byla/${b.id}/atsakas`}>{p.padetis.eiga.klausimas}</a>}
               <button type="button" class="mygtukas antrinis" aria-label={`Ištrinti planą „${s?.pavadinimas}“`}
-                onClick={() => { if (confirm('Ištrinti šį planą ir jo dokumentų duomenis? Atkurti nebus galima.')) istrinkByla(b.id); }}>
+                onClick={() => { if (confirm('Ištrinti šį planą ir jo dokumentų duomenis? Atkurti nebus galima.')) { istrinkByla(b.id); fokusasAntrastei(); } }}>
                 <Ikona v="siuksles" />Ištrinti
               </button>
             </li>

@@ -38,7 +38,7 @@ export interface Planas {
   dokumentai: Dokumentas[];
   /** Planas, koks buvo prieš paskutinį kitos pusės atsakymą. */
   pries: Planas | undefined;
-  /** Ankstesnių etapų raštai (pvz., pirmoji pretenzija). */
+  /** Ankstesnių etapų rastai (pvz., pirmoji pretenzija). */
   ankstesni: Dokumentas[];
   padetis: Padetis;
   irodymai: Irodymas[];
@@ -208,4 +208,31 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
       return t;
     }),
   };
+}
+
+export const KADA_EILE: Kada[] = ['dabar', 'siandien', 'savaite', 'veliau'];
+
+/**
+ * Iki trijų darbų, nuo kurių pradėti. Raštas, kurį šiandien liepia parašyti antraštė, ir darbas, nuo kurio
+ * priklauso terminas, tarp jų turi būti visada; pirmas lieka pirmas (dažniausiai tai saugumas ar 112).
+ */
+export function pirmiDarbai(p: Planas, atlikta: string[]): string[] {
+  const visi = KADA_EILE.flatMap((k) => p.veiksmai[k]);
+  const like = visi.filter((v) => !atlikta.includes(v.id));
+  const r = (like.length ? like : visi).slice(0, 3);
+  const rastas = p.padetis.zingsniai.at(-1)?.atsakas.dokumentas;
+  const antras = rastas && like.find((v) => v.dokumentas === rastas);
+  if (antras) return [antras, ...r.filter((v) => v !== antras).slice(0, 2)].map((v) => v.id);
+  const rastai = like.filter((v) => v.dokumentas);
+  // Antraštė „...parašyk paaiškinimą“ ir darbas „Parašyk paaiškinimą įstaigai“ atpažįstami iš bendros žodžio šaknies.
+  const saknys = (p.antraste.toLowerCase().match(/[a-ząčęėįšųūž]{8,}/g) ?? []).map((z) => z.slice(0, 7)).filter((z) => !/^(parašyk|šiandie|kreipki|vartoto)/.test(z));
+  const zodziai = (v: PlanoVeiksmas) => `${v.tekstas} ${p.dokumentai.find((d) => d.id === v.dokumentas)?.pavadinimas ?? ''}`.toLowerCase();
+  const butini = [...new Set([
+    /rašt|rašy/i.test(p.antraste) ? rastai.find((v) => saknys.some((z) => zodziai(v).includes(z))) ?? rastai.find((v) => p.veiksmai.dabar.includes(v) || p.veiksmai.siandien.includes(v)) : undefined,
+    like.find((v) => v.dokumentas && v.iki?.some((id) => p.padetis.pabaiga.terminas?.includes(id))),
+  ])].filter((v): v is PlanoVeiksmas => !!v && !r.includes(v));
+  if (!butini.length) return r.map((v) => v.id);
+  const lieka = r.filter((v) => !v.dokumentas).slice(0, 3 - butini.length - r.filter((v) => v.dokumentas).length);
+  const imami = new Set([...lieka, ...r.filter((v) => v.dokumentas), ...butini]);
+  return visi.filter((v) => imami.has(v)).slice(0, 3).map((v) => v.id);
 }

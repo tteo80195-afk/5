@@ -1,8 +1,9 @@
-import { useState } from 'preact/hooks';
-import { atsakoRaktas, beAtsakymu, NEZINAU } from '../variklis/medis.ts';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { arData, siandien } from '../variklis/datos.ts';
+import { arSiuntimoDiena, atsakoRaktas, beAtsakymu, NEZINAU } from '../variklis/medis.ts';
 import type { Planas } from '../variklis/planas.ts';
 import { keiskByla, type Byla } from '../saugykla.ts';
-import { dataEkranui } from './bendra.tsx';
+import { dataEkranui, fokusasAntrastei } from './bendra.tsx';
 import { Ikona } from './ikonos.tsx';
 import { DatosKlausimas } from './vedlys.tsx';
 
@@ -11,7 +12,14 @@ export function KitaPuse({ b, p, atverta }: { b: Byla; p: Planas; atverta: boole
   const { eiga, zingsniai } = p.padetis;
   const [id, setId] = useState<string>();
   const a = eiga?.atsakymai.find((x) => x.id === id);
+  const antraste = useRef<HTMLHeadingElement>(null), sarasas = useRef<HTMLUListElement>(null), buvo = useRef(false);
+  // Paspaustas mygtukas dingsta, todėl fokusą perkeliame ten, kur žmogus tęsia.
+  useEffect(() => { if (id) antraste.current?.focus(); else if (buvo.current) sarasas.current?.querySelector('button')?.focus(); buvo.current = !!id; }, [id]);
+  // Atsakymas negali būti ankstesnis už tai, kas jau įvyko.
+  const ankstesnes = zingsniai.length ? [zingsniai.at(-1)!.diena] : Object.values(b.atsakymai);
+  const nuo = ankstesnes.filter((x) => arData(x) && x <= siandien()).sort()[0];
   const irasyk = (diena: string) => {
+    fokusasAntrastei();
     const raktas = atsakoRaktas(zingsniai.length + 1);
     setId(undefined);
     keiskByla(b.id, (x) => ({ atsakymai: { ...x.atsakymai, [raktas]: a!.id, [`${raktas}_data`]: diena } }));
@@ -20,21 +28,21 @@ export function KitaPuse({ b, p, atverta }: { b: Byla; p: Planas; atverta: boole
     <section id="atsakas" tabIndex={-1} class="kita-puse" aria-label="Ką atsakė kita pusė">
       {zingsniai.length > 0 && (
         <ul class="kas-atsakyta">{zingsniai.map((z, n) => (
-          <li key={n}><span>{z.eiga.klausimas} <strong>{z.atsakas.tekstas}</strong>{z.diena !== NEZINAU && <> ({dataEkranui(z.diena).replace(/\.$/, '')}.)</>}</span>
-            <button type="button" class="tekstinis" onClick={() => keiskByla(b.id, (x) => ({ atsakymai: beAtsakymu(x.atsakymai, n) }))}>Keisti<span class="sr"> atsakymą: {z.eiga.klausimas}</span></button></li>
+          <li key={n}><span>{z.eiga.klausimas} <strong>{z.atsakas.tekstas}</strong>{z.diena !== NEZINAU && <> ({arSiuntimoDiena(z) && 'kreipeisi '}{dataEkranui(z.diena).replace(/\.$/, '')}.)</>}</span>
+            <button type="button" class="tekstinis" onClick={() => { fokusasAntrastei(); keiskByla(b.id, (x) => ({ atsakymai: beAtsakymu(x.atsakymai, n) })); }}>Keisti<span class="sr"> atsakymą: {z.eiga.klausimas}</span></button></li>
         ))}</ul>
       )}
       {eiga && (
         <details open={atverta}>
           <summary><span><strong>{eiga.klausimas}</strong><small>Kai sulauksi atsakymo, grįžk čia. Planą pakeisime ir paruošime kitą raštą.</small></span></summary>
           {!a ? (
-            <ul class="atsakymai">{eiga.atsakymai.map((x) => (
+            <ul class="atsakymai" ref={sarasas}>{eiga.atsakymai.map((x) => (
               <li key={x.id}><button type="button" onClick={() => setId(x.id)}><span><strong>{x.tekstas}</strong>{x.paaiskinimas && <small>{x.paaiskinimas}</small>}</span><Ikona v="rodykle" /></button></li>
             ))}</ul>
           ) : (
             <div class="atsako-diena">
-              <h3>{a.diena}</h3>
-              <DatosKlausimas key={a.id} k={{ riba: 'praeitis', nezinau: 'taip' }} pradine={undefined} atsakyk={irasyk} />
+              <h3 ref={antraste} tabIndex={-1}>{a.diena}</h3>
+              <DatosKlausimas key={a.id} k={{ riba: 'praeitis', nezinau: 'taip', nuo }} pradine={undefined} atsakyk={irasyk} />
               <button type="button" class="tekstinis" onClick={() => setId(undefined)}>Pasirinkti kitą atsakymą</button>
             </div>
           )}

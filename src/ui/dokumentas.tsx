@@ -1,20 +1,18 @@
 import { useMemo, useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
 import { siandien } from '../variklis/datos.ts';
-import { kaipTekstas, SIUNTEJAS, siuntejoLaukai, trukstami, uzpildyk, type ParuostasDokumentas } from '../variklis/dokumentas.ts';
+import { datosKlaida, kaipTekstas, perkelti, SIUNTEJAS, siuntejoLaukai, trukstami, uzpildyk, type ParuostasDokumentas } from '../variklis/dokumentas.ts';
 import { dokumentoPlanas } from '../variklis/planas.ts';
 import type { Laukas } from '../variklis/tipai.ts';
-import { NEZINAU } from '../variklis/medis.ts';
 import { keisk, keiskByla, useBusena } from '../saugykla.ts';
 import { Antraste, atsisiusk } from './bendra.tsx';
 import { bylosPlanas } from './bylos.tsx';
 import { Ikona } from './ikonos.tsx';
 import { NeraEkrano } from './programa.tsx';
 
-/** Laukai, kurie toje pačioje byloje visuose raštuose reiškia tą patį. */
-const KARTOJASI = new Set(['darbdavys', 'darbdavio_kodas', 'darbdavio_adresas', 'pareigos', 'pardavejas', 'nuomotojas', 'nuomotojo_adresas', 'imone', 'bankas', 'draudikas', 'antstolis', 'kreditorius', 'istaiga', 'savivaldybe', 'kam',
-  'suma', 'saskaita', 'butas', 'sutartis', 'preke', 'pirkau', 'problema', 'numeris', 'auto', 'uz_ka', 'byla', 'kodas', 'skola', 'ka_atsake', 'kodel_nesutinku', 'pradzia', 'aplinkybes', 'bylos_nr', 'mano_auto', 'kitas_auto', 'vieta']);
 const UZ_KITA: Record<string, string> = { vardas: 'Vardas ir pavardė to, kuriam padedi', adresas: 'Šio žmogaus adresas', telefonas: 'Telefonas atsakymui', pastas: 'El. paštas atsakymui' };
+/** Pildant už kitą žmogų „Tavo asmens kodas“ reikštų padėjėjo kodą. */
+const uzKita = (l: Laukas): Laukas => ({ ...l, etikete: UZ_KITA[l.id] ?? l.etikete.replace(/^Tavo (.)/, (_, r: string) => `Šio žmogaus ${r}`) });
 
 async function sriftas(vardas: string) {
   const a = await fetch(`./sriftai/dokumentas-${vardas}.ttf`);
@@ -35,16 +33,12 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
   if (!b || !planas || !p || !d) return <NeraEkrano />;
 
   // Kas jau parašyta kitame šios bylos rašte (gavėjas, suma, sąskaita), antrą kartą nerašoma.
-  const kiti = [...planas.dokumentai, ...planas.ankstesni].filter((x) => x.id !== dokId);
-  const pradines = Object.fromEntries(d.laukai.flatMap((l) => {
-    const a = [l.is ?? []].flat().map((id) => p.padetis.atsakymai[id]).find((x) => x && x !== NEZINAU)
-      ?? (KARTOJASI.has(l.id) ? kiti.filter((x) => x.laukai.some((y) => y.id === l.id && y.tipas === l.tipas)).map((x) => b.dokumentai[x.id]?.[l.id]).find((x) => x?.trim()) : undefined);
-    return a ? [[l.id, a]] : [];
-  }));
+  const pradines = perkelti(d, [...planas.dokumentai, ...planas.ankstesni], b.dokumentai, p.padetis);
   const zmogus = b.uz ?? siuntejas;
   const reiksmes = { ...pradines, ...b.dokumentai[dokId], ...zmogus, ...jautrus };
   const paruostas = uzpildyk(d, reiksmes, p.atsakymai, p.pabaigosId, duomenys.teiginiai, siandien());
   const truksta = trukstami(d, reiksmes);
+  const blogos = d.laukai.filter((l) => datosKlaida(l, reiksmes[l.id], siandien()));
   const pasiraso = `Pasirašyti turi ${b.uz?.vardas?.trim() || 'tas žmogus'}. Jei pasirašai tu, reikia įgaliojimo. Jį pridėk.`;
 
   const rasyk = (l: Laukas, v: string) => {
@@ -83,14 +77,15 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
         <form class="dok-forma" onSubmit={(e) => e.preventDefault()}>
           <h2>Įrašyk duomenis</h2>
           <p class="smulku">Tekstas dokumente keičiasi iškart. Duomenys lieka tik šiame įrenginyje.</p>
-          <fieldset><legend>{b.uz ? 'Apie žmogų, kuriam padedi' : 'Apie tave'}</legend>{[...siuntejoLaukai(d).map((l) => ({ ...l, ...(b.uz ? { etikete: UZ_KITA[l.id]! } : {}), ...(d.butini?.includes(l.id) ? { neprivalomas: false } : {}) })), ...d.laukai.filter((l) => l.apie_tave)].map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
+          <fieldset><legend>{b.uz ? 'Apie žmogų, kuriam padedi' : 'Apie tave'}</legend>{[...siuntejoLaukai(d).map((l) => ({ ...l, ...(d.butini?.includes(l.id) ? { neprivalomas: false } : {}) })), ...d.laukai.filter((l) => l.apie_tave)].map((l) => (b.uz ? uzKita(l) : l)).map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
           <fieldset><legend>Apie tai, kas nutiko</legend>{d.laukai.filter((l) => !l.apie_tave).map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
         </form>
         <div class="dok-puse">
           <h2>Tavo dokumentas</h2>
           <Lapas p={paruostas} />
-          <p class={truksta.length ? 'truksta' : 'viskas'} role="status">
-            {truksta.length ? `Dar neįrašyta: ${truksta.map((l) => (b.uz && UZ_KITA[l.id] ? { ...l, etikete: UZ_KITA[l.id]! } : l)).map((l) => l.etikete[0]!.toLowerCase() + l.etikete.slice(1)).join(', ')}. Tuščios vietos liks brūkšniais, galėsi įrašyti ranka.` : 'Viskas įrašyta. Perskaityk dar kartą ir pasirašyk.'}
+          <p class={truksta.length || blogos.length ? 'truksta' : 'viskas'} role="status">
+            {blogos.length > 0 && `Patikrink datą: ${blogos.map((l) => l.etikete[0]!.toLowerCase() + l.etikete.slice(1)).join(', ')}. `}
+            {truksta.length ? `Dar neįrašyta: ${truksta.map((l) => (b.uz ? uzKita(l) : l)).map((l) => l.etikete[0]!.toLowerCase() + l.etikete.slice(1)).join(', ')}. Tuščios vietos liks brūkšniais, galėsi įrašyti ranka.` : !blogos.length && 'Viskas įrašyta. Perskaityk dar kartą ir pasirašyk.'}
           </p>
           <div class="mygtukai">
             <button type="button" class="mygtukas" disabled={ruosiama} onClick={() => eksportuok('docx')}>Atsisiųsti Word (.docx)</button>
@@ -113,8 +108,9 @@ const AUTO: Record<string, 'name' | 'street-address' | 'tel' | 'email'> = { vard
 
 function LaukoIvestis({ l, v, rasyk }: { l: Laukas; v: string; rasyk: (l: Laukas, v: string) => void }) {
   const id = `l-${l.id}`;
+  const klaida = datosKlaida(l, v, siandien());
   const bendri = {
-    id, value: v, placeholder: l.pvz, 'aria-describedby': l.pagalba ? `${id}-p` : undefined,
+    id, value: v, placeholder: l.pvz, 'aria-invalid': klaida ? true : undefined, 'aria-describedby': [l.pagalba && `${id}-p`, klaida && `${id}-k`].filter(Boolean).join(' ') || undefined,
     onInput: (e: { currentTarget: HTMLInputElement | HTMLTextAreaElement }) => rasyk(l, e.currentTarget.value),
   };
   return (
@@ -131,6 +127,7 @@ function LaukoIvestis({ l, v, rasyk }: { l: Laukas; v: string; rasyk: (l: Laukas
             {l.tipas === 'ilgas' ? <textarea rows={4} {...bendri} />
               : l.tipas === 'data' ? <input type="date" {...bendri} />
                 : <input type="text" inputMode={l.tipas === 'suma' ? 'decimal' : 'text'} autocomplete={AUTO[l.id] ?? 'off'} {...bendri} />}
+            {klaida && <p id={`${id}-k`} class="klaida">{klaida}</p>}
           </>
         )}
     </div>

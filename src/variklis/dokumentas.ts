@@ -1,5 +1,5 @@
 import type { Atsakymai, Dokumentas, Laukas, Salyga, Teiginys } from './tipai.ts';
-import { tinka } from './medis.ts';
+import { arSiuntimoDiena, NEZINAU, tinka, type Padetis } from './medis.ts';
 import { arData, dataZodziais } from './datos.ts';
 
 /** Siuntėjo laukai bendri visiems dokumentams, todėl įvedami vieną kartą. */
@@ -125,4 +125,45 @@ export function kaipTekstas(p: ParuostasDokumentas): string {
     ...(p.priedai.length ? [`PRIDEDAMA:\n${p.priedai.map((e, i) => `${i + 1}. ${e}`).join('\n')}`] : []),
     p.parasas,
   ].join('\n\n');
+}
+
+/** Laukai, kurie toje pačioje byloje visuose raštuose reiškia tą patį, nors klausiama kiek kitais žodžiais. */
+const KARTOJASI = new Set(['darbdavys', 'darbdavio_kodas', 'darbdavio_adresas', 'pareigos', 'pardavejas', 'nuomotojas', 'nuomotojo_adresas', 'imone', 'bankas', 'draudikas', 'antstolis', 'kreditorius', 'istaiga', 'savivaldybe', 'kam',
+  'suma', 'saskaita', 'butas', 'sutartis', 'preke', 'pirkau', 'problema', 'numeris', 'auto', 'uz_ka', 'byla', 'kodas', 'skola', 'ka_atsake', 'kodel_nesutinku', 'pradzia', 'aplinkybes', 'bylos_nr', 'mano_auto', 'kitas_auto', 'vieta',
+  'oro_linija', 'skolininkas', 'kitas', 'iskelei', 'paslauga', 'gavejas', 'eiga', 'zala', 'kas_nutiko', 'rysys']);
+/** Tas pats klausimas kiekviename rašte turi naują atsakymą. */
+const NAUJAS = new Set(['iki', 'nuo', 'prasau', 'sprendimas', 'atsakas_data']);
+
+/** Kas jau parašyta kitame šios bylos rašte arba atsakyta klausimuose, antrą kartą nerašoma. */
+export function perkelti(d: Dokumentas, visi: Dokumentas[], irasyta: Record<string, Record<string, string>>, p: Padetis): Record<string, string> {
+  const kiti = visi.filter((x) => x.id !== d.id);
+  // „Kada išsiuntei pirmą raštą“ žmogus jau pasakė, kai grįžo ir atsakė, kad kita pusė tyli.
+  const siusta = p.zingsniai.find((z) => arSiuntimoDiena(z) && z.diena !== NEZINAU)?.diena;
+  return Object.fromEntries(d.laukai.flatMap((l) => {
+    const isKito = (x: Dokumentas) => {
+      const y = x.laukai.find((y) => y.id === l.id);
+      return y && y.tipas === l.tipas && !l.nesaugoti && !NAUJAS.has(l.id) && (KARTOJASI.has(l.id) || y.etikete === l.etikete) ? irasyta[x.id]?.[l.id] : undefined;
+    };
+    const a = [l.is ?? []].flat().map((id) => p.atsakymai[id]).find((x) => x && x !== NEZINAU)
+      ?? kiti.map(isKito).find((x) => x?.trim())
+      ?? (l.id === 'pirmas_rastas' ? siusta : undefined)
+      ?? (l.id === 'suma' ? dalimis(kiti, irasyta) : undefined);
+    return a ? [[l.id, a]] : [];
+  }));
+}
+
+/** Skrydžio prašyme suma surašyta dalimis, o vėlesni raštai prašo visos. */
+function dalimis(kiti: Dokumentas[], irasyta: Record<string, Record<string, string>>): string | undefined {
+  const x = kiti.find((y) => y.laukai.some((l) => l.id === 'bilietas') && irasyta[y.id]);
+  const sumos = x ? ['kompensacija', 'bilietas', 'islaidos'].map((id) => Number((irasyta[x.id]![id] ?? '').replace(/[\s\u00a0€]/g, '').replace(',', '.'))) : [];
+  const viso = sumos.reduce((a, b) => a + b, 0);
+  return viso > 0 ? String(Math.round(viso * 100) / 100).replace('.', ',') : undefined;
+}
+
+/** Data rašte, kuri negali būti tiesa: laukimo diena praeityje arba įvykis ateityje. */
+export function datosKlaida(l: Laukas, reiksme: string | undefined, dabar: string): string | undefined {
+  if (l.tipas !== 'data' || !reiksme || !arData(reiksme)) return undefined;
+  if (/^Iki (kurios dienos|kada) (lauk|grąžins|prašai)/.test(l.etikete)) return reiksme < dabar ? 'Ši diena jau praėjo. Parink vėlesnę.' : undefined;
+  if (/^Kada (?!.*(turėtų|išsikraustysi))|^(Skrydžio|Mokėjimo|Nutarimo|Protokolo|Dokumento|Santuokos|Mirties) d|gimimo data$/.test(l.etikete)) return reiksme > dabar ? 'Ši diena dar neatėjo. Patikrink datą.' : undefined;
+  return undefined;
 }
