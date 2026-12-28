@@ -55,6 +55,7 @@ export function Pradzia() {
         <p class="rezultatas" role="status">
           {!krize && kalba && ieskoma ? <span lang={kalba.id}>{kalba.rasta.replace('{n}', String(rasta.length))} {kalba.eilute}</span> : krize ? 'Žemiau yra numeriai, kuriais gali paskambinti.' : ieskoma && (rasta.length ? `Tinka: ${rasta.length}. Pasirink, kas arčiausiai.` : (kitaTema ? 'Tokios situacijos dar neturime. Žemiau parašyta, kur kreiptis.' : 'Neatpažinome. Pabandyk kitais žodžiais arba pasirink iš sąrašo žemiau.'))}
         </p>
+        {!krize && ieskoma && !rasta.length && <p class="smulku">Jei tau sunku ar pavojinga: <a href="tel:116123"><strong>116 123</strong></a> arba <a href="tel:112"><strong>112</strong></a>.</p>}
       </section>
       {krize && <KrizesKortele k={krize} vaikas={arVaikas(q) && !tevams} tevams={tevams} artimam={arApieKita(q)} skubu={arSkubu(q)} kalba={duomenys.kalbos.find((x) => x.id === krizesKalba(q))} kitka={() => setAtmesta(krize.id)} />}
       {darbe && (

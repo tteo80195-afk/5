@@ -114,7 +114,7 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
   return {
     siuntejas: [`${d.siuntejo_vaidmuo ? `${d.siuntejo_vaidmuo}: ` : ''}${yra('vardas') ?? TUSCIA}`,
       ...(laukai.has('asmens_kodas') ? [`Asmens kodas arba gimimo data: ${yra('asmens_kodas') ?? TUSCIA}`] : []),
-      ...(slepti ? ['Adresas ir telefonas teismui pateikiami atskirai'] : []),
+      ...(slepti ? ['Adresas ir telefonas pateikiami atskirai'] : []),
       ...(slepti ? [] : [`${d.siuntejo_vaidmuo ? 'Adresas: ' : ''}${yra('adresas') ?? TUSCIA}`]),
       ...slepti ? [] : [yra('telefonas') && `Tel. ${yra('telefonas')}`, yra('pastas') && `El. paštas ${yra('pastas')}`].filter((x): x is string => !!x)],
     gavejas: d.gavejas.filter((e) => typeof e === 'string' || rodyti(e)).map((e) => t(typeof e === 'string' ? e : e.tekstas)), antraste: d.antraste, paantraste: t(d.paantraste), data: dataZodziais(siandiena),
