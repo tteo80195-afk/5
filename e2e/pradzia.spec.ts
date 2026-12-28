@@ -62,12 +62,12 @@ test('pradžia atsidaro nelaukdama planų, o jų neatsiuntus pasako, ką daryti'
 
 test.describe('su atmintimi', () => {
   test.use({ serviceWorkers: 'allow' });
-  test('be interneto atsidaro visos 18 situacijų', async ({ page, context }) => {
+  test('be interneto atsidaro visos situacijos', async ({ page, context }) => {
     await page.goto('/');
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
     const nuorodos = await page.locator('.lenta a').evaluateAll((a) => a.map((x) => x.getAttribute('href')!));
-    expect(nuorodos).toHaveLength(18);
+    expect(nuorodos).toHaveLength(19);
     await context.setOffline(true);
     for (const n of nuorodos) {
       // Perkrovus iš naujo atmintyje nelieka nieko: viskas turi ateiti iš išsaugotų failų.
