@@ -52,12 +52,12 @@ pabaigos:
     santrauka: "Tėčiui priklauso atskiros atostogos. Kai vaikas gims, čia grįžk dar kartą."
 veiksmai:
   - {id: registruok, kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [taip]}, kada: siandien, tekstas: "Užregistruok gimimą internetu arba metrikacijos skyriuje. Kartu deklaruok vaiko gyvenamąją vietą.", kur: metrikacija, teiginiai: [gime-registravimo-terminas, gime-registravimas-internetu, gime-registravimas-dokumentas-deklaravimas]}
-  - {id: registruok-ne, kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [ne]}, kada: siandien, tekstas: "Paskambink į metrikacijos skyrių. Paklausk, kaip kartu užregistruoti gimimą ir pripažinti tėvystę.", kaip: ["Paprastai turi dalyvauti abu tėvai su asmens dokumentais.", "Kai kur prašo pareiškimo iš notaro, todėl pirma pasitikslink."], kur: metrikacija, teiginiai: [gime-registravimo-terminas, gime-tevyste-nesusituoke, gime-tevyste-internetu]}
+  - {id: registruok-ne, kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [ne]}, kada: siandien, tekstas: "Paskambink į metrikacijos skyrių. Paklausk, kaip kartu užregistruoti gimimą ir pripažinti tėvystę.", kaip: ["Paprastai turi dalyvauti abu tėvai su asmens dokumentais.", "Kai kur prašo pareiškimo iš notaro, todėl pirma pasitikslink.", "Jei tėvystės kol kas nepripažįstate, gimimą vis tiek užregistruok laiku. Tai galima padaryti ir internetu."], kur: metrikacija, teiginiai: [gime-registravimas-internetu, gime-registravimo-terminas, gime-tevyste-nesusituoke, gime-tevyste-internetu]}
   - id: ismokos
     kai: {pabaiga: [gime_dirba, gime_nedirba]}
     kada: siandien
     tekstas: "Paprašyk vienkartinės išmokos ir vaiko pinigų. Tai gali padaryti per spis.lt."
-    kaip: ["Vienkartinė išmoka: 1036 eurai, jei gimė 2026 metais, ir 1092 eurai, jei 2027 metais.", "Vaiko pinigai: 129,50 euro per mėnesį 2026 metais ir 136,50 euro 2027 metais.", "Vaiko pinigų be prašymo gali negauti."]
+    kaip: ["Vienkartinė išmoka: 1036 eurai, jei gimė nuo 2026 m. birželio 1 d., ir 1092 eurai, jei 2027 metais. Jei gimė anksčiau, sumos paklausk savivaldybės.", "Vaiko pinigai: 129,50 euro per mėnesį 2026 metais ir 136,50 euro 2027 metais.", "Vaiko pinigų be prašymo gali negauti."]
     dokumentas: savivaldybei
     kur: savivaldybe
     teiginiai: [gime-vienkartine-dydis-2026, gime-vienkartine-dydis-2027, gime-vaiko-pinigai-dydis-2026, gime-vaiko-pinigai-dydis-2027, gime-vaiko-pinigai-prasymas, gime-vaiko-pinigai-atgaline]
@@ -66,11 +66,11 @@ veiksmai:
   - {id: tevystes-ismoka, kai: {pabaiga: [gime_dirba, gime_nedirba], kas_tu: [tetis]}, kada: savaite, tekstas: "Paprašyk Sodros tėvystės išmokos. Jai užtenka 6 mėnesių stažo per 2 metus.", kur: sodra, teiginiai: [gime-tevystes-ismoka-stazas, gime-tevystes-ismoka-kreiptis]}
   - {id: motinystes-ismoka, kai: {pabaiga: [gime_dirba], kas_tu: [mama]}, kada: savaite, tekstas: "Patikrink Sodros paskyroje, ar jau paprašei motinystės išmokos.", kur: sodra, teiginiai: [gime-motinystes-kreiptis, gime-motinystes-stazas]}
   - {id: prieziura, kai: {pabaiga: [gime_dirba]}, kada: savaite, tekstas: "Nuspręskite, kas ir kada prižiūrės vaiką. Išmoką galima rinktis iki 18 arba iki 24 mėnesių.", kaip: ["Mama ir tėtis turi po 2 mėnesius, kurių negalima perleisti kitam.", "Apie šias atostogas darbdaviui pranešk raštu bent prieš 14 dienų."], dokumentas: atostogos-prieziuros, kur: darbdavys, teiginiai: [gime-prieziuros-trukme, gime-prieziuros-neperleidziami, gime-prieziuros-atostogos-ispejimas, gime-prieziuros-atostogos]}
-  - {id: be-stazo, kai: {pabaiga: [gime_nedirba]}, kada: siandien, tekstas: "Paklausk savivaldybės dėl išmokos vaikui prižiūrėti tėvams be darbo stažo.", kaip: ["2026 metais tai 444 eurai per mėnesį.", "Nuo 2027 metų sausio 468 eurai, nuo liepos 546 eurai."], kur: savivaldybe, teiginiai: [gime-prieziura-be-stazo, gime-prieziura-be-stazo-2027]}
+  - {id: be-stazo, kai: {pabaiga: [gime_nedirba]}, kada: siandien, tekstas: "Paklausk savivaldybės dėl išmokos vaikui prižiūrėti tėvams be darbo stažo.", kaip: ["2026 metais tai 444 eurai per mėnesį.", "Nuo 2027 metų sausio 468 eurai, nuo liepos 546 eurai.", "Jei kitas iš tėvų per pastaruosius 2 metus dirbo bent metus, pirma paklauskite Sodros. Išmoką gali gauti jis."], kur: savivaldybe, teiginiai: [gime-prieziuros-atostogos, gime-prieziura-be-stazo, gime-prieziura-be-stazo-2027]}
   - {id: psd, kai: {pabaiga: [gime_dirba, gime_nedirba]}, kada: veliau, tekstas: "Pasitikrink savo sveikatos draudimą. Prižiūrint vaiką jis pats neatsiranda, reikia kreiptis į ligonių kasą.", kur: ligoniu-kasa, teiginiai: [gime-psd-tevai]}
   - {id: darzelis, kai: {pabaiga: [gime_dirba, gime_nedirba]}, kada: veliau, tekstas: "Pasidomėk eile į darželį savo savivaldybėje. Tvarka visur skiriasi.", kur: savivaldybe, teiginiai: [gime-darzelis]}
   - {id: l-pazyma, kai: {pabaiga: [laukia_mama]}, kada: siandien, tekstas: "Paklausk gydytojo, kada išrašys nėštumo ir gimdymo atostogas. Paprastai jos trunka 126 dienas.", teiginiai: [gime-motinystes-trukme]}
-  - {id: l-stazas, kai: {pabaiga: [laukia_mama, laukia_tetis]}, kada: siandien, tekstas: "Prisijunk prie Sodros paskyros ir pasitikrink savo motinystės draudimo stažą.", kur: sodra, teiginiai: [gime-motinystes-stazas, gime-tevystes-ismoka-stazas]}
+  - {id: l-stazas, kai: {pabaiga: [laukia_mama, laukia_tetis]}, kada: siandien, tekstas: "Prisijunk prie Sodros paskyros ir pasitikrink savo motinystės draudimo stažą.", kaip: ["Per paskutinius 24 mėnesius mamai reikia bent 12 mėnesių stažo, tėčiui bent 6."], kur: sodra, teiginiai: [gime-motinystes-stazas, gime-tevystes-ismoka-stazas]}
   - {id: l-darbdavys-m, kai: {pabaiga: [laukia_mama]}, kada: savaite, tekstas: "Jei dirbi, raštu pranešk darbdaviui, nuo kada planuoji atostogas.", dokumentas: pranesimas-darbdaviui, kur: darbdavys}
   - {id: l-darbdavys-t, kai: {pabaiga: [laukia_tetis]}, kada: siandien, tekstas: "Jei dirbi, iš anksto pasikalbėk su darbdaviu dėl tėvystės atostogų.", dokumentas: pranesimas-darbdaviui, kur: darbdavys, teiginiai: [gime-tevystes-atostogos-trukme]}
   - {id: l-savivaldybe, kai: {pabaiga: [laukia_mama]}, kada: savaite, tekstas: "Paklausk savivaldybės, ar priklauso išmoka nėščiajai. Ypač jei neturi darbo stažo.", kur: savivaldybe}
@@ -79,7 +79,7 @@ veiksmai:
 terminai:
   - {id: registracija, kai: {pabaiga: [gime_dirba, gime_nedirba]}, pavadinimas: Užregistruoti vaiko gimimą, nuo: gimimo_data, teiginys: gime-registravimo-terminas, praleidus: "Vis tiek registruok kuo greičiau. Paskambink į metrikacijos skyrių ir paaiškink."}
   - {id: vienkartine, kai: {pabaiga: [gime_dirba, gime_nedirba]}, pavadinimas: Prašyti vienkartinės išmokos, nuo: gimimo_data, teiginys: gime-vienkartine-terminas, praleidus: "Paskambink savivaldybei ir paklausk, ar yra išimčių. Vaiko pinigų prašyk vis tiek."}
-  - {id: tevystes, kai: {pabaiga: [gime_dirba, gime_nedirba], kas_tu: [tetis]}, pavadinimas: Panaudoti tėvystės atostogas, nuo: gimimo_data, teiginys: gime-tevystes-atostogos-iki, praleidus: "Pasidomėk vaiko priežiūros atostogomis. Jas gali imti ir tėtis.", neperkelti: true}
+  - {id: tevystes, kai: {pabaiga: [gime_dirba, gime_nedirba], kas_tu: [tetis]}, pavadinimas: Pabaigti tėvystės atostogas, nuo: gimimo_data, teiginys: gime-tevystes-atostogos-iki, praleidus: "Pasidomėk vaiko priežiūros atostogomis. Jas gali imti ir tėtis.", neperkelti: true}
 dokumentai:
   - id: savivaldybei
     kai: {pabaiga: [gime_dirba, gime_nedirba]}
@@ -156,13 +156,15 @@ dokumentai:
       - "Prašau raštu patvirtinti, kad gavote šį pranešimą."
     kaip_pateikti: ["Išsiųsk el. paštu arba įteik su parašu.", "Pasilik kopiją."]
 telefonai:
-  - {id: metrikacija, kai: {pabaiga: [gime_dirba, gime_nedirba]}, kam: metrikacija, tikslas: Skambutis į metrikacijos skyrių, sakyk: ["Laba diena. Gimė vaikas, noriu jį užregistruoti.", "Mes susituokę arba nesusituokę."], klausk: ["Ar galima viską padaryti internetu?", "Ar turi atvykti abu tėvai?", "Ar tėvystę galima pripažinti pas jus, be notaro?"], uzsirasyk: [Reikalingi dokumentai, Vizito laikas]}
+  - {id: metrikacija, kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [taip]}, kam: metrikacija, tikslas: Skambutis į metrikacijos skyrių, sakyk: ["Laba diena. Gimė vaikas, noriu jį užregistruoti."], klausk: ["Ar galima viską padaryti internetu?", "Ar turi atvykti abu tėvai?", "Kokių dokumentų reikia?"], uzsirasyk: [Reikalingi dokumentai, Vizito laikas]}
+  - {id: metrikacija-ne, kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [ne]}, kam: metrikacija, tikslas: Skambutis į metrikacijos skyrių, sakyk: ["Laba diena. Gimė vaikas, noriu jį užregistruoti.", "Mes nesame susituokę."], klausk: ["Ar tėvystę galima pripažinti pas jus, be notaro?", "Ar turi atvykti abu tėvai?", "Ar galiu užregistruoti ir be tėvystės pripažinimo?"], uzsirasyk: [Reikalingi dokumentai, Vizito laikas]}
   - {id: sodrai, kai: {pabaiga: [laukia_mama, laukia_tetis]}, kam: sodra, tikslas: Skambutis Sodrai, sakyk: ["Laba diena. Laukiu vaiko ir noriu pasitikslinti dėl išmokų."], klausk: ["Ar man užtenka stažo?", "Kokią išmoką maždaug gausiu?", "Kada ir kaip pateikti prašymą?"], uzsirasyk: [Stažas, Išmokos dydis, Kada pateikti prašymą]}
 klaidos:
   - {tekstas: "Laukti, kol vaiko pinigai ateis patys. Reikia prašymo.", teiginiai: [gime-vaiko-pinigai-prasymas]}
-  - {tekstas: "Pamiršti dviejų neperleidžiamų mėnesių. Nepanaudoti jie dingsta.", teiginiai: [gime-prieziuros-neperleidziami]}
+  - {kai: {pabaiga: [gime_nedirba]}, tekstas: "Prašyti tik vaiko pinigų. Tau gali priklausyti ir kitos savivaldybės išmokos."}
+  - {kai: {ne: {pabaiga: [gime_nedirba]}}, tekstas: "Pamiršti dviejų neperleidžiamų mėnesių. Nepanaudoti jie dingsta.", teiginiai: [gime-prieziuros-neperleidziami]}
   - {tekstas: "Manyti, kad auginančio tėvo ar mamos sveikatos draudimas atsiranda pats.", teiginiai: [gime-psd-tevai]}
 teisininkas:
-  - {tekstas: "Vienas iš tėvų nepripažįsta tėvystės arba abejojama, kas yra tėvas."}
+  - {kai: {ne: {santuoka: [taip]}}, tekstas: "Vienas iš tėvų nepripažįsta tėvystės arba abejojama, kas yra tėvas."}
   - {tekstas: "Darbdavys neišleidžia atostogų arba atleidžia dėl nėštumo ar vaiko."}
   - {tekstas: "Kitas iš tėvų neprisideda prie vaiko išlaikymo."}

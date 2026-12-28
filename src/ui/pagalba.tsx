@@ -16,7 +16,7 @@ export const Pagalba = () => (
     <h2>1. Nemokama konsultacija savivaldybėje</h2>
     <p>Ją gali gauti kiekvienas teisėtai Lietuvoje gyvenantis žmogus. Pajamos nesvarbios.</p>
     <ol>
-      <li>Paskambink į savo savivaldybę ir paprašyk „pirminės teisinės pagalbos“.</li>
+      <li>Paskambink į savivaldybę, kurioje deklaravai gyvenamąją vietą. Jei nedeklaravai, į tą, kurioje gyveni. Paprašyk „pirminės teisinės pagalbos“.</li>
       <li>Susitark dėl laiko. Konsultacija trunka iki valandos, tuo pačiu klausimu paprastai tik vieną kartą.</li>
       <li>Atsinešk dokumentus ir iš anksto surašytus klausimus.</li>
     </ol>
