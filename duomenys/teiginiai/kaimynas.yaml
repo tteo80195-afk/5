@@ -1,0 +1,326 @@
+- id: kaimynas-112-pavojus
+  teiginys: Jei gresia pavojus gyvybei, sveikatai, saugumui ar turtui ir pagalbos reikia tuoj pat, skambinkite 112.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/skambinimas-numeriu-112/kada-skambinti
+  busena: patikrinta
+  data: &id001 2026-12-28
+  citata: skambinkite tik tada, kai staiga iškyla reali grėsmė gyvybei, sveikatai, saugumui, aplinkai ar turtui
+  pastaba: null
+- id: kaimynas-112-smurtas
+  teiginys: Jei prieš žmogų naudojamas smurtas ar prievarta, skambinkite 112 ir kvieskite policiją.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/kada-skambinti-policija/
+  busena: patikrinta
+  data: *id001
+  citata: Kai vartojamas smurtas ar prievarta prieš asmenį
+  pastaba: null
+- id: kaimynas-triuksmas-vakaras
+  teiginys: Vakaro ramybės laikas yra nuo 19 iki 22 valandos. Tuo metu negalima triukšmauti taip, kad trukdytumėte
+    kitų žmonių ramybei, poilsiui ar darbui.
+  aktas: Administracinių nusižengimų kodeksas
+  straipsnis: 488 str.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/48b2f0f0119511ee9f7ec2ffce8b47bc
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Vakaro ribos 19–22 val. matytos 2023-06-24 ANK 488 str. pakeitimo (XIV-2077) ir policijos puslapio „Policija
+    pataria“ santraukose. Triukšmo valdymo įstatymo teksto atsidaryti nepavyko (403). Senesni to įstatymo projektai
+    rodo 18–22 ar 19–23 val. – jais nesiremti.
+- id: kaimynas-triuksmas-naktis
+  teiginys: Nakties ramybės laikas yra nuo 22 iki 7 valandos. Tuo metu namuose turi būti tylu.
+  aktas: Administracinių nusižengimų kodeksas
+  straipsnis: 488 str.
+  nuoroda: https://policija.lrv.lt/lt/policija-pataria/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Policijos puslapyje remiamasi Triukšmo valdymo įstatymu; tos pačios ribos ANK 488 str. pakeitimo (XIV-2077)
+    santraukoje ir Tauragės policijos pranešime.
+- id: kaimynas-triuksmas-diena
+  teiginys: Vakaro ir nakties laiko taisyklė galioja ir butuose. Dieną ši taisyklė aiškiai kalba tik apie viešas
+    vietas, todėl dėl dieninio triukšmo bute pirmiausia kalbėkitės su kaimynu, administratoriumi ar apylinkės pareigūnu.
+  aktas: Administracinių nusižengimų kodeksas
+  straipsnis: 488 str.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/48b2f0f0119511ee9f7ec2ffce8b47bc
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: Išvada iš santraukos („vakaro ir nakties metu – ir gyvenamosiose patalpose“). Viso straipsnio teksto
+    neperskaičiau, todėl nerodyti kaip tikro.
+- id: kaimynas-bauda-pirma
+  teiginys: Už triukšmavimą vakare ar naktį žmogui gresia 80–200 eurų bauda.
+  aktas: Administracinių nusižengimų kodeksas
+  straipsnis: 488 str. 1 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/48b2f0f0119511ee9f7ec2ffce8b47bc
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Dydis galioja nuo 2023-06-24 (įstatymas XIV-2077, paskelbtas TAR 2023-06-23). Senesniuose policijos ir
+    savivaldybių puslapiuose dar likę 20–80 eurų – tai pasenę. Tauragės policijos pranešime minima 100–600 eurų,
+    bet nenurodytas straipsnis. Vėlesnio 488 str. pakeitimo neradau, bet suvestinės redakcijos neatsidariau.
+- id: kaimynas-bauda-pakartotinai
+  teiginys: Už pakartotinį triukšmavimą žmogui gresia 200–300 eurų bauda.
+  aktas: Administracinių nusižengimų kodeksas
+  straipsnis: 488 str. 2 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/48b2f0f0119511ee9f7ec2ffce8b47bc
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Žr. kaimynas-bauda-pirma.
+- id: kaimynas-remontas-laikas
+  teiginys: Triukšmingi statybos ir remonto darbai vakare ir naktį (19–7 val.) bei švenčių dienomis draudžiami.
+    Savivaldybė gali nustatyti savo laikus.
+  aktas: Triukšmo valdymo įstatymas
+  straipsnis: null
+  nuoroda: https://klaipeda.policija.lrv.lt/lt/bendruomenes-pareigunu-informacija/bendruomenes-pareigunu-patarimai-gyventojams/triuksmas-bute-kaimynu-teises-ir-triuksmadariu-pareigos/
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: '19–7 val. matyta tik Vyriausybės nutarimo projekte. Klaipėdos policijos puslapis nurodo: darbo dienomis
+    darbo valandomis ir šeštadieniais 9–16 val. Laikai priklauso nuo savivaldybės.'
+- id: kaimynas-kviesti-policija
+  teiginys: Jei kaimynas triukšmauja dabar, vakare ar naktį, galite kviesti policiją numeriu 112.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://policija.lrv.lt/lt/policija-pataria/
+  busena: is_istraukos
+  data: *id001
+  citata: gyventojai gali kreiptis į policiją, skambindami bendruoju pagalbos tel. 112
+  pastaba: 112.lt puslapis (atidarytas) prašo 112 skambinti tik skubiais atvejais, bet tarp atvejų, kai skambinti
+    policijai, mini triukšmavimą viešoje vietoje.
+- id: kaimynas-nuolatinis-triuksmas
+  teiginys: Jei kaimynas triukšmauja nuolat, parašykite savo teritorijos policijos pareigūnui (apylinkės inspektoriui)
+    arba pateikite pranešimą svetainėje epolicija.lt.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://policija.lrv.lt/lt/policija-pataria/
+  busena: is_istraukos
+  data: *id001
+  citata: Jei kaimynai triukšmauja nuolatos, galima raštu kreiptis į apylinkės inspektorių
+  pastaba: null
+- id: kaimynas-suns-lojimas
+  teiginys: Vien tik šuns lojimas ne visada laikomas nusižengimu pagal šį straipsnį. Dėl nuolatinio lojimo galima
+    kreiptis į savivaldybę ar teismą.
+  aktas: Administracinių nusižengimų kodeksas
+  straipsnis: 488 str.
+  nuoroda: https://lagk.lrv.lt/public/canonical/1785475415/2897/2026-06-17%20sprendimas%2021RE-657%20(AG-46002-2026).pdf
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: Matyta tik angliška 2026-06-17 administracinių ginčų komisijos sprendimo santrauka; pats sprendimas neperskaitytas.
+- id: kaimynas-uzliejimas-avarine
+  teiginys: Užliejus butą pirmiausia sustabdykite vandenį (užsukite sklendę) ir skambinkite namo avarinei tarnybai.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.draudikai.lt/lt/ivykus-zalai/turtui-transportui
+  busena: patikrinta
+  data: *id001
+  citata: visų pirma praneškite specialiosioms tarnyboms – (...) užliejimo atveju – avarinei tarnybai
+  pastaba: Patarimas užsukti sklendę – bendro pobūdžio, šaltinyje jo nėra.
+- id: kaimynas-uzliejimas-ne-112
+  teiginys: Dėl trūkusio vamzdžio name neskambinkite 112 – skambinkite avarinei tarnybai. 112 skambinkite, jei kyla
+    pavojus žmonėms (pavyzdžiui, vanduo bėga ant elektros įrenginių).
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/skambinimas-numeriu-112/kada-skambinti
+  busena: patikrinta
+  data: *id001
+  citata: 'neskambinkite, jei norite: (...) iškviesti avarines tarnybas, įvykus gedimams pastatų vidaus inžineriniuose
+    tinkluose'
+  pastaba: Pavyzdys su elektra – mūsų paaiškinimas pagal bendrą 112 taisyklę.
+- id: kaimynas-uzliejimas-mazinti-zala
+  teiginys: 'Mažinkite žalą: surinkite vandenį, perspėkite apačioje gyvenančius kaimynus, viską nufotografuokite.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.draudikai.lt/lt/ivykus-zalai/turtui-transportui
+  busena: patikrinta
+  data: *id001
+  citata: informuokite žemiau gyvenančius kaimynus apie užliejimą, stenkitės kuo greičiau surinkti vandenį
+  pastaba: null
+- id: kaimynas-uzliejimas-neremontuoti
+  teiginys: Nepradėkite remonto ir neišmeskite sugadintų daiktų, kol jų neapžiūrėjo draudikas ir nedavė sutikimo.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.draudikai.lt/lt/ivykus-zalai/turtui-transportui
+  busena: patikrinta
+  data: *id001
+  citata: Nepradėkite remontuoti (...) būsto, kito turto ar naikinti sugadintų daiktų, kol draudimo bendrovės atstovai
+    nebus apžiūrėję
+  pastaba: null
+- id: kaimynas-uzliejimas-pranesti-draudikui
+  teiginys: Jei jūsų butas apdraustas, praneškite draudikui kuo greičiau, geriausia tą pačią dieną. Tikslus terminas
+    parašytas jūsų draudimo sutartyje.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.1012 str. 1 d.
+  nuoroda: https://www.lb.lt/lt/frd-gincai-su-vartotojais/view_dispute?id=4683
+  busena: is_istraukos
+  data: *id001
+  citata: privalo apie tai pranešti draudikui ar jo atstovui per sutartyje nustatytą terminą ir sutartyje nustatytu
+    būdu
+  pastaba: Bendro visiems vienodo termino nėra. Viename Lietuvos banko nagrinėtame ginče taisyklėse buvo 7 kalendorinės
+    dienos. Pavėlavus draudikas gali mažinti išmoką ar jos nemokėti (6.1012 str. 2 d.). draudikai.lt (atidaryta)
+    rašo „kuo greičiau“.
+- id: kaimynas-uzliejimas-aktas
+  teiginys: 'Paprašykite namo administratoriaus ar bendrijos apžiūrėti butą ir surašyti užliejimo aktą. Jei jie
+    nesurašo, surašykite patys: data, vieta, kas sugadinta, nuotraukos, liudytojų ir kaimyno parašai.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=b446ef60-8790-4f53-9fed-efdbfb54ae64
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: Neradau įstatymo, kuris nustatytų, kas ir per kiek laiko privalo surašyti buto užliejimo aktą. Tai įprasta
+    praktika. Termino vartotojui nerodyti.
+- id: kaimynas-uzliejimas-avarijos-aktas
+  teiginys: Pašalinus avariją surašomas avarijos likvidavimo darbų aktas. Paprašykite jo kopijos.
+  aktas: Statybos techninis reglamentas dėl gyvenamųjų namų naudojimo ir priežiūros
+  straipsnis: null
+  nuoroda: https://www.kaunas.lt/wp-content/uploads/sites/13/2015/04/SAKYMAS-d-l-STR.pdf
+  busena: nepatikrinta
+  data: *id001
+  citata: Pašalinus grėsmę, surašomas avarijos likvidavimo darbų aktas
+  pastaba: Sena reglamento kopija savivaldybės svetainėje; dabartinės redakcijos nepatikrinau.
+- id: kaimynas-ileisti-meistrus
+  teiginys: Buto savininkas turi įleisti įgaliotus meistrus, kai reikia sutvarkyti jo bute esančius bendrus namo
+    vamzdžius ar kitą bendrą įrangą.
+  aktas: Civilinis kodeksas
+  straipsnis: 4.83 str. 5 d.
+  nuoroda: https://www.kaunas.lt/wp-content/uploads/sites/13/2023/11/I-BNO-teises-pareigos-atsakomybe.pdf
+  busena: is_istraukos
+  data: *id001
+  citata: buto ir kitų patalpų savininkas (naudotojas) privalo leisti įgaliotiems asmenims remontuoti ar kitaip
+    tvarkyti jo bute
+  pastaba: CK 4.82–4.85 straipsniai buvo keičiami; dabartinės dalies numerio nepatikrinau.
+- id: kaimynas-zala-kas-moka
+  teiginys: Jei vanduo atbėgo iš viršutinio buto, žalą paprastai turi atlyginti to buto savininkas. Jums užtenka
+    įrodyti, kad vanduo atbėgo iš jo buto – priežasties įrodinėti nereikia.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.263 str.; 6.246–6.249 str.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=b446ef60-8790-4f53-9fed-efdbfb54ae64
+  busena: is_istraukos
+  data: *id001
+  citata: ieškovui pakanka įrodyti jo buto užliejimo židinį iš viršuje esančio atsakovo buto
+  pastaba: Teismų praktika (LAT byla 3K-3-560/2012); naujesnė LAT byla e3K-3-97-378/2023 minima Kauno savivaldybės
+    2023 m. medžiagoje.
+- id: kaimynas-zala-visa
+  teiginys: 'Kaltas asmuo turi atlyginti visą žalą: remontą, sugadintus daiktus ir kitus įrodytus nuostolius.'
+  aktas: Civilinis kodeksas
+  straipsnis: 6.263 str. 2 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.8A39C83848CB/asr
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Straipsnio turinys matytas teismų sprendimų ir LAT biuletenių santraukose.
+- id: kaimynas-zala-bendri-vamzdziai
+  teiginys: Jei trūko bendras namo vamzdis ar prakiuro stogas, kreipkitės į namo administratorių ar bendriją – žala
+    tada tenka ne kaimynui, o namo prižiūrėtojui ar visiems savininkams.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.266 str.; 4.83 str.
+  nuoroda: https://www.teismai.lt/lt/naujienos/teismu-pranesimai-spaudai/byloje-spresta-del-daugiabucio-namo-administratoriaus-atsakomybes/12507
+  busena: is_istraukos
+  data: *id001
+  citata: butas buvo užlietas dėl nesandarių bendrojo naudojimo daugiabučio namo išorinių konstrukcijų
+  pastaba: Kas atsako, priklauso nuo aplinkybių. Teismai skirtingai taiko 6.266 str. (atsakomybė be kaltės) ir 6.263
+    str. Sudėtingu atveju reikia teisininko.
+- id: kaimynas-zala-radiatorius
+  teiginys: Už bute esančio radiatoriaus gedimą teisme buvo pripažintas atsakingu buto savininkas, o ne administratorius.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.teismai.lt/lt/naujienos/teismu-pranesimai-spaudai/byloje-spresta-del-daugiabucio-namo-administratoriaus-atsakomybes/12507
+  busena: is_istraukos
+  data: *id001
+  citata: dėl bute esančio radiatoriaus tinkamo eksploatavimo yra atsakingas buto savininkas
+  pastaba: null
+- id: kaimynas-zala-senatis
+  teiginys: Dėl žalos atlyginimo į teismą reikia kreiptis per 3 metus nuo dienos, kai sužinojote (ar turėjote sužinoti)
+    apie žalą.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.125 str. 8 d.; 1.127 str. 1 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.8A39C83848CB/asr
+  busena: is_istraukos
+  data: *id001
+  citata: Sutrumpintas trejų metų ieškinio senaties terminas taikomas reikalavimams dėl padarytos žalos atlyginimo
+  terminas:
+    kiek: 3
+    vienetas: metai
+  pastaba: Viename naujesniame sprendime ta pati taisyklė cituojama kaip 9 dalis – dalies numeris gali būti pasikeitęs;
+    pats 3 metų terminas visur sutampa.
+- id: kaimynas-draudiko-atsakymas
+  teiginys: Draudikas į raštišką skundą turi atsakyti per 15 darbo dienų. Išskirtiniais atvejais – ne vėliau kaip
+    per 35 darbo dienas.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.draudikai.lt/lt/naudinga-informacija/skundu-nagrinejimo-tvarka
+  busena: patikrinta
+  data: *id001
+  citata: ne vėliau kaip per 15 darbo dienų nuo kreipimosi gavimo dienos pateikti išsamų, motyvuotą (...) atsakymą
+  terminas:
+    kiek: 15
+    vienetas: darbo_dienos
+  pastaba: null
+- id: kaimynas-lb-terminas
+  teiginys: Jei ginčijatės su savo draudiku, į Lietuvos banką galite kreiptis per 1 metus nuo skundo draudikui.
+    Tai nemokama.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.draudikai.lt/lt/naudinga-informacija/skundu-nagrinejimo-tvarka
+  busena: patikrinta
+  data: *id001
+  citata: galima praėjus ne daugiau nei vieneriems metams po kreipimosi į draudimo bendrovę
+  terminas:
+    kiek: 1
+    vienetas: metai
+  pastaba: Tą patį rodo lb.lt puslapių santraukos.
+- id: kaimynas-smurtas-orderis
+  teiginys: 'Jei jums gresia smurtas namuose, policija gali skirti apsaugos orderį: smurtu grasinantis žmogus turi
+    išsikelti ir nesiartinti prie jūsų 15 parų.'
+  aktas: Apsaugos nuo smurto artimoje aplinkoje įstatymas
+  straipsnis: null
+  nuoroda: https://www.specializuotospagalboscentras.lt/apsaugos-nuo-smurto-artimoje-aplinkoje-orderis-ir-ikiteisminis-tyrimas-pagrindiniai-skirtumai/
+  busena: patikrinta
+  data: *id001
+  citata: Orderis galioja 15 parų.
+  terminas:
+    kiek: 15
+    vienetas: dienos
+  pastaba: Tai orderio galiojimo trukmė, ne terminas kreiptis. Puslapis – pagalbos centrų tinklo; įstatymo teksto
+    neatsidariau.
+- id: kaimynas-inst-112
+  teiginys: 'Bendrasis pagalbos centras: tel. 112 (policija, greitoji, gaisrininkai).'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/
+  busena: patikrinta
+  data: *id001
+  citata: null
+  pastaba: null
+- id: kaimynas-inst-epolicija
+  teiginys: 'Policijos elektroninės paslaugos: epolicija.lt. Čia pranešama, kai skubios pagalbos nereikia.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.epolicija.lt
+  busena: is_istraukos
+  data: *id001
+  citata: Praneškite policijai per Policijos elektroninių paslaugų sistemą
+  pastaba: Pati svetainė mūsų programinei užklausai grąžino 403.
+- id: kaimynas-inst-spc
+  teiginys: 'Specializuotos kompleksinės pagalbos centrai (smurtas artimoje aplinkoje): tel. +370 700 55516, I–V
+    8.00–17.00, nemokama ir konfidenciali pagalba. Kitu laiku, jei pavojinga, – 112.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.specializuotospagalboscentras.lt/kontaktai/
+  busena: patikrinta
+  data: *id001
+  citata: 'bendruoju SKPC pagalbos telefono numeriu: +370 700 55516; Darbo laikas: I–V 08.00–17.00'
+  pastaba: null
+- id: kaimynas-inst-lb
+  teiginys: 'Lietuvos bankas (ginčai su draudikais ir bankais): tel. +370 800 50 500, nemokama linija.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.lb.lt/lt/kaip-pateikti-prasyma-del-ginco-nagrinejimo
+  busena: is_istraukos
+  data: *id001
+  citata: paskambinę nemokama informacine telefono linija +370 800 50 500 arba +370 5 251 2763 (skambinant iš užsienio)
+  pastaba: null

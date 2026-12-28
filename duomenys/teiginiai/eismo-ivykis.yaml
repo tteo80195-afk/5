@@ -1,0 +1,464 @@
+- id: eismo-ivykis-112-suzeisti
+  teiginys: Jei yra sužeistų ar žuvusių žmonių, tuoj pat skambinkite 112. Operatorius iškvies medikus ir policiją.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.cab.lt/kaip-deklaruoti-eismo-ivyki/
+  busena: patikrinta
+  data: &id001 2026-12-28
+  citata: jei yra sužalotų asmenų, nedelsdami kreipkitės į Bendrąjį pagalbos centrą tel. 112
+  pastaba: null
+- id: eismo-ivykis-sustoti
+  teiginys: Po įvykio tuoj pat sustokite ir pažymėkite įvykio vietą (avarinė signalizacija, avarinio sustojimo ženklas).
+  aktas: Kelių eismo taisyklės
+  straipsnis: 219 p.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.BBE7D61A0416/asr
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Tekstas iš paieškos ištraukų (2024 m. suvestinė ir policijos puslapis). Punktai cituojami kaip 219 p.
+    ir tolesni, bet numeracija galėjo keistis. Nuo 2027-01-01 įsigalioja KET pakeitimai (nutarimas Nr. 938, 2026-12-04).
+    Skliausteliuose nurodytos konkrečios priemonės ištraukoje nematytos.
+- id: eismo-ivykis-policija-suzeisti
+  teiginys: Jei žmogus sužeistas ar žuvo, privalote pranešti policijai ir likti įvykio vietoje.
+  aktas: Kelių eismo taisyklės
+  straipsnis: 219.4 p.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.BBE7D61A0416/asr
+  busena: is_istraukos
+  data: *id001
+  citata: jeigu eismo įvykio metu žuvo ar buvo sužeistas žmogus, pranešti apie eismo įvykį policijai ir pasilikti
+    eismo įvykio vietoje
+  pastaba: Tekstas iš paieškos ištraukų (2024 m. suvestinė ir policijos puslapis). Punktai cituojami kaip 219 p.
+    ir tolesni, bet numeracija galėjo keistis. Nuo 2027-01-01 įsigalioja KET pakeitimai (nutarimas Nr. 938, 2026-12-04).
+- id: eismo-ivykis-policija-nesutariate
+  teiginys: Jei su kitu vairuotoju nesutariate, kas ir kaip nutiko, privalote kviesti policiją.
+  aktas: Kelių eismo taisyklės
+  straipsnis: null
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.BBE7D61A0416/asr
+  busena: is_istraukos
+  data: *id001
+  citata: Jeigu dėl eismo įvykio aplinkybių nesutariama, su eismo įvykiu susiję eismo dalyviai kviečia policiją
+    į eismo įvykio vietą.
+  pastaba: Tekstas iš paieškos ištraukų (2024 m. suvestinė ir policijos puslapis). Punktai cituojami kaip 219 p.
+    ir tolesni, bet numeracija galėjo keistis. Nuo 2027-01-01 įsigalioja KET pakeitimai (nutarimas Nr. 938, 2026-12-04).
+- id: eismo-ivykis-policija-savininko-nera
+  teiginys: Jei sugadinote svetimą turtą (pavyzdžiui, stovintį automobilį), o savininko nėra, tuoj pat praneškite
+    jam. Jei negalite jo rasti – praneškite policijai.
+  aktas: Kelių eismo taisyklės
+  straipsnis: null
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.BBE7D61A0416/asr
+  busena: is_istraukos
+  data: *id001
+  citata: privalo nedelsdamas pranešti apie eismo įvykį nukentėjusiajam, o jeigu tai neįmanoma, – policijai
+  pastaba: 'Tekstas iš paieškos ištraukų (2024 m. suvestinė ir policijos puslapis). Punktai cituojami kaip 219 p.
+    ir tolesni, bet numeracija galėjo keistis. Nuo 2027-01-01 įsigalioja KET pakeitimai (nutarimas Nr. 938, 2026-12-04).
+    Draudikų asociacijos puslapis (atidarytas) trumpiau sako: tokiu atveju policiją kviesti privaloma.'
+- id: eismo-ivykis-policija-privaloma-santrauka
+  teiginys: 'Policiją kviesti būtina, kai: yra sužeistų ar žuvusių; nesutariate dėl aplinkybių; sugadintas turtas,
+    o jo savininko vietoje nėra.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.draudikai.lt/lt/ivykus-zalai/turtui-transportui
+  busena: patikrinta
+  data: *id001
+  citata: 'kviesti policijos pareigūnus į eismo įvykio vietą privalote, kai: eismo įvykio metu žuvo ar buvo sužaloti
+    žmonės'
+  pastaba: null
+- id: eismo-ivykis-policija-neblaivus
+  teiginys: Kvieskite policiją, jei įtariate, kad kitas vairuotojas neblaivus ar apsvaigęs.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://policija.lrv.lt/lt/naujienos/kada-butina-kviesti-policija-o-kada-pakanka-uzpildyti-deklaracija-video-OD9e/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 'Policijos naujienos santrauka. cab.lt (atidaryta) patvirtina iš kitos pusės: deklaraciją galima pildyti
+    tik jei vairuotojas nekelia įtarimo, kad yra neblaivus.'
+- id: eismo-ivykis-policija-kitas-turtas
+  teiginys: Jei sugadintas ne automobilis, o kitas turtas (tvora, kelio ženklas, pastatas), skambinkite 112 arba
+    savo draudikui ir klauskite, ką daryti.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.cab.lt/kaip-deklaruoti-eismo-ivyki/
+  busena: patikrinta
+  data: *id001
+  citata: jei žala padaryta (...) bet kuriam kitam turtui (...), rekomenduojame (...) kreiptis į Bendrąjį pagalbos
+    centrą tel. 112 arba į savo
+  pastaba: null
+- id: eismo-ivykis-daugiau-dvieju
+  teiginys: Jei susidūrė daugiau nei du automobiliai, policiją kviesti neprivaloma, bet labai patartina.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.cab.lt/patekusiems-i-eismo-ivyki/
+  busena: patikrinta
+  data: *id001
+  citata: dalyvavo daugiau kaip dvi transporto priemonės, vietą nėra privaloma, tačiau (...) rekomenduotina (...)
+    iškviesti policijos
+  pastaba: null
+- id: eismo-ivykis-deklaracija-kada
+  teiginys: Policijos nereikia ir užtenka deklaracijos, kai niekas nesužeistas, visi dalyviai yra vietoje, niekas
+    neatrodo neblaivus ir visi sutaria, kaip viskas įvyko.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 12 str. 1 d. 2 p.
+  nuoroda: https://www.cab.lt/patekusiems-i-eismo-ivyki/
+  busena: patikrinta
+  data: *id001
+  citata: eismo įvykio metu nėra žuvusių ar sužalotų asmenų; (...) sutariama dėl eismo įvykio aplinkybių
+  pastaba: null
+- id: eismo-ivykis-deklaracija-elektronine
+  teiginys: Vienintelė oficiali elektroninė deklaracija yra draudimoivykiai.lt. Pildoma telefono naršyklėje, programėlės
+    diegti nereikia.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.cab.lt/duk/
+  busena: patikrinta
+  data: *id001
+  citata: Vienintelė oficiali lietuviška elektroninė deklaracija yra draudimoįvykiai.lt
+  pastaba: null
+- id: eismo-ivykis-deklaracija-taisyti-negalima
+  teiginys: Pasirašytos elektroninės deklaracijos pataisyti ar panaikinti nebegalima. Prieš pasirašydami viską patikrinkite,
+    ypač kas nurodytas kaltininku.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.cab.lt/duk/
+  busena: patikrinta
+  data: *id001
+  citata: Taisyti ar anuliuoti užpildytos el. deklaracijos nebegalima.
+  pastaba: null
+- id: eismo-ivykis-deklaracija-popierius
+  teiginys: 'Jei neturite nei blanko, nei interneto, tinka švarus popieriaus lapas: schema, aplinkybės, vardai,
+    automobilių numeriai, draudikai, visų parašai. Kiekvienam dalyviui – po vieną lapą.'
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 12 str. 1 d. 2 p.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: eismo įvykio aplinkybės gali būti aprašomos ir eismo įvykio schema nubraižoma ant švaraus popieriaus lapo
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau.
+- id: eismo-ivykis-pranesti-kaltininkas
+  teiginys: Jei įvykis kilo dėl jūsų arba neaišku, kas kaltas, per 3 darbo dienas raštu praneškite savo draudikui.
+    Jei pildėte elektroninę deklaraciją, papildomai pranešti nereikia.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 12 str. 1 d. 4 p.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: per 3 darbo dienas nuo eismo įvykio dienos (...) pranešti draudikui, apdraudusiam jo civilinę atsakomybę
+  terminas:
+    kiek: 3
+    vienetas: darbo_dienos
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau.
+- id: eismo-ivykis-pranesti-nukentejes
+  teiginys: Jei nukentėjote, per 3 darbo dienas raštu praneškite kaltininko draudikui (jei kaltininkas neapdraustas
+    – Draudikų biurui). Tada pateikite pretenziją dėl žalos.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 15 str. 1 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: per 3 darbo dienas nuo eismo įvykio dienos privalo raštu pranešti apie eismo įvykį atsakingam draudikui
+  terminas:
+    kiek: 3
+    vienetas: darbo_dienos
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau. Išimtis – svarbios priežastys. Kad pildžius el. deklaraciją
+    nukentėjusiajam pranešti nereikia, įstatyme aiškiai parašyta tik kaltininkui (12 str.), todėl nukentėjusiajam
+    patarkite vis tiek kreiptis į draudiką.
+- id: eismo-ivykis-pretenzija-metai
+  teiginys: Pretenziją kaltininko draudikui pateikite per 1 metus nuo žalos atsiradimo ar sužinojimo apie ją, bet
+    ne vėliau kaip per 4 metus nuo įvykio.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 16 str. 4 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: pateikta per vienus metus nuo žalos atsiradimo dienos (...), bet ne vėliau kaip per 4 metus nuo eismo
+    įvykio dienos
+  terminas:
+    kiek: 1
+    vienetas: metai
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau.
+- id: eismo-ivykis-gavus-pretenzija
+  teiginys: Jei jūsų paprašė atlyginti žalą ar padavė į teismą, per 5 darbo dienas raštu praneškite savo draudikui.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 12 str. 1 d. 5 p.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: per 5 darbo dienas nuo pretenzijos dėl padarytos žalos ar ieškinio gavimo dienos raštu pranešti draudikui
+  terminas:
+    kiek: 5
+    vienetas: darbo_dienos
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau.
+- id: eismo-ivykis-neremontuoti
+  teiginys: Neremontuokite automobilio, kol jo neapžiūrėjo draudikas.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 15 str. 2 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: privalo išsaugoti sugadintą (...) transporto priemonę (...) tokį, koks jis buvo po eismo įvykio, tol,
+    kol jį apžiūri
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau.
+- id: eismo-ivykis-apziura
+  teiginys: Draudikas turi apžiūrėti sugadintą automobilį per 3 darbo dienas nuo jūsų raštiško pranešimo. Jei neatvyksta,
+    galite patys samdyti vertintoją, o draudikas turės atlyginti išlaidas pagal rinkos kainas.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 15 str. 2–3 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: ne vėliau kaip per 3 darbo dienas nuo (...) rašytinio pranešimo (...) privalo apžiūrėti sugadintą ar sunaikintą
+    turtą
+  terminas:
+    kiek: 3
+    vienetas: darbo_dienos
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau. Tai draudiko, ne vartotojo terminas.
+- id: eismo-ivykis-ismoka-30-dienu
+  teiginys: Draudikas turi išmokėti pinigus per 30 dienų nuo pretenzijos pateikimo.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 19 str. 1 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: privalo išmokėti išmoką per 30 dienų nuo pretenzijos dėl padarytos žalos pateikimo dienos
+  terminas:
+    kiek: 30
+    vienetas: dienos
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau. Draudiko terminas; kalendorinės dienos.
+- id: eismo-ivykis-ismoka-3-menesiai
+  teiginys: Jei per 30 dienų neįmanoma visko ištirti, išmoka ar motyvuotas atsakymas turi būti ne vėliau kaip per
+    3 mėnesius. Ilgiau gali trukti tik tada, kai laukiama teismo ar administracinės bylos sprendimo.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 19 str. 2–3 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: ne vėliau kaip per 3 mėnesius nuo pretenzijos dėl padarytos žalos pateikimo dienos (išskyrus atvejus
+  terminas:
+    kiek: 3
+    vienetas: menesiai
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau. Draudiko terminas.
+- id: eismo-ivykis-delspinigiai
+  teiginys: Jei draudikas vėluoja, už kiekvieną dieną jis turi sumokėti 0,04 % delspinigių nuo laiku nesumokėtos
+    sumos.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 19 str. 4 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: privalo už kiekvieną pavėluotą dieną mokėti 0,04 procento delspinigius
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau.
+- id: eismo-ivykis-neapdraustas
+  teiginys: Jei kaltininkas neapdraustas, bet jo automobilis žinomas, žalą atlygina Draudikų biuras. Kreiptis galite
+    į savo ar bet kurią kitą privalomuoju draudimu draudžiančią bendrovę.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 17 str. 1 d. 1 p.
+  nuoroda: https://www.cab.lt/patekusiems-i-eismo-ivyki/
+  busena: patikrinta
+  data: *id001
+  citata: jei kaltininkas nedraustas – į savo ar bet kurią kitą draudimo bendrovę, vykdančią privalomojo draudimo
+    veiklą Lietuvoje
+  pastaba: null
+- id: eismo-ivykis-pabego-turtas
+  teiginys: Jei kaltininkas pabėgo ir jo automobilis nenustatytas, Draudikų biuras už sugadintą turtą paprastai
+    nemoka. Todėl svarbu kviesti policiją, rasti liudytojų ir vaizdo įrašų.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 13 str. 4 d.; 17 str. 1 d. 2 p.
+  nuoroda: https://www.cab.lt/patekusiems-i-eismo-ivyki/
+  busena: patikrinta
+  data: *id001
+  citata: jei žala padaryta turtui, tačiau kaltininko vairuota transporto priemonė nėra žinoma (identifikuota)
+  pastaba: 'Išimtis: turto žala mokama (išskaičius 300 eurų), jei tame pačiame įvykyje kam nors sunkiai sutrikdyta
+    sveikata ir už tai moka Biuras. Pretenziją Biurui galima pateikti, bet mokama tik nustačius automobilį. Gali
+    padėti jūsų Kasko draudimas.'
+- id: eismo-ivykis-pabego-sveikata
+  teiginys: Jei kaltininkas pabėgo ir jus sužalojo, žalą sveikatai atlygina Draudikų biuras, net jei automobilis
+    nenustatytas.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 17 str. 1 d. 2 p.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: žala asmens sveikatai ir (ar) atimta asmens gyvybė, (...) tačiau eismo įvykį sukėlusi transporto priemonė
+    nenustatyta
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau.
+- id: eismo-ivykis-kaltininkas-neapdraustas
+  teiginys: Jei įvykį sukėlėte neapdraustu automobiliu, per 3 darbo dienas raštu praneškite Draudikų biurui. Biuro
+    išmokėtus pinigus turėsite grąžinti.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 12 str. 3 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: privalo per 3 darbo dienas nuo eismo įvykio dienos apie žalos padarymą raštu pranešti Biurui
+  terminas:
+    kiek: 3
+    vienetas: darbo_dienos
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau. Grąžinimo pareiga – cab.lt „Patekusiems į eismo įvykį Lietuvoje“.
+- id: eismo-ivykis-nepasisalinti
+  teiginys: Nepasišalinkite iš įvykio vietos. Jei pasišalinsite ar vairavote neblaivus, draudikas galės pareikalauti,
+    kad išmokėtus pinigus grąžintumėte.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 22 str. 1 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: turi teisę reikalauti, kad sumokėtas (...) sumas grąžintų (...), jeigu jis (...) pasišalino iš įvykio
+    vietos
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau. Už pasišalinimą gresia ir administracinė ar baudžiamoji atsakomybė
+    – jos dydžio netikrinau.
+- id: eismo-ivykis-sveikatos-zala
+  teiginys: Jei buvote sužalotas, galite prašyti atlyginti gydymą, vaistus, reabilitaciją, priežiūrą, negautas pajamas
+    ir neturtinę žalą (skausmą, išgyvenimus). Saugokite visus gydytojų dokumentus ir čekius.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 15 str. 4 ir 7 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: nuostolius sudaro negautos pajamos (...) ir su sveikatos grąžinimu susijusios išlaidos (gydymo, papildomo
+    maitinimo, vaistų
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau. Esant rimtam sužalojimui patarti teisininką.
+- id: eismo-ivykis-draudimo-sumos
+  teiginys: Privalomasis draudimas padengia iki 6 450 000 eurų žalos žmonėms ir iki 1 300 000 eurų žalos turtui
+    per vieną įvykį.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 11 str. 1 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: yra 6 450 000 eurų dėl žalos asmeniui (įskaitant neturtinę žalą) ir 1 300 000 eurų dėl žalos turtui
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau.
+- id: eismo-ivykis-draustumo-patikra
+  teiginys: 'Ar kitas automobilis apdraustas ir kur, nemokamai patikrinsite pagal valstybinį numerį: cab.lt, „Draustumo
+    patikra“.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.cab.lt/draustumo-patikra/
+  busena: patikrinta
+  data: *id001
+  citata: Informacija apie tos pačios transporto priemonės draustumą gali būti tikrinama ne daugiau kaip 6 kartus
+    per dieną.
+  pastaba: null
+- id: eismo-ivykis-nesitarti-vietoje
+  teiginys: Neatsiskaitykite grynaisiais vietoje. Kitas vairuotojas vėliau vis tiek gali kreiptis į jūsų draudiką.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.cab.lt/patekusiems-i-eismo-ivyki/
+  busena: patikrinta
+  data: *id001
+  citata: 'Primygtinai patariame: nesitarti su nukentėjusiuoju dėl žalos atlyginimo tiesiogiai'
+  pastaba: null
+- id: eismo-ivykis-skundas-draudikui
+  teiginys: Jei nesutinkate su draudiko sprendimu, parašykite jam skundą. Atsakyti jis turi per 15 darbo dienų,
+    išskirtiniais atvejais – per 35 darbo dienas.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.draudikai.lt/lt/naudinga-informacija/skundu-nagrinejimo-tvarka
+  busena: patikrinta
+  data: *id001
+  citata: Bet kuriuo atveju galutinio atsakymo pateikimo terminas neturi viršyti 35 darbo dienų
+  terminas:
+    kiek: 15
+    vienetas: darbo_dienos
+  pastaba: Draudiko terminas. Tai atsakymas į skundą, o ne į pirmąją pretenziją dėl žalos (jai galioja 30 dienų
+    ir 3 mėnesių terminai).
+- id: eismo-ivykis-lietuvos-bankas-terminas
+  teiginys: Jei draudiko atsakymas netenkina arba jo nėra, į Lietuvos banką kreipkitės ne vėliau kaip per 1 metus
+    nuo skundo draudikui. Tai nemokama, sprendimas – rekomendacija.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.draudikai.lt/lt/naudinga-informacija/skundu-nagrinejimo-tvarka
+  busena: patikrinta
+  data: *id001
+  citata: galima praėjus ne daugiau nei vieneriems metams po kreipimosi į draudimo bendrovę
+  terminas:
+    kiek: 1
+    vienetas: metai
+  pastaba: lb.lt puslapių santraukos patvirtina vienų metų terminą.
+- id: eismo-ivykis-lietuvos-bankas-trukme
+  teiginys: Lietuvos bankas ginčą turi išnagrinėti per 90 dienų. Sudėtingais atvejais gali pratęsti dar 30 dienų.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.draudikai.lt/lt/naudinga-informacija/skundu-nagrinejimo-tvarka
+  busena: patikrinta
+  data: *id001
+  citata: ne vėliau kaip per 90 dienų nuo vartotojo kreipimosi su visais reikiamais dokumentais gavimo
+  terminas:
+    kiek: 90
+    vienetas: dienos
+  pastaba: null
+- id: eismo-ivykis-lietuvos-bankas-nukentejes
+  teiginys: Jei ginčijatės ne su savo, o su kaltininko draudiku, dėl išmokos sprendžia teismas. Prieš kreipdamiesi
+    į Lietuvos banką paklauskite, ar jis nagrinės jūsų ginčą.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 41 str. 2–3 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: Ginčai dėl mokėtinos išmokos tarp draudiko ir nukentėjusio trečiojo asmens sprendžiami teisme.
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau. Lietuvos banko sprendimų sąraše matyti ir bylų pagal šį įstatymą,
+    bet ar jis visada priima nukentėjusio trečiojo asmens kreipimąsi, nepatvirtinau.
+- id: eismo-ivykis-ket-2027
+  teiginys: Nuo 2027 m. sausio 1 d. keičiasi Kelių eismo taisyklės (greitis automagistralėse, nauji ženklai ir kt.).
+    Apie eismo įvykio dalyvių pareigas pakeitimų nerasta.
+  aktas: Kelių eismo taisyklės
+  straipsnis: null
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/0a70a3b0f2e611f1931cb92cd695db49
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: Nutarimo Nr. 938 teksto neatsidariau; perskaičiau LRT straipsnį – pakeitimų dėl eismo įvykių pranešimo
+    ar deklaracijos jame nėra. Vartotojui nerodyti, tik mums prisiminti ir patikrinti po Naujųjų.
+- id: eismo-ivykis-inst-112
+  teiginys: 'Bendrasis pagalbos centras: tel. 112.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/
+  busena: patikrinta
+  data: *id001
+  citata: null
+  pastaba: null
+- id: eismo-ivykis-inst-draudiku-biuras
+  teiginys: 'Transporto priemonių draudikų biuras: tel. +370 5 216 2860, biuras@cab.lt, Algirdo g. 38, Vilnius.
+    Prieš atvykdami susitarkite.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.cab.lt/kontaktai/
+  busena: patikrinta
+  data: *id001
+  citata: Norint atvykti į Biurą, prašome dėl apsilankymo iš anksto susitarti tel. 8 (5) 216 28 60.
+  pastaba: null
+- id: eismo-ivykis-inst-draudimoivykiai
+  teiginys: 'Elektroninė eismo įvykio deklaracija: draudimoivykiai.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://draudimoivykiai.lt/
+  busena: patikrinta
+  data: *id001
+  citata: pakanka telefono naršyklėje surinkti www.draudimoįvykiai.lt
+  pastaba: Apie platformą perskaityta cab.lt.
+- id: eismo-ivykis-inst-lb
+  teiginys: 'Lietuvos bankas (ginčai su draudikais): tel. +370 800 50 500, nemokama linija; iš užsienio +370 5 251
+    2763.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.lb.lt/lt/kaip-pateikti-prasyma-del-ginco-nagrinejimo
+  busena: is_istraukos
+  data: *id001
+  citata: paskambinę nemokama informacine telefono linija +370 800 50 500 arba +370 5 251 2763 (skambinant iš užsienio)
+  pastaba: null

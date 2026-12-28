@@ -1,0 +1,230 @@
+import { useState } from 'preact/hooks';
+import duomenys from 'virtual:duomenys';
+import { arData, dataZodziais, dienosPavadinimas, siandien } from '../variklis/datos.ts';
+import { icsKalendorius, type IcsIvykis } from '../variklis/ics.ts';
+import type { Planas, PlanoTerminas } from '../variklis/planas.ts';
+import { likoZodziais, terminoBukle, trukmeZodziais } from '../variklis/terminai.ts';
+import type { Kada, Veiksmas } from '../variklis/tipai.ts';
+import { keiskByla, useBusena, type Byla } from '../saugykla.ts';
+import { Antraste, atsisiusk, InstitucijaKortele, Saltiniai, TeiginioTekstas, telHref } from './bendra.tsx';
+import { bylosPlanas } from './bylos.tsx';
+import { Ikona } from './ikonos.tsx';
+import { NeraEkrano } from './programa.tsx';
+
+const KADA: [Kada, string][] = [['dabar', 'Dabar pat'], ['siandien', 'Šiandien'], ['savaite', 'Šią savaitę'], ['veliau', 'Vėliau']];
+
+const perjunk = (b: Byla, raktas: string) => keiskByla(b.id, (x) => ({
+  atlikta: x.atlikta.includes(raktas) ? x.atlikta.filter((r) => r !== raktas) : [...x.atlikta, raktas],
+}));
+
+/** Kiti puslapio skyriai pasiekiami slenkant, nes adreso `#` jau naudoja maršrutai. */
+const slink = (id: string) => (e: Event) => {
+  e.preventDefault();
+  const el = document.getElementById(id);
+  el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  el?.focus({ preventScroll: true });
+};
+
+function ivykiai(b: Byla, p: Planas): IcsIvykis[] {
+  const pastaba = (t: PlanoTerminas) => (t.teiginys.busena === 'patikrinta' ? '' : '\nDėmesio: terminą matėme tik oficialaus šaltinio ištraukoje, pasitikrink.');
+  return [
+    ...p.terminai.filter((t) => t.tipas === 'data').map((t) => ({
+      uid: `${b.id}-${t.aprasas.id}`, data: t.rezultatas!.data, pavadinimas: `Paskutinė diena: ${t.aprasas.pavadinimas}`,
+      aprasymas: `${t.teiginys.teiginys}${pastaba(t)}${t.teiginys.nuoroda ? `\n${t.teiginys.nuoroda}` : ''}`, priminti: [7, 1, 0],
+    })),
+    ...b.priminimai.map((x) => ({ uid: `${b.id}-${x.id}`, data: x.data, pavadinimas: x.tekstas, aprasymas: p.situacija.pavadinimas, priminti: [0] })),
+  ].filter((i) => i.data >= siandien());
+}
+const iKalendoriu = (i: IcsIvykis[], vardas: string) =>
+  atsisiusk(new Blob([icsKalendorius(i)], { type: 'text/calendar;charset=utf-8' }), `${vardas}.ics`);
+
+export function PlanoEkranas({ bylosId }: { bylosId: string }) {
+  const b = useBusena().bylos.find((x) => x.id === bylosId);
+  if (!b) return <NeraEkrano />;
+  const p = bylosPlanas(b);
+  if (!p) return (
+    <div class="siauras">
+      <Antraste pavadinimas="Planas pasikeitė">Šį planą reikia sudaryti iš naujo</Antraste>
+      <p>Atnaujinome klausimus, todėl seni atsakymai nebetinka.</p>
+      <a class="mygtukas" href={`#/s/${b.situacija}/0`}>Atsakyti iš naujo</a>
+    </div>
+  );
+  const s = p.situacija;
+  const visi = ivykiai(b, p);
+  const skyriai: [string, string][] = [['terminai', 'Terminai'], ['dokumentai', 'Dokumentai'], ['telefonu', 'Ką sakyti telefonu'], ['klaidos', 'Dažnos klaidos'], ['teisininkas', 'Ar reikia teisininko'], ['saltiniai', 'Šaltiniai']];
+  return (
+    <article class="planas">
+      <p class="kelrodis">
+        <a href={`#/s/${s.id}/${Object.keys(b.atsakymai).length - 1}`}><Ikona v="atgal" />Keisti atsakymus</a>
+      </p>
+      <header class="skydas">
+        <p class="tema">{s.pavadinimas}</p>
+        <Antraste pavadinimas={p.antraste}>{p.antraste}</Antraste>
+        <p>{p.santrauka}</p>
+      </header>
+      {s.pavojus && <p class="pavojus"><Ikona v="ispejimas" /><span>{s.pavojus} <a href="tel:112"><strong>Skambinti 112</strong></a></span></p>}
+      <nav class="skyriai" aria-label="Plano dalys">
+        {skyriai.map(([id, t]) => <a key={id} href={`#/byla/${b.id}`} onClick={slink(id)}>{t}</a>)}
+        <button type="button" onClick={() => print()}><Ikona v="spausdinti" />Spausdinti</button>
+      </nav>
+      <div class="plano-tinklelis">
+        <section class="marsrutas" aria-labelledby="m-h">
+          <h2 id="m-h">Tavo planas</h2>
+          {KADA.map(([kada, vardas]) => p.veiksmai[kada].length > 0 && (
+            <section key={kada} class={`stotele ${kada}`}>
+              <h3>{vardas}</h3>
+              <ul>{p.veiksmai[kada].map((v) => <VeiksmoEilute key={v.id} v={v} b={b} p={p} />)}</ul>
+            </section>
+          ))}
+        </section>
+
+        <section id="terminai" tabIndex={-1} class="terminai" aria-labelledby="t-h">
+          <h2 id="t-h">Terminai</h2>
+          {!p.terminai.length && <p>Griežto termino šiuo atveju neradome. Vis tiek neatidėliok.</p>}
+          <ul>{p.terminai.map((t) => <TerminoKortele key={t.aprasas.id} t={t} b={b} />)}</ul>
+          <Priminimai b={b} />
+          {visi.length > 0 && (
+            <>
+              <button type="button" class="mygtukas" onClick={() => iKalendoriu(visi, `terminai-${s.id}`)}><Ikona v="kalendorius" />Įdėti į kalendorių</button>
+              <p class="smulku">Atsisiųs .ics failą. Atidaryk jį ir telefono ar kompiuterio kalendorius primins prieš savaitę, dieną prieš ir tą pačią dieną.</p>
+            </>
+          )}
+        </section>
+      </div>
+
+      <section id="dokumentai" tabIndex={-1} aria-labelledby="d-h">
+        <h2 id="d-h">Dokumentai</h2>
+        <ul class="korteles">{p.dokumentai.map((d) => (
+          <li key={d.id}>
+            <h3>{d.pavadinimas}</h3>
+            <p>{d.paaiskinimas}</p>
+            <a class="mygtukas" href={`#/byla/${b.id}/dok/${d.id}`}><Ikona v="dokumentas" />{b.dokumentai[d.id] ? 'Tęsti pildymą' : 'Paruošti dokumentą'}</a>
+          </li>
+        ))}</ul>
+      </section>
+
+      <section id="telefonu" tabIndex={-1} aria-labelledby="tel-h">
+        <h2 id="tel-h">Ką pasakyti telefonu</h2>
+        {p.telefonai.map((t) => {
+          const i = duomenys.institucijos[t.kam]!;
+          return (
+            <div key={t.id} class="scenarijus">
+              <h3>{t.tikslas}</h3>
+              <InstitucijaKortele i={i} />
+              <h4>Sakyk taip</h4>
+              {t.sakyk.map((x) => <blockquote key={x}>{x}</blockquote>)}
+              <h4>Paklausk</h4>
+              <ul>{t.klausk.map((x) => <li key={x}>{x}</li>)}</ul>
+              <h4>Užsirašyk</h4>
+              <ul>{t.uzsirasyk.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          );
+        })}
+      </section>
+
+      <section id="klaidos" tabIndex={-1} aria-labelledby="k-h">
+        <h2 id="k-h">Dažnos klaidos</h2>
+        <ul class="klaidos">{p.klaidos.map((k) => <li key={k.tekstas}><p>{k.tekstas}</p><Saltiniai ids={k.teiginiai} /></li>)}</ul>
+      </section>
+
+      <section id="teisininkas" tabIndex={-1} aria-labelledby="tt-h">
+        <h2 id="tt-h">Kada reikia teisininko</h2>
+        <ul class="taskai">{p.teisininkas.map((k) => <li key={k.tekstas}>{k.tekstas}<Saltiniai ids={k.teiginiai} /></li>)}</ul>
+        <a class="mygtukas antrinis" href="#/pagalba"><Ikona v="svarstykles" />Kaip gauti nemokamą teisinę pagalbą</a>
+      </section>
+
+      <section id="saltiniai" tabIndex={-1} aria-labelledby="s-h">
+        <h2 id="s-h">Šaltiniai</h2>
+        <details class="visi-saltiniai">
+          <summary>Rodyti visus šio plano šaltinius ({p.teiginiai.length})</summary>
+          <ul>{p.teiginiai.map((t) => <li key={t.id}><TeiginioTekstas t={t} /></li>)}</ul>
+        </details>
+      </section>
+    </article>
+  );
+}
+
+function VeiksmoEilute({ v, b, p }: { v: Veiksmas; b: Byla; p: Planas }) {
+  const atlikta = b.atlikta.includes(v.id);
+  const dok = p.dokumentai.find((d) => d.id === v.dokumentas);
+  const i = v.kur ? duomenys.institucijos[v.kur] : undefined;
+  return (
+    <li class={atlikta ? 'atlikta' : undefined}>
+      <label><input type="checkbox" checked={atlikta} onChange={() => perjunk(b, v.id)} /><span>{v.tekstas}</span></label>
+      <div class="veiksmo-kunas">
+        {v.kaip && <ol>{v.kaip.map((x) => <li key={x}>{x}</li>)}</ol>}
+        {(dok || v.telefonas) && (
+          <div class="mygtukai">
+            {dok && <a class="mygtukas" href={`#/byla/${b.id}/dok/${dok.id}`}><Ikona v="dokumentas" />Paruošti: {dok.pavadinimas}</a>}
+            {v.telefonas && <a class="mygtukas" href={telHref(v.telefonas)}><Ikona v="ragelis" />Skambinti {v.telefonas}</a>}
+          </div>
+        )}
+        {i && <details class="kur"><summary>Kur kreiptis: {i.pavadinimas}</summary><InstitucijaKortele i={i} /></details>}
+        <Saltiniai ids={v.teiginiai} />
+      </div>
+    </li>
+  );
+}
+
+function TerminoKortele({ t, b }: { t: PlanoTerminas; b: Byla }) {
+  const { aprasas, teiginys } = t;
+  if (t.tipas !== 'data') return (
+    <li class="terminas be-datos">
+      <h3>{aprasas.pavadinimas}</h3>
+      {t.tipas === 'nepatikrinta'
+        ? <p><strong>Tikslaus termino nepatikrinome.</strong> Veik kuo greičiau ir pasiteirauk įstaigoje, iki kada dar spėji.</p>
+        : <p><strong>Terminas: {trukmeZodziais(teiginys.terminas!)}.</strong> Datos nenurodei, todėl paskutinės dienos nesuskaičiavome. Pasitikslink datą ir pakeisk atsakymą.</p>}
+      <Saltiniai ids={[teiginys.id]} />
+    </li>
+  );
+  const r = t.rezultatas!;
+  const { bukle, liko } = terminoBukle(r.data, siandien());
+  const raktas = `t:${aprasas.id}`;
+  const atlikta = b.atlikta.includes(raktas);
+  return (
+    <li class={`terminas ${atlikta ? 'padarytas' : bukle}`}>
+      <h3>{aprasas.pavadinimas}</h3>
+      <p class="data"><time dateTime={r.data}>{dataZodziais(r.data)}</time> <span>{dienosPavadinimas(r.data)}</span></p>
+      <p class="liko">{atlikta ? 'Padaryta' : likoZodziais(liko)}</p>
+      {teiginys.busena === 'is_istraukos' && <p class="smulku"><strong>Preliminari data.</strong> Visas šaltinis neperskaitytas, todėl pasitikrink ir nelauk paskutinės dienos.</p>}
+      {r.perkelta && <p class="smulku">Terminas baigtųsi {dataZodziais(r.pradine)} ({r.priezastis}), todėl nukėlėme į kitą darbo dieną.</p>}
+      {bukle === 'praejo' && !atlikta && <p>{aprasas.praleidus}</p>}
+      <p class="smulku">Skaičiuota: {trukmeZodziais(teiginys.terminas!)} nuo {dataZodziais(t.nuo!)}</p>
+      <label class="padaryta"><input type="checkbox" checked={atlikta} onChange={() => perjunk(b, raktas)} /><span>Padaryta</span></label>
+      <Saltiniai ids={[teiginys.id]} />
+    </li>
+  );
+}
+
+function Priminimai({ b }: { b: Byla }) {
+  const [data, setData] = useState('');
+  const [tekstas, setTekstas] = useState('');
+  const [klaida, setKlaida] = useState('');
+  return (
+    <div class="savi">
+      {b.priminimai.length > 0 && <ul>{[...b.priminimai].sort((x, y) => x.data.localeCompare(y.data)).map((x) => (
+        <li key={x.id} class={b.atlikta.includes(`p:${x.id}`) ? 'atlikta' : undefined}>
+          <label><input type="checkbox" checked={b.atlikta.includes(`p:${x.id}`)} onChange={() => perjunk(b, `p:${x.id}`)} /><span><strong>{dataZodziais(x.data)}</strong> {x.tekstas}</span></label>
+          <button type="button" class="mygtukas antrinis" aria-label={`Ištrinti priminimą „${x.tekstas}“`} onClick={() => keiskByla(b.id, (y) => ({ priminimai: y.priminimai.filter((z) => z.id !== x.id) }))}><Ikona v="siuksles" /></button>
+        </li>
+      ))}</ul>}
+      <details>
+        <summary>Pridėti savo priminimą</summary>
+        <form noValidate onSubmit={(e) => {
+          e.preventDefault();
+          if (!tekstas.trim()) return setKlaida('Įrašyk, ką priminti.');
+          if (!arData(data)) return setKlaida('Pasirink dieną.');
+          keiskByla(b.id, (y) => ({ priminimai: [...y.priminimai, { id: String(Date.now()), data, tekstas: tekstas.trim() }] }));
+          setData(''); setTekstas(''); setKlaida('');
+        }}>
+          <label for="pr-t">Ką priminti</label>
+          <input id="pr-t" value={tekstas} placeholder="pvz., patikrinti, ar atsakė" onInput={(e) => setTekstas(e.currentTarget.value)} />
+          <label for="pr-d">Kurią dieną</label>
+          <input id="pr-d" type="date" value={data} onInput={(e) => setData(e.currentTarget.value)} />
+          <p class="klaida" role="alert">{klaida}</p>
+          <button type="submit" class="mygtukas antrinis">Pridėti</button>
+        </form>
+      </details>
+    </div>
+  );
+}

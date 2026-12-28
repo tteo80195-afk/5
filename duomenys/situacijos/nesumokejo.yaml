@@ -1,0 +1,243 @@
+id: nesumokejo
+pavadinimas: Darbdavys nesumokėjo
+trumpai: "Vėluoja alga, liko skolingas arba dirbai be sutarties"
+ikona: pinigai
+paieska: [darbdavys nesumokėjo, nesumokėjo algos, nemoka algos, vėluoja atlyginimas, vėluoja alga, negavau atlyginimo, darbo užmokestis, skolingas už darbą, išėjau ir nesumokėjo, nemoka už viršvalandžius, nesumokėjo už atostogas, dirbau nelegaliai, dirbau be sutarties, įmonė bankrutavo, šefas nemoka pinigų, alga vokelyje, neišmokėjo išeitinės, delspinigiai už algą]
+pradzia: padetis
+klausimai:
+  padetis:
+    klausimas: Kokia tavo padėtis?
+    atsakymai:
+      - {id: dirbu, tekstas: "Dar dirbu, bet algos negavau", i: kiek}
+      - {id: isejau, tekstas: "Jau nedirbu, bet liko skolingi", i: diena}
+      - {id: be_sutarties, tekstas: Dirbau be darbo sutarties, i: diena}
+      - {id: bankrotas, tekstas: Įmonė bankrutuoja, i: diena}
+  kiek:
+    klausimas: Už kiek laiko negavai visos algos?
+    atsakymai:
+      - {id: maziau2, tekstas: Mažiau nei už 2 mėnesius, i: diena}
+      - {id: nuo2, tekstas: Už 2 mėnesius ar ilgiau, i: diena}
+  diena:
+    klausimas: Kurią dieną turėjai gauti pinigus?
+    pagalba: "Jei skolingi už kelis mėnesius, rašyk pačią seniausią dieną. Mokėjimo dieną rasi darbo sutartyje."
+    tipas: data
+    riba: praeitis
+    i: prasei
+    nezinau: prasei
+  prasei:
+    klausimas: Ar jau prašei pinigų raštu?
+    pagalba: "Raštu reiškia laišku, el. paštu ar žinute."
+    atsakymai:
+      - {id: ne, tekstas: "Ne, tik žodžiu arba visai ne", i: "pabaiga:prasyk"}
+      - {id: laukiu, tekstas: "Taip, bet neatsakė arba žada", i: "pabaiga:komisija"}
+      - {id: atsisake, tekstas: "Taip, atsisakė mokėti", i: "pabaiga:komisija"}
+pabaigos:
+  prasyk:
+    antraste: Šiandien paprašyk pinigų raštu
+    santrauka: "Dažnai užtenka aiškaus laiško. Jei nesumokės, kreipkis į darbo ginčų komisiją {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus."
+  komisija:
+    antraste: Kreipkis į darbo ginčų komisiją
+    santrauka: "Tai nemokama ir advokatas nebūtinas. Kreiptis reikia {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus."
+veiksmai:
+  - id: susirink
+    kada: siandien
+    tekstas: "Surink įrodymus, kad dirbai ir kiek turėjo mokėti."
+    kaip: ["Darbo sutartis, grafikai, algalapiai.", "Banko išrašas, kur matyti ankstesnės algos.", "Žinutės su vadovu ir kolegų vardai."]
+  - id: suskaiciuok
+    kada: siandien
+    tekstas: "Suskaičiuok, kiek tau skolingi: už kuriuos mėnesius ir kokia suma."
+    teiginiai: [nesumokejo-146-kada]
+  - id: prasymas
+    kai: {ne: {padetis: [bankrotas]}}
+    kada: siandien
+    tekstas: "Nusiųsk darbdaviui raštą su suma ir diena, iki kurios lauksi."
+    dokumentas: reikalavimas
+    kur: darbdavys
+    teiginiai: [nesumokejo-147-delspinigiai]
+  - id: dgk
+    kai: {ne: {padetis: [bankrotas]}}
+    kada: savaite
+    tekstas: "Pateik prašymą darbo ginčų komisijai {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus. Darbdavio pažadai termino nesustabdo."
+    kaip: ["Paruošk prašymą čia ir pasirašyk.", "Pateik per „Mano VDI“, el. paštu, paštu arba nunešk į inspekcijos skyrių.", "Pridėk darbo sutartį, banko išrašą ir susirašinėjimą."]
+    dokumentas: dgk-prasymas
+    kur: dgk
+    teiginiai: [nesumokejo-dgk-kaina, nesumokejo-inst-dgk, nesumokejo-dgk-ne-vdi-skundas]
+  - id: delspinigiai
+    kai: {padetis: [dirbu]}
+    kada: savaite
+    tekstas: "Paprašyk ir delspinigių. Jie priklauso už kiekvieną pavėluotą dieną, o tikslų dydį pasakys darbo inspekcija."
+    kur: vdi
+    teiginiai: [nesumokejo-147-delspinigiai, nesumokejo-147-dydis-dabar]
+  - id: netesybos
+    kai: {padetis: [isejau]}
+    kada: savaite
+    tekstas: "Paprašyk ir netesybų. Jei išėjai, o su tavimi neatsiskaitė, priklauso papildomi pinigai už uždelstą laiką."
+    teiginiai: [nesumokejo-147-netesybos, nesumokejo-147-netesybos-maza-suma]
+  - id: sustabdyk
+    kai: {kiek: [nuo2]}
+    kada: savaite
+    tekstas: "Gali laikinai sustabdyti darbą. Prieš tai būtinai pasitark su darbo inspekcija ir įspėk darbdavį raštu prieš 3 darbo dienas."
+    kur: vdi
+    teiginiai: [nesumokejo-50-sustabdymas, nesumokejo-50-kompensacija]
+  - id: iseik
+    kai: {kiek: [nuo2]}
+    kada: veliau
+    tekstas: "Gali išeiti dėl svarbios priežasties ir gauti išeitinę. Įspėk raštu prieš 5 darbo dienas ir parašyk tikslią priežastį."
+    kaip: ["Prieš rašydamas paskambink darbo inspekcijai.", "Jei dalį algos sumokėjo, ši galimybė gali netikti."]
+    dokumentas: isejimas
+    kur: vdi
+    teiginiai: [nesumokejo-56-svarbi-priezastis, nesumokejo-56-iseitine, nesumokejo-56-pareiskimas]
+  - id: nelegalus
+    kai: {padetis: [be_sutarties]}
+    kada: siandien
+    tekstas: "Pranešk darbo inspekcijai, kad dirbai be sutarties. Alga tau vis tiek priklauso."
+    kur: vdi
+    teiginiai: [nesumokejo-nelegalus-teise, nesumokejo-nelegalus-pranesti, nesumokejo-nelegalus-dgk]
+  - id: administratorius
+    kai: {padetis: [bankrotas]}
+    kada: siandien
+    tekstas: "Sužinok, kas yra įmonės nemokumo administratorius, ir raštu parašyk, kiek tau skolingi."
+    kaip: ["Administratoriaus vardo klausk įmonėje, „Sodroje“ arba darbo inspekcijoje.", "Jei įmonė tik sako, kad bankrutuoja, bet bylos nėra, kreipkis į darbo ginčų komisiją."]
+    dokumentas: administratoriui
+    kur: sodra
+    teiginiai: [nesumokejo-bankrotas-administratorius]
+  - id: garantinis
+    kai: {padetis: [bankrotas]}
+    kada: savaite
+    tekstas: "Paprašyk išmokos iš Garantinio fondo. Ją moka „Sodra“."
+    kur: sodra
+    teiginiai: [nesumokejo-bankrotas-garantinis-fondas, nesumokejo-bankrotas-riba, nesumokejo-bankrotas-sprendimas]
+  - id: bankrotas-dgk
+    kai: {padetis: [bankrotas]}
+    kada: savaite
+    tekstas: "Jei teismas bankroto bylos dar neiškėlė, kreipkis į darbo ginčų komisiją {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus."
+    dokumentas: dgk-prasymas
+    kur: dgk
+    teiginiai: [nesumokejo-dgk-kaina]
+  - id: antstolis
+    kai: {ne: {padetis: [bankrotas]}}
+    kada: veliau
+    tekstas: "Jei komisija liepė sumokėti, o darbdavys nemoka, nešk įsigaliojusį sprendimą antstoliui."
+    kur: antstolis
+    teiginiai: [nesumokejo-dgk-isiteisejimas, nesumokejo-antstolis]
+terminai:
+  - {id: dgk, pavadinimas: Prašymas darbo ginčų komisijai, nuo: diena, teiginys: nesumokejo-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Dėl vėlesnių mėnesių gal dar nevėlu. Dėl senesnių paprašyk atnaujinti terminą ir paaiškink priežastį."}
+dokumentai:
+  - id: reikalavimas
+    kai: {ne: {padetis: [bankrotas]}}
+    pavadinimas: Reikalavimas sumokėti
+    paaiskinimas: "Raštas darbdaviui: kiek skolingas, už ką ir iki kada lauksi."
+    laukai:
+      - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+      - {id: uz_ka, etikete: Už kurį laiką nesumokėjo, pvz: 2026 m. spalį ir lapkritį}
+      - {id: suma, etikete: Kiek skolingas (eurais), tipas: suma, pvz: "850"}
+      - {id: turejo, etikete: Kada turėjo sumokėti, tipas: data, is: diena}
+      - {id: iki, etikete: Iki kada lauksi, tipas: data, pagalba: "Dažnai duodama viena savaitė. Tai tavo pasirinkta diena, ne įstatymo terminas."}
+      - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000, neprivalomas: true}
+    gavejas: ["{{darbdavys}} vadovui"]
+    antraste: REIKALAVIMAS
+    paantraste: DĖL NESUMOKĖTO DARBO UŽMOKESČIO
+    pastraipos:
+      - {kai: {padetis: [dirbu]}, tekstas: "Dirbu pas jus. Už {{uz_ka}} man nesumokėjote {{suma}}."}
+      - {kai: {padetis: [isejau, be_sutarties]}, tekstas: "Dirbau pas jus. Už {{uz_ka}} man nesumokėjote {{suma}}."}
+      - "Šiuos pinigus turėjau gauti {{turejo}}."
+      - {kai: {padetis: [be_sutarties]}, tekstas: "Nors darbo sutarties raštu nesudarėte, už atliktą darbą privalote sumokėti {{str:nesumokejo-nelegalus-teise}}."}
+      - "Prašau iki {{iki}}:"
+      - {kai: {padetis: [dirbu]}, sarasas: ["Sumokėti {{suma}}.", "Sumokėti delspinigius už pavėluotas dienas {{str:nesumokejo-147-delspinigiai}}.", "Atsiųsti skaičiavimą, kaip apskaičiavote sumas."]}
+      - {kai: {padetis: [isejau, be_sutarties]}, sarasas: ["Sumokėti {{suma}}.", "Sumokėti netesybas už uždelstą atsiskaitymą {{str:nesumokejo-147-netesybos}}.", "Atsiųsti skaičiavimą, kaip apskaičiavote sumas."]}
+      - {jei: saskaita, tekstas: "Pinigus prašau pervesti į sąskaitą {{saskaita}}."}
+      - "Jei nesumokėsite, kreipsiuosi į darbo ginčų komisiją."
+    kaip_pateikti: ["Išsiųsk el. paštu iš asmeninio adreso arba registruotu laišku.", "Pasilik išsiuntimo įrodymą. Jo reikės komisijai."]
+  - id: dgk-prasymas
+    pavadinimas: Prašymas darbo ginčų komisijai
+    paaiskinimas: Juo prašai komisijos priteisti tavo pinigus. Mokėti nereikia.
+    laukai:
+      - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+      - {id: darbdavio_adresas, etikete: Darbdavio adresas, pvz: "Gatvės g. 1, Miestas"}
+      - {id: pareigos, etikete: Ką dirbai, pvz: statybininkas}
+      - {id: pradzia, etikete: Kada pradėjai dirbti, tipas: data}
+      - {id: uz_ka, etikete: Už kurį laiką nesumokėjo, pvz: 2026 m. spalį ir lapkritį}
+      - {id: suma, etikete: Kiek skolingas (eurais), tipas: suma, pvz: "850"}
+      - {id: turejo, etikete: Kada turėjo sumokėti, tipas: data, is: diena}
+      - {id: aplinkybes, etikete: "Kas nutiko, savais žodžiais", tipas: ilgas, pvz: "Vadovas kelis kartus žadėjo sumokėti, bet nesumokėjo."}
+    gavejas: [Darbo ginčų komisijai, "prie Valstybinės darbo inspekcijos", "Atsakovas: {{darbdavys}}, {{darbdavio_adresas}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL NESUMOKĖTO DARBO UŽMOKESČIO PRITEISIMO
+    pastraipos:
+      - "Pas darbdavį {{darbdavys}} pradėjau dirbti {{pradzia}}. Mano darbas: {{pareigos}}."
+      - {kai: {padetis: [be_sutarties]}, tekstas: "Darbo sutarties raštu su manimi nesudarė."}
+      - "Už {{uz_ka}} darbdavys man nesumokėjo {{suma}}. Pinigus turėjau gauti {{turejo}}."
+      - "Kas nutiko: {{aplinkybes}}"
+      - {kai: {prasei: [laukiu, atsisake]}, tekstas: "Prašiau darbdavio sumokėti raštu, bet pinigų negavau."}
+      - "Prašau priteisti iš darbdavio:"
+      - {kai: {padetis: [dirbu, bankrotas]}, sarasas: ["Nesumokėtą darbo užmokestį: {{suma}}.", "Delspinigius už pavėluotą mokėjimą {{str:nesumokejo-147-delspinigiai}}."]}
+      - {kai: {padetis: [isejau, be_sutarties]}, sarasas: ["Nesumokėtas sumas: {{suma}}.", "Netesybas už uždelstą atsiskaitymą {{str:nesumokejo-147-netesybos}}."]}
+      - "Prašau įpareigoti darbdavį pateikti darbo laiko ir darbo užmokesčio dokumentus."
+      - "Jei komisija manytų, kad dėl dalies sumų praleidau terminą {{str:nesumokejo-dgk-terminas}}, prašau jį atnaujinti."
+    priedai: ["Darbo sutartis ar kiti įrodymai, kad dirbau", Banko sąskaitos išrašas, Susirašinėjimas su darbdaviu]
+    kaip_pateikti: ["Pasirašyk ranka arba el. parašu. Nepasirašyto prašymo nepriima.", "Pateik per „Mano VDI“, el. paštu, registruotu laišku arba inspekcijos skyriuje.", "Pasilik išsiuntimo įrodymą."]
+  - id: isejimas
+    kai: {kiek: [nuo2]}
+    pavadinimas: Pareiškimas išeiti dėl nemokamos algos
+    paaiskinimas: "Raštas, kai algos negauni 2 mėnesius iš eilės ar ilgiau. Prieš siųsdamas pasitark su darbo inspekcija."
+    laukai:
+      - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+      - {id: pareigos, etikete: Tavo pareigos, pvz: pardavėja}
+      - {id: uz_ka, etikete: Už kuriuos mėnesius nemokėjo, pvz: 2026 m. spalį ir lapkritį}
+      - {id: paskutine, etikete: Paskutinė darbo diena, tipas: data, pagalba: Nuo įspėjimo turi praeiti bent 5 darbo dienos.}
+    gavejas: ["{{darbdavys}} vadovui"]
+    antraste: PAREIŠKIMAS
+    paantraste: DĖL DARBO SUTARTIES NUTRAUKIMO DĖL SVARBIOS PRIEŽASTIES
+    pastraipos:
+      - "Mano pareigos: {{pareigos}}. Du mėnesius iš eilės ar ilgiau man nemokate viso darbo užmokesčio. Nesumokėta už {{uz_ka}}."
+      - "Dėl šios priežasties nutraukiu darbo sutartį {{str:nesumokejo-56-svarbi-priezastis}}. Paskutinė darbo diena: {{paskutine}}."
+      - "Prašau tą dieną sumokėti:"
+      - {sarasas: ["Visą nesumokėtą darbo užmokestį su delspinigiais.", "Pinigus už nepanaudotas atostogas.", "Išeitinę išmoką {{str:nesumokejo-56-iseitine}}."]}
+    kaip_pateikti: ["Pirma paskambink darbo inspekcijai ir pasitikrink, ar ši priežastis tau tinka.", "Įteik taip, kad liktų įrodymas: el. paštu, registruotu laišku arba su parašu ant kopijos."]
+  - id: administratoriui
+    kai: {padetis: [bankrotas]}
+    pavadinimas: Reikalavimas nemokumo administratoriui
+    paaiskinimas: "Raštas žmogui, kuris tvarko bankrutuojančią įmonę. Be jo Garantinis fondas nemokės."
+    laukai:
+      - {id: administratorius, etikete: Administratoriaus vardas ar pavadinimas, pvz: Vardenis Pavardenis}
+      - {id: darbdavys, etikete: Bankrutuojančios įmonės pavadinimas, pvz: "UAB „Pavyzdys“"}
+      - {id: pareigos, etikete: Tavo pareigos, pvz: vairuotojas}
+      - {id: uz_ka, etikete: Už ką skolinga įmonė, pvz: "Alga už spalį, pinigai už atostogas"}
+      - {id: suma, etikete: Bendra suma (eurais), tipas: suma, pvz: "2300"}
+      - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+    gavejas: ["{{darbdavys}} nemokumo administratoriui {{administratorius}}"]
+    antraste: REIKALAVIMAS
+    paantraste: DĖL SU DARBO SANTYKIAIS SUSIJUSIŲ SUMŲ
+    pastraipos:
+      - "Dirbau įmonėje {{darbdavys}}. Mano pareigos: {{pareigos}}."
+      - "Įmonė man skolinga {{suma}}. Už ką: {{uz_ka}}."
+      - "Prašau:"
+      - {sarasas: ["Įtraukti mano reikalavimą į kreditorių sąrašą.", "Pateikti dokumentus dėl išmokos iš Garantinio fondo.", "Raštu pranešti, ar mano reikalavimą tvirtinate."]}
+      - "Mano sąskaita: {{saskaita}}."
+    priedai: [Darbo sutarties kopija, Banko sąskaitos išrašas]
+    kaip_pateikti: ["Siųsk el. paštu ir registruotu laišku.", "Paklausk, iki kurios dienos priimami reikalavimai. Ši diena nurodyta teismo nutartyje."]
+telefonai:
+  - id: vdi
+    kam: vdi
+    tikslas: Nemokama konsultacija dėl nesumokėtos algos
+    sakyk: ["Laba diena. Darbdavys man nesumokėjo algos. Turėjau ją gauti tokią dieną.", "Skolinga suma yra tokia. Raštu prašiau arba dar neprašiau."]
+    klausk: ["Iki kurios dienos galiu kreiptis į darbo ginčų komisiją?", "Kokio dydžio delspinigių ar netesybų galiu prašyti?", "Kokius dokumentus pridėti?"]
+    uzsirasyk: [Konsultanto vardas, Paskutinė diena prašymui, Delspinigių dydis]
+  - id: sodra
+    kai: {padetis: [bankrotas]}
+    kam: sodra
+    tikslas: Klausimas „Sodrai“ dėl Garantinio fondo
+    sakyk: ["Laba diena. Mano darbovietė bankrutuoja ir liko man skolinga. Noriu sužinoti apie Garantinio fondo išmoką."]
+    klausk: ["Ar įmonei jau iškelta bankroto byla?", "Kas yra administratorius ir kaip jį rasti?", "Kaip pateikti prašymą?"]
+    uzsirasyk: [Administratoriaus vardas ir telefonas, Ką reikia pateikti]
+klaidos:
+  - {tekstas: "Laukti mėnesių mėnesius, nes „tuoj sumokės“. Dėl seniausių algų gali pavėluoti kreiptis.", teiginiai: [nesumokejo-dgk-terminas]}
+  - {tekstas: "Rašyti skundą tik darbo inspekcijai. Pinigus priteisia darbo ginčų komisija, ne inspekcija.", teiginiai: [nesumokejo-dgk-ne-vdi-skundas]}
+  - {kai: {padetis: [dirbu]}, tekstas: "Tiesiog nebeiti į darbą. Pirma įspėk raštu, kitaip gali būti laikomas pažeidėju.", teiginiai: [nesumokejo-50-sustabdymas]}
+  - {tekstas: "Pasirašyti, kad gavai pinigus, kai jų negavai."}
+  - {tekstas: "Neišsaugoti įrodymų. Nufotografuok grafikus ir žinutes, kol dar turi prieigą."}
+teisininkas:
+  - {tekstas: "Skola didelė arba darbdavys sako, kad skolingas tu."}
+  - {kai: {padetis: [bankrotas]}, tekstas: "Administratorius tavo reikalavimo nepripažįsta."}
+  - {kai: {padetis: [be_sutarties]}, tekstas: "Darbdavys neigia, kad pas jį dirbai."}
+  - {tekstas: "Darbdavys komisijos sprendimą apskundė teismui."}

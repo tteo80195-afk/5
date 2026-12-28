@@ -1,0 +1,17 @@
+{
+  "name": "Ką daryti, kai...",
+  "short_name": "Ką daryti, kai",
+  "description": "Gyvenimo situacijų vedlys: planas, terminai ir paruoštas dokumentas.",
+  "lang": "lt",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00573a",
+  "icons": [
+    { "src": "ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikona-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "ikona.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

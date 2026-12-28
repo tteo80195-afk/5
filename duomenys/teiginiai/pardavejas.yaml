@@ -1,0 +1,493 @@
+- id: pardavejas-internetu-14d
+  teiginys: Prekę, pirktą internetu ar telefonu, gali grąžinti be jokios priežasties. Turi 14 dienų nuo prekės gavimo dienos pranešti pardavėjui, kad atsisakai sutarties.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(10) str.
+  nuoroda: https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_lt.htm
+  busena: patikrinta
+  data: 2026-12-28
+  citata: Prekių atveju tai yra 14 dienų nuo pristatymo dienos
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: Perskaitytas oficialus ES puslapis (tikrintas 2026-04-28). CK straipsnio numerį nurodo VVTAT. Jei paskutinė diena nedarbo – terminas nusikelia į artimiausią darbo dieną.
+
+- id: pardavejas-internetu-nedarbo-diena
+  teiginys: Jei paskutinė 14 dienų termino diena yra nedarbo diena, terminas pratęsiamas iki artimiausios darbo dienos.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_lt.htm
+  busena: patikrinta
+  data: 2026-12-28
+  citata: laikotarpio pabaiga sutampa su nedarbo diena, jis pratęsiamas iki artimiausios darbo dienos
+  terminas: null
+  pastaba: null
+
+- id: pardavejas-paslauga-internetu-14d
+  teiginys: Paslaugos, užsakytos internetu, gali atsisakyti per 14 dienų nuo sutarties sudarymo dienos.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(10) str.
+  nuoroda: https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_lt.htm
+  busena: patikrinta
+  data: 2026-12-28
+  citata: o paslaugų atveju – 14 dienų nuo sutarties sudarymo dienos
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: null
+
+- id: pardavejas-internetu-kaip-pranesti
+  teiginys: Pakanka aiškiai parašyti pardavėjui, kad atsisakai sutarties. Galima naudoti ir pavyzdinę atsisakymo formą.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(10) str.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.463433/format/ISO_PDF/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: 'vartotojas praneša verslininkui apie (...) sutarties atsisakymą: 1) pateikdamas tinkamai užpildytą pavyzdinę sutarties atsisakymo formą'
+  terminas: null
+  pastaba: Ištrauka iš 2013 m. CK pakeitimo įstatymo ir VVTAT DUK; dabartinės suvestinės CK redakcijos atsidaryti nepavyko.
+
+- id: pardavejas-internetu-atsisakymo-mygtukas
+  teiginys: Nuo 2026 m. birželio 19 d. internetinė parduotuvė privalo turėti lengvai randamą sutarties atsisakymo funkciją („mygtuką“).
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/naujienos-ir-pranesimai-ziniasklaidai-377/vvtat-primena-elektronineje-prekyboje-turi-atsirasti-sutarties-atsisakymo-mygtukas-SCA/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: nuo birželio 19 d. elektroninės prekybos subjektai privalo užtikrinti, kad vartotojai galėtų lengvai rasti sutarties atsisakymo funkciją
+  terminas: null
+  pastaba: Ištraukoje metai tiesiogiai nenurodyti; 2026 m. numanoma iš pranešimo ir ES direktyvos 2023/2673.
+
+- id: pardavejas-internetu-issiusti-preke
+  teiginys: Pranešęs apie atsisakymą, prekę turi išsiųsti atgal per 14 dienų.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(11) str. 5 d.
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: Terminą ir straipsnį nurodo VVTAT DUK santrauka (14 d. pranešti + 14 d. išsiųsti). Žodžio žodin citatos nemačiau.
+
+- id: pardavejas-internetu-pinigai-14d
+  teiginys: Pardavėjas turi grąžinti visus sumokėtus pinigus ne vėliau kaip per 14 dienų nuo tavo pranešimo apie atsisakymą gavimo.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(11) str.
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: Ištrauka iš 2013 m. CK pakeitimo įstatymo ir VVTAT DUK; dabartinės suvestinės CK redakcijos atsidaryti nepavyko. Pardavėjas gali palaukti, kol gaus prekę arba įrodymą, kad ją išsiuntei.
+
+- id: pardavejas-internetu-pinigu-sulaikymas
+  teiginys: Pardavėjas gali negrąžinti pinigų, kol negaus prekės arba kol neparodysi, kad ją išsiuntei. Todėl pasilik siuntimo kvitą.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(11) str.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.463433/format/ISO_PDF/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Ištrauka iš 2013 m. CK pakeitimo įstatymo ir VVTAT DUK; dabartinės suvestinės CK redakcijos atsidaryti nepavyko. Netaikoma, jei prekę atsiimti pažadėjo pats pardavėjas.
+
+- id: pardavejas-internetu-pristatymo-islaidos
+  teiginys: Pardavėjas turi grąžinti ir pinigus už pradinį prekės pristatymą.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(11) str. 2 d.
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Jei pasirinkai brangesnį pristatymą nei pigiausias įprastas, skirtumo gali negrąžinti – ši dalis nepatikrinta.
+
+- id: pardavejas-internetu-grazinimo-siuntimas
+  teiginys: Už prekės siuntimą atgal paprastai moki pats. Nemoki, jei pardavėjas sutiko sumokėti arba prieš perkant nepranešė, kad mokėsi tu.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(11) str. 6 d.
+  nuoroda: https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_lt.htm
+  busena: patikrinta
+  data: 2026-12-28
+  citata: 'Vienintelės išimtys: jei sumokėti pasisiūlo pardavėjas arba jei pardavėjas prieš jums perkant nepraneša apie tas išlaidas.'
+  terminas: null
+  pastaba: null
+
+- id: pardavejas-internetu-neinformavo-12men
+  teiginys: 'Jei pardavėjas nepranešė apie teisę atsisakyti sutarties, terminas pailgėja: atsisakyti gali dar 12 mėnesių po to, kai baigėsi įprastos 14 dienų.'
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(10) str.
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: vartotojas turi teisę atsisakyti sutarties per 12 mėnesių nuo šio straipsnio 3 dalyje nustatytos termino pabaigos
+  terminas:
+    kiek: 12
+    vienetas: menesiai
+  pastaba: Jei pardavėjas informaciją pateikia vėliau, lieka 14 dienų nuo jos gavimo.
+
+- id: pardavejas-internetu-vertes-sumazejimas
+  teiginys: Prekę gali apžiūrėti ir išbandyti tiek, kiek reikia suprasti, ar ji tinka. Jei naudojai daugiau, pardavėjas gali sumažinti grąžinamą sumą.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(11) str.
+  nuoroda: https://vvtat.lrv.lt/lt/naujienos-ir-pranesimai-ziniasklaidai-377/atmintine-ka-galima-ir-ko-negalima-daryti-su-preke-isigyta-internetu-2448/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Vartotojas neatsako už prekės vertės sumažėjimą, jeigu verslininkas nepateikė vartotojui informacijos apie teisę atsisakyti sutarties
+  terminas: null
+  pastaba: Citata – iš CK teksto ištraukos (e-seimas), taisyklę kartoja ir VVTAT.
+
+- id: pardavejas-internetu-isimtys
+  teiginys: '14 dienų teisė negalioja, pavyzdžiui: kelionių ir koncertų bilietams, viešbučiams, greitai gendančiam maistui, pagal tavo užsakymą pagamintiems daiktams, atplėštiems diskams, pradėtam siųstis skaitmeniniam turiniui.'
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(10) str. 2 d.
+  nuoroda: https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_lt.htm
+  busena: patikrinta
+  data: 2026-12-28
+  citata: lėktuvų ir traukinių bilietai, koncertų bilietai, viešbučių kambarių užsakymas, automobilių nuoma
+  terminas: null
+  pastaba: null
+
+- id: pardavejas-internetu-higiena
+  teiginys: Atplėštos kosmetikos ir higienos prekių grąžinti nepavyks, jei jų pakuotė pažeista.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.228(10) str. 2 d.
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: kosmetikos bei higienos prekės, kurių pakuotė buvo pažeista taip pat patenka į išimtis
+  terminas: null
+  pastaba: null
+
+- id: pardavejas-nepristatyta-30d
+  teiginys: Jei nesutarta kitaip, pardavėjas prekę turi pristatyti per 30 dienų.
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_lt.htm
+  busena: patikrinta
+  data: 2026-12-28
+  citata: prekiautojas turėtų jį jums pristatyti per 30 dienų – nebent susitarėte dėl kitokio pristatymo laiko
+  terminas:
+    kiek: 30
+    vienetas: dienos
+  pastaba: ES puslapis (tikrintas 2026-12-22). CK straipsnis nepatikrintas.
+
+- id: pardavejas-nepristatyta-nutraukti
+  teiginys: Jei prekė laiku neatvyko, parašyk pardavėjui ir duok papildomą protingą laiką. Jei ir tada nepristato, gali nutraukti sutartį ir atgauti pinigus.
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_lt.htm
+  busena: patikrinta
+  data: 2026-12-28
+  citata: Jeigu prekiautojas vis tiek nepristato prekių per pratęstą terminą, turite teisę nutraukti sutartį ir kuo greičiau atgauti pinigus
+  terminas: null
+  pastaba: null
+
+- id: pardavejas-parduotuveje-14d
+  teiginys: Fizinėje parduotuvėje pirktą kokybišką ne maisto prekę gali pakeisti arba grąžinti per 14 dienų. Ji turi būti nenaudota, nesugadinta, reikia pirkimo dokumento (čekio).
+  aktas: Mažmeninės prekybos taisyklės; Civilinis kodeksas
+  straipsnis: CK 6.362 str.
+  nuoroda: https://vvtat.lrv.lt/lt/naujienos-ir-pranesimai-ziniasklaidai-377/mitai-apie-14-dienu-prekiu-grazinimo-teise-2456/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: Pardavėjas gali duoti ilgesnį terminą. Taisyklės patvirtintos 2001-06-11 nutarimu Nr. 697 (2014 m. redakcija, nutarimas Nr. 738); dabartinės redakcijos atsidaryti nepavyko.
+
+- id: pardavejas-parduotuveje-negrazinamos
+  teiginys: 'Kai kurių kokybiškų prekių parduotuvė gali nepriimti atgal: kosmetikos, kvepalų, apatinių drabužių, papuošalų, elektrotechnikos, baldų, knygų, žaidimų ir kt. Jas grąžinsi tik pardavėjui sutikus.'
+  aktas: Mažmeninės prekybos taisyklės
+  straipsnis: 17 p.
+  nuoroda: https://vvtat.lrv.lt/lt/naujienos-ir-pranesimai-ziniasklaidai-377/atmintine-kokybisku-taciau-negrazinamu-prekiu-sarasas-2142/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: elektrotechnika, kosmetikos gaminiai, apatiniai drabužiai, juvelyriniai dirbiniai, žaidimai, baldai, knygos, medicinos įrenginiai
+  terminas: null
+  pastaba: Sąrašas galioja tik kokybiškoms prekėms. Prekei su trūkumu jis netaikomas. Internetu pirktoms prekėms galioja kitos išimtys.
+
+- id: pardavejas-garantija-2m
+  teiginys: Pardavėjas atsako už prekės trūkumus, kurie paaiškėja per 2 metus nuo prekės gavimo. Tai galioja, net jei parduotuvė savo garantiją davė trumpesnę.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.364 str.
+  nuoroda: https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_lt.htm
+  busena: patikrinta
+  data: 2026-12-28
+  citata: visada turite teisę į ne trumpesnę kaip dvejų metų garantiją
+  terminas:
+    kiek: 2
+    vienetas: metai
+  pastaba: ES puslapis (tikrintas 2026-12-16). Tą patį apie Lietuvą rašo VVTAT.
+
+- id: pardavejas-garantija-prezumpcija-1m
+  teiginys: Jei trūkumas paaiškėjo per 1 metus, laikoma, kad jis buvo nuo pradžių. Kitaip turi įrodyti pardavėjas, o ne tu.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.364 str.
+  nuoroda: https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_lt.htm
+  busena: patikrinta
+  data: 2026-12-28
+  citata: Jei defektas išryškėja per vienus metus nuo pristatymo, neprivalote įrodyti, kad jis egzistavo pristatymo metu
+  terminas:
+    kiek: 1
+    vienetas: metai
+  pastaba: 'Lietuvai 1 metų laikotarpį patvirtina VVTAT ištrauka: „per vienerius metus nuo prekės pristatymo“.'
+
+- id: pardavejas-garantija-naudotos
+  teiginys: Perkant naudotą prekę iš verslininko galima sutarti trumpesnę atsakomybę, bet ne trumpesnę kaip 1 metai.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.364 str. 3 d.
+  nuoroda: https://vvtat.lrv.lt/lt/veiklos-sritys-54/ne-maisto-produktai-55/vartotoju-teises-ir-garantijos-714/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 1
+    vienetas: metai
+  pastaba: Patvirtina ir ES puslapis apie garantijas.
+
+- id: pardavejas-trukumas-taisyti-keisti
+  teiginys: 'Jei prekė su trūkumu, pirmiausia gali rinktis: nemokamai pataisyti arba pakeisti. Pardavėjas gali atsisakyti tik jei tai neįmanoma arba neproporcingai brangu.'
+  aktas: Civilinis kodeksas
+  straipsnis: 6.364(2) str.
+  nuoroda: https://vvtat.lrv.lt/lt/veiklos-sritys-54/ne-maisto-produktai-55/vartotoju-teises-ir-garantijos-714/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: 'Straipsnio numeris iš VVTAT DUK. VVTAT tekstuose minimi ir 6.363, 6.364(1) str. Patikrintas ES puslapis sako tą patį: „privalo jas nemokamai pataisyti arba pakeisti“.'
+
+- id: pardavejas-trukumas-kaina-nutraukti
+  teiginys: Jei pardavėjas per protingą laiką nepataisė ir nepakeitė, gali reikalauti sumažinti kainą arba nutraukti sutartį ir atgauti pinigus.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.364(3) str.
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: proporcingai sumažinta prekės kaina arba nutraukta pirkimo–pardavimo sutartis (Civilinio kodekso 6.364 (3) straipsnis)
+  terminas: null
+  pastaba: null
+
+- id: pardavejas-trukumas-grazinimo-islaidos
+  teiginys: Už netinkamos kokybės prekės grąžinimą moka pardavėjas.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.364(2) str. 2 d.
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: null
+
+- id: pardavejas-taisymas-plius-1m
+  teiginys: Jei pasirenki taisymą, pardavėjo atsakomybės laikas vieną kartą pailgėja 1 metais ir galioja visai prekei.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.364 str.
+  nuoroda: https://vvtat.lrv.lt/lt/teise-i-taisyma/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 1
+    vienetas: metai
+  pastaba: 'NAUJA: pagal ES direktyvą 2024/1799, taikoma nuo 2026-07-31. Seimas pakeitimą priėmė (XVP-1046(2)). Galutinio įstatymo teksto ir ar tai taikoma anksčiau pirktoms prekėms nemačiau.'
+
+- id: pardavejas-trukumas-senatis
+  teiginys: Dėl prekės trūkumų į teismą reikia kreiptis per trumpesnį laiką nei įprastai. Nedelsk ir iškart rašyk pardavėjui.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.125 str.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalActPrint?documentId=TAR.8A39C83848CB
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: ieškiniams dėl parduotų daiktų trūkumų
+  terminas:
+    kiek: 6
+    vienetas: menesiai
+  pastaba: Ištraukoje – sutrumpintas 6 mėn. terminas, bet redakcijos data nežinoma, o 1.125 str. buvo keičiamas kartu su garantijų taisyklėmis. Skaičiaus vartotojui nerodyti.
+
+- id: pardavejas-rasyti-pirmiausia
+  teiginys: Prieš kreipdamasis į VVTAT, pirmiausia raštu parašyk pardavėjui, kas negerai ir ko nori.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: 21 str.
+  nuoroda: https://vvtat.lrv.lt/lt/kaip-pateikti-prasyma/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Be įrodymo, kad kreipeisi į pardavėją, VVTAT prašymo nenagrinėja.
+
+- id: pardavejas-atsakymas-14d
+  teiginys: Pardavėjas turi atsakyti į tavo raštišką pretenziją per 14 dienų nuo jos gavimo. Atsakymas nemokamas; jei nesutinka, turi paaiškinti kodėl.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: 21 str. 2 d.
+  nuoroda: https://vvtat.lrv.lt/lt/naujienos-ir-pranesimai-ziniasklaidai-377/galimos-pasekmes-nepateikus-atsakymo-vartotojui-132/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Gavęs rašytinę vartotojo pretenziją, pardavėjas turi ne vėliau kaip per 14 kalendorinių dienų pateikti atsakymą.
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: null
+
+- id: pardavejas-vvtat-1m
+  teiginys: Jei pardavėjas neatsakė per 14 dienų arba atsakymas netinka, kreipkis į VVTAT. Tai padaryk per 1 metus nuo pirmo kreipimosi į pardavėją.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: ne vėliau negu per vienerius metus nuo kreipimosi į pardavėją ar paslaugų teikėją
+  terminas:
+    kiek: 1
+    vienetas: metai
+  pastaba: null
+
+- id: pardavejas-vvtat-nemokamai
+  teiginys: VVTAT ginčą nagrinėja nemokamai.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: null
+
+- id: pardavejas-vvtat-90d
+  teiginys: VVTAT sprendimą turi priimti per 90 dienų nuo visų dokumentų gavimo. Terminas gali būti pratęstas dar iki 30 dienų.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: null
+  nuoroda: https://www.e-tar.lt/rs/actualedition/TAR.D790096B17EE/qNAisxWnht/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 90
+    vienetas: dienos
+  pastaba: Iš suvestinės įstatymo redakcijos santraukos; redakcijos data nežinoma.
+
+- id: pardavejas-vvtat-20eur
+  teiginys: VVTAT gali nenagrinėti ginčo, jei suma mažesnė nei 20 eurų.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/naujienos-ir-pranesimai-ziniasklaidai-377/svarstote-kreiptis-del-pazeistu-vartotojo-teisu-pasitikrinkite-kada-prasyma-nagrineti-atsisakoma/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Yra išimčių, pvz., kai klausimas svarbus daugeliui vartotojų.
+
+- id: pardavejas-vvtat-sprendimas-30d
+  teiginys: VVTAT sprendimas tampa privalomas, jei nė viena pusė per 30 dienų nuo jo priėmimo nesikreipia į teismą.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 30
+    vienetas: dienos
+  pastaba: null
+
+- id: pardavejas-kita-es-salis
+  teiginys: Jei pardavėjas yra kitoje ES šalyje, Norvegijoje, Islandijoje ar Jungtinėje Karalystėje, nemokamai padeda Europos vartotojų centras Lietuvoje.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/struktura-ir-kontaktai-591/konsultavimas/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Europos vartotojų centras Lietuvoje patarimus ir pagalbą visada teikia nemokamai
+  terminas: null
+  pastaba: Citata iš ecc.lt. Jei pardavėjas ne ES (pvz., Kinijoje), centras nepadės.
+
+- id: pardavejas-privatus-14d-negalioja
+  teiginys: Jei pirkai iš privataus žmogaus (pvz., per skelbimą), 14 dienų grąžinimo teisė negalioja.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_lt.htm
+  busena: patikrinta
+  data: 2026-12-28
+  citata: įsigytoms iš privataus asmens, teisė atsisakyti sutarties negalioja
+  terminas: null
+  pastaba: null
+
+- id: pardavejas-privatus-vvtat
+  teiginys: Ginčų tarp dviejų privačių žmonių VVTAT nenagrinėja. Reikia tartis su pardavėju arba kreiptis į teismą.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Jei įtari apgavystę – kreipkis į policiją ir savo banką.
+
+- id: pardavejas-privatus-trukumai
+  teiginys: Jei privatus pardavėjas nuslėpė daikto trūkumą, vis tiek gali reikalauti sumažinti kainą ar grąžinti pinigus.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.333–6.334 str.
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Teiginys iš atminties, oficialaus šaltinio nerasta. Nerodyti kaip tikro.
+
+- id: pardavejas-chargeback
+  teiginys: Jei mokėjai kortele ir prekės negavai, savo banke gali prašyti grąžinti pinigus (angl. chargeback). Pirmiausia pabandyk susitarti su pardavėju ir išsaugok susirašinėjimą.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.lb.lt/lt/frd-gincai-su-vartotojais/view_dispute?id=12628
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: 'Tai ne įstatymo teisė: sąlygas nustato „Visa“ / „Mastercard“ taisyklės, bankas gali atsisakyti (Lietuvos banko sprendimas 2025-02585).'
+
+- id: pardavejas-chargeback-terminas
+  teiginys: Bankai prašymus dėl kortelės mokėjimo ginčo priima ribotą laiką (dažnai minima apie 120 dienų). Kreipkis kuo greičiau.
+  aktas: null
+  straipsnis: null
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Konkretaus termino oficialiame šaltinyje nerasta. Vartotojui skaičiaus nerodyti, tik „kuo greičiau, paklausk savo banko“.
+
+- id: pardavejas-inst-vvtat
+  teiginys: 'Valstybinė vartotojų teisių apsaugos tarnyba (VVTAT): konsultacijos tel. +370 5 262 6760, adresas A. Goštauto g. 12, 01108 Vilnius.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/kaip-pateikti-prasyma/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Senesniuose puslapiuose dar rodomas Vilniaus g. 25. El. pašto adresas tarnyba@vvtat.lt matytas tik senesniame puslapyje ir UNIPARK taisyklėse.
+
+- id: pardavejas-inst-vtis
+  teiginys: 'Prašymą VVTAT patogiausia pateikti internetu per sistemą VTIS: vtis.lt. Prisijungiama per Elektroninius valdžios vartus.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vtis.lt/portal/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: null
+
+- id: pardavejas-inst-ecc
+  teiginys: 'Europos vartotojų centras Lietuvoje: tel. +370 5 265 0368, darbo dienomis 8–12 val., A. Goštauto g. 12, Vilnius, svetainė ecc.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ecc.lt/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: 'El. paštas šaltiniuose skiriasi: info@ecc.lt ir ECCNET-LT@ec.europa.eu.'

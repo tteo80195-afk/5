@@ -1,0 +1,273 @@
+- id: bendra-termino-pradzia
+  teiginys: Terminas pradedamas skaičiuoti kitą dieną po įvykio ar datos, nuo kurios jis skaičiuojamas. Pati įvykio diena neįskaičiuojama.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.118 str.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalActPrint?documentId=TAR.8A39C83848CB
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Terminas prasideda rytojaus dieną nuo nulis valandų nulis minučių po tos kalendorinės datos arba to įvykio, kuriais apibrėžta termino pradžia, jeigu įstatymų nenumatyta ko kita.
+  pastaba: Ištrauka iš e-tar CK teksto; redakcijos datos nemačiau.
+- id: bendra-termino-pabaiga-menesiais
+  teiginys: Mėnesiais skaičiuojamas terminas baigiasi paskutinio mėnesio tą pačią dieną. Jei tokios dienos tame mėnesyje nėra, terminas baigiasi paskutinę to mėnesio dieną. Pavyzdžiui, vieno mėnesio terminas nuo sausio 31 d. baigiasi vasario 28 d.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.119 str.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.107687/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Turinys matytas paieškos santraukoje iš e-seimas CK teksto (pirminė 2000 m. redakcija); pažodinės citatos nemačiau. Ta pati taisyklė taikoma ir teismo terminams (CPK 74 str. 2 d.).
+- id: bendra-termino-nedarbo-dienos-iskaitomos
+  teiginys: Savaitgaliai ir šventės į terminą įskaičiuojami, jei terminas nurodytas ne darbo dienomis.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.121 str. 1 d.
+  nuoroda: https://www.e-tar.lt/rs/legalact/TAR.8A39C83848CB/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Turinys iš e-tar teksto paieškos santraukos. Terminai, nurodyti darbo dienomis, skaičiuojami tik darbo dienomis.
+- id: bendra-termino-paskutine-ne-darbo-diena
+  teiginys: Jei paskutinė termino diena yra savaitgalis ar šventė, terminas baigiasi artimiausią darbo dieną po jos.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.121 str. 2 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=f13a52d3-2cc8-4ae2-9f7f-a1023d619eb4
+  busena: patikrinta
+  data: 2026-12-28
+  citata: jeigu paskutinė termino diena tenka ne darbo ar oficialios šventės dienai, termino pabaigos diena laikoma po jos einanti darbo diena
+  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Kodeksas: https://www.e-tar.lt/portal/lt/legalAct/TAR.8A39C83848CB/asr'
+- id: bendra-termino-paskutines-dienos-pabaiga
+  teiginys: Veiksmą galima atlikti iki paskutinės termino dienos vidurnakčio (24.00). Jei reikia nueiti į įstaigą, spėk iki jos darbo laiko pabaigos.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.122 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=55e83399-e4e2-477c-8b50-6cf118cf4bc1
+  busena: patikrinta
+  data: 2026-12-28
+  citata: jeigu veiksmas turi būti atliktas organizacijoje, terminas baigiasi tą valandą, kurią šioje organizacijoje pagal nustatytas taisykles baigiasi darbo laikas
+  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Kodeksas: https://www.e-tar.lt/portal/lt/legalAct/TAR.8A39C83848CB/asr'
+- id: bendra-termino-pastas
+  teiginys: Raštas, išsiųstas paštu ar el. paštu iki paskutinės termino dienos 24.00, laikomas pateiktu laiku. Pasilik išsiuntimo įrodymą.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.122 str. 2 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=55e83399-e4e2-477c-8b50-6cf118cf4bc1
+  busena: patikrinta
+  data: 2026-12-28
+  citata: įteikti paštui ar telegrafui arba perduoti kitomis ryšio priemonėmis iki paskutinės termino dienos dvidešimt ketvirtos valandos nulis minučių, laikomi atliktais laiku
+  pastaba: Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Tai bendra taisyklė; kai kuriems veiksmams (pvz., palikimo priėmimui pas notarą) teismas jos nepritaikė. Patarti nelaukti paskutinės dienos.
+- id: bendra-sventes-sarasas
+  teiginys: 'Švenčių dienos: sausio 1, vasario 16, kovo 11, Velykų sekmadienis ir pirmadienis, gegužės 1, pirmasis gegužės sekmadienis (Motinos diena), pirmasis birželio sekmadienis (Tėvo diena), birželio 24, liepos 6, rugpjūčio 15, lapkričio 1, lapkričio 2, gruodžio 24, gruodžio 25 ir 26.'
+  aktas: Darbo kodeksas
+  straipsnis: 123 str. 1 d.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAK/6e89cc20e69911e99f05bdf72918ad4e/format/ISO_PDF/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: 'Viso dabartinio 123 str. teksto viename šaltinyje nemačiau: sąrašas sudėtas iš senesnės DK redakcijos, 2019 m. įstatymo Nr. XIII-2415 (pridėta lapkričio 2 d.) ir Seimo aiškinamojo rašto (iš viso 14 švenčių). Lapkričio 2 d. ir gegužės 1 d. žr. atskirai. Kodeksas: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr'
+- id: bendra-sventes-lapkricio-2
+  teiginys: Lapkričio 2-oji (Vėlinės) yra atskira švenčių diena, kaip ir lapkričio 1-oji.
+  aktas: Darbo kodeksas
+  straipsnis: 123 str. 1 d.
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/vdi-darbas-lapkricio-12-dienomis-turi-buti-apmokamas-bent-dvigubai-mrB/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Lapkričio 2-oji yra savarankiška švenčių diena – Vėlinės.
+  pastaba: 2026 m. VDI pranešimas. Įstatymas Nr. XIII-2415, galioja nuo 2020-01-01.
+- id: bendra-sventes-geguzes-1
+  teiginys: Gegužės 1-oji tebėra švenčių diena.
+  aktas: Darbo kodeksas
+  straipsnis: 123 str. 1 d.
+  nuoroda: https://www.lrt.lt/naujienos/verslas/4/2717087/lrt-trumpai-2026-ieji-lepins-darbuotojus-laukia-net-sesi-ilgieji-savaitgaliai
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  pastaba: 2026 m. nedarbo dieną patvirtina tik LRT (neoficialus šaltinis). Seime buvo siūlymų ją išbraukti (2019 m., 2025 m.), bet priimto tokio įstatymo neradau.
+- id: bendra-sventes-nekeliamos
+  teiginys: Jei šventė sutampa su savaitgaliu, laisva diena į kitą darbo dieną nekeliama.
+  aktas: Darbo kodeksas
+  straipsnis: null
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/vdi-darbas-lapkricio-12-dienomis-turi-buti-apmokamas-bent-dvigubai-mrB/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: 2026 m. VDI pranešimas (2026-11-01 buvo sekmadienis). Svarbu skaičiuoklei.
+- id: bendra-sventes-2027
+  teiginys: 'Įstatymo, kuris nuo 2027 m. keistų švenčių sąrašą, neradome. 2027 m. Velykos: kovo 28 d. (sekmadienis) ir kovo 29 d. (pirmadienis).'
+  aktas: Darbo kodeksas
+  straipsnis: 123 str. 1 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  pastaba: Neradau nei priimto pakeitimo, nei oficialaus 2027 m. kalendoriaus. Projektas XVP-97 (2025 m., DK 123 str.) svarstytas komitetuose, baigties nepavyko nustatyti. Velykų data apskaičiuota, ne iš šaltinio.
+- id: bendra-tp-pirmine-kas
+  teiginys: Nemokamą teisininko konsultaciją (pirminę teisinę pagalbą) gali gauti kiekvienas teisėtai Lietuvoje gyvenantis žmogus. Pajamos nesvarbios.
+  aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
+  straipsnis: null
+  nuoroda: https://tm.lrv.lt/lt/veiklos-sritys-1/valstybes-garantuojama-teisine-pagalba/pirmine-teisine-pagalba/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Pirminę teisinę pagalbą turi teisę gauti visi Lietuvos Respublikos piliečiai, kitų Europos Sąjungos valstybių narių piliečiai
+  pastaba: Kad pajamos ir turtas nevertinami, matyti iš VGTPT puslapio („visi asmenys, kuriems reikalinga teisinė konsultacija“).
+- id: bendra-tp-pirmine-kur
+  teiginys: 'Dėl nemokamos konsultacijos kreipkis į savo savivaldybę: ten, kur deklaravai gyvenamąją vietą, o jei nedeklaravai – kur iš tikrųjų gyveni.'
+  aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
+  straipsnis: null
+  nuoroda: https://tm.lrv.lt/lt/veiklos-sritys-1/valstybes-garantuojama-teisine-pagalba/pirmine-teisine-pagalba/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Patvirtina ir Kauno bei Vilniaus savivaldybių puslapių ištraukos.
+- id: bendra-tp-pirmine-trukme
+  teiginys: Nemokama konsultacija trunka iki 1 valandos. Tuo pačiu klausimu gali kreiptis tik vieną kartą.
+  aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
+  straipsnis: null
+  nuoroda: https://tm.lrv.lt/lt/veiklos-sritys-1/valstybes-garantuojama-teisine-pagalba/pirmine-teisine-pagalba/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Pirminės teisinės pagalbos trukmė yra ne ilgesnė kaip viena valanda.
+  pastaba: Trukmę savivaldybė gali pratęsti.
+- id: bendra-tp-pirmine-terminas
+  teiginys: Konsultuoti turi iš karto. Jei tą dieną negali, turi paskirti laiką per 5 darbo dienas.
+  aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
+  straipsnis: 15 str.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/f415f3527f8411e89188e16a6495e98c/format/ISO_PDF/
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 5
+    vienetas: darbo_dienos
+  pastaba: 'Šaltiniai skiriasi: įstatymo pakeitime – „5 darbo dienos“, senesnėje redakcijoje ir VGTPT puslapyje – „5 dienos“. Dabartinės suvestinės redakcijos nemačiau.'
+- id: bendra-tp-antrine-kas
+  teiginys: Nemokamą ar iš dalies nemokamą advokatą (antrinę teisinę pagalbą) gauna mažas pajamas ir nedaug turto turintys žmonės. Kai kurioms žmonių grupėms pajamos ir turtas nevertinami.
+  aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
+  straipsnis: null
+  nuoroda: https://vgtpt.lrv.lt/lt/asmenims-norintiems-gauti-teisine-pagalba/kam-teikiama/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: null
+- id: bendra-tp-antrine-pajamos
+  teiginys: 2026 m. vieno žmogaus metinės pajamos neturi viršyti 8 854 Eur (38 VRP dydžių). Už kiekvieną išlaikytinį riba didėja 14,2 VRP dydžio (3 308,60 Eur).
+  aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
+  straipsnis: null
+  nuoroda: https://vgtpt.lrv.lt/lt/asmenims-norintiems-gauti-teisine-pagalba/asmenims-pareiskejams-1/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Asmens pajamos per metus neturi viršyti 38 VRP (VRP – valstybės remiamos pajamos, kurios šiuo metu yra 233 Eur, dydžio), t.y. 8 854,00 Eur metinių pajamų.
+  pastaba: Puslapis atnaujintas 2026-01-02. NUO 2027-01-01 VRP didėja iki 245 Eur (SADM), tad riba turėtų būti apie 9 310 Eur (38 x 245) – tai mūsų skaičiavimas, tarnyba 2027 m. sumos dar nepaskelbė. Kituose tarnybos puslapiuose tebėra senos sumos (8 398, 6 688 Eur).
+- id: bendra-tp-antrine-turtas
+  teiginys: Vertinamas ir šeimos turtas. Jis neturi viršyti normatyvo, kuris priklauso nuo gyvenamosios vietos ir šeimos dydžio.
+  aktas: Piniginės socialinės paramos nepasiturintiems gyventojams įstatymas
+  straipsnis: 16 str.
+  nuoroda: https://tm.lrv.lt/lt/veiklos-sritys-1/valstybes-garantuojama-teisine-pagalba/antrine-teisine-pagalba/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Konkrečių sumų neradau. Programėlėje sumos nerodyti.
+- id: bendra-tp-antrine-lygiai
+  teiginys: 'Yra du lygiai: I lygiu valstybė apmoka 100 proc. advokato išlaidų, II lygiu – tik dalį.'
+  aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
+  straipsnis: null
+  nuoroda: https://vgtpt.lrv.lt/lt/asmenims-norintiems-gauti-teisine-pagalba/asmenims-pareiskejams-1/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Tikslios II lygio dalies (procentų) nepatvirtinau.
+- id: bendra-tp-antrine-kaip
+  teiginys: Prašymą dėl advokato gali pateikti internetu per TEISIS (teisis.lt), paštu arba nuvykęs į tarnybos skyrių Vilniuje, Kaune, Klaipėdoje, Šiauliuose ar Panevėžyje. Užpildyti padės savivaldybės teisininkas.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vgtpt.lrv.lt/lt/asmenims-norintiems-gauti-teisine-pagalba/kokius-dokumentus-reikia-pateikti/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: null
+- id: bendra-tp-antrine-sprendimas
+  teiginys: Sprendimą dėl advokato tarnyba priima per 7 darbo dienas nuo tada, kai gauna visus dokumentus.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://tm.lrv.lt/lt/veiklos-sritys-1/valstybes-garantuojama-teisine-pagalba/antrine-teisine-pagalba/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 7
+    vienetas: darbo_dienos
+  pastaba: Tą patį rodo VGTPT 2026 m. tvarkos aprašas; skubiais atvejais sprendžiama greičiau.
+- id: bendra-inst-vgtpt
+  teiginys: 'Valstybės garantuojamos teisinės pagalbos tarnyba: tel. +370 690 02 233, el. p. teisinepagalba@vgtpt.lt, prašymai per teisis.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vgtpt.lrv.lt/lt/struktura-ir-kontaktine-informacija/kontaktai/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Telefonas +370 690 02 233
+  pastaba: Senuose puslapiuose tebėra senas numeris 8 700 00 211 – nenaudoti.
+- id: bendra-112-kada
+  teiginys: Skambink 112, kai staiga kyla reali grėsmė gyvybei, sveikatai, saugumui, aplinkai ar turtui ir pagalbos reikia tuoj pat.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/skambinimas-numeriu-112/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: kai staiga iškyla reali grėsmė gyvybei, sveikatai, saugumui, aplinkai ar turtui ir kai pagalbos tarnybos turi nedelsdamos atvykti
+  pastaba: null
+- id: bendra-112-pavyzdziai
+  teiginys: '112 skambink, jei: dega, žmogus skęsta, dūsta ar guli be sąmonės, stipriai kraujuoja, vyksta muštynės ar smurtas, eismo įvykyje yra sužeistų, žmogus bando nusižudyti.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/skambinimas-numeriu-112/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: susiduriate su smurtu; aptinkate į sprogmenį panašų daiktą; įtariate, kad žmogus bando nusižudyti
+  pastaba: Sąrašas puslapyje ilgesnis; čia sutrumpinta.
+- id: bendra-112-kaip
+  teiginys: 'Kalbėk ramiai ir atsakyk į klausimus: kas ir kur atsitiko. Nepadėk ragelio, kol operatorius pasakys, kad galima baigti.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/skambinimas-numeriu-112/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: nepadėkite ragelio, kol operatorius pasakys, kad pokalbį galima baigti
+  pastaba: null
+- id: bendra-112-negali-kalbeti
+  teiginys: Jei negali kalbėti, pagalbą gali kviesti SMS žinute numeriu 112 arba 112 programėle. Skambutis greitesnis, todėl žinutę rašyk tik tada, kai kalbėti negali.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: Pagalbos prašymus SMS žinute galima siųsti, bet mes to nerekomenduojame daryti dėl kelių priežasčių.
+  pastaba: null
+- id: bendra-inst-112
+  teiginys: 'Bendrasis pagalbos centras: skubios pagalbos numeris 112 (policija, greitoji, ugniagesiai, aplinkosauga).'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: Bendras ryšio numeris, skirtas pranešti apie teisės pažeidimą, staiga iškilusią grėsmę gyvybei, sveikatai, saugumui, aplinkai ar turtui
+  pastaba: null
+- id: bendra-institucija-atsakymas
+  teiginys: Valstybės ar savivaldybės įstaiga į tavo prašymą ar skundą turi atsakyti per 20 darbo dienų nuo jo gavimo.
+  aktas: Viešojo administravimo įstatymas
+  straipsnis: 10 str. 4 d.
+  nuoroda: https://vvkt.lrv.lt/lt/svarbi-informacija/prasymu-ir-skundu-pateikimas-ir-nagrinejimas-tarnyboje/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 20
+    vienetas: darbo_dienos
+  pastaba: 'Įstatymo tekstas: https://www.e-tar.lt/portal/lt/legalActPrint?documentId=TAR.0BDFFD850A66 (matyta ištrauka be datos ir 2022 m. redakcija). Kai kurioms institucijoms galioja specialūs terminai.'
+- id: bendra-institucija-pratesimas
+  teiginys: Įstaiga šį terminą gali pratęsti dar iki 10 darbo dienų. Apie tai ji turi pranešti raštu ir nurodyti priežastį.
+  aktas: Viešojo administravimo įstatymas
+  straipsnis: 10 str.
+  nuoroda: https://vaistaiga.lrv.lt/uploads/vaistaiga/documents/files/Vie%C5%A1ojo%20administravimo%20%C4%AFstatymas.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: viešojo administravimo subjektas šį terminą gali pratęsti ne ilgiau kaip 10 darbo dienų
+  terminas:
+    kiek: 10
+    vienetas: darbo_dienos
+  pastaba: Ištrauka iš 2022 m. suvestinės redakcijos. Apie pratęsimą turi pranešti per 5 darbo dienas.

@@ -1,0 +1,324 @@
+- id: saskaita-kompensacija-kas
+  teiginys: Dalį šildymo išlaidų gali apmokėti savivaldybė. Prašyti gali ir vidutines pajamas gaunantys žmonės, kurie būste deklaruoti arba jį nuomojasi.
+  aktas: Piniginės socialinės paramos nepasiturintiems gyventojams įstatymas
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/kompensacija-uz-busto-sildyma/
+  busena: is_istraukos
+  data: &id001 2026-12-28
+  citata: null
+  pastaba: Nuomininkui reikia viešajame registre įregistruotos nuomos sutarties. Vertinamos ir pajamos, ir turtas. Turint skolą už šildymą reikia susitarimo su tiekėju dėl jos grąžinimo.
+- id: saskaita-kompensacija-formule
+  teiginys: Iš šeimos pajamų „į rankas“ atimama 2 VRP kiekvienam nariui (gyvenant vienam – 3 VRP). Šildymo išlaidų dalis, kuri viršija 10 proc. likusios sumos, kompensuojama.
+  aktas: Piniginės socialinės paramos nepasiturintiems gyventojams įstatymas
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/kompensacija-uz-busto-sildyma/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 'Skaičiuojama pagal normatyvinį plotą: vienam gyvenančiam 50 kv. m; šeimoje pirmam nariui 38, antram 12, kiekvienam kitam 10 kv. m.'
+- id: saskaita-vrp-2026
+  teiginys: VRP 2026 m. yra 233 Eur. Todėl vienam gyvenančiam atimama 699 Eur, šeimoje – 466 Eur kiekvienam nariui.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/kompensacija-uz-busto-sildyma/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Socialinės ministerijos skaičiai 2026 metams.
+- id: saskaita-vrp-2027
+  teiginys: Nuo 2027-01-01 VRP yra 245 Eur. Vienam gyvenančiam atimama 735 Eur, šeimoje – 490 Eur kiekvienam nariui.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/naujienos/vyriausybe-patvirtino-kitais-metais-augs-ivairios-ismokos-d91/
+  busena: is_istraukos
+  data: *id001
+  citata: Valstybės remiamų pajamų dydis auga 5,2 proc. iki 245 eurų (dabar – 233 eurai)
+  pastaba: Galioja nuo 2027-01-01. 735 ir 490 Eur suskaičiuota iš 3 × 245 ir 2 × 245.
+- id: saskaita-kompensacija-terminas
+  teiginys: 'Kreipkitės dabar, kol trunka šildymo sezonas: tada kompensacija skiriama už visą sezoną.'
+  aktas: Piniginės socialinės paramos nepasiturintiems gyventojams įstatymas
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/naujienos/prasideda-prasymu-busto-sildymo-islaidu-kompensacijoms-gauti-teikimas-uztenka-kreiptis-karta-per-sezona-SiB/
+  busena: is_istraukos
+  data: *id001
+  citata: likus vienam mėnesiui iki šildymo sezono pradžios arba šildymo sezono metu
+  pastaba: Tikslią sezono pabaigos datą skelbia savivaldybė; 2025–2026 m. sezonui buvo nurodyta balandžio 30 d. 2026–2027 m. sezono datos nepatvirtinau.
+- id: saskaita-kompensacija-po-sezono
+  teiginys: Jei kreipsitės jau pasibaigus šildymo sezonui, kompensaciją gausite tik už 2 paskutinius mėnesius.
+  aktas: Piniginės socialinės paramos nepasiturintiems gyventojams įstatymas
+  straipsnis: null
+  nuoroda: https://vilnius.lt/savivaldybe/sveikata-ir-socialine-parama/socialines-ismokos/kompensacija-uz-sildyma-ir-vandeni
+  busena: is_istraukos
+  data: *id001
+  citata: Pasikreipus pasibaigus šildymo sezonui, prašymus kompensacijoms gauti galima teikti už paskutinius 2 mėnesius
+  terminas:
+    kiek: 2
+    vienetas: menesiai
+  pastaba: Tai atgalinis laikotarpis, ne terminas veiksmui.
+- id: saskaita-kompensacija-kur
+  teiginys: Prašymą teikite internetu per spis.lt arba savo savivaldybėje ar seniūnijoje. Reikės pastarųjų 3 mėnesių pajamų duomenų.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/kompensacija-uz-busto-sildyma/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null
+- id: saskaita-kompensacija-skaiciuokle
+  teiginys: Kiek maždaug gausite, galima pasitikrinti spis.lt skaičiuoklėje.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.spis.lt/skaiciuokles
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null
+- id: saskaita-pretenzija-terminas
+  teiginys: Jei manote, kad sąskaita neteisinga, parašykite tiekėjui. Tai padarykite per 3 mėnesius nuo tada, kai sužinojote apie pažeidimą.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: null
+  nuoroda: https://vert.lt/Puslapiai/bendra/vartotojams/energijos%20vartotoju%20bendroji%20informacija/Iskilus-nesutarimams-su-tiekeju-kuri-institucija-gali-padeti-isspresti-ginca.aspx
+  busena: is_istraukos
+  data: *id001
+  citata: ne vėliau kaip per tris mėnesius nuo tos dienos, kurią sužinojote
+  terminas:
+    kiek: 3
+    vienetas: menesiai
+  pastaba: Ištrauka iš VERT puslapio; puslapio data nežinoma.
+- id: saskaita-tiekejas-atsako
+  teiginys: Elektros, dujų ar šilumos įmonė į jūsų raštą turi nemokamai atsakyti per 30 dienų nuo jo gavimo.
+  aktas: Energetikos įstatymas
+  straipsnis: 34 str. 2 d.
+  nuoroda: https://vert.lt/Puslapiai/bendra/vartotojams/energijos%20vartotoju%20bendroji%20informacija/Iskilus-nesutarimams-su-tiekeju-kuri-institucija-gali-padeti-isspresti-ginca.aspx
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  terminas:
+    kiek: 30
+    vienetas: dienos
+  pastaba: Terminas įmonei. Tą patį rašo ir Energetikos ministerija. Vandens tiekėjui taikomas kitas, 14 dienų terminas.
+- id: saskaita-vert-terminas
+  teiginys: Jei įmonė atsisakė ar neatsakė, dėl ginčo galima kreiptis į VERT per 1 metus nuo pirmo kreipimosi į įmonę.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: null
+  nuoroda: https://vert.lt/Puslapiai/baneriai/alternatyvus-gincu-sprendimas.aspx
+  busena: is_istraukos
+  data: *id001
+  citata: ne vėliau negu per vienerius metus
+  terminas:
+    kiek: 1
+    vienetas: metai
+  pastaba: null
+- id: saskaita-vert-trukme
+  teiginys: VERT ginčą turi išspręsti per 90 dienų. Sudėtingais atvejais gali pratęsti iki 30 dienų.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: null
+  nuoroda: https://vert.lt/Puslapiai/baneriai/alternatyvus-gincu-sprendimas.aspx
+  busena: is_istraukos
+  data: *id001
+  citata: ne vėliau kaip per 90 dienų
+  terminas:
+    kiek: 90
+    vienetas: dienos
+  pastaba: Terminas institucijai.
+- id: saskaita-vert-nemokamai
+  teiginys: Ginčo nagrinėjimas VERT vartotojui nemokamas.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vert.lt/Puslapiai/bendra/vartotojams/vartotoju-skundai-ir-prasymai.aspx
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: Oficialiuose rezultatuose aiškaus teiginio nerasta (mačiau tik, kad pati įmonė skundą nagrinėja neatlygintinai).
+- id: saskaita-vert-mazos-sumos
+  teiginys: VERT gali atsisakyti nagrinėti ginčą, jei ginčijama suma mažesnė nei 20 Eur.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vert.lt/Puslapiai/naujienos/2022-metai/2022-05-26/vert-pakeite-gincu-neteisminio-sprendimo-proceduru-taisykles.aspx
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 2022 m. taisyklių pakeitimas. Internetu teikiamas prašymas turi būti su el. parašu arba per Elektroninius valdžios vartus.
+- id: saskaita-moketi-gincijant
+  teiginys: Ginčas pats savaime neatleidžia nuo pareigos laiku sumokėti sąskaitą. Bent neginčijamą dalį sumokėkite.
+  aktas: Energetikos ministro įsakymas dėl elektros taisyklių
+  straipsnis: null
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/084ec5813f3811ea983cd4e02103c255/
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: Matyta paieškos atpasakojime, galiojanti redakcija netikrinta. Patarimas sumokėti neginčijamą dalį – praktinis.
+- id: saskaita-ignitis-dalimis
+  teiginys: „Ignitis“ klientai skolą už elektrą gali atidėti iki 30 dienų arba išdalyti 2–4 mėnesiams telefonu ar internetu.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ignitis.lt/duk/visuomeninis-elektros-tiekimas
+  busena: patikrinta
+  data: *id001
+  citata: nuo 2 iki 4 mėnesių sudarę skolos grąžinimo grafiką paskambinę telefonu +370 611 21802 arba užpildę formą
+  pastaba: 5–6 mėn. (pažeidžiamiems iki 12 mėn.) – tik nuvykus į skyrių ir pasirašius vekselį. Tos pačios skolos antrą kartą neatideda. Nuo 3000 Eur – vekselis pas notarą. Dujoms sąlygos kitos.
+- id: saskaita-elektra-atjungimas
+  teiginys: 'Dėl skolos elektrą gali atjungti tik iš anksto įspėję: prieš 15 kalendorinių dienų.'
+  aktas: Elektros energijos tiekimo ir naudojimo taisyklės
+  straipsnis: null
+  nuoroda: https://ignitis.lt/duk/visuomeninis-elektros-tiekimas
+  busena: patikrinta
+  data: *id001
+  citata: elektros energijos tiekimas nutraukiamas apie tai įspėjus prieš 15 kalendorinių dienų
+  terminas:
+    kiek: 15
+    vienetas: dienos
+  pastaba: Perskaityta „Ignitis“ puslapyje; tą patį rašo ESO ir 2025-06-01 taisyklių redakcija. Taisyklių redakcijos nuo 2026-01-30 neatsidariau. Terminą skaičiuoti nuo įspėjimo gavimo.
+- id: saskaita-elektra-alternatyvos
+  teiginys: Likus bent 30 dienų iki atjungimo dėl skolos, jums turi pranešti, kaip jo išvengti (pvz., mokėti dalimis).
+  aktas: Elektros energijos tiekimo ir naudojimo taisyklės
+  straipsnis: 19¹ p.
+  nuoroda: https://e-seimas.lrs.lt/rs/actualedition/f3575c72bb0911ea9a12d0dada3ca61b/EleDyIoxSo/
+  busena: is_istraukos
+  data: *id001
+  citata: ne vėliau kaip prieš 30 kalendorinių dienų suteikiama informacija apie alternatyvias
+  terminas:
+    kiek: 30
+    vienetas: dienos
+  pastaba: 2025-06-01 redakcija; vėlesnių netikrinau. Terminas įmonei.
+- id: saskaita-elektra-ijungimas
+  teiginys: Sumokėjus visą skolą ir atjungimo bei įjungimo išlaidas, elektrą įjungia per 2 darbo dienas („Ignitis“ klientams).
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ignitis.lt/duk/visuomeninis-elektros-tiekimas
+  busena: patikrinta
+  data: *id001
+  citata: elektros tiekimas atstatomas per 2 darbo dienas
+  terminas:
+    kiek: 2
+    vienetas: darbo_dienos
+  pastaba: ESO puslapyje nurodyta iki 5 darbo dienų. Terminas įmonei.
+- id: saskaita-elektra-ziema-sventes
+  teiginys: Per didelius šalčius, savaitgalius ar šventes elektros dėl skolos atjungti negalima.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://e-seimas.lrs.lt/rs/actualedition/f3575c72bb0911ea9a12d0dada3ca61b/EleDyIoxSo/
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: Tokio draudimo oficialiuose šaltiniuose neradau. Vartotojui nerodyti.
+- id: saskaita-siluma-atjungimas
+  teiginys: Šilumos tiekėjas gali sustabdyti tiekimą, jei sąskaita neapmokėta ilgiau kaip 30 dienų po paskutinės mokėjimo dienos.
+  aktas: Šilumos ūkio įstatymas
+  straipsnis: null
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.215352/
+  busena: nepatikrinta
+  data: *id001
+  citata: neapmokėjusiam sąskaitos už šilumą daugiau kaip 30 kalendorinių dienų
+  pastaba: Matyta senos redakcijos tekste, galiojanti nepatikrinta. Termino nerodyti.
+- id: saskaita-skaitiklis-patikra
+  teiginys: Jei įtariate, kad elektros skaitiklis rodo neteisingai, praneškite ESO ir prašykite patikrinti. Jei skaitiklis pasirodys tvarkingas, patikros išlaidas gali tekti sumokėti jums.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.vert.lt/Docs/2023_O3E-1674.pdf
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 'Iš 2023 m. VERT sprendimų. Kainos nerasta: prieš prašydami paklauskite ESO.'
+- id: saskaita-rodmenys
+  teiginys: Pirmiausia palyginkite sąskaitos rodmenis su skaitikliu. Jei rodmenų ilgai nepranešėte, sąskaita galėjo būti išrašyta pagal vidurkį.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ignitis.lt/duk/nepriklausomas-elektros-tiekimas
+  busena: patikrinta
+  data: *id001
+  citata: nedeklaruojant rodmenų kiekvieną mėnesį, sąskaitos rengiamos pagal vidutinį suvartojimą
+  pastaba: null
+- id: saskaita-administratorius-atsako
+  teiginys: Daugiabučio administratorius į raštu ar el. paštu pateiktą prašymą turi atsakyti per 10 darbo dienų.
+  aktas: Vyriausybės nutarimas dėl bendrojo naudojimo objektų administravimo nuostatų
+  straipsnis: null
+  nuoroda: https://www.kaunas.lt/miestieciams/duk/busto-administravimas/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  terminas:
+    kiek: 10
+    vienetas: darbo_dienos
+  pastaba: 'Vilniaus savivaldybės puslapyje minimas 15 darbo dienų terminas: skirtumo išsiaiškinti nepavyko. Terminas administratoriui.'
+- id: saskaita-administratorius-skundas
+  teiginys: 'Jei administratorius neatsako ar blogai dirba, skųskitės savo savivaldybei: ji prižiūri administratorius.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://am.lrv.lt/uploads/am/documents/files/4D_2021_2-1257%20(1).pdf
+  busena: is_istraukos
+  data: *id001
+  citata: priežiūrą ir kontrolę atlieka savivaldybė
+  pastaba: Iš Seimo kontrolieriaus pažymos. Savivaldybė per 20 darbo dienų sprendžia, ar pradėti patikrinimą.
+- id: saskaita-kas-ka-nagrineja
+  teiginys: Dėl sąskaitos ir tiekimo – į VERT. Dėl šildymo sistemos priežiūros ir administratoriaus – į savivaldybę.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://enmin.lrv.lt/lt/veiklos-sritys-3/silumos-ukis/kur-kreiptis-jei-kilo-problemu-skundai-ir-gincai/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null
+- id: saskaita-pazeidziamas-kas
+  teiginys: Pažeidžiamas elektros vartotojas – tas, kas gauna ar turi teisę gauti piniginę socialinę paramą, ir žmonės su negalia. Jiems elektra pigesnė.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://enmin.lrv.lt/lt/naujienos/seimas-patvirtino-pokycius-kurie-pades-pazeidziamiems-vartotojams-sutaupyti-uz-elektros-energija-yrZD/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null
+- id: saskaita-pazeidziamas-kaina-2027
+  teiginys: 2027 m. sausį–birželį visuomeninio tiekimo „Standartinis“ planas kainuos 29,50 ct/kWh, pažeidžiamiems vartotojams – 25,50 ct/kWh.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ignitis.lt/naujienos/2027-pirmojo-pusmecio-elektros-ir-duju-kainos
+  busena: patikrinta
+  data: *id001
+  citata: Pažeidžiami visuomeninio tiekimo klientai, pasirinkę populiariausią „Standartinį“ vienos laiko zonos tarifo planą, už elektros energiją mokės 25,50 ct/kWh
+  pastaba: Galioja 2027-01-01 – 2027-06-30. Tik visuomeninio tiekimo klientams.
+- id: saskaita-pazeidziamas-perejimas-2027
+  teiginys: Nuo 2027-01-01 pažeidžiamą vartotoją iš nepriklausomo tiekėjo į pigesnį visuomeninį tiekimą perkelia tik jam sutikus. Atsakykite į tiekėjo pranešimą.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://enmin.lrv.lt/lt/naujienos/seimas-patvirtino-pokycius-kurie-pades-pazeidziamiems-vartotojams-sutaupyti-uz-elektros-energija-yrZD/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 2026 m. užteko „tylaus sutikimo“; nuo 2027-01-01 reikia aiškaus.
+- id: saskaita-inst-eso
+  teiginys: 'ESO (elektros ir dujų tinklai, skaitikliai, gedimai): nemokamas tel. 1852, visą parą.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.eso.lt/
+  busena: is_istraukos
+  data: *id001
+  citata: nemokamu ir visą parą veikiančiu telefonu 1852
+  pastaba: null
+- id: saskaita-inst-ignitis
+  teiginys: '„Ignitis“ klientų aptarnavimas: +370 611 21802, mano.ignitis.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ignitis.lt/duk/visuomeninis-elektros-tiekimas
+  busena: patikrinta
+  data: *id001
+  citata: paskambinę telefonu +370 611 21802
+  pastaba: null
+- id: saskaita-inst-vert
+  teiginys: 'VERT – energetikos ginčai: nemokamas tel. +370 800 20500, el. p. vartotojams@vert.lt. Prašymo forma yra vert.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vert.lt/Puslapiai/vartotojams/interesantu-aptarnavimas.aspx
+  busena: is_istraukos
+  data: *id001
+  citata: nemokamu bendruoju informacijos numeriu +370 800 20500
+  pastaba: null
+- id: saskaita-inst-spis
+  teiginys: 'SPIS – prašymas dėl šildymo ir vandens kompensacijos internetu: www.spis.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.spis.lt
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null

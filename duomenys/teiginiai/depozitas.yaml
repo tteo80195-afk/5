@@ -1,0 +1,338 @@
+- id: depozitas-grazinimo-terminas
+  teiginys: Kada nuomotojas turi grąžinti depozitą (užstatą), pirmiausia žiūrėk nuomos sutartyje. Atskiro įstatymo termino depozitui neradome.
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Ieškota kelis kartus, CK gyvenamosios nuomos skirsnyje depozito termino nerasta, bet visos dabartinės redakcijos perskaityti nepavyko. Jei sutartyje termino nėra – žr. depozitas-7d.
+
+- id: depozitas-dydzio-riba
+  teiginys: Lietuvos įstatymuose neradome didžiausio leistino depozito dydžio privačiai būsto nuomai.
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Nei galiojančio ribojimo, nei priimto 2025–2026 m. CK pakeitimo dėl užstato paieška neparodė. Nerodyti kaip tikro.
+
+- id: depozitas-7d
+  teiginys: Jei sutartyje nėra termino, raštu pareikalauk grąžinti pinigus. Tada skolininkas turi sumokėti per 7 dienas nuo pareikalavimo.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.53 str. 2 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalActPrint?documentId=TAR.8A39C83848CB
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: skolininkas privalo įvykdyti per septynias dienas nuo tos dienos, kurią kreditorius pareikalavo prievolę įvykdyti
+  terminas:
+    kiek: 7
+    vienetas: dienos
+  pastaba: 'Bendra taisyklė visoms prievolėms, ne specialiai depozitui. Išimtis: jei iš įstatymo ar sutarties esmės aiškus kitoks terminas.'
+
+- id: depozitas-nusidevejimas
+  teiginys: Būstą turi grąžinti tokį, kokį gavai, atsižvelgiant į normalų nusidėvėjimą. Už įprastą nusidėvėjimą mokėti nereikia.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.499 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=c4206399-f3e9-4d45-b7ea-ebf27aef41f0
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: nuomininkas privalo grąžinti nuomotojui daiktą tokios būklės, kokios gavo, atsižvelgiant į normalų nusidėvėjimą, arba sutartyje sulygtos būklės
+  terminas: null
+  pastaba: CK 6.499 str. cituojamas teismų sprendimuose (tikslus sprendimas iš kelių rastų nenustatytas). Sutartyje gali būti sulygta kitaip.
+
+- id: depozitas-zalos-irodymas
+  teiginys: 'Jei nuomotojas nori pasilikti depozitą dėl žalos, paprašyk raštu parodyti, kas sugadinta ir kiek kainavo taisyti: nuotraukų, sąskaitų, čekių.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=2ce3f435-77a3-45aa-9db4-4557e218a651
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Praktinis patarimas. Kad įrodinėti žalą turi nuomotojas, aiškiai patvirtinančio oficialaus teksto neradau.
+
+- id: depozitas-neaiskios-salygos
+  teiginys: Jei nuomotojo parengtos sutarties sąlyga dėl depozito neaiški, teismas gali ją aiškinti nuomininko naudai.
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: https://www.lat.lt/data/public/uploads/2023/05/teismu_praktika_nr_57.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Iš Lietuvos Aukščiausiojo Teismo biuletenio Nr. 57 santraukos; konkrečioje byloje nuomininkas buvo vartotojas. Biuletenio numeris (57 ar 54) neaiškus – pasitikrinti.
+
+- id: depozitas-iskraustymas-pries-laika
+  teiginys: Sutartyje gali būti parašyta, kad išsikrausčius per anksti depozitas negrąžinamas. Prieš reikalaudamas perskaityk šią sąlygą.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.lat.lt/data/public/uploads/2023/05/teismu_praktika_nr_57.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Nuomotojams neišbuvus sutarties 1.3 punkte nustatyto nuomos termino, sumokėta depozito suma negrąžinama ir lieka kaip bauda už sutarties nevykdymą.
+  terminas: null
+  pastaba: Citata – sutarties sąlyga iš teismo bylos, ne įstatymas. Baudos dydį galima ginčyti kaip per didelį; tam reikia teisininko.
+
+- id: depozitas-nuomininkas-1men
+  teiginys: Nuomininkas gali nutraukti būsto nuomos sutartį, raštu įspėjęs nuomotoją prieš 1 mėnesį.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.609 str. 1 d.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.107687/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 1
+    vienetas: menesiai
+  pastaba: 'Žodžiu pranešti nepakanka: LAT 2012 m. byloje už tai priteistas 1 mėn. nuomos mokestis. TAIS.107687 yra pirminė CK redakcija; dabartinės neatsidariau.'
+
+- id: depozitas-nuomotojas-6men
+  teiginys: Jei sutartis neterminuota, nuomotojas turi raštu įspėti prieš 6 mėnesius.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.614 str. 1 d.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.107687/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: neterminuota nuomos sutartis nuomotojo reikalavimu gali būti nutraukta nuomininką raštu įspėjus prieš šešis mėnesius
+  terminas:
+    kiek: 6
+    vienetas: menesiai
+  pastaba: Galioja būstui, nuomojamam komercinėmis sąlygomis. Senuose tekstuose buvo 3 mėn.
+
+- id: depozitas-palukanos-5
+  teiginys: Už vėluojamą grąžinti depozitą gali prašyti 5 procentų metinių palūkanų, jei sutartyje nenustatyta kitaip.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.210 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=d92bff68-bb64-4179-bb95-2f3ff64ed1eb
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: terminą įvykdyti piniginę prievolę praleidęs skolininkas privalo mokėti penkių procentų dydžio metines palūkanas
+  terminas: null
+  pastaba: Kai abi pusės – verslininkai, 6 proc. Pvz., už 500 Eur per metus – 25 Eur.
+
+- id: depozitas-palukanos-procesines
+  teiginys: Jei kreipsiesi į teismą, gali prašyti palūkanų ir už laiką nuo bylos iškėlimo iki tol, kol sprendimas bus įvykdytas.
+  aktas: Civilinis kodeksas
+  straipsnis: 6.37 str. 2 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=d92bff68-bb64-4179-bb95-2f3ff64ed1eb
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Pirmosios instancijos byloje dėl negrąžinto depozito priteista 5 proc. procesinių palūkanų (iš santraukos).
+
+- id: depozitas-senatis-10m
+  teiginys: 'Bendras laikas kreiptis į teismą yra 10 metų. Bet nelauk: kuo anksčiau, tuo lengviau įrodyti.'
+  aktas: Civilinis kodeksas
+  straipsnis: 1.125 str. 1 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalActPrint?documentId=TAR.8A39C83848CB
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Bendrasis ieškinio senaties terminas yra dešimt metų.
+  terminas:
+    kiek: 10
+    vienetas: metai
+  pastaba: Kad depozitui taikomas būtent bendrasis terminas – mano išvada, konkrečios bylos neradau.
+
+- id: depozitas-senatis-3m-zala
+  teiginys: Reikalauti atlyginti žalą galima per 3 metus. Tai svarbu ir nuomotojui, jei jis sako, kad kažką sugadinai.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.125 str. 8 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalActPrint?documentId=TAR.8A39C83848CB
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 3
+    vienetas: metai
+  pastaba: null
+
+- id: depozitas-senatis-6men-netesybos
+  teiginys: Baudos ar delspinigių pagal sutartį teisme galima reikalauti tik per 6 mėnesius.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.125 str. 5 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalActPrint?documentId=TAR.8A39C83848CB
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: ieškiniams dėl netesybų (baudos, delspinigių) išieškojimo
+  terminas:
+    kiek: 6
+    vienetas: menesiai
+  pastaba: Dalies numeris (5 d.) ištraukoje nematytas.
+
+- id: depozitas-isakymas-kas
+  teiginys: 'Jei nuomotojas nemoka, gali prašyti teismo įsakymo. Tai greitas ir pigus būdas: teismo posėdžio nereikia.'
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 431 str.
+  nuoroda: https://www.lat.lt/data/public/uploads/2026/05/atsisakymu-isduoti-teismo-isakymus-apzvalga.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Tinka piniginiams reikalavimams iš sutarties. Netinka, jei nežinai skolininko gyvenamosios ir darbo vietos (431 str. 2 d. 4 p.).
+
+- id: depozitas-isakymas-kur
+  teiginys: Pareiškimą dėl teismo įsakymo teik apylinkės teismui. Įrodymų pridėti nereikia, bet žyminį mokestį sumokėti reikia.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 431, 433 str.
+  nuoroda: https://kauno.teismai.lt/data/public/uploads/2018/06/pareiskimo-isduoti-teismo-isakyma-del-skolos-priteisimo-forma.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Prie pareiškimo dėl teismo įsakymo išdavimo jokie įrodymai nepateikiami.
+  terminas: null
+  pastaba: Paprastai kreipiamasi pagal skolininko gyvenamąją vietą – ši dalis nepatikrinta. Internetu – e.teismas.lt.
+
+- id: depozitas-isakymas-kaina
+  teiginys: Už teismo įsakymą moki ketvirtadalį to, ką mokėtum už ieškinį, bet ne mažiau kaip 10 eurų.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 434 str.
+  nuoroda: https://e-justice.europa.eu/pdf-export/1385_lt
+  busena: patikrinta
+  data: 2026-12-28
+  citata: lygus ketvirtadaliui tos sumos, kurią reikėtų mokėti už ieškinio nagrinėjimą teisme ginčo teisena, tačiau ne mažesnis negu dešimt eurų
+  terminas: null
+  pastaba: Puslapis atnaujintas 2023 m. Mažiausia suma indeksuojama (CPK 82 str.), todėl dabar gali būti didesnė.
+
+- id: depozitas-isakymas-20d
+  teiginys: Nuomotojas turi 20 dienų nuo teismo pranešimo gavimo raštu paprieštarauti. Jei tyli, įsakymas įsiteisėja ir su juo gali eiti pas antstolį.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 437–439 str.
+  nuoroda: https://e-justice.europa.eu/content_order_for_payment_procedures-296-lt-maximizeMS_EJN-lt.do?member=1
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Teismo įsakymas įsiteisėja, jeigu per dvidešimt dienų skolininkas nepareiškia prieštaravimų.
+  terminas:
+    kiek: 20
+    vienetas: dienos
+  pastaba: 'Straipsnių numerius ir dabartinę redakciją pasitikrinti: ištrauka iš senesnio e. teisingumo puslapio.'
+
+- id: depozitas-isakymas-priestarauja-14d
+  teiginys: Jei nuomotojas paprieštarauja, teismas tau praneš, ir turėsi 14 dienų pateikti ieškinį ir primokėti mokestį.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 439 str.
+  nuoroda: https://e-justice.europa.eu/content_order_for_payment_procedures-296-lt-maximizeMS_EJN-lt.do?member=1
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Kreditorius per keturiolika dienų nuo teismo pranešimo įteikimo turi teisę pareikšti ieškinį ir primokėti trūkstamą žyminio mokesčio dalį
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: Sumokėtas mokestis įskaitomas į ieškinio mokestį. Praleidus 14 dienų pinigai negrąžinami (perskaityta e. teisingumo portale).
+
+- id: depozitas-ieskinys-kaina
+  teiginys: Už ieškinį iki 30 000 eurų moki 3 procentus sumos, bet ne mažiau kaip 20 eurų.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 80 str. 1 d. 1 p.
+  nuoroda: https://www.lat.lt/data/public/uploads/2024/05/2023-11-29-bylinejimosi-islaidos-civiliniame-procese.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: iki trisdešimt tūkstančių eurų – mokėtinas žyminis mokestis sudaro 3 procentus ieškinio sumos, bet ne mažiau kaip dvidešimt eurų
+  terminas: null
+  pastaba: 3 proc. patvirtina ir perskaitytas e. teisingumo portalas. Mažiausia suma indeksuojama (CPK 82 str.), todėl 2026 m. tikslus minimumas nepatikrintas – rodyti „apie“.
+
+- id: depozitas-ieskinys-elektroniniu-75
+  teiginys: Jei dokumentus teismui teiki tik internetu, moki 75 procentus mokesčio.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 80 str. 7 d.
+  nuoroda: https://e-justice.europa.eu/pdf-export/1373_lt
+  busena: patikrinta
+  data: 2026-12-28
+  citata: pateikiant teismui tik elektroninių ryšių priemonėmis, mokama 75 procentai už atitinkamą procesinį dokumentą mokėtinos žyminio mokesčio sumos
+  terminas: null
+  pastaba: Puslapis atnaujintas 2023 m., minimali suma jame dar nurodyta litais.
+
+- id: depozitas-ieskinys-nedidelis-5000
+  teiginys: Bylas iki 5000 eurų teismas gali nagrinėti paprasčiau, dažniausiai be posėdžio.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 441 str.
+  nuoroda: https://www.e-tar.lt/portal/legalAct.html?documentId=09cd5fa01fb511eeb233e8b04dc9bb3d
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Riba keista įstatymu XIV-2138, galioja nuo 2024-07-01. Jei bent viena pusė prašo žodinio posėdžio – jis rengiamas.
+
+- id: depozitas-vvtat-verslininkas
+  teiginys: Jei tau būstą nuomojo įmonė ar kitas verslininkas, dėl depozito gali nemokamai kreiptis į VVTAT.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/naujienos-ir-pranesimai-ziniasklaidai-377/ka-svarbu-zinoti-pries-pasirasant-busto-nuomos-sutarti-QUj/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: kyla nesutarimų dėl sutarties sąlygų, nuomos kainos ar užstato grąžinimo, vartotojas turi teisę kreiptis į VVTAT dėl ginčo išnagrinėjimo ne teismo tvarka
+  terminas: null
+  pastaba: 2025–2026 m. VVTAT sprendimų sąrašuose yra ginčų dėl būsto užstato grąžinimo.
+
+- id: depozitas-vvtat-fizinis
+  teiginys: Jei būstą nuomojo privatus žmogus, kuris tuo neužsiima kaip verslu, VVTAT ginčo nenagrinės. Tada kreipkis į teismą.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: 'Bendra taisyklė: VVTAT nenagrinėja dviejų fizinių asmenų ginčų. Ar nuomotojas laikomas verslininku, priklauso nuo aplinkybių.'
+
+- id: depozitas-vvtat-pirmiausia-14d
+  teiginys: Prieš VVTAT pirmiausia raštu parašyk nuomotojui verslininkui. Jis turi atsakyti per 14 dienų.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: 21 str. 2 d.
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: Į VVTAT kreiptis per 1 metus nuo kreipimosi į nuomotoją.
+
+- id: depozitas-irodymai-pavedimas
+  teiginys: Depozitą geriausia mokėti banko pavedimu – taip lieka įrodymas, kad sumokėjai.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/naujienos-ir-pranesimai-ziniasklaidai-377/ka-svarbu-zinoti-pries-pasirasant-busto-nuomos-sutarti-QUj/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Patikimiausia atsiskaityti pavedimu – taip išsaugomi įrodymai apie atliktus mokėjimus.
+  terminas: null
+  pastaba: null
+
+- id: depozitas-inst-eteismas
+  teiginys: Teismo įsakymą ar ieškinį gali pateikti internetu per e.teismas.lt.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://e.teismas.lt/
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Svetainės atidaryti nepavyko (Cloudflare), paslaugos aprašymo ištraukos nemačiau.
+
+- id: depozitas-inst-vvtat
+  teiginys: 'VVTAT (kai nuomotojas verslininkas): tel. +370 5 262 6760, A. Goštauto g. 12, Vilnius, prašymas per vtis.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/kaip-pateikti-prasyma/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: null
+
+- id: depozitas-inst-teisine-pagalba
+  teiginys: 'Savivaldybėje gali gauti nemokamą 1 valandos teisininko konsultaciją (pirminė teisinė pagalba). Jei iškart negali priimti, turi suteikti per 5 dienas. Kontaktai: teisis.lt arba savivaldybės svetainė.'
+  aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
+  straipsnis: null
+  nuoroda: https://vgtpt.lrv.lt/lt/asmenims-norintiems-gauti-teisine-pagalba/informacija-apie-teisines-pagalbos-ir-mediacijos-paslaugas-gestu-kalba/nemokama-teisine-konsultacija-pirmine-teisine-pagalba/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Konsultacija suteikiama iš karto. Jei nėra galimybės, per 5 dienas nuo jūsų kreipimosi.
+  terminas:
+    kiek: 5
+    vienetas: dienos
+  pastaba: Neaišku, ar kalendorinės, ar darbo dienos.

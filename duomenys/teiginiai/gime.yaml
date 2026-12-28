@@ -1,0 +1,417 @@
+- id: gime-registravimo-terminas
+  teiginys: Vaiko gimimą reikia įregistruoti per 3 mėnesius nuo gimimo dienos.
+  aktas: Civilinis kodeksas
+  straipsnis: 3.299 str.
+  nuoroda: https://mepis.registrucentras.lt/web/mepis/DUK
+  busena: is_istraukos
+  data: &id001 2026-12-28
+  citata: Terminai vaiko gimimui įregistruoti ... per tris mėnesius nuo jo gimimo dienos
+  terminas:
+    kiek: 3
+    vienetas: menesiai
+  pastaba: Straipsnis matytas CK ištraukoje, terminą kartoja ir Registrų centro metrikacijos portalo DUK. Suvestinės CK redakcijos neatsidariau (403).
+- id: gime-registravimo-vieta
+  teiginys: Gimimą galima registruoti civilinės metrikacijos skyriuje ten, kur vaikas gimė, arba ten, kur gyvena bent vienas iš tėvų.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://mepis.registrucentras.lt/web/mepis/paslaugos
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: Iš paieškos santraukos; dalis šaltinių yra senesnės taisyklių redakcijos. Naujesnėje tvarkoje gali būti leista bet kurioje savivaldybėje.
+- id: gime-registravimas-internetu
+  teiginys: Gimimą galima registruoti internetu, jei tėvai susituokę arba jei nesusituokę ir nenori iš karto registruoti tėvystės pripažinimo.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.epaslaugos.lt/portal/service/38820/7660
+  busena: is_istraukos
+  data: *id001
+  citata: vaiko tėvai yra susituokę ar vaiko tėvai yra nesusituokę ir nepageidauja įregistruoti tėvystės pripažinimo
+  pastaba: null
+- id: gime-registravimas-dokumentas-deklaravimas
+  teiginys: Registruojant gimimą internetu, ta pačia paslauga galima deklaruoti ir vaiko gyvenamąją vietą.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.epaslaugos.lt/portal/service/38820/7660
+  busena: is_istraukos
+  data: *id001
+  citata: Paslauga suteikia galimybę atlikti naujagimio gimimo registravimą, deklaruoti vaikelio gyvenamąją vietą
+  pastaba: null
+- id: gime-registravimo-trukme
+  teiginys: Vaiko gimimo registravimas metrikacijos skyriuje trunka apie 1 darbo dieną.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://mepis.registrucentras.lt/web/mepis/paslaugos
+  busena: is_istraukos
+  data: *id001
+  citata: paslaugos trukmė – 1 darbo diena
+  pastaba: Tai įstaigos darbo laikas, ne žmogaus terminas.
+- id: gime-tevyste-nesusituoke
+  teiginys: 'Jei tėvai nesusituokę, tėvas įrašomas, kai abu tėvai pripažįsta tėvystę: pas notarą arba tiesiai metrikacijos skyriuje. Tai galima padaryti kartu su gimimo registravimu.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://paslaugos.vilnius.lt/service/Tevystes-pripazinimo-registravimas
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Vilniaus savivaldybės paslaugos aprašymas. Šiaulių ir Kauno puslapiuose minimas tik notaro ar teismo patvirtintas pareiškimas, todėl prieš einant verta paskambinti į savo skyrių. Jei vienas iš tėvų atvykti negali, jo parašą tvirtina notaras.
+- id: gime-tevyste-internetu
+  teiginys: Prašymą įregistruoti tėvystės pripažinimą galima pildyti Registrų centro savitarnoje arba atvykus į civilinės metrikacijos skyrių.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://mepis.registrucentras.lt/web/mepis/elektronines-paslaugos
+  busena: is_istraukos
+  data: *id001
+  citata: Įregistruoti tėvystės pripažinimą
+  pastaba: null
+- id: gime-motinystes-trukme
+  teiginys: Nėštumo ir gimdymo atostogos ir motinystės išmoka paprastai trunka 126 kalendorines dienas; po sunkaus gimdymo ar gimus keliems vaikams – ilgiau.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/laukiuosi
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Skaičius matytas „Sodros“ puslapio ištraukos atpasakojime. Išmoką moka tik tada, kai yra reikiamas stažas.
+- id: gime-motinystes-dydis
+  teiginys: Motinystės išmoka yra 77,58 proc. kompensuojamojo uždarbio (prieš mokesčius).
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/laukiuosi
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Iš išmokos atskaitomi mokesčiai (GPM 15 proc. ir PSD 6 proc.).
+- id: gime-motinystes-stazas
+  teiginys: Motinystės išmokai reikia bent 12 mėnesių motinystės draudimo stažo per paskutinius 24 mėnesius iki atostogų pradžios.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/laukiuosi
+  busena: is_istraukos
+  data: *id001
+  citata: ne trumpesnį kaip 12 mėnesių per paskutinius 24 mėnesius motinystės socialinio draudimo stažą
+  pastaba: Tai stažo sąlyga, ne terminas ką nors padaryti.
+- id: gime-motinystes-kreiptis
+  teiginys: Dėl motinystės išmokos į „Sodrą“ kreipkitės ne vėliau kaip per 12 mėnesių nuo nėštumo ir gimdymo atostogų pabaigos.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/laukiuosi
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  terminas:
+    kiek: 12
+    vienetas: menesiai
+  pastaba: null
+- id: gime-tevystes-atostogos-trukme
+  teiginys: Tėčiui priklauso iki 30 kalendorinių dienų tėvystės atostogų. Jas galima dalyti į ne daugiau kaip dvi dalis.
+  aktas: Darbo kodeksas
+  straipsnis: 133 str. 1 d.
+  nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/
+  busena: is_istraukos
+  data: *id001
+  citata: gali būti skaidomos į ne daugiau kaip dvi dalis
+  pastaba: Trukmę kartoja ir „Sodra“. Tai atostogų trukmė, ne terminas.
+- id: gime-tevystes-atostogos-iki
+  teiginys: Tėvystės atostogas reikia panaudoti, kol vaikui sukaks vieni metai. Vėliau jų nebesuteikia.
+  aktas: Darbo kodeksas
+  straipsnis: 133 str. 1 d.
+  nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/
+  busena: is_istraukos
+  data: *id001
+  citata: Suėjus šiam terminui, tėvystės atostogų suteikimas ar tolesnis naudojimasis šiomis atostogomis nėra galimas
+  terminas:
+    kiek: 1
+    vienetas: metai
+  pastaba: Skaičiuojama nuo vaiko gimimo dienos. Įvaikinus terminas kitas; dėl įvaikinimo DK keistas nuo 2026-10-31, tos dalies nepatikrinau.
+- id: gime-tevystes-ismoka-stazas
+  teiginys: Tėvystės išmokai reikia bent 6 mėnesių motinystės draudimo stažo per paskutinius 24 mėnesius.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/tevystes-ismoka
+  busena: is_istraukos
+  data: *id001
+  citata: ne trumpesnį kaip 6 mėnesių per paskutinius 24 mėnesius motinystės socialinio draudimo stažą
+  pastaba: null
+- id: gime-tevystes-ismoka-kreiptis
+  teiginys: Dėl tėvystės išmokos į „Sodrą“ kreipkitės ne vėliau kaip per 12 mėnesių nuo tėvystės atostogų (ar jų dalies) pabaigos.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/tevystes-ismoka
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  terminas:
+    kiek: 12
+    vienetas: menesiai
+  pastaba: null
+- id: gime-prieziuros-trukme
+  teiginys: Galima rinktis, ar vaiko priežiūros išmoką gauti, kol vaikui sueis 18, ar kol sueis 24 mėnesiai.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/vaiko-prieziuros-ismoka-nuo-2023-m
+  busena: is_istraukos
+  data: *id001
+  citata: ar jie nori vaiko priežiūros išmoką gauti iki vaikui sueis 18 mėnesių, ar iki vaikui sueis 24 mėnesiai
+  pastaba: Tai išmokos trukmė. Pačios atostogos gali trukti iki 3 metų, žr. gime-prieziuros-atostogos.
+- id: gime-prieziuros-atostogos
+  teiginys: Atostogas vaikui prižiūrėti galima imti, kol vaikui sueis 3 metai. Jas gali imti mama, tėtis, močiutė, senelis ar kitas vaiką auginantis giminaitis, visas iš karto ar dalimis.
+  aktas: Darbo kodeksas
+  straipsnis: 134 str. 1 d.
+  nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Trečiaisiais metais „Sodros“ išmoka nemokama.
+- id: gime-prieziuros-atostogos-ispejimas
+  teiginys: Apie vaiko priežiūros atostogas darbdaviui raštu praneškite bent prieš 14 kalendorinių dienų. Taip pat ir apie grįžimą anksčiau laiko.
+  aktas: Darbo kodeksas
+  straipsnis: 134 str.
+  nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: Matyta DK pakeitimų tekstuose; suvestinės redakcijos neatsidariau. Terminas skaičiuojamas atgal nuo atostogų pradžios.
+- id: gime-prieziuros-neperleidziami
+  teiginys: Mama ir tėtis turi po 2 vaiko priežiūros mėnesius, kurių negalima perleisti vienas kitam. Nepasinaudojus jie prapuola.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/vaiko-prieziuros-ismoka-nuo-2023-m
+  busena: is_istraukos
+  data: *id001
+  citata: Savo neperleidžiamų dviejų vaiko priežiūros atostogų mėnesių negalima perleisti kitam iš tėvų
+  pastaba: Nepanaudojus išmoka bus mokama trumpiau (tai rašo ir „Sodros“ naujiena).
+- id: gime-prieziuros-proc-neperleidziami
+  teiginys: Per neperleidžiamus mėnesius išmoka yra 78 proc. kompensuojamojo uždarbio.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/vaiko-prieziuros-ismoka-nuo-2023-m
+  busena: is_istraukos
+  data: *id001
+  citata: Neperleidžiamų dviejų mėnesių trukmės laikotarpiu mokama 78 proc.
+  pastaba: null
+- id: gime-prieziuros-proc-18
+  teiginys: Pasirinkus išmoką iki 18 mėnesių, kitais mėnesiais mokama 60 proc. kompensuojamojo uždarbio.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/vaiko-prieziuros-ismoka-nuo-2023-m
+  busena: is_istraukos
+  data: *id001
+  citata: Po šių 2 mėnesių išmokos dydis sumažės iki 60 proc. Jūsų KU
+  pastaba: null
+- id: gime-prieziuros-proc-24
+  teiginys: Pasirinkus išmoką iki 24 mėnesių, iki vaikui sukaks 12 mėnesių mokama 45 proc., vėliau 30 proc. kompensuojamojo uždarbio.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/vaiko-prieziuros-ismoka-nuo-2023-m
+  busena: nepatikrinta
+  data: *id001
+  citata: iki vaikui sukaks 12 mėnesių, išmoka bus 45 proc. Jūsų KU dydžio
+  pastaba: '45 proc. matyta ištraukoje; 30 proc. antriems metams ištraukose tiesiogiai nerasta (maksimalių sumų santykis 2354,40 ir 1569,60 Eur tai atitinka: 45:30).'
+- id: gime-prieziuros-stazas
+  teiginys: Vaiko priežiūros išmokai reikia bent 12 mėnesių motinystės draudimo stažo per paskutinius 24 mėnesius.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/vaiko-prieziuros-ismoka-nuo-2023-m
+  busena: is_istraukos
+  data: *id001
+  citata: ne trumpesnį kaip 12 mėnesių per paskutinius 24 mėnesius motinystės socialinio draudimo stažą
+  pastaba: null
+- id: gime-prieziura-be-stazo
+  teiginys: 'Jei „Sodros“ išmoka nepriklauso, nes nėra stažo, nuo 2026-06-01 savivaldybė moka išmoką vaiko priežiūrai: 444 Eur per mėnesį, kol vaikui sukaks 2 metai.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/naujienos/nuo-siandien-net-ir-neturintiems-socialinio-draudimo-stazo-tevams-bus-mokama-kasmenesine-444-euru-ismoka-vaiko-prieziurai-CF1/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 'Nauja nuo 2026-06-01 (anksčiau tik studijuojantiems). 2027 m. dydis kitas: žr. gime-prieziura-be-stazo-2027.'
+- id: gime-prieziura-be-stazo-2027
+  teiginys: '2027 m. išmoka vaiko priežiūrai tėvams be stažo didėja: nuo sausio 1 d. 468 Eur, nuo liepos 1 d. 546 Eur per mėnesį.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/naujienos/vyriausybe-patvirtino-kitais-metais-augs-ivairios-ismokos-d91/
+  busena: is_istraukos
+  data: *id001
+  citata: išmoka vaiko priežiūrai nuo 2027 m. sausio 1 d. didės iki 468 eurų, nuo liepos 1 d. – iki 546 eurų
+  pastaba: Galioja nuo 2027-01-01 ir 2027-07-01.
+- id: gime-vienkartine-dydis-2026
+  teiginys: Gimus vaikui 2026 m. (nuo birželio 1 d.) priklauso vienkartinė 1036 Eur išmoka.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/auginu-vaika-naujas/ismokos/vienkartine-ismoka-vaikui/
+  busena: is_istraukos
+  data: *id001
+  citata: 14 bazinių socialinių išmokų dydžio (nuo 2026 m. birželio 1 d. - 1036 Eur) vienkartinė išmoka vaikui
+  pastaba: 14 BSI × 74 Eur. Dydis nustatomas pagal gimimo dieną.
+- id: gime-vienkartine-dydis-2027
+  teiginys: Jei vaikas gims 2027 m., vienkartinė išmoka bus 1092 Eur.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/naujienos/vyriausybe-patvirtino-kitais-metais-augs-ivairios-ismokos-d91/
+  busena: is_istraukos
+  data: *id001
+  citata: vienkartinė išmoka gimus vaikui 2027 m. didės nuo 1 036 eurų iki 1092 eurų
+  pastaba: Galioja nuo 2027-01-01 (BSI 78 Eur). Išmoka skaičiuojama pagal dydį, galiojusį teisės atsiradimo dieną.
+- id: gime-vienkartine-terminas
+  teiginys: Dėl vienkartinės išmokos kreipkitės per 12 mėnesių nuo vaiko gimimo dienos.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/auginu-vaika-naujas/ismokos/vienkartine-ismoka-vaikui/
+  busena: is_istraukos
+  data: *id001
+  citata: Gimus vaikui, asmuo dėl vienkartinės išmokos skyrimo gali kreiptis per 12 mėnesių nuo vaiko gimimo dienos
+  terminas:
+    kiek: 12
+    vienetas: menesiai
+  pastaba: null
+- id: gime-vienkartine-kur
+  teiginys: Prašymą dėl vienkartinės išmokos teikite savo savivaldybei arba internetu per spis.lt.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/auginu-vaika-naujas/ismokos/vienkartine-ismoka-vaikui/
+  busena: is_istraukos
+  data: *id001
+  citata: į savo gyvenamosios vietos savivaldybę arba prašymą pateikti spis.lt
+  pastaba: null
+- id: gime-vaiko-pinigai-dydis-2026
+  teiginys: Vaiko pinigai 2026 m. – 129,50 Eur per mėnesį kiekvienam vaikui iki 18 metų.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/duk/?q=&cats=15&pv=12
+  busena: is_istraukos
+  data: *id001
+  citata: nuo 2026 m. sausio 1 d. kiekvienam vaikui skiriama ir mokama 129,5 Eur
+  pastaba: null
+- id: gime-vaiko-pinigai-dydis-2027
+  teiginys: Nuo 2027-01-01 vaiko pinigai – 136,50 Eur per mėnesį; gausioms, nepasiturinčioms šeimoms ir vaikams su negalia – daugiau, iki maždaug 216,8 Eur.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/naujienos/vyriausybe-patvirtino-kitais-metais-augs-ivairios-ismokos-d91/
+  busena: is_istraukos
+  data: *id001
+  citata: padidės nuo 129,5 iki 136,5 euro
+  pastaba: Galioja nuo 2027-01-01. Vienas ministerijos pranešimas rašo 136,6 Eur, kitas 136,5 Eur (1,75 × 78 = 136,5).
+- id: gime-vaiko-pinigai-prasymas
+  teiginys: 'Vaiko pinigams reikia pateikti prašymą: per spis.lt arba savo savivaldybėje.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/duk/?q=&cats=15&pv=12
+  busena: is_istraukos
+  data: *id001
+  citata: elektroniniu būdu per Socialinės paramos šeimai informacinę sistemą (SPIS)
+  pastaba: Nerasta oficialaus teiginio, kad gimus vaikui pinigai skiriami automatiškai be prašymo.
+- id: gime-vaiko-pinigai-atgaline
+  teiginys: Pavėlavus paprašyti, vaiko pinigus sumoka ir už praėjusį laiką, bet ne daugiau kaip už 12 mėnesių iki prašymo.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/duk/?q=&cats=15&pv=12
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  terminas:
+    kiek: 12
+    vienetas: menesiai
+  pastaba: 'Saugiausia skaičiuoti nuo gimimo dienos: pateikus per 12 mėnesių neprarandama nieko.'
+- id: gime-deklaravimas
+  teiginys: Vaiko gyvenamąją vietą geriausia deklaruoti kartu su gimimo registravimu. Bendra taisyklė keičiant gyvenamąją vietą – 15 darbo dienų.
+  aktas: Gyventojų registro tarnybos taisyklės
+  straipsnis: null
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/8e32df70b00211e59010bea026bdb259/
+  busena: nepatikrinta
+  data: *id001
+  citata: per 15 darbo dienų nuo atvykimo į Lietuvos Respubliką ar gyvenamosios vietos pakeitimo
+  pastaba: Ar 15 darbo dienų taikoma naujagimiui, nepatvirtinta. Termino vartotojui nerodyti.
+- id: gime-psd-vaikas
+  teiginys: Vaikas sveikatos draudimu apdraustas valstybės lėšomis nuo gimimo dienos. Tai sutvarkoma automatiškai pagal Gyventojų registrą.
+  aktas: Draudžiamųjų privalomuoju sveikatos draudimu registro duomenų tvarkymo tvarkos aprašas
+  straipsnis: null
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/c3886ff04a2a11e78869ae36ddd5784f/
+  busena: is_istraukos
+  data: *id001
+  citata: automatiškai nustatomi nuo jų gimimo datos iki pilnametystės datos
+  pastaba: null
+- id: gime-psd-tevai
+  teiginys: 'Vaiką auginančiam tėvui ar mamai sveikatos draudimas savaime neatsiranda: valstybės lėšomis draudžiamas tik vienas iš tėvų ir reikia kreiptis į ligonių kasą.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ligoniukasa.lrv.lt/lt/naujienos/auginantiesiems-vaikus-sveikatos-draudimas-automatiskai-nesuteikiamas/
+  busena: is_istraukos
+  data: *id001
+  citata: į PSD valstybės lėšomis turi teisę tik vienas iš tėvų – mama arba tėtis
+  pastaba: null
+- id: gime-gydytojas
+  teiginys: Užregistruokite kūdikį pas šeimos gydytoją ar vaikų gydytoją pasirinktoje poliklinikoje.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ligoniukasa.lrv.lt/lt/veiklos-sritys/informacija-gyventojams/prasymu-formos-1/
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: Praktinis patarimas; tvarkos ir termino oficialiuose šaltiniuose neradau.
+- id: gime-darzelis
+  teiginys: Prašymus į darželį dažniausiai priima visus metus, bet tvarka kiekvienoje savivaldybėje skiriasi.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://smsm.lrv.lt/lt/dazniausiai-uzduodami-klausimai-duk/
+  busena: is_istraukos
+  data: *id001
+  citata: dažniausiai prašymai priimami visus metus
+  pastaba: Nuo 2026-03-02 dalis savivaldybių (apie 24) prašymus priima per bendrą sistemą CPIS (mokausi.lt). Vilniuje kovo 11–31 d. prašymų teikti ar keisti negalima.
+- id: gime-vienas-augina
+  teiginys: Vienas vaiką auginantis tėvas ar mama gali gauti ir 78 proc. išmoką už kito iš tėvų nepanaudotus 2 mėnesius.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/naujienos/neperleidziami-menesiai-ju-neisnaudojus-vaiko-prieziuros-ismoka-bus-mokama-trumpiau
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Mokama per paskutinius 2 mėnesius iki pasirinkto laikotarpio pabaigos ir tik esant įstatymo sąlygoms (pvz., tėvystė nenustatyta). Tikslaus sąlygų sąrašo nemačiau.
+- id: gime-vaiko-islaikymo-ismoka
+  teiginys: Jei kitas iš tėvų ilgiau kaip mėnesį nemoka teismo priteisto išlaikymo, „Sodra“ gali mokėti vaiko išlaikymo išmoką (iki 1,8 BSI per mėnesį).
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/naujienos/sodra-moka-ismokas-kai-tevai-nevykdo-pareigos-islaikyti-vaika-per-metus-skiriama-20-milijonu-euru
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 'Reikia teismo sprendimo ar teismo patvirtintos sutarties. Eurais dydį rodyti tik kaip skaičiavimą: 1,8 × 74 = 133,20 Eur 2026 m.; 1,8 × 78 = 140,40 Eur nuo 2027-01-01.'
+- id: gime-inst-sodra
+  teiginys: „Sodra“ – motinystės, tėvystės ir vaiko priežiūros išmokos. Tel. 1883 arba +370 5 250 0883, prašymai per asmeninę paskyrą sodra.lt.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/lt/situacijos/informacija-gyventojams/sodros-informacijos-centras
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Skambutis 1883 gali būti brangesnis nei įprastas. Dirba I–IV 8–17 val., V 9–15.45 val.
+- id: gime-inst-spis
+  teiginys: 'SPIS – internetinė prašymų dėl vaiko pinigų, vienkartinės ir kitų savivaldybės išmokų sistema: www.spis.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.spis.lt
+  busena: is_istraukos
+  data: *id001
+  citata: elektroniniu būdu per Socialinės paramos šeimai informacinę sistemą (SPIS) www.spis.lt
+  pastaba: null
+- id: gime-inst-metrikacija
+  teiginys: 'Civilinės metrikacijos skyrius – gimimo ir tėvystės registravimas. Internetu: Registrų centro savitarna ir MEPIS.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://mepis.registrucentras.lt/web/mepis/elektronines-paslaugos
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null
+- id: gime-inst-ligoniu-kasa
+  teiginys: 'Valstybinė ligonių kasa – tėvų ir vaiko sveikatos draudimo klausimai: ligoniukasa.lrv.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ligoniukasa.lrv.lt/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null

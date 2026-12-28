@@ -1,0 +1,102 @@
+import { useEffect, useState } from 'preact/hooks';
+import { eik, likoDaugiausia, NEZINAU } from '../variklis/medis.ts';
+import { arData, dataZodziais, pridekDienu, siandien } from '../variklis/datos.ts';
+import type { Atsakymai, Klausimas } from '../variklis/tipai.ts';
+import { gauk, keisk, type Byla } from '../saugykla.ts';
+import { Antraste, situacija } from './bendra.tsx';
+import { Ikona } from './ikonos.tsx';
+import { NeraEkrano } from './programa.tsx';
+
+const naujasId = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('');
+
+export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number | undefined }) {
+  const s = situacija(id);
+  if (!s) return <NeraEkrano />;
+  // Atėjus iš pradžios (be žingsnio numerio), kai ankstesnis planas jau sudarytas, pradedama nauja byla.
+  const saugomas = gauk().juodrasciai[id];
+  const juodrastis = saugomas && !(norimas === undefined && saugomas.byla) ? saugomas : { atsakymai: {} as Atsakymai, byla: undefined };
+  const { kelias, dabar } = eik(s, juodrastis.atsakymai);
+  const n = Math.min(norimas ?? 0, dabar.tipas === 'klausimas' ? kelias.length : kelias.length - 1);
+  const klId = kelias[n] ?? dabar.id;
+  const k = s.klausimai[klId]!;
+
+  const atsakyk = (reiksme: string) => {
+    // Pakeitus atsakymą, tolesni klausimai užduodami iš naujo.
+    const iki = Object.fromEntries(kelias.slice(0, n).map((x) => [x, juodrastis.atsakymai[x]!]));
+    const atsakymai = juodrastis.atsakymai[klId] === reiksme ? juodrastis.atsakymai : { ...iki, [klId]: reiksme };
+    const e = eik(s, atsakymai);
+    if (e.dabar.tipas === 'klausimas' || e.kelias.length > n + 1) {
+      keisk((b) => ({ juodrasciai: { ...b.juodrasciai, [id]: { atsakymai, byla: juodrastis.byla } } }));
+      location.hash = `#/s/${id}/${n + 1}`;
+      return;
+    }
+    const sena = gauk().bylos.find((b) => b.id === juodrastis.byla);
+    const byla: Byla = sena ? { ...sena, atsakymai } : { id: naujasId(), situacija: id, atsakymai, sukurta: siandien(), atlikta: [], dokumentai: {}, priminimai: [] };
+    keisk((b) => ({
+      bylos: sena ? b.bylos.map((x) => (x.id === byla.id ? byla : x)) : [byla, ...b.bylos],
+      juodrasciai: { ...b.juodrasciai, [id]: { atsakymai, byla: byla.id } },
+    }));
+    location.hash = `#/byla/${byla.id}`;
+  };
+
+  const liko = likoDaugiausia(s, klId);
+  return (
+    <div class="siauras vedlys">
+      <p class="kelrodis">
+        <a href={n ? `#/s/${id}/${n - 1}` : '#/'}><Ikona v="atgal" />{n ? 'Ankstesnis klausimas' : 'Visos situacijos'}</a>
+      </p>
+      {n === 0 && s.pavojus && <p class="pavojus"><Ikona v="ispejimas" /><span>{s.pavojus} <a href="tel:112"><strong>Skambinti 112</strong></a></span></p>}
+      <p class="tema">{s.pavadinimas}</p>
+      <Antraste key={klId} pavadinimas={k.klausimas}>{k.klausimas}</Antraste>
+      {k.pagalba && <p class="paaiskinimas">{k.pagalba}</p>}
+      {k.tipas === 'data'
+        ? <DatosKlausimas key={klId} k={k} pradine={juodrastis.atsakymai[klId]} atsakyk={atsakyk} />
+        : (
+          <ul class="atsakymai">
+            {k.atsakymai!.map((a) => (
+              <li key={a.id}>
+                <button type="button" class={juodrastis.atsakymai[klId] === a.id ? 'pasirinktas' : undefined} onClick={() => atsakyk(a.id)}>
+                  <span><strong>{a.tekstas}</strong>{a.paaiskinimas && <small>{a.paaiskinimas}</small>}
+                    {juodrastis.atsakymai[klId] === a.id && <small>Tai pasirinkai anksčiau.</small>}</span>
+                  <Ikona v="rodykle" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      <p class="pazanga">{liko === 1 ? 'Tai paskutinis klausimas.' : `Liko daugiausia ${liko} ${liko < 10 ? 'klausimai' : 'klausimų'}.`}</p>
+    </div>
+  );
+}
+
+function DatosKlausimas({ k, pradine, atsakyk }: { k: Klausimas; pradine: string | undefined; atsakyk: (d: string) => void }) {
+  const sand = siandien();
+  const [v, setV] = useState(pradine && arData(pradine) ? pradine : '');
+  const [klaida, setKlaida] = useState('');
+  useEffect(() => setKlaida(''), [v]);
+  const tikrink = (d: string) => {
+    if (!arData(d)) return 'Pasirink dieną kalendoriuje arba įrašyk visą datą.';
+    if (d < '1990-01-01' || d > '2100-01-01') return 'Patikrink metus.';
+    if (k.riba === 'praeitis' && d > sand) return `Ši data dar neatėjo. Šiandien ${dataZodziais(sand)}`;
+    if (k.riba === 'ateitis' && d < sand) return `Ši data jau praėjo. Šiandien ${dataZodziais(sand)}`;
+    return '';
+  };
+  const greiti: [string, string][] = k.riba === 'ateitis'
+    ? [['Šiandien', sand], ['Rytoj', pridekDienu(sand, 1)]]
+    : [['Šiandien', sand], ['Vakar', pridekDienu(sand, -1)]];
+  return (
+    <form class="datos-forma" noValidate onSubmit={(e) => { e.preventDefault(); const kl = tikrink(v); kl ? setKlaida(kl) : atsakyk(v); }}>
+      <div class="mygtukai">
+        {greiti.map(([t, d]) => <button key={t} type="button" class="mygtukas antrinis" onClick={() => atsakyk(d)}>{t}</button>)}
+      </div>
+      <label for="data">Arba pasirink dieną</label>
+      <input id="data" type="date" value={v} min="1990-01-01" max={k.riba === 'praeitis' ? sand : undefined} aria-invalid={!!klaida} aria-describedby="data-klaida data-zodziais" onInput={(e) => setV(e.currentTarget.value)} />
+      <p id="data-zodziais" class="smulku">{arData(v) ? dataZodziais(v) : ''}</p>
+      <p id="data-klaida" class="klaida" role="alert">{klaida}</p>
+      <div class="mygtukai">
+        <button type="submit" class="mygtukas">Toliau</button>
+        {k.nezinau && <button type="button" class="mygtukas antrinis" onClick={() => atsakyk(NEZINAU)}>Tikslios dienos nežinau</button>}
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,79 @@
+import type { ComponentChildren } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
+import duomenys from 'virtual:duomenys';
+import type { Busena, Institucija, Teiginys } from '../variklis/tipai.ts';
+import { dataZodziais } from '../variklis/datos.ts';
+import { Ikona } from './ikonos.tsx';
+
+export const situacija = (id: string) => duomenys.situacijos.find((s) => s.id === id);
+
+/** Kiekvieno ekrano antraštė: gauna fokusą, kad ekrano skaitytuvas perskaitytų, kur atsidūrei. */
+export function Antraste({ children, pavadinimas, klase }: { children: ComponentChildren; pavadinimas: string; klase?: string }) {
+  const r = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    document.title = `${pavadinimas} – Ką daryti, kai...`;
+    if (document.body.dataset.narsyta) r.current?.focus({ preventScroll: true });
+    scrollTo(0, 0);
+  }, [pavadinimas]);
+  return <h1 ref={r} tabIndex={-1} class={klase}>{children}</h1>;
+}
+
+const BUSENOS: Record<Busena, { trumpai: string; ilgai: string }> = {
+  patikrinta: { trumpai: 'patikrinta', ilgai: 'Perskaityta oficialiame puslapyje' },
+  is_istraukos: { trumpai: 'pasitikrink', ilgai: 'Matyta tik oficialaus šaltinio ištrauka, visas puslapis neperskaitytas. Prieš remdamasis pasitikrink' },
+  nepatikrinta: { trumpai: 'nepatikrinta', ilgai: 'Nepatikrinta. Nelaikyk to tikru faktu, kol nepasitikrinsi' },
+};
+export const Zyma = ({ b }: { b: Busena }) => <span class={`zyma zyma-${b}`}>{BUSENOS[b].trumpai}</span>;
+
+export const Isorine = ({ href, children, klase }: { href: string; children: ComponentChildren; klase?: string }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" class={klase}>{children}<span class="sr"> (atsidarys naujame lange)</span></a>
+);
+
+export const TeiginioTekstas = ({ t }: { t: Teiginys }) => (
+  <>
+    <p>{t.teiginys}</p>
+    <p class="smulku">
+      {t.nuoroda ? <Isorine href={t.nuoroda}>{[t.aktas, t.straipsnis].filter(Boolean).join(', ') || 'Oficialus puslapis'}</Isorine> : [t.aktas, t.straipsnis].filter(Boolean).join(', ')}
+      {' '}<Zyma b={t.busena} /><br />
+      {BUSENOS[t.busena].ilgai} ({dataZodziais(t.data)}).
+    </p>
+  </>
+);
+
+const RIMTUMAS: Busena[] = ['patikrinta', 'is_istraukos', 'nepatikrinta'];
+export function Saltiniai({ ids }: { ids: string[] | undefined }) {
+  const t = (ids ?? []).map((id) => duomenys.teiginiai[id]!).filter(Boolean);
+  if (!t.length) return null;
+  const blogiausia = RIMTUMAS[Math.max(...t.map((x) => RIMTUMAS.indexOf(x.busena)))]!;
+  return (
+    <details class="saltinis">
+      <summary>Kuo remiamės <Zyma b={blogiausia} /></summary>
+      <ul>{t.map((x) => <li key={x.id}><TeiginioTekstas t={x} /></li>)}</ul>
+    </details>
+  );
+}
+
+export const telHref = (t: string) => `tel:${t.replace(/[^+\d]/g, '')}`;
+
+export function InstitucijaKortele({ i }: { i: Institucija }) {
+  return (
+    <div class="institucija">
+      <p><strong>{i.pavadinimas}</strong><br />{i.ka_daro}</p>
+      <div class="mygtukai">
+        {i.telefonas && <a class="mygtukas antrinis" href={telHref(i.telefonas)}><Ikona v="ragelis" />{i.telefonas}</a>}
+        {i.nuoroda && <Isorine klase="mygtukas antrinis" href={i.nuoroda}>Atidaryti puslapį</Isorine>}
+      </div>
+      {i.busena !== 'patikrinta' && <p class="smulku">Kontaktų {i.busena === 'nepatikrinta' ? 'nepatikrinome' : 'pačiame puslapyje neperžiūrėjome'}. Jei neatsiliepia, numerio ieškok įstaigos svetainėje.</p>}
+    </div>
+  );
+}
+
+/** Failo atidavimas naršyklei; adresas atlaisvinamas vėliau, nes „Safari“ skaito jį ne iškart. */
+export function atsisiusk(turinys: Blob, vardas: string) {
+  const url = URL.createObjectURL(turinys);
+  const a = Object.assign(document.createElement('a'), { href: url, download: vardas });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}

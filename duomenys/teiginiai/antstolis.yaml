@@ -1,0 +1,492 @@
+- id: antstolis-raginimas-terminas
+  teiginys: Gavus antstolio raginimą, skolą paprastai reikia sumokėti per 10 dienų nuo raginimo įteikimo. Tikslų terminą žiūrėkite pačiame raginime.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 659 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=85208bdb-c1f9-4a5f-adcb-74d082a9e7c5
+  busena: is_istraukos
+  data: &id001 2026-12-28
+  citata: antstolis skolininkui įvykdyti sprendimą paskiria dešimt dienų, skaičiuojant nuo raginimo įteikimo dienos
+  terminas:
+    kiek: 10
+    vienetas: dienos
+  pastaba: 2019 m. nutartis. Pačios nutarties tekstą atsidariau, bet ji cituoja to meto redakciją; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403).
+- id: antstolis-raginimas-nauda
+  teiginys: Jei sumokėsite per raginime nurodytą terminą, nurodytos vykdymo išlaidos nepadidės.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/index.php?id=3193
+  busena: patikrinta
+  data: *id001
+  citata: nurodytas vykdymo išlaidų dydis nesikeis, jeigu antstolio raginimas bus įvykdytas iki nurodyto termino
+  pastaba: null
+- id: antstolis-raginimas-nesiunciamas
+  teiginys: Raginimo nesiunčia, kai skola mažesnė nei 100 Eur, kai byla skubi arba kai mokėjimo terminas jau nurodytas įstatyme ar vykdomajame dokumente.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 661 str.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: raginimai nesiunčiami skubaus vykdymo bylose, bylose dėl turto konfiskavimo ir mažesnių negu šimtas eurų piniginių sumų išieškojimo
+  pastaba: 'Dažna situacija baudoms: pinigus nuskaito iš karto.'
+- id: antstolis-raginimas-iteiktas
+  teiginys: 'Neatsiėmus laiško terminas vis tiek prasideda: neįteiktą raginimą paskelbia svetainėje antstoliai.lt, ir tą dieną jis laikomas įteiktu.'
+  aktas: Civilinio proceso kodeksas
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/index.php?id=521
+  busena: patikrinta
+  data: *id001
+  citata: Raginimo paskelbimo šiuo būdu diena laikoma raginimo įteikimo diena
+  pastaba: Rūmų paaiškinimas be datos. DUK skiltyje minimas ir skelbimas vietos spaudoje.
+- id: antstolis-registruotas-laiskas
+  teiginys: Kiti antstolio registruoti laiškai laikomi įteiktais praėjus 5 dienoms nuo išsiuntimo.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 604 str.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: laikomi įteiktais praėjus penkioms dienoms nuo išsiuntimo dienos
+  terminas:
+    kiek: 5
+    vienetas: dienos
+  pastaba: Netaikoma raginimui įvykdyti sprendimą.
+- id: antstolis-iskeldinimas-terminas
+  teiginys: Iškeldinant iš būsto antstolis turi duoti ne mažiau kaip 30 ir ne daugiau kaip 45 dienas išsikelti.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 659 str.
+  nuoroda: https://www.antstoliurumai.lt/index.php?id=535
+  busena: patikrinta
+  data: *id001
+  citata: ne trumpesnį kaip trisdešimties dienų ir ne ilgesnį kaip keturiasdešimt penkių dienų terminą
+  terminas:
+    kiek: 30
+    vienetas: dienos
+  pastaba: 'Senesnėse redakcijose buvo 15–30 dienų. Rūmų paaiškinimas be datos: tikslus terminas nurodytas raginime.'
+- id: antstolis-iskaitos-iki-mma
+  teiginys: Iš atlyginimo dalies iki minimalios algos (MMA) paprastai išskaitoma 10 proc.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 736 str.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: neviršijančios Vyriausybės nustatyto minimalios mėnesinės algos (MMA) dydžio, išskaitoma 10 proc.
+  pastaba: 'Galioja nuo 2024-07-01. Skaičiuojama nuo sumos „į rankas“. MMA: 1153 Eur 2026 m., 1245 Eur nuo 2027-01-01.'
+- id: antstolis-iskaitos-iki-2mma
+  teiginys: Iš atlyginimo dalies nuo 1 iki 2 MMA paprastai išskaitoma 30 proc.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 736 str.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: Iš pajamų dalies, viršijančios MMA dydį, tačiau neviršijančios 2 MMA dydžių, pagal vieną ar kelis vykdomuosius dokumentus išskaitoma 30 proc.
+  pastaba: Galioja nuo 2024-07-01.
+- id: antstolis-iskaitos-virs-2mma
+  teiginys: Iš atlyginimo dalies, viršijančios 2 MMA, išskaitoma 50 proc.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 736 str.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: Iš pajamų dalies, viršijančios 2 MMA dydžius, pagal vieną ar kelis vykdomuosius dokumentus išskaitoma 50 procentų
+  pastaba: Galioja nuo 2024-07-01.
+- id: antstolis-iskaitos-alimentai
+  teiginys: 'Už alimentus ir žalą sveikatai išskaitoma daugiau: 30 proc. iš dalies iki MMA ir 50 proc. iš didesnės dalies.'
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 736 str.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: iš MMA dalies išskaitoma 30 proc. pajamų
+  pastaba: Jeigu vykdomajame rašte ar įstatyme nenustatyta kitaip.
+- id: antstolis-iskaitos-i-rankas
+  teiginys: Išskaitos skaičiuojamos nuo atlyginimo „į rankas“, po mokesčių.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 735 str.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: Išskaitos skaičiuojamos nuo atlyginimo „į rankas“
+  pastaba: null
+- id: antstolis-iskaitos-islaikytiniai
+  teiginys: 'Jei išlaikote vaikus ar kitus nedarbingus šeimos narius, raštu paprašykite antstolio mažinti išskaitas: po 10 proc. už kiekvieną, iš dalies virš MMA.'
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 736 str. 2 d.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: gali būti mažinama po 10 proc. kiekvienam išlaikytiniui
+  pastaba: 'Pats antstolis to nepadarys: reikia rašytinio prašymo.'
+- id: antstolis-mma-2027
+  teiginys: Minimali mėnesinė alga nuo 2027-01-01 – 1245 Eur (2026 m. – 1153 Eur) prieš mokesčius.
+  aktas: Vyriausybės nutarimas Nr. 509
+  straipsnis: null
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/db628dc0753d11f1b53dfa020e517810
+  busena: is_istraukos
+  data: *id001
+  citata: minimaliąją mėnesinę algą – 1245 eurai
+  pastaba: 1153 Eur suskaičiuota iš ministerijos pranešimo „didės 92 eurais“ (1245 − 92).
+- id: antstolis-negalima-isieskoti-ismoku
+  teiginys: Skolai negalima paimti vaiko pinigų, motinystės, tėvystės ir vaiko priežiūros išmokų, laidojimo pašalpos, našlių ir našlaičių pensijos, šalpos išmokų ir kitos paramos nepasiturintiems.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 739 str.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: motinystės, tėvystės ir vaiko priežiūros išmokos; 4.) išmokos vaikams
+  pastaba: Sąraše 11 rūšių. Išeitinei išmokai yra išimčių (alimentai). GPM permoka nesaugoma.
+- id: antstolis-daiktai
+  teiginys: Negalima atimti būtiniausių buities, darbo ir mokymosi daiktų, be kurių jūs ir šeima negalite gyventi ar dirbti.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 668 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=50d3c397-bc04-4920-b808-d74f47ea6dd5
+  busena: is_istraukos
+  data: *id001
+  citata: išieškojimas negali būti nukreipiamas į buities, ūkio, darbo, mokymosi reikmenis ir kitą turtą, kurie būtini skolininko ar jo šeimos pragyvenimui
+  pastaba: Pačios nutarties tekstą atsidariau, bet ji cituoja to meto redakciją; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403). Konkretų sąrašą nustato Sprendimų vykdymo instrukcija; jo neperskaičiau.
+- id: antstolis-bustas-riba
+  teiginys: Iš vienintelio būsto išieškoti galima tik tada, kai skola viršija 2030 Eur.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: null
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/9dc74a210be511e88a05839ea3846d8e/transcript
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: 2018 m. ir ankstesnių dokumentų duomenys; svarstyta didinti iki 4000 Eur. Kas galioja dabar, nepatvirtinau. Vartotojui nerodyti.
+- id: antstolis-suma-saskaitoje-2026
+  teiginys: 'Areštuotoje sąskaitoje turi likti neliečiama suma: 2026 m. ne mažiau kaip 468 Eur per mėnesį.'
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 689 str.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: 2026 metams nustatytas minimalus vartojimo poreikių dydis – 468 eurai
+  pastaba: Neišnaudota suma kitą mėnesį skiriama skolai. Netaikoma, kai išskaitas daro darbdavys ar „Sodra“.
+- id: antstolis-suma-saskaitoje-2027
+  teiginys: Nuo 2027-01-01 neliečiama suma sąskaitoje – ne mažiau kaip 488 Eur per mėnesį.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 689 str.
+  nuoroda: https://sodra.lt/naujienos/mazu-pensiju-priemokos-ka-svarbu-zinoti
+  busena: is_istraukos
+  data: *id001
+  citata: Minimalus vartojimo poreikių dydis 2026 metais yra 468 eurai, 2027 metais yra 488 eurai
+  pastaba: Galioja nuo 2027-01-01. MVPD dydis iš „Sodros“ naujienos; taikymas sąskaitai – pagal antstolių rūmų paaiškinimą apie 689 str.
+- id: antstolis-suma-didesne
+  teiginys: Jei į sąskaitą gaunate atlyginimą, vaiko pinigus ar pašalpas, neliečiama suma gali būti didesnė. Kuo greičiau nusiųskite antstoliui 2 mėnesių sąskaitos išrašą.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: Įprastai pakanka pateikti dviejų mėnesių banko sąskaitos išrašą
+  pastaba: Antstolis pinigų kilmės nemato, todėl be išrašo gali nuskaityti ir saugomas išmokas.
+- id: antstolis-skundas-terminas
+  teiginys: Skundą dėl antstolio veiksmų paduokite per 20 dienų nuo tada, kai apie juos sužinojote.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 512 str.
+  nuoroda: https://tm.lrv.lt/lt/veiklos-sritys-1/teisines-institucijos/antstoliai/antstolio-procesiniu-veiksmu-ar-atsisakymo-juos-atlikti-apskundimo-tvarka/
+  busena: is_istraukos
+  data: *id001
+  citata: per dvidešimt dienų nuo tos dienos
+  terminas:
+    kiek: 20
+    vienetas: dienos
+  pastaba: Teisingumo ministerijos puslapis (ištrauka) ir 2017 m. teismo nutartis (perskaityta) sutampa. 2026 m. redakcijos neatsidariau.
+- id: antstolis-skundas-riba
+  teiginys: Praėjus 90 dienų nuo antstolio veiksmo, skųsti jo nebegalima, net jei turėjote svarbią priežastį vėluoti.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 512 str.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=95e950c6-e50c-46df-adb2-b084c9e9b2cd
+  busena: is_istraukos
+  data: *id001
+  citata: bet ne vėliau kaip per devyniasdešimt dienų nuo skundžiamo veiksmo atlikimo
+  terminas:
+    kiek: 90
+    vienetas: dienos
+  pastaba: 2017 m. nutartis, tą patį rašo Teisingumo ministerija. Pačios nutarties tekstą atsidariau, bet ji cituoja to meto redakciją; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403).
+- id: antstolis-skundas-kam
+  teiginys: Skundą pirmiausia paduokite pačiam antstoliui. Jei jis nesutinka, pats persiunčia skundą apylinkės teismui.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 510 str.
+  nuoroda: https://www.antstoliurumai.lt/index.php?id=530
+  busena: patikrinta
+  data: *id001
+  citata: skundas dėl antstolio veiksmų ar atsisakymo juos atlikti pirmiausia pateikiamas tiesiogiai antstoliui
+  pastaba: null
+- id: antstolis-skundas-nagrinejimas
+  teiginys: Antstolis skundą turi išnagrinėti per 5 darbo dienas. Jei tyli, galite kreiptis tiesiai į apylinkės teismą.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 510 str. 3 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=8fc6682b-5288-4c99-a1b7-3253f11f69cb
+  busena: is_istraukos
+  data: *id001
+  citata: Skundą antstolis išnagrinėja per 5 darbo dienas nuo jo gavimo ir dėl to priima patvarkymą
+  terminas:
+    kiek: 5
+    vienetas: darbo_dienos
+  pastaba: Terminas antstoliui. Tą patį rašo Teisingumo ministerija. Pačios nutarties tekstą atsidariau, bet ji cituoja to meto redakciją; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403).
+- id: antstolis-skundas-nemokamas
+  teiginys: Už skundą dėl antstolio veiksmų žyminio mokesčio mokėti nereikia.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: null
+  nuoroda: https://tm.lrv.lt/lt/veiklos-sritys-1/teisines-institucijos/antstoliai/antstolio-procesiniu-veiksmu-ar-atsisakymo-juos-atlikti-apskundimo-tvarka/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Puslapio data sena (daugiau kaip metai).
+- id: antstolis-skundas-nestabdo
+  teiginys: Skundas pats savaime išieškojimo nesustabdo. Kartu paprašykite teismo sustabdyti vykdomąją bylą.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/index.php?id=530
+  busena: patikrinta
+  data: *id001
+  citata: Skundo padavimas teismui nesustabdo antstolio pradėtų procesinių veiksmų
+  pastaba: null
+- id: antstolis-dalimis-susitarimas
+  teiginys: Jei iš karto sumokėti negalite, kuo skubiau tarkitės su antstoliu ir tuo, kam skolingi, dėl mokėjimo dalimis.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: reikėtų tartis su išieškotoju ir antstoliu dėl skolos mokėjimo dalimis
+  pastaba: null
+- id: antstolis-isdestymas-teisme
+  teiginys: Teismas gali leisti sprendimą įvykdyti vėliau arba dalimis. Prašykite kuo anksčiau, geriausia prieš antstoliui pradedant išieškojimą.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 284 str.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=20116da7-9fd0-4e51-9fe9-91787620ee14
+  busena: is_istraukos
+  data: *id001
+  citata: gali būti pateiktas teismui iki priverstinio vykdymo pradžios
+  pastaba: Tenkinama tik išimtiniais atvejais. Netaikoma darbo ginčų komisijos ir kitų ne teismo institucijų sprendimams.
+- id: antstolis-stabdymas-liga
+  teiginys: Antstolis gali sustabdyti ar atidėti veiksmus, jei sunkiai susirgote ar gulite ligoninėje. Reikia gydymo įstaigos dokumento.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 627 str.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: skolininkui sunkiai susirgus, jeigu liga nėra chroniška, – gavęs dokumentą iš gydymo įstaigos
+  pastaba: null
+- id: antstolis-teismo-isakymas-terminas
+  teiginys: Gavę teismo įsakymą, su kuriuo nesutinkate, per 20 dienų nuo įteikimo raštu pateikite prieštaravimus teismui. Priežasčių rašyti nebūtina.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 439 str.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=a540a938-e125-4cbd-ac0a-ddb031be953f
+  busena: is_istraukos
+  data: *id001
+  citata: per 20 dienų pareikšti prieštaravimus dėl kreditoriaus pareikšto reikalavimo
+  terminas:
+    kiek: 20
+    vienetas: dienos
+  pastaba: 2020 m. nutartis. Kad prieštaravimai „gali būti nemotyvuoti“, matyta CPK teksto ištraukoje. Pačios nutarties tekstą atsidariau, bet ji cituoja to meto redakciją; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403).
+- id: antstolis-teismo-isakymas-pasekme
+  teiginys: Nieko nedarant 20 dienų, teismo įsakymas įsigalioja ir skolą gali išieškoti antstolis. Pateikus prieštaravimus, kreditorius turi eiti į teismą su ieškiniu.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 439 str.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.162435/
+  busena: is_istraukos
+  data: *id001
+  citata: Teismo įsakymas įsiteisėja po 20 dienų nuo pranešimo skolininkui įteikimo
+  pastaba: Pavėlavus dėl svarbios priežasties, galima prašyti teismo atnaujinti terminą.
+- id: antstolis-senatis-bendra
+  teiginys: Jei dėl skolos dar nebuvo teismo, bendras terminas kreiptis į teismą yra 10 metų.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.125 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=47fbc426-0939-4969-875c-236d09e4990e
+  busena: is_istraukos
+  data: *id001
+  citata: taikytinas 10 metų ieškinio senaties terminas
+  terminas:
+    kiek: 10
+    vienetas: metai
+  pastaba: 'Terminas kreditoriui. Skaičiuoti sudėtinga (gali nutrūkti pripažinus skolą): rodyti tik kaip informaciją.'
+- id: antstolis-senatis-periodines
+  teiginys: Palūkanoms ir kas mėnesį mokamoms sumoms (pvz., nuomai) senatis yra 5 metai.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.125 str. 9 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=a48d058d-d656-4089-928e-d62201cd7649
+  busena: is_istraukos
+  data: *id001
+  citata: palūkanų ir kitokių periodinių išmokų išieškojimo yra taikomas sutrumpintas penkerių metų ieškinio senaties terminas
+  terminas:
+    kiek: 5
+    vienetas: metai
+  pastaba: 2020 m. nutartis (perskaityta). Ar 5 metai taikomi komunaliniams mokesčiams, teismų ginčytasi. Terminas kreditoriui.
+- id: antstolis-senatis-netesybos
+  teiginys: Delspinigiams ir baudoms pagal sutartį senatis yra 6 mėnesiai.
+  aktas: Civilinis kodeksas
+  straipsnis: 1.125 str. 5 d. 1 p.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=c7bc5b29-5f73-48d9-a675-4a348c21dcc0
+  busena: is_istraukos
+  data: *id001
+  citata: šešių mėnesių ieškinio senaties terminas taikomas ieškiniams dėl netesybų (baudos, delspinigių) išieškojimo
+  terminas:
+    kiek: 6
+    vienetas: menesiai
+  pastaba: Teismo nutarties tekstą perskaičiau. Terminas kreditoriui.
+- id: antstolis-senatis-prasyti
+  teiginys: 'Teismas senatį taiko tik tada, kai to paprašote. Atsiliepime taip ir parašykite: „prašau taikyti ieškinio senatį“.'
+  aktas: Civilinis kodeksas
+  straipsnis: 1.126 str. 2 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=c7bc5b29-5f73-48d9-a675-4a348c21dcc0
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null
+- id: antstolis-vykdomojo-senatis
+  teiginys: Teismo sprendimą antstoliui galima pateikti per 5 metus nuo jo įsiteisėjimo.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 606 str. 2 d.
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: gali būti pateikiami vykdyti 5 metus nuo teismo sprendimo įsiteisėjimo dienos
+  terminas:
+    kiek: 5
+    vienetas: metai
+  pastaba: Terminas išieškotojui. Pateikus dokumentą terminas nutrūksta ir gali prasidėti iš naujo.
+- id: antstolis-isieskojimo-imone
+  teiginys: Skolų išieškojimo įmonė nėra antstolis. Be teismo ar kitos institucijos vykdomojo dokumento ir antstolio niekas negali areštuoti sąskaitos ar atimti daiktų.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Išvada iš antstolių rūmų ir VVTAT paaiškinimų, tiesioginės citatos nėra.
+- id: antstolis-isieskojimo-imone-elgesys
+  teiginys: Išieškojimo įmonė negali jūsų klaidinti, žeminti ar be pagrindo pasakoti apie skolą kitiems, pvz., darbdaviui.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/naujienos-ir-pranesimai-ziniasklaidai-377/skolu-isieskojimas-ka-verta-zinoti-vartotojams-ir-verslui-0cA/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: VVTAT taip pat pataria laiškų neignoruoti ir aiškintis, iš ko susideda skola.
+- id: antstolis-skolu-atostogos
+  teiginys: 'Jei buvote registruotas Užimtumo tarnyboje ir nedirbote bent 6 mėnesius, įsidarbinę galite prašyti 6 mėnesių „skolų atostogų“: iš atlyginimo tuo metu neišskaito.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/skolanenuosprendislt/skolu-atostogos/
+  busena: is_istraukos
+  data: *id001
+  citata: Ja gali pasinaudoti šešis mėnesius ir ilgiau nedirbę ir Užimtumo tarnyboje registruoti asmenys, turintys antstolių išieškomų skolų
+  pastaba: Veikia nuo 2024-12-01. Pakanka kreiptis į vieną antstolį; daugiausia 2 kartus per 5 metus (iš viso 12 mėn.). Ar taikoma alimentams, aiškiai nepatvirtinau.
+- id: antstolis-bankrotas-riba
+  teiginys: Žmogus gali prašyti bankroto, jei negali grąžinti skolų, kurių terminai suėję ir kurių suma didesnė nei 25 MMA.
+  aktas: Fizinių asmenų bankroto įstatymas
+  straipsnis: 2 str.
+  nuoroda: https://avnt.lrv.lt/lt/duk/
+  busena: is_istraukos
+  data: *id001
+  citata: kurių mokėjimo terminai suėję ir kurių suma viršija 25 MMA
+  pastaba: '25 × 1153 = 28 825 Eur 2026 m.; 25 × 1245 = 31 125 Eur nuo 2027-01-01. Įstatymas keičiamas nuo 2027-01-01 (XV-987): ar riba išlieka, nepatikrinta.'
+- id: antstolis-bankrotas-planas
+  teiginys: Bankroto bylą gali pradėti tik pats žmogus per teismą. Skolos grąžinamos pagal planą, kuris trunka iki 3 metų.
+  aktas: Fizinių asmenų bankroto įstatymas
+  straipsnis: null
+  nuoroda: https://avnt.lrv.lt/lt/duk/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Trejų metų plano trukmė matyta LAT nutarties ištraukoje. Reikalingas administratorius, jo darbas mokamas.
+- id: antstolis-bankrotas-pakeitimai-2027
+  teiginys: Fizinių asmenų bankroto taisyklės keičiasi nuo 2027-01-01, dalis – nuo 2028-05-01. Prieš kreipdamiesi pasitarkite su teisininku.
+  aktas: Įstatymas Nr. XV-987
+  straipsnis: null
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/4a453532665c11f1b53dfa020e517810
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 2026-06-04 įstatymas keičia 2, 4, 6, 7, 8, 9, 11, 12, 14 ir 25 str. Turinio perskaityti nepavyko.
+- id: antstolis-bankrotas-pranesti-kreditoriams
+  teiginys: Prieš kreipiantis dėl bankroto apie tai reikia pranešti kreditoriams.
+  aktas: Fizinių asmenų bankroto įstatymas
+  straipsnis: null
+  nuoroda: https://avnt.lrv.lt/lt/duk/
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: 30 dienų terminas oficialiuose rezultatuose nerastas. Vartotojui nerodyti.
+- id: antstolis-pirmine-pagalba
+  teiginys: Nemokama teisininko konsultacija iki 1 valandos teikiama savivaldybėse visiems, pajamų ir turto tikrinti nereikia.
+  aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/index.php?id=747
+  busena: patikrinta
+  data: *id001
+  citata: Pirminės teisinės pagalbos trukmė yra ne ilgesnė kaip viena valanda
+  pastaba: Priėmimas turi būti ne vėliau kaip per 5 dienas nuo kreipimosi. Tuo pačiu klausimu – vieną kartą.
+- id: antstolis-antrine-pagalba
+  teiginys: Advokatą už valstybės lėšas gausite, jei metinės pajamos ne didesnės kaip 8854 Eur (gyvenant vienam, 2026 m.) ir turtas neviršija normos.
+  aktas: Valstybės garantuojamos teisinės pagalbos įstatymas
+  straipsnis: null
+  nuoroda: https://vgtpt.lrv.lt/lt/asmenims-norintiems-gauti-teisine-pagalba/asmenims-pareiskejams-1/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 38 VRP × 233 Eur; su vienu išlaikytiniu 12 162,60 Eur. 2027 m. VRP – 245 Eur, todėl riba turėtų būti apie 9310 Eur (skaičiavimas, nepatvirtinta).
+- id: antstolis-konsultacijos-skolos
+  teiginys: Dėl skolų nemokamai konsultuoja ir socialinės organizacijos, pvz., „Caritas“, biuras „Pactum“.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/skolanenuosprendislt/skolu-atostogos/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 'Organizacijos ir telefonai iš ministerijos puslapio (Pactum +370 675 87834); ar galioja 2026 m. pabaigoje, nepatvirtinta: numerių nerodyti be patikros.'
+- id: antstolis-inst-portalas
+  teiginys: Savo vykdomąsias bylas nemokamai pamatysite portale www.antstoliai.lt, prisijungę per elektroninius valdžios vartus.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.antstoliai.lt
+  busena: patikrinta
+  data: *id001
+  citata: Savo vykdomąsias bylas portale galite peržiūrėti nemokamai
+  pastaba: null
+- id: antstolis-inst-rumai
+  teiginys: 'Lietuvos antstolių rūmai: tel. +370 5 275 0068, el. p. info@antstoliurumai.lt, Konstitucijos pr. 15, Vilnius.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/lt/kontaktai
+  busena: patikrinta
+  data: *id001
+  citata: Konstitucijos pr. 15, LT-09319 Vilnius +370 5 2750068 info@antstoliurumai.lt
+  pastaba: Dirba I–IV 8–17 val., V 8–15.45 val.
+- id: antstolis-inst-plais
+  teiginys: PLAIS – sistema, kuri skolas iš banko sąskaitų nuskaito automatiškai. Ji nemato, iš kur gavote pinigus.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
+  busena: patikrinta
+  data: *id001
+  citata: Piniginių lėšų apribojimų informacinė sistema automatizuotai nuskaito visas lėšas bendra tvarka
+  pastaba: Klausimus spręskite su antstoliu, ne su banku.
+- id: antstolis-inst-vgtpt
+  teiginys: 'Valstybės garantuojamos teisinės pagalbos tarnyba: vgtpt.lrv.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vgtpt.lrv.lt/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null
+- id: antstolis-inst-uzt
+  teiginys: 'Užimtumo tarnyba (dėl „skolų atostogų“): +370 5 250 0883.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/skolanenuosprendislt/skolu-atostogos/
+  busena: is_istraukos
+  data: *id001
+  citata: 'Kreipkitės į Užimtumo Tarnybą (tel.: +370 5 250 0883'
+  pastaba: null
+- id: antstolis-inst-avnt
+  teiginys: 'AVNT – fizinių asmenų bankroto priežiūra ir informacija: avnt.lrv.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://avnt.lrv.lt/lt/veiklos-sritys/nemokumas-1/fiziniu-asmenu-bankrotas/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null

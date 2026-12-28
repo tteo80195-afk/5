@@ -1,0 +1,545 @@
+- id: mirtis-112-be-samones
+  teiginys: Jei nesate tikri, ar žmogus mirė, tuoj pat skambinkite 112 ir darykite, ką sako operatorius.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/skambinimas-numeriu-112/kada-skambinti
+  busena: patikrinta
+  data: &id001 2026-12-28
+  citata: matote sukniubusį ar gulintį žmogų ir įtariate, kad jis gali būti be sąmonės
+  pastaba: null
+- id: mirtis-smurtas-112
+  teiginys: Jei radote mirusį žmogų ar įtariate smurtą, skambinkite 112 ir kvieskite policiją. Nieko nelieskite
+    ir nejudinkite.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/kada-skambinti-policija/
+  busena: patikrinta
+  data: *id001
+  citata: Kai randamas žmogaus lavonas; Kai vartojamas smurtas ar prievarta prieš asmenį
+  pastaba: „Nieko nelieskite“ – bendras patarimas, šaltinyje jo nėra.
+- id: mirtis-namuose-kam-skambinti
+  teiginys: Jei žmogus mirė namuose po ligos ir smurto neįtariate, skambinkite greitajai (112) arba jo šeimos gydytojo
+    įstaigai. Mirtį turi patvirtinti medikas.
+  aktas: Žmogaus mirties nustatymo ir kritinių būklių įstatymas
+  straipsnis: null
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAP/b0b25790e6d111e6be918a531b2126ab/
+  busena: nepatikrinta
+  data: *id001
+  citata: informuojama greitosios medicinos pagalbos įstaiga ir (ar) pirminės asmens sveikatos priežiūros įstaiga,
+    prie kurios asmuo buvo
+  pastaba: 'Ištraukos iš įstatymo projektų ir 2016 m. Vilkaviškio r. savivaldybės tvarkos. Galiojančios redakcijos
+    nepatvirtinau. Praktinis patarimas saugus: 112 operatorius nukreips.'
+- id: mirtis-policija-atvejai
+  teiginys: Policijai pranešama, kai įtariama smurtinė mirtis, žmogus mirė viešoje vietoje arba nežinoma, kas jis.
+    Tai padaro mirtį patvirtinęs medikas.
+  aktas: Žmogaus mirties nustatymo ir kritinių būklių įstatymas
+  straipsnis: null
+  nuoroda: https://e-seimas.lrs.lt/portal/legalActPrint/lt?jfwid=32wf948v&documentId=c31473c06fb511e6a421ea2bde782b94&category=TAD
+  busena: nepatikrinta
+  data: *id001
+  citata: nustatyta arba įtariama smurtinė mirtis; 5.2. mirtis įvyko viešoje vietoje; 5.3. nenustatyta mirusiojo
+    asmenybė
+  pastaba: 2016 m. savivaldybės tvarka; galiojančios įstatymo redakcijos neperskaičiau.
+- id: mirtis-medicininis-liudijimas
+  teiginys: Medicininį mirties liudijimą išduoda gydytojas ar gydymo įstaiga. Be jo mirties įregistruoti negalima.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.siauliai.lt/en/faq
+  busena: patikrinta
+  data: *id001
+  citata: vadovaudamasis asmens sveikatos priežiūros įstaigos sudarytu medicininiu mirties liudijimu
+  pastaba: Savivaldybės DUK, atnaujinta 2022-06-15. Mirtis dar gali būti registruojama pagal teismo sprendimą.
+- id: mirtis-registravimas-automatinis
+  teiginys: Mirtį civilinės metrikacijos skyrius užregistruoja pats, gavęs medicininį mirties liudijimą. Jums kreiptis
+    nereikia.
+  aktas: Civilinės būklės aktų registravimo įstatymas
+  straipsnis: null
+  nuoroda: https://www.siauliai.lt/en/faq
+  busena: patikrinta
+  data: *id001
+  citata: Civilinės metrikacijos skyrius asmens mirtį registruoja savo iniciatyva (suinteresuotam asmeniui kreiptis
+    nereikia)
+  pastaba: Šiaulių savivaldybės DUK (2022-06-15); tą patį rodo Vilniaus paslaugų portalo ir Registrų centro metrikacijos
+    portalo santraukos. Senas „3 parų“ terminas – iš nebegaliojančios tvarkos, jo nerodyti.
+- id: mirtis-israsas
+  teiginys: Jei reikia dokumento apie mirtį (bankui, notarui), užsakykite mirties įrašą liudijantį išrašą bet kuriame
+    civilinės metrikacijos skyriuje arba Registrų centro savitarnoje.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.registrucentras.lt/duk/atsakymas/kaip-uzsakyti-mirties-liudijima-israsa
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 'Šiaulių savivaldybės DUK (atidaryta): galima kreiptis į bet kurį metrikacijos skyrių. Vilniaus puslapyje
+    minima 4,3 euro kaina – jos nepatvirtinau. Popierinių „mirties liudijimų“ nebėra, vietoj jų – išrašas.'
+- id: mirtis-mirtis-uzsienyje
+  teiginys: 'Jei Lietuvos pilietis mirė užsienyje, mirtį reikia įtraukti į apskaitą Lietuvoje: kreipkitės į civilinės
+    metrikacijos skyrių su užsienio dokumentu apie mirtį.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.siauliai.lt/en/faq
+  busena: patikrinta
+  data: *id001
+  citata: privalo pranešti civilinės metrikacijos įstaigai apie užsienio valstybėse įregistruotus (...) civilinės
+    būklės aktus
+  pastaba: null
+- id: mirtis-pasalpa-dydis-2026
+  teiginys: Laidojimo pašalpa, jei žmogus mirė 2026 m., yra 592 eurai (8 bazinės socialinės išmokos po 74 eurus).
+  aktas: Paramos mirties atveju įstatymas
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/netekau-artimo-zmogaus/
+  busena: is_istraukos
+  data: *id001
+  citata: Vienkartinė 8 bazinių socialinių išmokų dydžių (nuo 2026 m. sausio 1 d. - 592 Eur) laidojimo pašalpa
+  pastaba: Kai kuriuose Sodros ir savivaldybių puslapiuose likę seni 560 ir 320 eurų dydžiai. Dydis imamas pagal
+    mėnesį, kurį atsirado teisė į pašalpą (Kauno savivaldybės santrauka).
+- id: mirtis-pasalpa-dydis-2027
+  teiginys: Laidojimo pašalpa, jei žmogus mirė 2027 m., bus 624 eurai (8 bazinės socialinės išmokos po 78 eurus).
+  aktas: Paramos mirties atveju įstatymas
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/naujienos/kaip-gyvensime-2027-metais-dides-dirbanciuju-pajamos-pensijos-ir-socialines-ismokos-stipres-parama-seimoms-YAY/
+  busena: is_istraukos
+  data: *id001
+  citata: Laidojimo pašalpa – nuo 592 iki 624 eurų
+  pastaba: Įsigalioja 2027-01-01. Ministerijos naujiena; Vyriausybės nutarimo teksto neatsidariau.
+- id: mirtis-pasalpa-terminas
+  teiginys: Dėl laidojimo pašalpos kreipkitės per 12 mėnesių nuo mirties dienos.
+  aktas: Paramos mirties atveju įstatymas
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/netekau-artimo-zmogaus/
+  busena: is_istraukos
+  data: *id001
+  citata: asmens mirties data (rasto mirusio asmens – mirties liudijimo išdavimo data)
+  terminas:
+    kiek: 12
+    vienetas: menesiai
+  pastaba: Jei žmogus rastas miręs vėliau, skaičiuojama nuo mirties liudijimo išdavimo dienos. Senas 3 mėnesių terminas
+    nebegalioja.
+- id: mirtis-pasalpa-kur
+  teiginys: 'Pašalpą moka savivaldybė: pagal mirusiojo paskutinę gyvenamąją vietą arba pagal laidojančio žmogaus
+    deklaruotą gyvenamąją vietą. Prašyti galima ir internetu – spis.lt.'
+  aktas: Paramos mirties atveju įstatymas
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/netekau-artimo-zmogaus/
+  busena: is_istraukos
+  data: *id001
+  citata: Dėl laidojimo pašalpos galima kreiptis ir elektroniniu būdu spis.lt.
+  pastaba: null
+- id: mirtis-pasalpa-kada-ismoka
+  teiginys: Jei kreipsitės per 10 darbo dienų nuo mirties, pašalpą turi išmokėti per 24 valandas nuo prašymo su
+    visais dokumentais. Jei vėliau – per mėnesį.
+  aktas: Paramos mirties atveju įstatymas
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/netekau-artimo-zmogaus/
+  busena: is_istraukos
+  data: *id001
+  citata: ne vėliau kaip per 24 valandas nuo prašymo ir visų reikalingų laidojimo pašalpai gauti dokumentų (duomenų)
+    gavimo
+  terminas:
+    kiek: 10
+    vienetas: darbo_dienos
+  pastaba: Terminas – kada kreiptis, kad pašalpą gautumėte greitai; pavėlavus teisė į pašalpą išlieka (12 mėnesių).
+- id: mirtis-pasalpa-kam
+  teiginys: Pašalpa mokama tam, kas laidoja. Ji nemokama, jei laidojama valstybės ar savivaldybės lėšomis.
+  aktas: Paramos mirties atveju įstatymas
+  straipsnis: null
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/socialine-parama-kas-man-priklauso/netekau-artimo-zmogaus/
+  busena: is_istraukos
+  data: *id001
+  citata: Laidojimo pašalpa nemokama, kai laidojama valstybės biudžeto ar savivaldybių biudžetų lėšomis.
+  pastaba: null
+- id: mirtis-atostogos
+  teiginys: Darbdavys privalo jums suteikti iki 5 kalendorinių dienų nemokamų atostogų artimo šeimos nario laidotuvėms,
+    jei jų paprašysite.
+  aktas: Darbo kodeksas
+  straipsnis: 137 str. 1 d.
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/mire-artimasis-kada-darbuotojui-priklauso-ismoka-is-darbdavio-063/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  terminas:
+    kiek: 5
+    vienetas: dienos
+  pastaba: 'Tai atostogų trukmė, ne terminas kreiptis. VDI: įstatymas nereikalauja darbdavio mokėti pašalpos, bet
+    ji gali būti numatyta darbovietės tvarkoje ar kolektyvinėje sutartyje.'
+- id: mirtis-palikimas-3-menesiai
+  teiginys: 'Palikimą reikia priimti per 3 mėnesius nuo mirties dienos: kreipkitės į notarą pagal paskutinę mirusiojo
+    gyvenamąją vietą.'
+  aktas: Civilinis kodeksas
+  straipsnis: 5.50 str. 3 d.
+  nuoroda: https://www.vmi.lt/evmi/5895
+  busena: patikrinta
+  data: *id001
+  citata: per 3 mėnesius nuo palikėjo mirties dienos pirmiausia reikia kreiptis į paveldėjimo bylą tvarkantį notarą
+  terminas:
+    kiek: 3
+    vienetas: menesiai
+  pastaba: VMI DUK, paskelbta 2026-10-14; tą patį sako ES e. teisingumo portalas.
+- id: mirtis-palikimas-kaip
+  teiginys: 'Priimti galima dviem būdais: paduoti pareiškimą notarui arba pradėti rūpintis palikimu kaip savo (valdyti,
+    mokėti mokesčius). Atsargiai: pradėję naudotis net vienu daiktu galite būti laikomi priėmę visą palikimą kartu
+    su skolomis.'
+  aktas: Civilinis kodeksas
+  straipsnis: 5.50–5.51 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
+  busena: patikrinta
+  data: *id001
+  citata: pradėjęs valdyti kokią nors palikimo dalį ar net kokį nors daiktą, laikomas priėmusiu visą palikimą
+  pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
+    atsidaryti nepavyko (403).
+- id: mirtis-palikimas-praleistas
+  teiginys: Praleidote 3 mėnesius? Terminą gali pratęsti teismas, jei priežastis svarbi. Teismo nereikia, jei sutinka
+    visi kiti palikimą priėmę įpėdiniai.
+  aktas: Civilinis kodeksas
+  straipsnis: 5.57 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
+  busena: patikrinta
+  data: *id001
+  citata: Palikimas gali būti priimamas pasibaigus terminui ir be kreipimosi į teismą, jeigu su tuo sutinka visi
+    kiti priėmę palikimą
+  pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
+    atsidaryti nepavyko (403). Buvo įstatymo projektas, pagal kurį teismas termino nebegalėtų pratęsti praėjus 3
+    metams nuo mirties; ar tai galioja, nepatvirtinau. Reikia teisininko.
+- id: mirtis-palikimas-velesnes-eiles
+  teiginys: Jei paveldite tik todėl, kad kiti įpėdiniai palikimo nepriėmė, 3 mėnesiai skaičiuojami nuo dienos, kai
+    jums atsirado teisė paveldėti.
+  aktas: Civilinis kodeksas
+  straipsnis: 5.50 str. 4 d.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
+  busena: nepatikrinta
+  data: *id001
+  citata: per tris mėnesius nuo teisės priimti palikimą atsiradimo dienos
+  pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
+    atsidaryti nepavyko (403). Buvo siūloma visiems įpėdiniams skaičiuoti nuo mirties dienos (CK 5.50, 5.57, 5.63
+    str. pakeitimas), todėl rodyti tik „pasitarkite su notaru“.
+- id: mirtis-skolos-visu-turtu
+  teiginys: Priėmę palikimą be apyrašo, už mirusiojo skolas atsakote visu savo turtu.
+  aktas: Civilinis kodeksas
+  straipsnis: 5.52 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
+  busena: patikrinta
+  data: *id001
+  citata: už palikėjo skolas atsako visu savo turtu
+  pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
+    atsidaryti nepavyko (403).
+- id: mirtis-skolos-apyrasas
+  teiginys: Jei nežinote, ar mirusysis turėjo skolų, notarui sakykite, kad palikimą priimate pagal turto apyrašą.
+    Tada už skolas atsakysite tik paveldėtu turtu.
+  aktas: Civilinis kodeksas
+  straipsnis: 5.53 str.
+  nuoroda: https://www.antstoliurumai.lt/index.php?id=3060
+  busena: patikrinta
+  data: *id001
+  citata: Civilinio kodekso 5.53 straipsnis įtvirtina sąlygą, kad įpėdiniai už palikėjo skolas atsako tik paveldėtu
+    turtu
+  terminas:
+    kiek: 3
+    vienetas: menesiai
+  pastaba: Dėl apyrašo į notarą reikia kreiptis per tuos pačius 3 mėnesius nuo mirties. Apyraše nurodykite visą
+    žinomą turtą ir skolas, kitaip apsauga dingsta.
+- id: mirtis-apyrasas-antstolis
+  teiginys: Notaras duos vykdomąjį pavedimą sudaryti apyrašą. Ne vėliau kaip per 2 savaites nuneškite jį antstoliui.
+  aktas: Civilinis kodeksas
+  straipsnis: 5.53 str.
+  nuoroda: https://www.notarurumai.lt/data/public/uploads/2024/01/testamentai-ir-paveldejimai_3.pdf
+  busena: is_istraukos
+  data: *id001
+  citata: ne vėliau kaip per dvi savaites turi būti pateiktas vykdyti bet kuriam palikimo atsiradimo vietos (...)
+    antstoliui
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: Notarų rūmų leidinys (nuoroda parinkta iš paieškos rezultatų; ištrauka be tikslaus šaltinio priskyrimo).
+    Antstolis apyrašą sudaro per 1 mėnesį, sudėtingais atvejais – per 3 mėnesius.
+- id: mirtis-skolos-patikra
+  teiginys: Įpėdinis gali raštu paprašyti Antstolių rūmų pažymos apie mirusiojo skolas. Kaina 30 eurų, parengia
+    per 15 darbo dienų.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/informacija-apie-skolas
+  busena: patikrinta
+  data: *id001
+  citata: Pažyma parengiama ne vėliau kaip per 15 darbo dienų (...) Kaina fiziniams ir juridiniams asmenims – 30
+    eurų.
+  terminas:
+    kiek: 15
+    vienetas: darbo_dienos
+  pastaba: Rodo tik skolas, kurias jau išieško antstoliai. Terminas – Antstolių rūmų, ne vartotojo.
+- id: mirtis-atsisakyti
+  teiginys: Palikimo galima atsisakyti per 3 mėnesius nuo mirties – pareiškimu tam pačiam notarui. Atsisakyti tik
+    dalies (pavyzdžiui, tik skolų) negalima.
+  aktas: Civilinis kodeksas
+  straipsnis: 5.60 str.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
+  busena: patikrinta
+  data: *id001
+  citata: turi teisę per tris mėnesius nuo palikimo atsiradimo dienos atsisakyti palikimo. Neleidžiama atsisakyti
+    (...) dalies palikimo
+  terminas:
+    kiek: 3
+    vienetas: menesiai
+  pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
+    atsidaryti nepavyko (403).
+- id: mirtis-atsisakyti-negalima
+  teiginys: Jei jau padavėte notarui pareiškimą, kad palikimą priimate, atsisakyti nebegalima. Todėl pirma išsiaiškinkite
+    skolas.
+  aktas: Civilinis kodeksas
+  straipsnis: 5.60 str. 4 d.
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
+  busena: patikrinta
+  data: *id001
+  citata: Neleidžiama atsisakyti palikimo, jeigu įpėdinis padavė (...) notarui pareiškimą, kad jis priima palikimą
+  pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
+    atsidaryti nepavyko (403). Tą patį sako Antstolių rūmų straipsnis.
+- id: mirtis-notaras-kuris
+  teiginys: Notaras parenkamas pagal paskutinę nuolatinę mirusiojo gyvenamąją vietą. Kuris notaras aptarnauja gatvę,
+    parašyta notarurumai.lt notarų puslapiuose.
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: https://tm.lrv.lt/lt/duk/
+  busena: is_istraukos
+  data: *id001
+  citata: Dėl palikimo priėmimo reikia kreiptis į palikimo atsiradimo vietos notarą.
+  pastaba: null
+- id: mirtis-paveldejimo-liudijimas
+  teiginys: Paveldėjimo teisės liudijimą notaras išduoda praėjus 3 mėnesiams nuo mirties.
+  aktas: Civilinis kodeksas
+  straipsnis: null
+  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
+  busena: patikrinta
+  data: *id001
+  citata: Suėjus trims mėnesiams nuo palikimo atsiradimo dienos, įpėdiniai (...) gali prašyti (...) išduoti paveldėjimo
+    teisės liudijimą
+  pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
+    atsidaryti nepavyko (403).
+- id: mirtis-mokestis-atleisti
+  teiginys: Paveldimo turto mokesčio nemoka sutuoktinis, vaikai, įvaikiai, tėvai, įtėviai, seneliai, vaikaičiai,
+    broliai, seserys, globėjai ir globotiniai.
+  aktas: Paveldimo turto mokesčio įstatymas
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/evmi/5895
+  busena: patikrinta
+  data: *id001
+  citata: 'Nuo paveldimo turto mokesčio atleidžiami: Sutuoktinis, paveldintis turtą; vaikai (įvaikiai) ir tėvai
+    (įtėviai)'
+  pastaba: null
+- id: mirtis-mokestis-tarifai
+  teiginys: Kiti įpėdiniai moka 5 %, jei apmokestinamoji vertė iki 150 000 eurų, ir 10 %, jei didesnė. Apmokestinama
+    70 % turto vertės.
+  aktas: Paveldimo turto mokesčio įstatymas
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/evmi/5895
+  busena: patikrinta
+  data: *id001
+  citata: 5 proc. – jeigu apmokestinamoji vertė neviršija 150 000 Eur; 10 proc. – jeigu apmokestinamoji vertė viršija
+    150 000 Eur
+  pastaba: null
+- id: mirtis-mokestis-lengvata
+  teiginys: Kiekvienam įpėdiniui neapmokestinama 3 000 eurų apmokestinamosios vertės. Todėl paveldėjus turto iki
+    maždaug 4 285 eurų mokesčio nėra.
+  aktas: Paveldimo turto mokesčio įstatymas
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/evmi/5895
+  busena: patikrinta
+  data: *id001
+  citata: 3 000 Eur lengvata taikoma kiekvienam įpėdiniui atskirai
+  pastaba: null
+- id: mirtis-mokestis-kada
+  teiginys: Mokestį reikia sumokėti prieš gaunant paveldėjimo teisės liudijimą. Savivaldybė gali jį sumažinti, atleisti
+    nuo jo arba atidėti iki 1 metų.
+  aktas: Paveldimo turto mokesčio įstatymas
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/evmi/5895
+  busena: patikrinta
+  data: *id001
+  citata: mokestis turi būti sumokėtas prieš paveldėjimo teisės liudijimo išdavimą
+  pastaba: null
+- id: mirtis-mokestis-pazyma
+  teiginys: Mokestį apskaičiuoja VMI. Pažymą (FR0514) ji išduoda per 20 darbo dienų nuo prašymo su visais dokumentais.
+  aktas: Paveldimo turto mokesčio įstatymas
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/evmi/5895
+  busena: patikrinta
+  data: *id001
+  citata: parengia ir išduoda ne vėliau kaip per 20 darbo dienų
+  terminas:
+    kiek: 20
+    vienetas: darbo_dienos
+  pastaba: 'VMI terminas. Tvarka pasikeitė nuo 2026-10-01: turto vertė imama palikimo atsiradimo metų, pažyma nebeturi
+    galiojimo termino (anksčiau 90 dienų), prašymo forma PRC916.'
+- id: mirtis-mokestis-uzsienis
+  teiginys: Jei paveldėjote turtą užsienyje ir turite mokėti mokestį, deklaruokite ir sumokėkite iki kitų metų kovo
+    1 dienos (forma FR0585).
+  aktas: Paveldimo turto mokesčio įstatymas
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/evmi/5895
+  busena: patikrinta
+  data: *id001
+  citata: iki kalendorinių metų, einančių po kalendorinių metų, kuriais buvo paveldėtas turtas, kovo 1 d.
+  pastaba: Artimiesiems, kurie atleisti nuo mokesčio, deklaracijos teikti nereikia.
+- id: mirtis-nasliu-pensija
+  teiginys: Našlių pensija priklauso, jei esate sulaukę senatvės pensijos amžiaus arba dėl negalios netekote darbingumo
+    per 5 metus po sutuoktinio mirties. Jei bendrų vaikų neturėjote, santuoka turėjo trukti bent 1 metus.
+  aktas: Socialinio draudimo pensijų įstatymas
+  straipsnis: null
+  nuoroda: https://sodra.lt/pensijos/naslio-nasles-pensija
+  busena: is_istraukos
+  data: *id001
+  citata: turite atitikti bent vieną iš žemiau nurodytų sąlygų
+  pastaba: Mirusysis turi būti sukaupęs reikiamą stažą arba gavęs pensiją. Susituokus iš naujo nebemokama. Tikslias
+    sąlygas patvirtina Sodra.
+- id: mirtis-nasliu-pensija-dydis
+  teiginys: Bazinis našlių pensijos dydis 2026 m. – 46,46 euro per mėnesį. 2027 m. planuojama 50,68 euro.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/pensijos/naslio-nasles-pensija
+  busena: is_istraukos
+  data: *id001
+  citata: Nuo 2026 metų našlių pensijos bazinis dydis – 46,46 Eur.
+  pastaba: 2027 m. dydis – iš ministerijos ir LRT santraukų; galutinio patvirtinimo nemačiau.
+- id: mirtis-naslaiciu-pensija
+  teiginys: Mirusiojo vaikai gali gauti našlaičių pensiją iki 18 metų, o jei mokosi – iki 24 metų.
+  aktas: Socialinio draudimo pensijų įstatymas
+  straipsnis: null
+  nuoroda: https://sodra.lt/pensijos/naslaicio-naslaites-pensija
+  busena: is_istraukos
+  data: *id001
+  citata: iki 18 metų (nuo 2018 m. sausio 1 d. skiriamoms pensijoms); iki 24 metų sukakties dienos
+  pastaba: null
+- id: mirtis-naslaiciu-pensija-atgal
+  teiginys: 'Dėl našlaičių pensijos kreipkitės į Sodrą kuo greičiau: pavėlavus už praeitį sumokama ne daugiau kaip
+    už 12 mėnesių.'
+  aktas: Socialinio draudimo pensijų įstatymas
+  straipsnis: null
+  nuoroda: https://sodra.lt/pensijos/naslaicio-naslaites-pensija
+  busena: is_istraukos
+  data: *id001
+  citata: ne ilgesnį nei 12 mėnesių laikotarpį buvusį iki prašymo su visais dokumentais pateikimo
+  terminas:
+    kiek: 12
+    vienetas: menesiai
+  pastaba: Dėl našlių pensijos tokios pat ribos ištraukoje nemačiau – netvirtinti.
+- id: mirtis-pensiju-sprendimas
+  teiginys: Sodra dėl našlių ar našlaičių pensijos nusprendžia per 30 dienų nuo prašymo su visais dokumentais.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/pensijos/naslaicio-naslaites-pensija
+  busena: is_istraukos
+  data: *id001
+  citata: ne vėliau kaip per 30 dienų nuo prašymo su visais reikiamais dokumentais gavimo „Sodros“ skyriuje
+  terminas:
+    kiek: 30
+    vienetas: dienos
+  pastaba: Sodros terminas.
+- id: mirtis-mirusiojo-pensija
+  teiginys: Jei mirusysis gavo pensiją, laidojantis žmogus gali gauti neišmokėtą mirties mėnesio pensiją ir dar
+    vienos mėnesinės pensijos dydžio išmoką. Reikia prašymo Sodrai.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/mire-artimas-zmogus-kuris-gaudavo-pensija
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: Mokama papildomai prie savivaldybės laidojimo pašalpos. Sprendimas per 10 darbo dienų.
+- id: mirtis-neismoketos-sodros
+  teiginys: Dėl mirusiajam neišmokėtų Sodros pinigų kreipkitės per 3 metus. Automatiškai jų neišmoka.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/naujienos/jei-netekote-artimo-jums-gali-priklausyti-jam-neismoketos-sodros-ismokos
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  terminas:
+    kiek: 3
+    vienetas: metai
+  pastaba: 3 metai – nuo teisės į išmoką atsiradimo dienos. Dalį sumų moka tik su paveldėjimo teisės liudijimu.
+- id: mirtis-pinigai-banke
+  teiginys: Sužinojęs apie mirtį bankas sąskaitą ir korteles užblokuoja. Pinigus išmoka įpėdiniams pagal notaro
+    dokumentus. Nesinaudokite mirusiojo kortele.
+  aktas: null
+  straipsnis: null
+  nuoroda: null
+  busena: nepatikrinta
+  data: *id001
+  citata: null
+  pastaba: Rastas tik žiniasklaidos straipsnis, oficialaus šaltinio nėra. Taisyklės ir pažymų kainos kiekviename
+    banke skiriasi. Ar bankas leis iš sąskaitos apmokėti laidotuves, klauskite banko ir notaro.
+- id: mirtis-automobilio-draudimas
+  teiginys: Mirus automobilio draudėjui, privalomasis draudimas nenutrūksta. Kas toliau naudoja automobilį, per
+    15 dienų turi pranešti draudikui.
+  aktas: Transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymas
+  straipsnis: 8 str. 2 d.
+  nuoroda: https://www.cab.lt/teises-aktas/lietuvos-respublikos-transporto-priemoniu-valdytoju-civilines-atsakomybes-privalomojo-draudimo-istatymas/
+  busena: patikrinta
+  data: *id001
+  citata: per 15 dienų nuo faktiško transporto priemonės naudojimo pradžios dienos turi apie tai pranešti draudikui
+  terminas:
+    kiek: 15
+    vienetas: dienos
+  pastaba: Skaityta cab.lt skelbiama suvestinė redakcija nuo 2025-07-24. 2026 m. pavasarį buvo rengiamas įstatymo
+    keitimo projektas; ar jis priimtas, nepatvirtinau. Skaičiuojama nuo dienos, kai pradėjote naudoti automobilį,
+    ne nuo mirties.
+- id: mirtis-inst-112
+  teiginys: 'Bendrasis pagalbos centras: tel. 112.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://112.lt/
+  busena: patikrinta
+  data: *id001
+  citata: null
+  pastaba: null
+- id: mirtis-inst-sodra
+  teiginys: 'Sodra: tel. 1883 arba +370 5 250 0883.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/kontaktai/sodros-informacijos-centras
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: 'Darbo laikas santraukoje: I–IV 8.00–17.00, V 8.00–15.45 (kai kur nurodoma V nuo 9.00).'
+- id: mirtis-inst-vmi
+  teiginys: 'VMI: tel. +370 5 260 5060.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/
+  busena: patikrinta
+  data: *id001
+  citata: +370 5 260 5060
+  pastaba: Puslapyje perskaičiau numerį +370 5 260 5060; trumpojo 1882 atidarytame puslapyje neradau – prieš rodant
+    patikrinti.
+- id: mirtis-inst-notaru-rumai
+  teiginys: 'Lietuvos notarų rūmai: tel. (0 5) 261 4757, rumai@notarai.lt, Olimpiečių g. 4, Vilnius.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.notarurumai.lt/notaru-rumai/struktura/657
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null
+- id: mirtis-inst-antstoliu-rumai
+  teiginys: 'Lietuvos antstolių rūmai: tel. +370 5 275 0068, info@antstoliurumai.lt, Konstitucijos pr. 15, Vilnius.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.antstoliurumai.lt/
+  busena: patikrinta
+  data: *id001
+  citata: Konstitucijos pr. 15, LT-09319 Vilnius +370 5 2750068 info@antstoliurumai.lt
+  pastaba: null
+- id: mirtis-inst-metrikacija
+  teiginys: 'Mirties įrašo išrašas: savivaldybės civilinės metrikacijos skyrius arba Registrų centro savitarna.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.registrucentras.lt/savitarna/
+  busena: is_istraukos
+  data: *id001
+  citata: null
+  pastaba: null
+- id: mirtis-inst-spis
+  teiginys: 'Prašymas dėl laidojimo pašalpos internetu: spis.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.spis.lt
+  busena: is_istraukos
+  data: *id001
+  citata: Dėl laidojimo pašalpos galima kreiptis ir elektroniniu būdu spis.lt.
+  pastaba: null

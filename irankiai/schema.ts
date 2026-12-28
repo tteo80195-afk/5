@@ -1,0 +1,49 @@
+/** Griežta duomenų failų patikra: klaida YAML faile sustabdo ir testus, ir surinkimą. */
+import { z } from 'zod';
+
+const id = z.string().regex(/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/);
+const busena = z.enum(['patikrinta', 'is_istraukos', 'nepatikrinta']);
+const data = z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.string().regex(/^\d{4}-\d{2}-\d{2}$/));
+const salyga: z.ZodType = z.lazy(() => z.record(z.string(), z.union([z.array(z.string()).min(1), salyga])));
+const tekstas = z.string().trim().min(1);
+const url = z.string().url().startsWith('http');
+
+export const teiginiaiSchema = z.array(z.strictObject({
+  id, teiginys: tekstas, aktas: tekstas.nullable(), straipsnis: z.preprocess((v) => (typeof v === 'number' ? String(v) : v), tekstas.nullable()),
+  nuoroda: url.nullable(), busena, data, citata: tekstas.nullish(),
+  terminas: z.strictObject({ kiek: z.number().int().positive(), vienetas: z.enum(['valandos', 'dienos', 'darbo_dienos', 'menesiai', 'metai']) }).nullish(),
+  pastaba: tekstas.nullish(),
+}).refine((t) => t.busena === 'nepatikrinta' || t.nuoroda, 'patikrintas teiginys privalo turėti nuorodą'));
+
+export const institucijosSchema = z.array(z.strictObject({
+  id, pavadinimas: tekstas, ka_daro: tekstas, telefonas: tekstas.nullish(), nuoroda: url.nullish(), busena, data,
+}));
+
+const salyginis = z.strictObject({ kai: salyga.optional(), tekstas, teiginiai: z.array(id).optional() });
+const klausimas = z.strictObject({
+  klausimas: tekstas, pagalba: tekstas.optional(), tipas: z.enum(['pasirinkimas', 'data']).optional(),
+  atsakymai: z.array(z.strictObject({ id, tekstas, paaiskinimas: tekstas.optional(), i: tekstas })).min(2).optional(),
+  riba: z.enum(['praeitis', 'ateitis', 'bet_kokia']).optional(), i: tekstas.optional(), nezinau: tekstas.optional(),
+}).refine((k) => (k.tipas === 'data' ? k.i && k.riba && !k.atsakymai : k.atsakymai && !k.i), 'datai reikia i+riba, pasirinkimui – atsakymų');
+
+export const situacijaSchema = z.strictObject({
+  id, pavadinimas: tekstas, trumpai: tekstas, ikona: tekstas, paieska: z.array(tekstas).min(8), pavojus: tekstas.optional(),
+  pradzia: id, klausimai: z.record(id, klausimas), pabaigos: z.record(id, z.strictObject({ antraste: tekstas, santrauka: tekstas })),
+  veiksmai: z.array(z.strictObject({
+    id, kai: salyga.optional(), kada: z.enum(['dabar', 'siandien', 'savaite', 'veliau']), tekstas,
+    kaip: z.array(tekstas).optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
+  })),
+  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: id, teiginys: id, praleidus: tekstas, neperkelti: z.boolean().optional() })),
+  dokumentai: z.array(z.strictObject({
+    id, kai: salyga.optional(), pavadinimas: tekstas, paaiskinimas: tekstas,
+    laukai: z.array(z.strictObject({
+      id, etikete: tekstas, tipas: z.enum(['tekstas', 'ilgas', 'data', 'suma', 'pasirinkimas']).optional(), pvz: tekstas.optional(), pagalba: tekstas.optional(),
+      neprivalomas: z.boolean().optional(), is: id.optional(), variantai: z.array(z.strictObject({ id, tekstas })).min(2).optional(),
+    }).refine((l) => (l.tipas === 'pasirinkimas') === !!l.variantai, 'variantai tik pasirinkimui')),
+    gavejas: z.array(tekstas).min(1), antraste: tekstas, paantraste: tekstas,
+    pastraipos: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), tekstas: tekstas.optional(), sarasas: z.array(tekstas).optional() })])).min(2),
+    priedai: z.array(tekstas).optional(), kaip_pateikti: z.array(tekstas).min(1),
+  })),
+  telefonai: z.array(z.strictObject({ id, kai: salyga.optional(), kam: id, tikslas: tekstas, sakyk: z.array(tekstas).min(1), klausk: z.array(tekstas).min(1), uzsirasyk: z.array(tekstas).min(1) })),
+  klaidos: z.array(salyginis).min(3), teisininkas: z.array(salyginis).min(1),
+});

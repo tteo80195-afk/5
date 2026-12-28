@@ -1,0 +1,459 @@
+- id: bauda-nurodymas-puse
+  teiginys: Dažnai protokole siūloma greitai sumokėti pusę mažiausios baudos. Tai vadinama administraciniu nurodymu.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 610 str.
+  nuoroda: https://www.vmi.lt/evmi/5257
+  busena: patikrinta
+  data: 2026-12-28
+  citata: siūlymas (nurodymas) per penkiolika kalendorinių dienų savo noru sumokėti baudą, lygią pusei minimalios baudos
+  terminas: null
+  pastaba: null
+
+- id: bauda-nurodymas-15d
+  teiginys: Pusę mažiausios baudos gali sumokėti per 15 kalendorinių dienų nuo protokolo įteikimo.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 610 str.
+  nuoroda: https://www.vmi.lt/evmi/5257
+  busena: patikrinta
+  data: 2026-12-28
+  citata: per penkiolika kalendorinių dienų savo noru sumokėti baudą, lygią pusei minimalios baudos (vadovaujantis Administracinių nusižengimų kodekso (ANK) 610 str.)
+  terminas:
+    kiek: 15
+    vienetas: dienos
+  pastaba: Terminą rodo ir pats protokolas – visada žiūrėti datą jame. Pradžia „nuo įteikimo“ – iš LTSA ir ANK ištraukų. Kauno savivaldybės puslapyje dar parašyta „15 darbo dienų“ – tai senas tekstas.
+
+- id: bauda-nurodymas-30d
+  teiginys: Jei protokolas surašytas tau nedalyvaujant ir buvo atsiųstas (pvz., nufotografavo greičio matuoklis), pusę baudos gali sumokėti per 30 kalendorinių dienų nuo išsiuntimo.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 610, 611 str.
+  nuoroda: https://ltsa.lrv.lt/lt/veiklos-sritys/keliu-transportas-5/veiklos-prieziura/transporto-priemoniu-kontrole/veiksmai-transporto-priemoniu-kontroles-metu-nustacius-pazeidima/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 30
+    vienetas: dienos
+  pastaba: Skaičiuojama nuo IŠSIUNTIMO, ne nuo gavimo. Kartoja ir STT direktoriaus įsakymo ištrauka.
+
+- id: bauda-nurodymas-pakartotinis
+  teiginys: 'Jei per metus tą patį pažeidimą padarei pakartotinai, pusės baudos nuolaidos nėra: nurodymu siūloma sumokėti visą mažiausią baudą.'
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 610 str.
+  nuoroda: https://ltsa.lrv.lt/lt/veiklos-sritys/keliu-transportas-5/veiklos-prieziura/transporto-priemoniu-kontrole/veiksmai-transporto-priemoniu-kontroles-metu-nustacius-pazeidima/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Kauno savivaldybės puslapyje (senas tekstas) rašoma, kad kartojant tą patį pažeidimą nurodymo iš viso nesurašo. Tikslios dabartinės redakcijos nemačiau.
+
+- id: bauda-nurodymas-ivykdytas
+  teiginys: Jei laiku sumokėjai pagal nurodymą, byla baigta. Sumokėjęs ginčytis praktiškai nebegalėsi.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 610 str. 4 d.
+  nuoroda: https://ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos/administraciniu-nusizengimu-registro-anr-paslaugos/duk-2
+  busena: patikrinta
+  data: 2026-12-28
+  citata: asmeniui (...) nustatytu laiku sumokėjus administraciniame nurodyme nustatytą baudą, laikoma, kad administracinis nurodymas yra įvykdytas
+  terminas: null
+  pastaba: Įvykdytą nurodymą galima panaikinti tik atnaujinus bylą dėl naujų aplinkybių.
+
+- id: bauda-nurodymas-neskundziamas
+  teiginys: Paties nurodymo apskųsti negalima. Jei nesutinki, nemokėk pagal nurodymą, parašyk paaiškinimą ir lauk nutarimo – jį jau galima skųsti.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 610 str. 4 d.
+  nuoroda: https://ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos/administraciniu-nusizengimu-registro-anr-paslaugos/duk-2
+  busena: patikrinta
+  data: 2026-12-28
+  citata: administracinis nurodymas yra neskundžiamas
+  terminas: null
+  pastaba: 'Rizika: nutarimu gali būti skirta didesnė bauda. Tai būtina pasakyti vartotojui.'
+
+- id: bauda-nurodymas-neivykdytas
+  teiginys: Jei nurodymo laiku neįvykdei, institucija priims nutarimą ir gali skirti didesnę baudą.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 610, 613 str.
+  nuoroda: https://www.vmi.lt/evmi/5257
+  busena: patikrinta
+  data: 2026-12-28
+  citata: baudą už AN skyrusi institucija priima nutarimą skirti ANK numatytą pilną (didesnę) baudos sumą
+  terminas: null
+  pastaba: null
+
+- id: bauda-paaiskinimas
+  teiginys: Kol yra tik protokolas, skundo pateikti negali, bet gali parašyti paaiškinimą tyrimą atliekančiai įstaigai.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: null
+  nuoroda: https://ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos/administraciniu-nusizengimu-registro-anr-paslaugos/duk-2
+  busena: patikrinta
+  data: 2026-12-28
+  citata: Paaiškinimą dėl administracinio nusižengimo turite teisę teikti tyrimą atliekančiai įstaigai.
+  terminas: null
+  pastaba: null
+
+- id: bauda-skundas-20d
+  teiginys: Nutarimą gali apskųsti per 20 kalendorinių dienų nuo jo išdavimo.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 621 str.
+  nuoroda: https://www.vmi.lt/evmi/5257
+  busena: patikrinta
+  data: 2026-12-28
+  citata: gali apskųsti per 20 dienų nuo jo išdavimo dienos (administracinis nurodymas neskundžiamas)
+  terminas:
+    kiek: 20
+    vienetas: dienos
+  pastaba: Ird.lt DUK (perskaitytas) rašo „20 kalendorinių dienų“; pradžią „nuo nutarimo kopijos (nuorašo) išsiuntimo ar išdavimo dienos“ mačiau ANK ir LTSA ištraukose. Saugiausia skaičiuoti nuo ankstesnės datos.
+
+- id: bauda-skundas-20d-pradzia
+  teiginys: 20 dienų skaičiuojamos nuo dienos, kai nutarimo kopija išsiųsta arba įteikta tau, o ne nuo tada, kai laišką perskaitei.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 621 str.
+  nuoroda: https://ltsa.lrv.lt/lt/teisine-informacija/administracinio-nusizengimo-bylos/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: gali būti paduotas per 20 (dvidešimt) kalendorinių dienų nuo nutarimo kopijos (nuorašo) išsiuntimo ar išdavimo dienos
+  terminas:
+    kiek: 20
+    vienetas: dienos
+  pastaba: null
+
+- id: bauda-skundas-kam
+  teiginys: Skundas skirtas apylinkės teismui, bet paduodamas per tą instituciją, kuri skyrė baudą.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 621 str.
+  nuoroda: https://ltsa.lrv.lt/lt/teisine-informacija/administracinio-nusizengimo-bylos/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Skundas paduodamas nutarimą priėmusiai institucijai arba apylinkės teismui
+  terminas: null
+  pastaba: Citata iš VMI DUK (perskaityta). Teismas – pagal pažeidimo padarymo vietą (LTSA).
+
+- id: bauda-skundas-internetu
+  teiginys: 'Skundą patogiausia pateikti internetu: epaslaugos.ird.lt, skiltis „Administraciniai nusižengimai“, veiksmas „Skundo teikimas“.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos/administraciniu-nusizengimu-registro-anr-paslaugos/duk-2
+  busena: patikrinta
+  data: 2026-12-28
+  citata: Spauskite „Teikti skundą dėl nutarimo administracinio nusižengimo byloje“.
+  terminas: null
+  pastaba: Teksto laukelyje telpa 2000 ženklų; galima prisegti jau parengtą skundo failą.
+
+- id: bauda-skundas-turinys
+  teiginys: Skunde parašyk, kuriam teismui jis skirtas, kurį nutarimą skundi, kodėl nesutinki, ir pridėk įrodymus. Pasirašyk.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 621 str.
+  nuoroda: https://ltsa.lrv.lt/lt/teisine-informacija/administracinio-nusizengimo-bylos/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: null
+
+- id: bauda-skundas-5dd
+  teiginys: Gavusi skundą, institucija gali su juo sutikti ir pakeisti nutarimą arba per 5 darbo dienas persiųsti skundą teismui.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 621 str.
+  nuoroda: https://ltsa.lrv.lt/lt/teisine-informacija/administracinio-nusizengimo-bylos/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 5
+    vienetas: darbo_dienos
+  pastaba: Tai terminas institucijai, ne tau.
+
+- id: bauda-terminas-praleistas
+  teiginys: Jei praleidai 20 dienų, skunde nurodyk svarbias priežastis ir prašyk atnaujinti terminą. Sprendžia apylinkės teismas.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 622 str.
+  nuoroda: https://ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos/administraciniu-nusizengimu-registro-anr-paslaugos/duk-2
+  busena: patikrinta
+  data: 2026-12-28
+  citata: Skundo padavimo terminą rašytinio proceso tvarka gali atnaujinti apylinkės teismas.
+  terminas: null
+  pastaba: Straipsnio numeris – iš mokymo medžiagos ištraukos.
+
+- id: bauda-skundas-stabdo
+  teiginys: Apskundus nutarimą, baudos išieškojimas sustabdomas, kol teismas nuspręs.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/evmi/5257
+  busena: patikrinta
+  data: 2026-12-28
+  citata: institucija, gavusi skundą, pateikia informaciją Valstybinei mokesčių inspekcijai, kuri sustabdo išieškojimo veiksmus
+  terminas: null
+  pastaba: null
+
+- id: bauda-zyminis
+  teiginys: Už skundą dėl administracinės baudos apylinkės teismui žyminio mokesčio mokėti nereikia.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: null
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Oficialaus šaltinio nerasta po kelių paieškų. Vartotojui nerodyti kaip tikro; siūlyti pasitikslinti teismo raštinėje.
+
+- id: bauda-mokejimas-40d
+  teiginys: Nutarimu skirtą baudą reikia sumokėti per 40 kalendorinių dienų nuo nutarimo išsiuntimo ar įteikimo. Jei skundei ir pralaimėjai – nuo teismo nutarties išsiuntimo ar įteikimo.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 675 str. 2 d.
+  nuoroda: https://aad.lrv.lt/uploads/aad/documents/files/Darbuotojams/AN%20kodekso%20taikymas.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: ne vėliau kaip per keturiasdešimt kalendorinių dienų nuo nutarimo skirti baudą išsiuntimo ar išdavimo jam dienos
+  terminas:
+    kiek: 40
+    vienetas: dienos
+  pastaba: Kad terminą nustato 675 str. 2 d., patvirtina perskaitytas VMI puslapis; pats skaičius – iš oficialios mokymo medžiagos ištraukos.
+
+- id: bauda-isdestymas
+  teiginys: Jei baudos iškart sumokėti negali, prašyk VMI ją išdėstyti dalimis – iki 2 metų.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 675 str.
+  nuoroda: https://www.vmi.lt/evmi/lt/mokestines-nepriemokos-sumokejimo-atidejimas-arba-isdestymas
+  busena: patikrinta
+  data: 2026-12-28
+  citata: gali būti išdėstytas ne ilgesniam kaip dvejų metų laikotarpiui
+  terminas:
+    kiek: 2
+    vienetas: metai
+  pastaba: Jei bauda iki 2000 Eur, papildomų dokumentų dažniausiai nereikia. Palūkanos už baudos išdėstymą nemokamos. Perdavus antstoliui išdėstyti nebegalima.
+
+- id: bauda-nesumokejus
+  teiginys: Jei nemokėsi ir neskųsi, VMI nurašys pinigus iš sąskaitų arba perduos skolą antstoliui, ir tai kainuos papildomai.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/evmi/5257
+  busena: patikrinta
+  data: 2026-12-28
+  citata: pradės vykdyti išieškojimą iš sąskaitų arba kreipsis į antstolį
+  terminas: null
+  pastaba: null
+
+- id: bauda-kur-matyti
+  teiginys: Savo protokolus ir nutarimus gali pamatyti prisijungęs prie epaslaugos.ird.lt, skiltyje „Administraciniai nusižengimai“.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos-3/administraciniu-nusizengimu-registro-anr-paslaugos-2/administraciniu-nusizengimu-registras-gyventojams-anr-gyventojams-2
+  busena: patikrinta
+  data: 2026-12-28
+  citata: savo asmeninėje paskyroje gali matyti jo padarytų administracinių nusižengimų, kuriuose yra surašytas administracinio nusižengimo protokolas ar priimtas nutarimas
+  terminas: null
+  pastaba: null
+
+- id: bauda-mano-vmi
+  teiginys: Baudos sumą matysi ir sumokėsi per „Mano VMI“, skiltyje „Mokesčiai ir baudos“ → „Administracinės baudos“. Mokėdamas nurodyk ROIK kodą.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/evmi/5257
+  busena: patikrinta
+  data: 2026-12-28
+  citata: Pasirinkę reikiamą sumokėti administracinę baudą (pagal pažeidimo identifikacinį kodą ROIK), paspauskite mygtuką „Mokėti šią įmoką“
+  terminas: null
+  pastaba: null
+
+- id: bauda-vairavo-kitas
+  teiginys: Jei tavo automobilį vairavo kitas žmogus arba pažeidimas užfiksuotas klaidingai, pranešk apie tai per epaslaugos.ird.lt.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos/administraciniu-nusizengimu-registro-anr-paslaugos/duk-2
+  busena: patikrinta
+  data: 2026-12-28
+  citata: „Teikiu informaciją apie asmenį, kuris valdė transporto priemonę“
+  terminas: null
+  pastaba: null
+
+- id: bauda-vairavo-kitas-terminas
+  teiginys: Iki kada privatus savininkas turi pranešti, kas vairavo, parašyta gautame pranešime.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: null
+  nuoroda: null
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Konkretaus termino fiziniam asmeniui nerasta. Įmonėms policijos DUK nurodo 5 darbo dienas. Vartotojui rodyti tik „žiūrėk datą pranešime“.
+
+- id: bauda-bylos-medziaga
+  teiginys: Nuotraukų ir kitos bylos medžiagos prašyk įstaigos, kuri skyrė baudą. Jos pavadinimas parašytas protokole ar nutarime.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos/administraciniu-nusizengimu-registro-anr-paslaugos/duk-2
+  busena: patikrinta
+  data: 2026-12-28
+  citata: kreipkitės į atsakingą įstaigą (policjos komisariatą, savivaldybę ar kt.) nustačiusią nusižengimą ir paskirusią baudą
+  terminas: null
+  pastaba: null
+
+- id: bauda-parkavimas-savivaldybe
+  teiginys: Už nesumokėtą savivaldybės rinkliavą už stovėjimą gresia administracinė bauda nuo 20 iki 40 eurų.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 418 str. 1 d.
+  nuoroda: https://vilnius.lt/lt/savivaldybe/saugus-miestas/pazeidimu-tyrimas/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Už pakartotinį – 40–100 Eur (JUDU puslapis). Skundžiama kaip kitos administracinės baudos.
+
+- id: bauda-parkavimas-vilnius-168h
+  teiginys: Vilniuje, radęs pranešimą ant automobilio, gali sumokėti rinkliavą per 168 valandas nuo pranešimo dienos pabaigos ir išvengti administracinės baudos.
+  aktas: Vilniaus m. savivaldybės tarybos rinkliavos nuostatai
+  straipsnis: null
+  nuoroda: https://judu.lt/vairuotojams/rinkliavos-apmokejimas-gavus-pranesima/
+  busena: nepatikrinta
+  data: 2026-12-28
+  citata: privaloma sumokėti per 168 val. nuo pranešimo surašymo dienos pabaigos
+  terminas:
+    kiek: 168
+    vienetas: valandos
+  pastaba: 'PRIEŠTARINGA: senesni JUDU ir savivaldybės puslapiai rašo 72 val., naujesni – 168 val. Galioja tik Vilniui, kitur tvarka kita. Vartotojui rodyti „žiūrėk terminą pranešime“.'
+
+- id: bauda-privati-aikstele-sutartis
+  teiginys: Privačios aikštelės „bauda“ nėra valstybės bauda. Tai privačios įmonės mokestis pagal sutartį („padidintas tarifas“).
+  aktas: null
+  straipsnis: null
+  nuoroda: https://unipark.lt/taisykles-ir-politikos/aiksteliu-ir-mokamu-zonu-taisykles/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: susiklosto civiliniai sutartiniai teisiniai santykiai dėl naudojimosi Bendrovės teikiamomis paslaugomis
+  terminas: null
+  pastaba: Perskaitytos UAB „STOVA“ (UNIPARK) taisyklės, 1.5 p. Kitų įmonių taisyklės gali skirtis.
+
+- id: bauda-privati-aikstele-savininkas
+  teiginys: UNIPARK reikalauja mokesčio iš automobilio savininko, nebent jis įrodo, kad automobilį pastatė kitas asmuo.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://unipark.lt/taisykles-ir-politikos/aiksteliu-ir-mokamu-zonu-taisykles/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: išskyrus tuos atvejus, kai jis įrodo, kad automobilį mokamoje automobilių stovėjimo zonoje pastatė kitas asmuo
+  terminas: null
+  pastaba: Tik šios įmonės taisyklės, 4.3 p.
+
+- id: bauda-privati-aikstele-pretenzija
+  teiginys: 'Jei nesutinki, raštu parašyk aikštelės valdytojui: nurodyk automobilio numerį, pranešimo numerį ir kodėl nesutinki. Pridėk čekį ar nuotraukas.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://unipark.lt/kontaktai-ir-duk/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: nurodę savo automobilio valstybinį numerį ir pranešimo numerį, trumpai nupasakojant kodėl manote, kad pranešimas buvo išrašytas nepagrįstai
+  terminas: null
+  pastaba: null
+
+- id: bauda-privati-aikstele-vvtat
+  teiginys: Jei aikštelės valdytojo atsakymas netenkina, gali kreiptis į Valstybinę vartotojų teisių apsaugos tarnybą (VVTAT). Nesumokėjus įmonė skolos gali reikalauti per teismą.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://unipark.lt/taisykles-ir-politikos/aiksteliu-ir-mokamu-zonu-taisykles/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: nesutinka su Bendrovės parengtu atsakymu į Vartotojo rašytinę pretenziją, savo prašymą/skundą (...) gali pateikti Valstybinei vartotojų teisių apsaugos tarnybai
+  terminas: null
+  pastaba: UNIPARK taisyklės 4.5 ir 7.6 p. VVTAT 2025 m. tikrino aikštelių sutarčių sąlygas, rezultatų neradau.
+
+- id: bauda-privati-aikstele-atsakymas-14d
+  teiginys: Aikštelės valdytojas į vartotojo raštišką pretenziją turi atsakyti per 14 dienų.
+  aktas: Vartotojų teisių apsaugos įstatymas
+  straipsnis: 21 str. 2 d.
+  nuoroda: https://vvtat.lrv.lt/lt/DUK/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 14
+    vienetas: dienos
+  pastaba: Bendra taisyklė visiems pardavėjams ir paslaugų teikėjams.
+
+- id: bauda-transportas-dydis
+  teiginys: Už važiavimą be bilieto miesto autobuse ar troleibuse bauda yra nuo 16 iki 30 eurų.
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 446 str. 4 d.
+  nuoroda: https://www.kaunas.lt/2025/12/16/pokyciai-kauno-viesajame-transporte-nuo-kontroles-bilieto-iki-kelioniu-su-augintiniais/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: užtraukdavo baudą nuo 16 iki 30 eurų
+  terminas: null
+  pastaba: Straipsnį ir tą pačią sumą nurodo JUDU ištrauka. Pusė mažiausios baudos – 8 Eur.
+
+- id: bauda-transportas-kaunas
+  teiginys: Kaune, jei neturi bilieto, vietoj baudos gali iškart sumokėti 8 eurų „kontrolės mokestį“ ir važiuoti toliau.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.kaunas.lt/2025/12/16/pokyciai-kauno-viesajame-transporte-nuo-kontroles-bilieto-iki-kelioniu-su-augintiniais/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: galimybę išvengti standartinės nuobaudos ir tęsti kelionę iš karto banko kortele ar išmaniuoju įrenginiu sumokėjus 8 eurus
+  terminas: null
+  pastaba: Nuo 2026-01-01.
+
+- id: bauda-transportas-vilnius
+  teiginys: Vilniuje, jei neturi bilieto, vietoj baudos gali nusipirkti „kontrolės bilietą“ už 15 eurų.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://judu.lt/naujove-vilniaus-viesajame-transporte-kontroles-bilietas/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: Kaina iš paieškos santraukos, galėjo keistis.
+
+- id: bauda-transportas-skundas
+  teiginys: 'Jei už važiavimą be bilieto surašė protokolą, galioja tos pačios taisyklės: nurodymas neskundžiamas, o nutarimą skųsk per 20 kalendorinių dienų.'
+  aktas: Administracinių nusižengimų kodeksas (ANK)
+  straipsnis: 610, 621 str.
+  nuoroda: https://ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos/administraciniu-nusizengimu-registro-anr-paslaugos/duk-2
+  busena: patikrinta
+  data: 2026-12-28
+  citata: vadovaujantis Lietuvos Respublikos administracinių nusižengimų kodekso 610 str. 4 d. administracinis nurodymas yra neskundžiamas
+  terminas:
+    kiek: 20
+    vienetas: dienos
+  pastaba: Bendra ANK tvarka.
+
+- id: bauda-inst-ird
+  teiginys: 'Administracinių bylų portalas: epaslaugos.ird.lt (Informatikos ir ryšių departamentas). Čia matai bylą ir teiki skundą.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos-3/administraciniu-nusizengimu-registro-anr-paslaugos-2/administraciniu-nusizengimu-registras-gyventojams-anr-gyventojams-2
+  busena: patikrinta
+  data: 2026-12-28
+  citata: https://epaslaugos.ird.lt
+  terminas: null
+  pastaba: null
+
+- id: bauda-inst-vmi
+  teiginys: 'VMI dėl baudos mokėjimo: Mokesčių informacijos centras, tel. +370 5 260 5060.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.vmi.lt/evmi/5257
+  busena: patikrinta
+  data: 2026-12-28
+  citata: kreipkitės Mokesčių informacijos centro telefonu +37052605060
+  terminas: null
+  pastaba: null
+
+- id: bauda-inst-unipark
+  teiginys: 'UNIPARK (privačios aikštelės): tel. +370 700 77877, el. paštas info@unipark.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://unipark.lt/kontaktai-ir-duk/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: +370 700 77877 info@unipark.lt
+  terminas: null
+  pastaba: null
+
+- id: bauda-inst-vvtat
+  teiginys: Ginčai su privačia aikštele – VVTAT, tel. +370 5 262 6760, prašymas per vtis.lt.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vvtat.lrv.lt/lt/kaip-pateikti-prasyma/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas: null
+  pastaba: null

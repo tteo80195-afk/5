@@ -1,0 +1,393 @@
+- id: atleido-dgk-terminas
+  teiginys: Jei manai, kad atleido neteisėtai, į darbo ginčų komisiją kreipkis per 1 mėnesį nuo dienos, kai sužinojai apie atleidimą.
+  aktas: Darbo kodeksas
+  straipsnis: 220 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=ac851326-a4a6-4cb1-87e2-45aadd1e6d43
+  busena: patikrinta
+  data: 2026-12-28
+  citata: neteisėto nušalinimo, neteisėto atleidimo iš darbo ir kolektyvinės sutarties pažeidimo atvejais, – per vieną mėnesį nuo tada, kai sužinojo ar turėjo sužinoti
+  terminas:
+    kiek: 1
+    vienetas: menesiai
+  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Tą patį nurodo dabartiniai VDI puslapiai: https://vdi.lrv.lt/lt/naujienos/dazniausios-darbuotoju-klaidos-kreipiantis-i-darbo-gincu-komisija-HAI/ . Šio straipsnio nėra matytoje XV-1058 (nuo 2026-11-01) keičiamų straipsnių sąrašo dalyje. '
+- id: atleido-dgk-terminas-kiti
+  teiginys: Dėl kitų pažeidimų (nesumokėtos algos, išeitinės, atostogų pinigų) į darbo ginčų komisiją kreipkis per 3 mėnesius nuo dienos, kai sužinojai.
+  aktas: Darbo kodeksas
+  straipsnis: 220 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=ac851326-a4a6-4cb1-87e2-45aadd1e6d43
+  busena: patikrinta
+  data: 2026-12-28
+  citata: į darbo ginčų komisiją su prašymu išnagrinėti darbo ginčą dėl teisės privalo kreiptis per tris mėnesius
+  terminas:
+    kiek: 3
+    vienetas: menesiai
+  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Tą patį nurodo VDI: https://vdi.lrv.lt/lt/darbo-gincai/apie-dgk/apie-darbo-gincu-komisijas/'
+- id: atleido-dgk-praleistas-terminas
+  teiginys: 'Jei praleidai terminą dėl svarbios priežasties (pvz., sunkiai sirgai), vis tiek rašyk komisijai: paprašyk terminą atnaujinti ir paaiškink, kodėl pavėlavai.'
+  aktas: Darbo kodeksas
+  straipsnis: 220 str. 2 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=ac851326-a4a6-4cb1-87e2-45aadd1e6d43
+  busena: patikrinta
+  data: 2026-12-28
+  citata: praleistas prašymo pateikimo terminas gali būti atnaujintas darbo ginčų komisijos sprendimu; tokiu atveju teikiamame prašyme turi būti nurodytos termino praleidimo priežastys
+  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. '
+- id: atleido-dgk-kaip
+  teiginys: Prašymą komisijai gali pateikti internetu per „Mano VDI“ (prisijungus per Elektroninius valdžios vartus), el. paštu, registruotu laišku arba artimiausiame VDI skyriuje. Prašymą būtina pasirašyti ranka arba el. parašu.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/dazniausios-darbuotoju-klaidos-kreipiantis-i-darbo-gincu-komisija-HAI/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: 'VDI: dažna klaida – el. paštu atsiųstas nepasirašytas prašymas.'
+- id: atleido-dgk-kaina
+  teiginys: Darbo ginčų komisijoje viskas nemokama.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vdi.lrv.lt/public/canonical/1720761221/1543/Kreipamasis_DGK.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Ar už darbo ginčų sprendimą reikia mokėti? Ne, ši valstybės teikiama procedūra yra nemokama.
+  pastaba: Bet išlaidos advokatui komisijoje nepriteisiamos.
+- id: atleido-dgk-nagrinejimas
+  teiginys: Komisija ginčą išnagrinėja per 1 mėnesį. Šį laiką gali pratęsti dar vienam mėnesiui.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vdi.lrv.lt/lt/darbo-gincai/apie-dgk/apie-darbo-gincu-komisijas/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Darbo ginčų komisijos pirmininko motyvuotu sprendimu prašymo nagrinėjimo terminas gali būti pratęstas, bet ne ilgiau kaip 1 mėnesiui.
+  terminas:
+    kiek: 1
+    vienetas: menesiai
+  pastaba: null
+- id: atleido-teismas-terminas
+  teiginys: Jei nesutinki su komisijos sprendimu, kreipkis į teismą per 1 mėnesį nuo sprendimo priėmimo dienos (ne nuo dienos, kai jį gavai).
+  aktas: Darbo kodeksas
+  straipsnis: 231 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=288198a6-60a6-4373-ba6e-02c07eadb6d3
+  busena: patikrinta
+  data: 2026-12-28
+  citata: darbo ginčo šalis per vieną mėnesį nuo darbo ginčų komisijos sprendimo priėmimo dienos turi teisę pareikšti ieškinį
+  terminas:
+    kiek: 1
+    vienetas: menesiai
+  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Šio straipsnio nėra matytoje XV-1058 (nuo 2026-11-01) keičiamų straipsnių sąrašo dalyje. '
+- id: atleido-pasekmes-neteisetas
+  teiginys: Jei komisija ar teismas pripažįsta, kad atleido neteisėtai, tave gali grąžinti į darbą. Jei negrąžina – priteisia vidutinį atlyginimą nuo atleidimo dienos (ne daugiau kaip už metus), žalą ir kompensaciją už stažą.
+  aktas: Darbo kodeksas
+  straipsnis: 218 str. 2 ir 4 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=ec107f58-4845-439a-80cf-5d5b2438eced
+  busena: patikrinta
+  data: 2026-12-28
+  citata: priteisiamas vidutinis darbo užmokestis už priverstinės pravaikštos laiką nuo atleidimo iš darbo dienos iki teismo sprendimo įvykdymo dienos, bet ne ilgiau kaip už vienerius metus
+  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Kompensacija už stažą: 1 vidutinis atlyginimas už kiekvienus 2 darbo metus, ne daugiau kaip 6.'
+- id: atleido-57-ispejimas
+  teiginys: Jei atleidžia ne dėl tavo kaltės (pvz., nereikalinga pareigybė), turi įspėti prieš 1 mėnesį. Jei dirbai trumpiau nei metus – prieš 2 savaites.
+  aktas: Darbo kodeksas
+  straipsnis: 57 str. 7 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=bdfd74cf-df31-4106-8d8e-9e278a8270a3
+  busena: patikrinta
+  data: 2026-12-28
+  citata: darbo sutartis nutraukiama įspėjus darbuotoją prieš vieną mėnesį, o jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – prieš dvi savaites
+  terminas:
+    kiek: 1
+    vienetas: menesiai
+  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Tas pats VDI atmintinėje. Šio straipsnio nėra matytoje XV-1058 (nuo 2026-11-01) keičiamų straipsnių sąrašo dalyje. '
+- id: atleido-57-ispejimas-dvigubas
+  teiginys: Įspėjimo laikas dvigubas (2 mėnesiai arba 4 savaitės), jei iki pensijos tau liko mažiau kaip 5 metai.
+  aktas: Darbo kodeksas
+  straipsnis: 57 str. 7 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=bdfd74cf-df31-4106-8d8e-9e278a8270a3
+  busena: patikrinta
+  data: 2026-12-28
+  citata: dvigubinami darbuotojams, kuriems iki įstatymų nustatyto senatvės pensijos amžiaus likę mažiau kaip penkeri metai
+  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. '
+- id: atleido-57-ispejimas-trigubas
+  teiginys: Įspėjimo laikas trigubas (3 mėnesiai arba 6 savaitės), jei augini vaiką iki 14 metų arba vaiką su negalia iki 18 metų, jei pats turi negalią arba jei iki pensijos liko mažiau kaip 2 metai.
+  aktas: Darbo kodeksas
+  straipsnis: 57 str. 7 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=bdfd74cf-df31-4106-8d8e-9e278a8270a3
+  busena: patikrinta
+  data: 2026-12-28
+  citata: trigubinami darbuotojams, kurie augina vaiką (įvaikį) iki keturiolikos metų
+  pastaba: Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Tas pats SADM ir VDI puslapiuose.
+- id: atleido-57-iseitine
+  teiginys: Atleidžiant ne dėl tavo kaltės priklauso 2 vidutinių atlyginimų išeitinė. Jei dirbai trumpiau nei metus – pusė vidutinio atlyginimo.
+  aktas: Darbo kodeksas
+  straipsnis: 57 str. 8 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=e3e17e04-3061-4e77-b872-2e2f7fc18d8c
+  busena: patikrinta
+  data: 2026-12-28
+  citata: dviejų jo vidutinių darbo užmokesčių dydžio išeitinė išmoka, o jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – pusės jo vidutinio darbo užmokesčio dydžio
+  pastaba: Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Tas pats VDI atmintinėje (2 / 0,5 VDU).
+- id: atleido-59-darbdavio-valia
+  teiginys: Darbdavys gali atleisti savo valia, bet nuo 2026 m. lapkričio 1 d. – tik dėl pagrįstos priežasties. Įspėti turi prieš 3 darbo dienas.
+  aktas: Darbo kodeksas
+  straipsnis: 59 str.
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/nuo-lapkricio-1-osios-keiciasi-darbo-kodeksas-ka-svarbu-zinoti-darbuotojams-ir-darbdaviams-Wd4/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Nuo lapkričio 1 d. darbdavys, turintis teisę taikyti šį darbo sutarties nutraukimo pagrindą, galės nutraukti darbo sutartį tik dėl pagrįstos priežasties.
+  terminas:
+    kiek: 3
+    vienetas: darbo_dienos
+  pastaba: PASIKEITĖ nuo 2026-11-01 (įstatymas Nr. XV-1058). Procedūroms, pradėtoms iki 2026-10-31, taikomos senos taisyklės. Paprašyk priežastį nurodyti raštu.
+- id: atleido-59-iseitine
+  teiginys: Atleidžiant darbdavio valia išeitinė yra ne mažesnė kaip 6 vidutiniai atlyginimai.
+  aktas: Darbo kodeksas
+  straipsnis: 59 str.
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/nuo-lapkricio-1-osios-keiciasi-darbo-kodeksas-ka-svarbu-zinoti-darbuotojams-ir-darbdaviams-Wd4/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Išlieka pareiga darbuotoją įspėti prieš tris darbo dienas ir išmokėti ne mažesnę kaip šešių jo vidutinių darbo užmokesčių dydžio išeitinę išmoką.
+  pastaba: 2026 m. VDI pranešimas apie redakciją nuo 2026-11-01.
+- id: atleido-58-kalte-iseitine
+  teiginys: Jei atleidžia dėl tavo kaltės (pažeidimo), įspėti iš anksto neprivalo ir išeitinės nemoka.
+  aktas: Darbo kodeksas
+  straipsnis: 58 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=2b3f78bd-5d10-4a1f-ad68-0e21759677e5
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: darbdavys turi teisę nutraukti darbo sutartį be įspėjimo ir nemokėti išeitinės išmokos
+  pastaba: Perskaityta teismo sprendime cituota ANKSTESNĖ redakcija; straipsnis keistas nuo 2026-11-01 (XV-1058), naujo teksto viso nemačiau, todėl ne „patikrinta“. 58 str. keistas nuo 2026-11-01, bet šią taisyklę tebenurodo ir VDI atmintinė.
+- id: atleido-58-pasiaiskinimas
+  teiginys: Prieš atleisdamas dėl kaltės darbdavys privalo paprašyti tavo rašytinio pasiaiškinimo ir duoti tam protingą laiką. Pasiaiškinimą parašyk visada.
+  aktas: Darbo kodeksas
+  straipsnis: 58 str. 4 d.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/9a5e38e0708a11f1a305c23ba1643967
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Prieš priimdamas sprendimą nutraukti darbo sutartį, darbdavys privalo pareikalauti darbuotojo rašytinio paaiškinimo
+  pastaba: 'Ištrauka iš XV-1058 (nuo 2026-11-01). LAT: vien pasiaiškinimo nepareikalavimas dar nebūtinai daro atleidimą neteisėtą.'
+- id: atleido-58-terminai
+  teiginys: Dėl pažeidimo darbdavys gali atleisti tik per 1 mėnesį nuo dienos, kai jis paaiškėjo, ir ne vėliau kaip per 6 mėnesius nuo pažeidimo. Tavo ligos ir atostogų laikas neįskaičiuojamas.
+  aktas: Darbo kodeksas
+  straipsnis: 58 str. 6 d.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/9a5e38e0708a11f1a305c23ba1643967
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: ne vėliau kaip per vieną mėnesį nuo pažeidimo paaiškėjimo dienos ir ne vėliau kaip per šešis mėnesius nuo jo padarymo dienos
+  pastaba: 'PASIKEITĖ nuo 2026-11-01: neįskaičiuojamas ligos ir atostogų laikas. Pažeidimams iki 2026-10-31 – senos taisyklės. Terminas galioja darbdaviui, ne vartotojui.'
+- id: atleido-36-isbandymas
+  teiginys: Per bandomąjį laikotarpį darbdavys gali atleisti raštu įspėjęs prieš 3 darbo dienas. Išeitinės nemoka.
+  aktas: Darbo kodeksas
+  straipsnis: 36 str. 3 d.
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/atleidimas-neislaikius-isbandymo-ka-turi-zinoti-darbdaviai-ir-darbuotojai/?lang=lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: prieš 3 darbo dienas iki darbo sutarties pasibaigimo, ir nemokėti išeitinės išmokos
+  terminas:
+    kiek: 3
+    vienetas: darbo_dienos
+  pastaba: Pats darbuotojas gali išeiti taip pat įspėjęs prieš 3 darbo dienas.
+- id: atleido-36-isbandymo-trukme
+  teiginys: Bandomasis laikotarpis – iki 3 mėnesių. Nuo 2026 m. lapkričio 1 d. dėl laikotarpio iki 6 mėnesių galima susitarti tik su tais, kurie uždirba bent 2 šalies vidutinius atlyginimus.
+  aktas: Darbo kodeksas
+  straipsnis: 36 str.
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/nuo-lapkricio-1-osios-keiciasi-darbo-kodeksas-ka-svarbu-zinoti-darbuotojams-ir-darbdaviams-Wd4/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Darbuotojams, kurių mėnesinis darbo užmokestis yra ne mažesnis nei 2 VDU, galės būti taikomas ilgesnis – iki šešių mėnesių – išbandymo terminas.
+  pastaba: PASIKEITĖ nuo 2026-11-01 (XV-1058). Terminuotoms trumpesnėms sutartims riba proporcingai mažesnė.
+- id: atleido-54-susitarimas
+  teiginys: Jei darbdavys siūlo išeiti „šalių susitarimu“, turi 5 darbo dienas pagalvoti. Neatsakei – laikoma, kad atsisakei. Neprivalai pasirašyti.
+  aktas: Darbo kodeksas
+  straipsnis: 54 str.
+  nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/?lang=lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 5
+    vienetas: darbo_dienos
+  pastaba: Ištraukos iš VDI DUK ir e-seimas DK teksto. Pasirašius atsiimti sutikimo įstatymas nenumato (VDI atstovė, LRT 2026-11).
+- id: atleido-54-iseitine
+  teiginys: Išeinant šalių susitarimu, įstatymas išeitinės dydžio nenustato – dėl jos deriesi pats ir įsirašai į susitarimą.
+  aktas: Darbo kodeksas
+  straipsnis: 54 str.
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/parasas-dar-negarantuoja-teisetumo-ka-vertina-teismai-nutraukiant-sutarti-saliu-susitarimu-kKp/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: 'Palyginimui: darbdavio iniciatyva – 2, darbdavio valia – 6 vidutiniai atlyginimai.'
+- id: atleido-55-savo-noru
+  teiginys: Jei išeini savo noru, įspėk raštu prieš 20 kalendorinių dienų. Niekas negali versti rašyti tokio prašymo.
+  aktas: Darbo kodeksas
+  straipsnis: 55 str. 1 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=ec107f58-4845-439a-80cf-5d5b2438eced
+  busena: patikrinta
+  data: 2026-12-28
+  citata: neterminuota darbo sutartis gali būti nutraukta darbuotojo rašytiniu pareiškimu, apie tai įspėjus darbdavį ne vėliau kaip prieš dvidešimt kalendorinių dienų
+  terminas:
+    kiek: 20
+    vienetas: dienos
+  pastaba: Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Sutarus su darbdaviu terminą galima trumpinti.
+- id: atleido-55-atsaukimas
+  teiginys: Prašymą išeiti savo noru gali atsiimti per 3 darbo dienas nuo padavimo. Vėliau – tik jei darbdavys sutinka.
+  aktas: Darbo kodeksas
+  straipsnis: 55 str.
+  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/10c6bfd07bd511e6a0f68fd135e6f40c/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 3
+    vienetas: darbo_dienos
+  pastaba: Svarbu, jei prašymą pasirašei spaudžiamas. Tą patį sako VDI. Viename sename dokumente – 3 kalendorinės dienos, todėl saugiau atsiimti kuo greičiau.
+- id: atleido-61-nestumas
+  teiginys: Nuo dienos, kai darbdavys sužino apie nėštumą, iki kūdikiui sukanka 4 mėnesiai, darbdavys paprastai negali nei įspėti, nei atleisti. Apie nėštumą pranešk raštu ir pridėk gydytojo pažymą.
+  aktas: Darbo kodeksas
+  straipsnis: 61 str. 1 d.
+  nuoroda: https://vdi.lrv.lt/public/canonical/1744024363/2111/Atminitn%C4%97_DS_nutraukimo%20pagrindai.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: nuo darbdavio sužinojimo apie darbuotojos nėštumą dienos
+  pastaba: 'Išimtys: šalių susitarimas, pačios darbuotojos noras, išbandymas, terminuotos sutarties pabaiga, darbdavio pabaiga.'
+- id: atleido-61-vaikas-iki-3
+  teiginys: Jei augini vaiką iki 3 metų, darbdavys negali atleisti savo iniciatyva, kai tu nekaltas.
+  aktas: Darbo kodeksas
+  straipsnis: 61 str. 3 d.
+  nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/darbo-rinka-uzimtumas/darbo-teise/garantijos/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Su darbuotojais, auginančiais vaiką (vaikus) iki trejų metų amžiaus, darbo sutartis negali būti nutraukta darbdavio iniciatyva, nesant darbuotojo kaltės
+  pastaba: Taikoma DK 57 str. 1 d. 1–3 punktų atvejams (VDI).
+- id: atleido-65-liga
+  teiginys: Jei atleidimo dieną sergi ar atostogauji, darbo pabaiga nukeliama į pirmą darbo dieną po ligos ar atostogų. Tai negalioja, kai išeini pats arba šalių susitarimu, kai baigiasi terminuota sutartis ar darbdavys bankrutuoja.
+  aktas: Darbo kodeksas
+  straipsnis: 65 str. 6 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=4c958d2c-4e90-416d-8158-14ca1caa68ce
+  busena: patikrinta
+  data: 2026-12-28
+  citata: darbuotojas yra laikinai nedarbingas arba išėjęs jam suteiktų atostogų, darbo santykių pasibaigimo diena nukeliama iki laikinojo nedarbingumo arba atostogų pabaigos
+  pastaba: Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Bankroto išimtis – iš VDI puslapio.
+- id: atleido-146-atsiskaitymas
+  teiginys: 'Paskutinę darbo dieną darbdavys turi išmokėti viską: algą, išeitinę ir pinigus už atostogas. Sumą iki vieno vidutinio atlyginimo visada turi sumokėti tą dieną, nebent atleidžiant sutarėte dėl atsiskaitymo per 10 darbo dienų.'
+  aktas: Darbo kodeksas
+  straipsnis: 146 str. 2 d.
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=adfc7bd7-7de1-4925-ae31-ebc5d0a4d65c
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: neviršijanti darbuotojo vieno mėnesio vidutinio darbo užmokesčio dydžio, visais atvejais turi būti sumokama ne vėliau kaip darbo santykių pasibaigimo dieną
+  pastaba: Perskaityta teismo sprendime cituota ANKSTESNĖ redakcija; straipsnis keistas nuo 2026-11-01 (XV-1058), naujo teksto viso nemačiau, todėl ne „patikrinta“. Straipsnis keistas nuo 2026-11-01, naują redakciją mačiau tik ištraukose (žr. atleido-146-virs-vdu).
+- id: atleido-146-virs-vdu
+  teiginys: Nuo 2026 m. lapkričio 1 d. gali susitarti, kad sumą, viršijančią vieną vidutinį atlyginimą, sumokės vėliau, bet ne vėliau kaip per 3 mėnesius. Be tavo sutikimo atidėti negali.
+  aktas: Darbo kodeksas
+  straipsnis: 146 str. 2 d.
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/nuo-lapkricio-1-osios-keiciasi-darbo-kodeksas-ka-svarbu-zinoti-darbuotojams-ir-darbdaviams-Wd4/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: likusi suma turės būti išmokėta ne vėliau kaip per tris mėnesius nuo darbo santykių pasibaigimo
+  terminas:
+    kiek: 3
+    vienetas: menesiai
+  pastaba: PASIKEITĖ nuo 2026-11-01 (XV-1058).
+- id: atleido-atostogos-kompensacija
+  teiginys: Kai darbas baigiasi, už nepanaudotas atostogas priklauso pinigai.
+  aktas: Darbo kodeksas
+  straipsnis: 127 str. 6 d.
+  nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/?lang=lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Išimties atleistiems dėl kaltės neradau, bet dabartinio DK teksto viso nemačiau.
+- id: atleido-atostogos-3-metai
+  teiginys: Teisė į senas atostogas ir pinigus už jas dingsta po 3 metų. Nuo 2027 m. sausio 1 d. prarandamos nepanaudotos atostogos už 2023 metus, nebent negalėjai jų pasiimti.
+  aktas: Darbo kodeksas
+  straipsnis: 127 str. 5 d.
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/vdi-primena-nepanaudotos-kasmetines-atostogos-gali-buti-prarastos-nuo-2027-m-sausio-1-d-dalis-darbuotoju-neteks-teises-i-sukauptas-atostogas-ROo/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 3
+    vienetas: metai
+  pastaba: KEIČIASI 2027-01-01. Skaičiuojama nuo kalendorinių metų, kuriais įgyta teisė į visas atostogas, pabaigos.
+- id: atleido-uzt-registracija
+  teiginys: Užimtumo tarnyboje registruokis kitą dieną po paskutinės darbo dienos. Griežto termino nėra, bet kol neužsiregistravęs, išmokos negausi.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://uzt.lt/darbo-ieskantiems/aktualus-klausimai
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: nėra nustatytų terminų, per kuriuos galima ar būtina įsiregistruoti, nutraukus darbo santykius
+  pastaba: Senesniame UŽT puslapyje minimos 3 darbo dienos – prieštarauja. Paskutinę darbo dieną registruotis nereikėtų. Tikslaus puslapio, iš kurio ši ištrauka, paieška nenurodė (vienas iš uzt.lt).
+- id: atleido-nedarbo-stazas
+  teiginys: Nedarbo išmoką gausi, jei per paskutinius 24 mėnesius iki bedarbio statuso turi bent 12 mėnesių nedarbo draudimo stažo.
+  aktas: Nedarbo socialinio draudimo įstatymas
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/darbo-ismokos/gauti-nedarbo-ismoka-bedarbio-statusas-suteiktas-2026-m-liepos-1-d-ir-veliau
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: 'PASIKEITĖ nuo 2026-07-01: buvo 30 mėnesių, dabar 24. Laikas, kai gavai nedarbo išmoką, į stažą nebeįskaičiuojamas.'
+- id: atleido-nedarbo-prasymas
+  teiginys: Prašymą dėl nedarbo išmokos pateik Užimtumo tarnybai arba „Sodrai“ per 12 mėnesių nuo bedarbio statuso gavimo.
+  aktas: Nedarbo socialinio draudimo įstatymas
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/darbo-ismokos/gauti-nedarbo-ismoka-bedarbio-statusas-suteiktas-2026-m-liepos-1-d-ir-veliau
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: pateikę prašymą skirti nedarbo išmoką per 12 mėnesių nuo bedarbio statuso įgijimo dienos
+  terminas:
+    kiek: 12
+    vienetas: menesiai
+  pastaba: null
+- id: atleido-nedarbo-nuo-kada
+  teiginys: Nedarbo išmoka skiriama nuo 8 dienos po bedarbio statuso gavimo ir mokama 9 mėnesius.
+  aktas: Nedarbo socialinio draudimo įstatymas
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/darbo-ismokos/gauti-nedarbo-ismoka-bedarbio-statusas-suteiktas-2026-m-liepos-1-d-ir-veliau
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Nuo 8 dienos po bedarbio statuso įgijimo dienos.
+  pastaba: Pinigai pervedami už praėjusį mėnesį, ne anksčiau kaip 20 dieną. Ar gauta išeitinė atideda išmoką, dabartiniame šaltinyje nepatvirtinta (sename įstatymo projekte buvo 1 mėn. atidėjimas).
+- id: atleido-ilgalaikio-darbo-ismoka
+  teiginys: Jei pas tą patį darbdavį dirbai 5 metus ar ilgiau ir atleido be tavo kaltės (57 str.), „Sodra“ gali skirti papildomą ilgalaikio darbo išmoką. Prašymą pateik per 12 mėnesių nuo atleidimo.
+  aktas: Garantijų darbuotojams jų darbdaviui tapus nemokiam ir ilgalaikio darbo išmokų įstatymas
+  straipsnis: 9 str. 1 d.
+  nuoroda: https://sodra.lt/ismokos/darbo-ismokos/gauti-ilgalaikio-darbo-ismoka
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 12
+    vienetas: menesiai
+  pastaba: Skiriama ne anksčiau kaip po 3 mėnesių nuo atleidimo. Biudžetinių įstaigų darbuotojams moka buvęs darbdavys. 2023 m. „Sodros“ naujienoje minimi 6 mėn. – sena.
+- id: atleido-inst-vdi
+  teiginys: 'Valstybinė darbo inspekcija: nemokamos konsultacijos tel. +370 5 213 9772, I–IV 9.00–15.00, V 9.00–14.00 (pietūs 12.00–13.00).'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vdi.lrv.lt/lt/struktura-ir-kontaktine-informacija/asmenu-aptarnavimas/?lang=lt
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: I-IV 9.00–15.00 val., V 9.00–14.00 val. pertrauka 12.00–13.00 val.
+  pastaba: 'Vilniaus adresas nuo 2026-04-27: Mindaugo g. 12.'
+- id: atleido-inst-dgk
+  teiginys: 'Darbo ginčų komisijos veikia prie Valstybinės darbo inspekcijos: el. p. info@vdi.lt, internetu per „Mano VDI“.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://vdi.lrv.lt/lt/darbo-gincai/apie-dgk/apie-darbo-gincu-komisijas/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: 'El. paštas – iš VDI pavyzdinės prašymo formos; formos: https://vdi.lrv.lt/lt/norminiais-aktais-nustatytos-formos/'
+- id: atleido-inst-uzt
+  teiginys: 'Užimtumo tarnyba: tel. +370 5 250 0883, el. p. info@uzt.lt, registracija internetu uzt.lt.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://uzt.lt/bendra-informacija/kontaktai
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Tas pats numeris nurodytas ir „Sodrai“. Darbo laikas puslapyje nurodytas prieštaringai.
+- id: atleido-inst-sodra
+  teiginys: '„Sodra“: tel. +370 5 250 0883, I–IV 8.00–17.00, V 9.00–15.45.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/kontaktai/sodros-informacijos-centras
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Trumpasis numeris 1883 pagal „Sodros“ naujieną veikė tik iki 2025 m. rugsėjo pabaigos – nenaudoti.
