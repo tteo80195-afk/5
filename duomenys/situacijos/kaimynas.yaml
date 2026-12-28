@@ -11,7 +11,7 @@ klausimai:
     klausimas: Kas nutiko?
     atsakymai:
       - {id: triuksmas, tekstas: Kaimynas triukšmauja, i: kada_triuksmas}
-      - {id: uzliejo, tekstas: Užliejo mano butą, i: is_kur}
+      - {id: uzliejo, tekstas: Užliejo mano butą, i: bega}
       - {id: grasina, tekstas: Kaimynas grasina arba smurtauja, i: "pabaiga:pavojus"}
   kada_triuksmas:
     klausimas: Kada triukšmauja?
@@ -19,6 +19,11 @@ klausimai:
       - {id: dabar, tekstas: "Dabar, vakare ar naktį", paaiskinimas: "Nuo 19 iki 7 valandos", i: "pabaiga:triuksmas_dabar"}
       - {id: nuolat, tekstas: "Nuolat, vakarais ar naktimis", i: "pabaiga:triuksmas_nuolat"}
       - {id: diena, tekstas: Dieną, paaiskinimas: "Remontas, muzika, šuo", i: "pabaiga:triuksmas_diena"}
+  bega:
+    klausimas: Ar vanduo dar bėga?
+    atsakymai:
+      - {id: taip, tekstas: Taip arba nežinau, i: is_kur}
+      - {id: ne, tekstas: "Ne, jau nebebėga", i: is_kur}
   is_kur:
     klausimas: Iš kur atbėgo vanduo?
     atsakymai:
@@ -57,6 +62,8 @@ pabaigos:
     pirmas: laiskas-kaimynui
     santrauka: "Dėl dieninio triukšmo pirmiausia padeda pokalbis ir aiškus raštas su siūlomu laiku."
   uzliejo:
+    kitaip:
+      - {kai: {bega: [ne], bukle: [yra, nezinoma]}, antraste: "Nufotografuok žalą ir šiandien paprašyk surašyti aktą", pirmas: fotografuok, santrauka: "Žalą paprastai atlygina tas, iš kurio buto ar vamzdžio atbėgo vanduo. Tau reikia įrodymų."}
     antraste: "Pirma saugokis elektros, tada stabdyk vandenį ir fotografuok"
     pirmas: elektra
     skubu_pirmas: teismas
@@ -73,6 +80,11 @@ pabaigos:
     etapas: true
     antraste: "Sutiko atlyginti? Surašykite sumą ir dieną"
     pirmas: ss-rastu
+    terminas: [senatis]
+    skubu: "Laikas kreiptis į teismą baigiasi. Skambink teisininkui"
+    praejo: "Laikas kreiptis į teismą praėjo. Pasitark su teisininku"
+    skubu_pirmas: ss-teismas
+    praejo_pirmas: ss-teismas
     santrauka: "Žodinis pažadas pinigų dar neduoda. Trumpas raštas su suma ir diena padės, jei vėliau persigalvos."
   nurimo:
     etapas: true
@@ -131,7 +143,7 @@ eiga:
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: "Laimėjau, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau, dokumentas: prasymas-vykdyti}
-      - {id: pralaimejau, tekstas: Pralaimėjau arba priteisė mažai, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Pralaimėjau arba priteisė mažai, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [triuksmas_diena]}
     klausimas: Ką atsakė kaimynas?
     atsakymai:
@@ -170,7 +182,7 @@ eiga:
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: Teismas liepė netriukšmauti, diena: "Kurią dieną priimtas sprendimas?", i: laimejau_triuksmas, dokumentas: prasymas-vykdomojo}
-      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau_triuksmas, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau_triuksmas, dokumentas: santrauka-skundui}
 sablonai:
   teismas:
     terminas: [senatis]
@@ -187,7 +199,7 @@ sablonai:
     atsake_pvz: "Sako, kad vamzdis trūko savaime ir jis nekaltas."
     prasau_pvz: "Atgauti 600 eurų už remontą."
   laimejau:
-    inst: antstolis
+    inst: kaimynas
     lauko_id: kam
     laukas: *kam
     laimejus_primink: "Nusiųsk kitai pusei laišką: kiek ir iki kada sumokėti, į kurią sąskaitą. Parašyk, kad paskui kreipsiesi į antstolį."
@@ -199,7 +211,7 @@ sablonai:
     atsake_pvz: "Teismas nusprendė, kad neįrodyta, iš kur bėgo vanduo."
     kodel_pvz: "Teismas neatsižvelgė į administratoriaus aktą."
     kainos_teiginiai: [depozitas-ieskinys-kaina]
-    kiti_keliai: "Jei skųsti neverta, paklausk savo draudiko, ar žalą padengtų tavo buto draudimas. Taip pat gali siūlyti susitarti dėl mažesnės sumos."
+    kiti_keliai: "Jei skųsti neverta, siūlyk kitai pusei susitarti dėl mažesnės sumos arba mokėti dalimis."
   teismas_triuksmas:
     sablonas: teismas
     laukas: &triuks {id: kam, etikete: Kaimyno vardas arba buto numeris, pvz: "12 buto gyventojas"}
@@ -207,6 +219,7 @@ sablonai:
     paantraste: DĖL NUOLATINIO KAIMYNO TRIUKŠMO
     antraste: "Niekas nepadeda? Teismo gali prašyti sustabdyti triukšmą"
     santrauka: "Čia laimi įrodymai: užrašai su datomis, policijos iškvietimai, liudytojai. Su jais eik pas teisininką."
+    termino_kur: policija
     sprendimo_etikete: Kada gavai paskutinį atsakymą
     padaryta: "Dėl triukšmo jau kreipiausi raštu ir į namo administratorių. Triukšmas nesiliauja."
     termino_veiksmas: "Policijos paprašyk pažymos apie iškvietimus tavo adresu. Teisme ji parodys, kad triukšmas kartojasi."
@@ -305,7 +318,7 @@ sablonai:
     inst: policija
     lauko_id: istaiga
     laukas: {id: istaiga, etikete: Policijos komisariatas, pvz: Kauno apskrities vyriausiasis policijos komisariatas}
-    ko_pvz: "ištirti kaimyno grasinimus ir mane apsaugoti"
+    ko_pvz: "ištirti kaimyno grasinimus ir apsaugoti nuo jų"
     atsake_pvz: "Pažeidimo nenustatė."
     kodel_pvz: "Grasina ne pirmą kartą, turiu žinutes ir liudytoją. Bijau išeiti iš namų."
   istaiga:
@@ -360,9 +373,9 @@ veiksmai:
   - {id: administratoriui, kai: {pabaiga: [triuksmas_diena, triuksmas_nuolat, triuksmas_dabar]}, kada: savaite, tekstas: "Pranešk namo administratoriui ar bendrijai. Paklausk, kokios namo ir savivaldybės tvarkos taisyklės.", kur: administratorius, teiginiai: [kaimynas-remontas-laikas]}
   - {id: suo, kai: {pabaiga: [triuksmas_diena]}, kada: veliau, tekstas: "Jei nuolat loja šuo ir pokalbis nepadeda, parašyk savivaldybei.", kur: savivaldybe, teiginiai: [kaimynas-suns-lojimas]}
   - {id: atsakymas-policijos, kai: {pabaiga: [triuksmas_nuolat, triuksmas_dabar, istaiga, triuksmas_adm]}, kada: veliau, tekstas: "Kai atsitinka dar kartą, vėl kviesk policiją. Kiekvienas iškvietimas yra įrodymas."}
-  - {id: elektra, kai: {pabaiga: [uzliejo]}, kada: dabar, tekstas: "Jei vanduo bėga prie lizdų, lempų ar skydelio, nieko ten neliesk. Išeik iš to kambario ir skambink 112.", kaip: ["Elektrą išjunk tik tada, kai skydelis sausas ir gali jį pasiekti sausomis kojomis."], kur: "112", teiginiai: [bendra-112-kada]}
+  - {id: elektra, kai: {pabaiga: [uzliejo], ne: {bega: [ne]}}, kada: dabar, tekstas: "Jei vanduo bėga prie lizdų, lempų ar skydelio, nieko ten neliesk. Išeik iš to kambario ir skambink 112.", kaip: ["Elektrą išjunk tik tada, kai skydelis sausas ir gali jį pasiekti sausomis kojomis."], kur: "112", teiginiai: [bendra-112-kada]}
   - id: sustabdyk
-    kai: {pabaiga: [uzliejo]}
+    kai: {pabaiga: [uzliejo], ne: {bega: [ne]}}
     kada: dabar
     tekstas: "Jei vanduo dar bėga ir prieiti saugu, užsuk sklendę ir skambink namo avarinei tarnybai."
     kaip: ["Jei bėga iš kito buto, paprašyk kaimyno užsukti vandenį pas jį."]
@@ -380,11 +393,12 @@ veiksmai:
   - {id: pretenzija-adm, kai: {pabaiga: [uzliejo], is_kur: [bendras]}, kada: savaite, tekstas: "Nusiųsk pretenziją namo administratoriui ar bendrijai.", dokumentas: pretenzija, kur: administratorius, teiginiai: [kaimynas-zala-bendri-vamzdziai]}
   - {id: draudiko-gincas, kai: {pabaiga: [uzliejo], draustas: [taip, nezinau]}, kada: veliau, tekstas: "Jei tavo draudikas moka per mažai, rašyk jam skundą. Po to gali kreiptis į Lietuvos banką {t:kaimynas-lb-terminas} nuo tavo skundo draudikui.", kur: lietuvos-bankas, teiginiai: [kaimynas-draudiko-atsakymas]}
   - {id: teismas, iki: [senatis], praejus: "Laikas kreiptis į teismą galėjo praeiti. Pasitark su teisininku, ar jį dar galima atnaujinti.", kai: {pabaiga: [uzliejo]}, kada: veliau, tekstas: "Jei kaltininkas nemoka, kreipkis į teismą {t:kaimynas-zala-senatis} nuo dienos, kai sužinojai apie žalą. Pirma pasitark su teisininku.", kur: teisine-pagalba}
+  - {id: pr-draudikas, kai: {pabaiga: [pralaimejau], draustas: [taip, nezinau]}, kada: savaite, tekstas: "Paklausk savo draudiko, ar žalą padengtų tavo buto draudimas.", kur: draudikas}
   - {id: ss-rastu, kai: {pabaiga: [susitare]}, kada: siandien, tekstas: "Surašykite susitarimą: suma, diena, sąskaita. Pasirašykite abu.", dokumentas: susitarimas-zala}
   - {id: ss-atsargiai, kai: {pabaiga: [susitare]}, kada: siandien, tekstas: "Nerašyk, kad pretenzijų neturi, kol negavai visų pinigų. Pasitikrink, ar išdžiūvus neatsirado naujos žalos.", teiginiai: [kaimynas-zala-visa]}
   - {id: ss-draudikas, kai: {pabaiga: [susitare]}, kada: savaite, tekstas: "Jei moka kitos pusės draudikas, paprašyk bylos numerio ir paklausk, kada perves pinigus.", kur: draudikas}
   - {id: ss-diena, kai: {pabaiga: [susitare]}, kada: savaite, tekstas: "Įsirašyk mokėjimo dieną į kalendorių. Jei pinigų nebus, grįžk čia ir pažymėk."}
-  - {id: ss-teismas, kai: {pabaiga: [susitare]}, kada: veliau, tekstas: "Nesumokėjo? Į teismą dėl žalos kreipkis {t:kaimynas-zala-senatis} nuo dienos, kai apie ją sužinojai.", kur: teisine-pagalba, teiginiai: [kaimynas-zala-senatis]}
+  - {id: ss-teismas, iki: [senatis], praejus: "Laikas kreiptis į teismą galėjo praeiti. Pasitark su teisininku, ar jį dar galima atnaujinti.", kai: {pabaiga: [susitare]}, kada: veliau, tekstas: "Nesumokėjo? Į teismą dėl žalos kreipkis {t:kaimynas-zala-senatis} nuo dienos, kai apie ją sužinojai.", kur: teisine-pagalba, teiginiai: [kaimynas-zala-senatis]}
   - {id: nu-zinute, kai: {pabaiga: [nurimo]}, kada: siandien, tekstas: "Parašyk kaimynui trumpą ir mandagią žinutę: ką sutarėte ir ačiū.", dokumentas: patvirtinimas-kaimynui}
   - {id: nu-uzrasai, kai: {pabaiga: [nurimo]}, kada: siandien, tekstas: "Triukšmo užrašų ir įrašų neištrink. Padėk juos į vieną vietą."}
   - {id: nu-adm, kai: {pabaiga: [nurimo]}, kada: savaite, tekstas: "Jei rašei administratoriui, pranešk, kad problema išspręsta.", kur: administratorius}
@@ -399,13 +413,14 @@ veiksmai:
   - {id: lt-policija, kai: {pabaiga: [laimejau_triuksmas]}, kada: veliau, tekstas: "Vakare ir naktį vis tiek kviesk policiją. Pasakyk, kad yra ir teismo sprendimas.", kur: "112", teiginiai: [kaimynas-kviesti-policija]}
 terminai:
   - {id: prokuroras, kai: {pabaiga: [pavojus_policija], atsakas: [atsisake]}, pavadinimas: Skundas prokurorui, nuo: atsakas_data, teiginys: bendra-prokuroras-terminas, neperkelti: true, istaigoje: true, praleidus: "Skundą vis tiek paduok šiandien. Paprašyk atnaujinti terminą ir nurodyk svarbią priežastį."}
-  - {id: senatis, lieka: [uzliejo], kai: {pabaiga: [uzliejo, teismas]}, pavadinimas: Vėliausia diena kreiptis į teismą dėl žalos, nuo: uzliejimo_data, teiginys: kaimynas-zala-senatis, praleidus: "Pasitark su teisininku, ar terminą dar galima atnaujinti."}
+  - {id: senatis, lieka: [uzliejo], kai: {pabaiga: [uzliejo, susitare, teismas]}, pavadinimas: Vėliausia diena kreiptis į teismą dėl žalos, nuo: uzliejimo_data, teiginys: kaimynas-zala-senatis, praleidus: "Pasitark su teisininku, ar terminą dar galima atnaujinti."}
 dokumentai:
   - id: pranesimas-policijai
     kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat, pavojus]}
     pavadinimas: Pranešimas policijai
     paaiskinimas: "Kas, kur ir kada vyko. Tekstą gali įklijuoti epolicija.lt."
     laukai:
+      - {id: kam_gresia, kai: {pabaiga: [pavojus]}, etikete: "Kam gresia pavojus: tau ar kitam žmogui?", tipas: pasirinkimas, variantai: [{id: man, tekstas: Man}, {id: kitam, tekstas: Kitam žmogui}]}
       - {id: vieta, etikete: Kur tai vyksta, pvz: "Gatvės g. 1, 12 butas, Miestas"}
       - {id: kas_daro, etikete: Kas tai daro, pvz: "12 buto gyventojas, vardo nežinau"}
       - {id: laikai, etikete: Kada tai vyko, tipas: ilgas, pvz: "Gruodžio 20 d. nuo 23 iki 2 val., gruodžio 22 d. nuo 22 iki 1 val."}
@@ -421,7 +436,9 @@ dokumentai:
       - "Kas vyko: {{aprasymas}}"
       - {jei: liudytojai, tekstas: "Tai gali patvirtinti: {{liudytojai}}."}
       - {kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat]}, tekstas: "Prašau įvertinti, ar pažeista viešoji rimtis, ir imtis priemonių {{str:kaimynas-bauda-pirma}}."}
-      - {kai: {pabaiga: [pavojus]}, tekstas: "Bijau dėl savo saugumo. Prašau pradėti tyrimą ir imtis priemonių mane apsaugoti."}
+      - {kai: {pabaiga: [pavojus], kam_gresia: [man]}, tekstas: "Bijau dėl savo saugumo."}
+      - {kai: {pabaiga: [pavojus], kam_gresia: [kitam]}, tekstas: "Pavojus gresia ne man, o kitam žmogui. Bijau dėl to žmogaus saugumo."}
+      - {kai: {pabaiga: [pavojus]}, tekstas: "Prašau pradėti tyrimą ir imtis priemonių, kad niekas nenukentėtų."}
       - "Galiu duoti paaiškinimus ir perduoti įrašus. Prašau raštu pranešti pareiškimo numerį ir koks sprendimas priimtas."
     priedai: [Triukšmo ar įvykių užrašai, Garso ar vaizdo įrašai]
     kaip_pateikti: ["Atidaryk epolicija.lt, prisijunk ir įklijuok tekstą.", "Jei internetu nepavyksta, nunešk į komisariatą.", "Jei pavojus gresia dabar, neberašyk. Skambink 112."]
@@ -616,7 +633,7 @@ telefonai:
   - {id: ss-tel, kai: {pabaiga: [susitare]}, kam: draudikas, tikslas: Skambutis draudikui dėl išmokos, sakyk: ["Laba diena. Užliejo mano butą. Kaltininkas sutinka atlyginti žalą. Noriu sužinoti, ar pinigus mokėsite jūs."], klausk: ["Koks bylos numeris?", "Kokių dokumentų trūksta?", "Kada pervesite pinigus?"], uzsirasyk: [Bylos numeris, Mokėjimo diena]}
   - {id: nu-tel, kai: {pabaiga: [nurimo, triuksmas_adm]}, kam: administratorius, tikslas: Skambutis namo administratoriui, sakyk: ["Laba diena. Skambinu dėl triukšmo mūsų name. Noriu pasakyti, kokia padėtis dabar."], klausk: ["Kokios triukšmo taisyklės mūsų name?", "Kam pranešti, jei triukšmas kartosis?"], uzsirasyk: [Su kuo kalbėjai, Ką pažadėjo]}
   - {id: lt-tel, kai: {pabaiga: [laimejau_triuksmas]}, kam: antstolis, tikslas: Klausimas dėl sprendimo vykdymo, sakyk: ["Laba diena. Teismas įpareigojo kaimyną netriukšmauti, bet jis sprendimo nesilaiko."], klausk: ["Kaip pateikti vykdomąjį raštą?", "Ką galite padaryti, jei jis ir toliau nevykdys?", "Ar reikia mokėti iš anksto?"], uzsirasyk: [Antstolio vardas, Reikalingi dokumentai]}
-  - {id: t112-pavojus, kai: {pabaiga: [pavojus, pavojus_policija]}, kam: "112", tikslas: Skambutis 112, sakyk: ["Man grasina arba mane muša.", "Pasakyk savo adresą, aukštą ir vardą.", "Pasakyk, ar kas sužeistas, ar yra ginklas ir ar tas žmogus dar šalia."], klausk: ["Kada atvyks pareigūnai?", "Ką man daryti, kol laukiu?"], uzsirasyk: [Skambučio laikas, Pareigūnų vardai]}
+  - {id: t112-pavojus, kai: {pabaiga: [pavojus, pavojus_policija]}, kam: "112", tikslas: Skambutis 112, sakyk: ["Kaimynas grasina arba muša žmogų. Reikia pagalbos.", "Pasakyk, kam gresia pavojus: tau ar kitam žmogui.", "Pasakyk savo adresą, aukštą ir vardą.", "Pasakyk, ar kas sužeistas, ar yra ginklas ir ar tas žmogus dar šalia."], klausk: ["Kada atvyks pareigūnai?", "Ką man daryti, kol laukiu?"], uzsirasyk: [Skambučio laikas, Pareigūnų vardai]}
   - {id: t112, kai: {pabaiga: [triuksmas_dabar]}, kam: "112", tikslas: Skambutis 112, sakyk: ["Laba diena. Kaimynas triukšmauja ir nenutyla. Mano adresas toks, aukštas toks.", "Pasakyk, koks triukšmas ir kiek laiko trunka."], klausk: ["Kada atvyks pareigūnai?", "Ką man daryti, kol laukiu?"], uzsirasyk: [Skambučio laikas, Pareigūnų vardai]}
   - {id: adm, kai: {pabaiga: [triuksmas_nuolat, triuksmas_diena]}, kam: administratorius, tikslas: Skambutis namo administratoriui, sakyk: ["Laba diena. Kaimynas nuolat triukšmauja. Turiu užrašus su datomis.", "Prašau priminti jam namo taisykles."], klausk: ["Kokios triukšmo ir remonto taisyklės mūsų name?", "Ar skundėsi ir kiti gyventojai?"], uzsirasyk: [Su kuo kalbėjai, Ką pažadėjo]}
   - {id: avarine, kai: {pabaiga: [uzliejo]}, kam: avarine, tikslas: Skambutis avarinei tarnybai, sakyk: ["Laba diena. Bėga vanduo, užliejo butą. Mano adresas toks, aukštas toks.", "Vanduo dar bėga arba jau sustojo."], klausk: ["Kada atvyksite?", "Kur mūsų name užsukti vandenį?", "Ar duosite darbų akto kopiją?"], uzsirasyk: [Skambučio laikas, Meistro vardas, Gedimo priežastis]}
@@ -650,4 +667,4 @@ teisininkas:
   - {kai: {pabaiga: [uzliejo]}, tekstas: "Žala didelė, o kaimynas ar administratorius neigia kaltę."}
   - {kai: {pabaiga: [uzliejo]}, tekstas: "Neaišku, kas atsako už vamzdį ar stogą."}
   - {kai: {pabaiga: [triuksmas_nuolat, triuksmas_diena, triuksmas_dabar]}, tekstas: "Policijos iškvietimai nepadeda ir nori kreiptis į teismą."}
-  - {kai: {pabaiga: [pavojus]}, tekstas: "Tau grasina ar smurtauja. Teisininkas paaiškins, kokios apsaugos gali prašyti. Jei smurtauja namų žmogus, policija gali skirti apsaugos orderį 15 parų.", teiginiai: [kaimynas-smurtas-orderis]}
+  - {kai: {pabaiga: [pavojus]}, tekstas: "Kaimynas grasina ar smurtauja. Teisininkas paaiškins, kokios apsaugos gali prašyti. Jei smurtauja namų žmogus, policija gali skirti apsaugos orderį 15 parų.", teiginiai: [kaimynas-smurtas-orderis]}

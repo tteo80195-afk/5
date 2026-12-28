@@ -116,7 +116,7 @@ describe('U42: pavojaus ir vienatvės žodžiai', () => {
 });
 
 describe('U50: užliejimas ir atsakomybė be kaltės', () => {
-  const a = { kas: 'uzliejo', is_kur: 'butas', uzliejimo_data: '2026-12-10', draustas: 'ne' };
+  const a = { kas: 'uzliejo', bega: 'ne', is_kur: 'butas', uzliejimo_data: '2026-12-10', draustas: 'ne' };
   it.each([['iranga', /net tada, jei nesate/, /pagal bendras taisykles|atsuktas vanduo/], ['ciaupas', /atsuktas vanduo/, /6\.266/], ['nezinau', /6\.266[\s\S]*pagal bendras taisykles/, /atsuktas vanduo/]])('pretenzija: %s', (kas_virsuje, yra, nera) => {
     const t = dok(plan('kaimynas', { ...a, kas_virsuje }), 'pretenzija').tekstas;
     expect(t).toMatch(yra);

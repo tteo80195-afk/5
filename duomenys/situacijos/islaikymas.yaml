@@ -205,13 +205,13 @@ eiga:
     atsakymai:
       - {id: laimejau, tekstas: Teismas priteisė išlaikymą, diena: "Kurią dieną priimtas sprendimas?", irasyk: {priteista: taip}, i: antstoliui, antraste: "Išlaikymas priteistas. Dabar pasirūpink, kad pinigai ateitų", santrauka: "Pats teismas pinigų neperveda. Jei įmoka neateina laiku, nelauk ir eik pas antstolį.", dokumentas: prasymas-antstoliui}
       - {id: atsisake, tekstas: "Kita pusė prieštarauja, byla dar vyksta", diena: "Kurią dieną gavai atsiliepimą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: pralaimejau, tekstas: Teismas atsisakė arba priteisė per mažai, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Teismas atsisakė arba priteisė per mažai, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [tevyste], saugu: [ne]}
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: Nustatė tėvystę ir priteisė išlaikymą, diena: "Kurią dieną priimtas sprendimas?", irasyk: {priteista: taip}, i: antstoliui, dokumentas: prasymas-antstoliui}
       - {id: atsisake, tekstas: "Kita pusė prieštarauja, byla dar vyksta", diena: "Kurią dieną tai sužinojai?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: pralaimejau, tekstas: Teismas atsisakė, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Teismas atsisakė, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [tevyste]}
     klausimas: Ką atsakė į pasiūlymą pripažinti tėvystę?
     atsakymai:
@@ -224,7 +224,7 @@ eiga:
       - {id: laimejau, tekstas: Teismas sumą sumažino, diena: "Kurią dieną priimtas sprendimas?", i: sumazinta, dokumentas: pranesimas-suma}
       - {id: puse, tekstas: Kitas tėvas ar mama sutinka su mažesne suma, diena: "Kurią dieną sutiko?", i: susitarta, dokumentas: susitarimas-islaikymui}
       - {id: atsisake, tekstas: Kitas tėvas ar mama nesutinka, diena: "Kurią dieną atsakė?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: pralaimejau, tekstas: Teismas sumažinti nesutiko, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Teismas sumažinti nesutiko, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [antstolis_ne]}
     klausimas: Ką davė skundas?
     atsakymai:
@@ -249,17 +249,17 @@ eiga:
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: Teismas sumą sumažino, diena: "Kurią dieną priimtas sprendimas?", i: sumazinta, dokumentas: pranesimas-suma}
-      - {id: pralaimejau, tekstas: Teismas sumažinti nesutiko, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Teismas sumažinti nesutiko, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [teismas], priteista: [taip]}
     klausimas: Ką teismas nusprendė dėl antstolio?
     atsakymai:
       - {id: laimejau, tekstas: Įpareigojo antstolį vykdyti, diena: "Kurią dieną kreipeisi į antstolį pirmą kartą?", dienai: antstolio_data, irasyk: {ratas: antras}, i: sodra, dokumentas: prasymas-sodrai}
-      - {id: pralaimejau, tekstas: Mano skundą atmetė, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Mano skundą atmetė, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [teismas]}
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: Teismas priteisė išlaikymą, diena: "Kurią dieną priimtas sprendimas?", irasyk: {priteista: taip}, i: antstoliui, antraste: "Išlaikymas priteistas. Dabar pasirūpink, kad pinigai ateitų", santrauka: "Pats teismas pinigų neperveda. Jei įmoka neateina laiku, nelauk ir eik pas antstolį.", dokumentas: prasymas-antstoliui}
-      - {id: pralaimejau, tekstas: Teismas atsisakė arba priteisė per mažai, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Teismas atsisakė arba priteisė per mažai, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
 sablonai:
   antstolis_tyli:
     sablonas: istaiga
