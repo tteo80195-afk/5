@@ -39,7 +39,9 @@ describe('įstaiga tyli: raštas neteigia to, ko nėra', () => {
     const p = tyli(kas, '2026-12-27');
     expect(p.bukle).toBe('laukia');
     expect(p.antraste).toContain('dar nesiųsk');
-    expect(p.veiksmai.siandien.map((v) => v.dokumentas)).not.toContain('skundas-del-tylejimo');
+    expect(p.veiksmai.siandien.map((v) => v.id)).toContain('t-pasiruosk');
+    expect(p.veiksmai.veliau.map((v) => v.id)).toContain(kas === 'sodra' ? 't-skundas-s' : 't-skundas');
+    expect(p.antraste + p.santrauka).not.toContain('..');
     expect(tekstas(p, 'skundas-del-tylejimo')).not.toContain('Šis laikas baigėsi');
   });
   it('laikas baigėsi: skundas šiandien, terminas skaičiuojamas nuo atsakymo laiko pabaigos', () => {

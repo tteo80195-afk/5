@@ -78,7 +78,7 @@ eiga:
     atsakymai:
       - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
       - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba dar turi laiko iki {data}. Pasiruošk iš anksto", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
+      - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba iki {data} dar turi laiko. Pasiruošk iš anksto", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
   - kai: {pabaiga: [skundas_lagk]}
     klausimas: Kuo baigėsi skundas?
     atsakymai:

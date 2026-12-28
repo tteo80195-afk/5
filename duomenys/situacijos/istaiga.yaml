@@ -72,7 +72,7 @@ eiga:
       - {id: laimejau, tekstas: Įstaigai liepė atsakyti, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
       - {id: atsisake, tekstas: Įstaiga atsakė ir atsisakė, diena: "Kurią dieną gavai atsisakymą?", dienai: gauta_sodra, i: skundas_sodra, dokumentas: skundas-istaigai}
       - {id: atmete, tekstas: Skundą dėl tylėjimo atmetė, diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: tyli, tekstas: Į skundą niekas neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba dar turi laiko iki {data}. Pasiruošk iš anksto", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
+      - {id: tyli, tekstas: Į skundą niekas neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba iki {data} dar turi laiko. Pasiruošk iš anksto", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
   - kai: {pabaiga: [tyli], ne: {kas: [sodra]}}
     klausimas: Kas nutiko po skundo dėl tylėjimo?
     atsakymai:
@@ -85,7 +85,7 @@ eiga:
     atsakymai:
       - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
       - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba dar turi laiko iki {data}. Pasiruošk iš anksto", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
+      - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba iki {data} dar turi laiko. Pasiruošk iš anksto", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
   - kai: {pabaiga: [skundas_lagk]}
     klausimas: Kuo baigėsi skundas?
     atsakymai:
@@ -222,7 +222,8 @@ veiksmai:
   - {id: l-skaiciuok, kai: {pabaiga: [laukiu], ne: {kas: [sodra]}}, kada: savaite, tekstas: "Pažymėk kalendoriuje dieną, kai baigiasi laikas atsakyti. Nuo jos skaičiuojamas laikas skųstis dėl tylėjimo.", kur: lagk, teiginiai: [lagk-tyli]}
   - {id: l-skaiciuok-s, kai: {pabaiga: [laukiu], kas: [sodra]}, kada: savaite, tekstas: "Pažymėk kalendoriuje dieną, kai baigiasi laikas atsakyti. Nuo jos skaičiuojamas laikas skųstis dėl tylėjimo.", kur: sodros-valdyba, teiginiai: [sodra-skundas-tyli]}
   - {id: l-truksta, kai: {pabaiga: [laukiu]}, kada: savaite, tekstas: "Paklausk, ar netrūksta dokumento. Jei trūksta, pristatyk jį iškart.", kur: istaiga}
-  - {id: t-diena, kai: {pabaiga: [tyli]}, kada: siandien, tekstas: "Suskaičiuok, kada baigėsi laikas atsakyti. Jei dar nesibaigė, skundą pasiruošk ir palauk tos dienos.", teiginiai: [bendra-institucija-atsakymas]}
+  - {id: t-pasiruosk, kai: {pabaiga: [tyli], bukle: [laukia]}, kada: siandien, tekstas: "Paruošk skundą dėl tylėjimo, bet dar nesiųsk. Išsiųsi, kai baigsis įstaigos laikas atsakyti.", dokumentas: skundas-del-tylejimo}
+  - {id: t-diena, kai: {pabaiga: [tyli], ne: {bukle: [praejo]}}, kada: siandien, tekstas: "Suskaičiuok, kada baigėsi laikas atsakyti. Jei dar nesibaigė, skundą pasiruošk ir palauk tos dienos.", teiginiai: [bendra-institucija-atsakymas]}
   - {id: t-skundas, kai: {pabaiga: [tyli], ne: {kas: [sodra]}}, palauk: true, iki: [tyli-lagk], praejus: "Vis tiek pateik skundą ir paprašyk atnaujinti terminą. Paaiškink svarbią priežastį ir pridėk įrodymų.", kada: siandien, tekstas: "Pateik skundą dėl tylėjimo administracinių ginčų komisijai.", kaip: ["Nunešk pats, siųsk paštu arba per E. pristatymą.", "Paprasto el. laiško neužtenka: reikia kvalifikuoto elektroninio parašo."], dokumentas: skundas-del-tylejimo, kur: lagk, teiginiai: [lagk-tyli, lagk-kaip, lagk-nemokamai]}
   - {id: t-skundas-s, kai: {pabaiga: [tyli], kas: [sodra]}, palauk: true, iki: [tyli-sodra], praejus: "Vis tiek pateik skundą ir paprašyk atnaujinti terminą. Paaiškink svarbią priežastį ir pridėk įrodymų.", kada: siandien, tekstas: "Pateik skundą dėl tylėjimo „Sodros“ valdybai.", kaip: ["Siųsk per „Sodros“ paskyrą, paštu arba atnešk į skyrių.", "Paprašyk registracijos numerio."], dokumentas: skundas-del-tylejimo, kur: sodros-valdyba, teiginiai: [sodra-skundas-tyli, sodra-valdyba-atsako]}
   - {id: t-skambink, kai: {pabaiga: [tyli]}, kada: siandien, tekstas: "Paskambink įstaigai. Užsirašyk prašymo registracijos numerį ir tikslią dieną, iki kurios turi atsakyti.", kur: istaiga}
