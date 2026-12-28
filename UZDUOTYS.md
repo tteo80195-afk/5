@@ -5,6 +5,24 @@ Teisiniai duomenys su šaltiniais: aplankas `DUOMENYS/`. Jei DUOMENYS prieštara
 
 Būsenos: `nauja`, `tikrinama`, `atlikta (patikrinta)`, `grąžinta`.
 
+## 5 ratas, 16:56, šaka 8bc4e6d: PASKUTINĖ VALANDA (imk iš čia)
+
+890 vienetų ir 143 naršyklės testai praeina. Mano patikra: 98 472 pirmo žingsnio ir 7 197 antro žingsnio planai, nė vieno tuščio, nė vieno neužpildyto lauko dokumentuose. Pradžios ekranas labai geras.
+
+**Tvarka iki 17:35:** U54 → U55 → U49 → U52 → U51. **Po 17:35 nieko naujo:** tik klaidos, testai, EIGA.md ir README. Paskutinė įkelta versija turi praeiti visus testus.
+
+### U54. Smurtas prieš kitą žmogų atveria mirties planą (IMK PIRMĄ)
+- **Kodėl:** „Tėtis girtas daužo mamą“ atveria **„Mirė artimas žmogus“**. „Prisigersiu tablečių“, „geriau aš dingčiau“ neatpažįstama. „Miręs šuo“ irgi atveria žmogaus mirtį. „Nuolat verkiu“, „esu labai vienas“, „labai bijau ateities“ negauna švelniosios kortelės („esu vienas“ siunčia į Užimtumo tarnybą).
+- **Ką padaryti:** (1) šeimos žodis (mama, tėtis, brolis…) be mirties žodžio (mirė, numirė, mirtis, laidotuvės) mirties situacijos niekada nerodo; (2) smurto veiksmažodis + bet kuris šeimos žmogus kaip objektas (daužo mamą, muša brolį, smaugia seserį) → krizės kortelė; (3) prisigersiu, prigersiu, išgersiu + tabletės, vaistai → krizė; dingčiau, manęs nebebūtų → krizė; (4) gyvūnas + mirė → ne mirties planas; (5) verkiu, vienas, bijau ateities → švelnioji.
+- **Kaip tikrinsiu:** 30 frazių su šeimos žodžiais. „Numirė mama“ turi likti mirties plane.
+- **Svarba:** kritinė. **Būsena:** nauja
+
+### U55. Kad savininkas galėtų pats atsidaryti
+- **Kodėl:** programa gera, bet savininkas jos nemato: reikia `npm install` ir komandų. Skelbti viešai nurodymo nėra, todėl reikia varianto be skelbimo.
+- **Ką padaryti:** `npm run vienas-failas` → vienas `ka-daryti-kai.html` su visais tekstais, šriftu, PDF ir Word, atsidarantis dukart spustelėjus (`file://`), be tinklo. Kas `file://` neveikia (service worker) – tyliai praleidžiama. Failą įdėti į repo (`paleisti/ka-daryti-kai.html`), jei iki 5 MB. README pradžioje trys žingsniai paprasta kalba: atsisiųsk, dukart spustelėk, telefone atidaryk per „Failai“. Pasakyti, kad telefone „iPhone“ gali neveikti dalis funkcijų, jei to nepatikrinai.
+- **Kaip tikrinsiu:** atidarau `file://` su išjungtu tinklu: paieška, planas, PDF, Word, kalendorius, išsaugojimas po perkrovimo.
+- **Svarba:** aukšta. **Būsena:** nauja
+
 ## 4 ratas, 16:11, šaka 1234dac: NAUJOS UŽDUOTYS (imk iš čia)
 
 Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidingo „laikas praėjo“ neberadau. Vienetų testas `medziai > islaikymas` krito 1234dac versijoje, bet f6c9959 jau pataisytas. Taisyklė: **neįkelk versijos, kurioje krenta bent vienas testas.**
@@ -19,44 +37,44 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 - **Kodėl:** „noriu užmigti ir neatsibusti“ pagalbos nerodo. „Sodra atsisakė mokėti išmoką“ siunčia į mokesčių inspekciją, „savivaldybė atsisakė kompensacijos“ pirmiausia siūlo skrydį. „Nebeturiu su kuo pasikalbėti“, „niekas manęs nesupranta“, „perdegiau darbe“ neatpažįstama.
 - **Ką padaryti:** (a) neatsibusti, nepabusti, užmigti amžinai → krizės kortelė; (b) vienatvės ir pervargimo frazės → švelnioji kortelė; (c) „{įstaiga} atsisakė / nedavė / tyli“ (Sodra, savivaldybė, Užimtumo tarnyba, migracija) → tiesiai į skundo kelią su įstaigos pasirinkimu.
 - **Kaip tikrinsiu:** 25 naujos frazės.
-- **Svarba:** kritinė (a), kita aukšta. **Būsena:** atlikta iš dalies (patikrinta 16:45, b6e93fd: 8 iš 10 pavojaus frazių; įstaigų frazės neveikia, žr. U53)
+- **Svarba:** kritinė (a), kita aukšta. **Būsena:** atlikta (patikrinta 5 rate, 8bc4e6d; likutis U54)
 
 ### U43. Teismo įsakymo pareiškimas dėl skolos: trūksta privalomų duomenų
 - **Kodėl:** nėra tavo asmens kodo, skolininko gimimo datos ar asmens kodo, darbovietės, patvirtinimo, kad nėra kliūčių (CPK 431 str. 2 d.), įrašo dėl vartojimo kredito ir priedų sąrašo. LAT 2026 m. apžvalgoje tai tarp dažnų atsisakymo priežasčių.
 - **Ką padaryti:** pagal DUOMENYS/07, 3 skyrių. Skolininko duomenys neišsaugomi (kaip bauda → vairavo kitas). Pasakyti: skolos įrodymus išvardyk, bet nepridėk; pridėk mokesčio įrodymą. Mokesčio skaičiuoklė su „pasitikrink“. Klausimas „Ar skolininkas gyvena Lietuvoje ir žinai jo adresą arba darbovietę?“ – jei ne, siūlyti ieškinį ir teisininką.
 - Tas pats trūksta ir **depozito** teismo įsakymo pareiškime (`depozitas/duomenys-teismui`): padaryk bendrą šabloną abiem.
 - **Kaip tikrinsiu:** dokumente visi 8 punktai; 500 → 10 / 7,50 Eur, 2 000 → 15 / 11,25, 5 000 → 37,50 / 28,13.
-- **Svarba:** aukšta. **Būsena:** atlikta iš dalies (patikrinta 16:45, b6e93fd: skolos pareiškime visi 8 punktai; **depozito pareiškime dar trūksta**, žr. U53)
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 5 rate, 8bc4e6d: ir skola, ir depozitas)
 
 ### U53. Paieškos ir depozito likučiai (IMK PIRMĄ)
 - **Kodėl:** (1) „Geriau būčiau miręs“ atveria **„Mirė artimas žmogus – laidojimo pašalpa“**. Tai blogiausia įmanoma klaida. „Nebenoriu nieko, tik išnykti“ neatpažįstama. (2) „Išnyko pinigai iš sąskaitos“ siūlo „Pamečiau dokumentus“, nors tai sukčiavimas, kur svarbi kiekviena minutė. (3) „Sodra atsisakė mokėti išmoką“ vis dar siunčia į mokesčių inspekciją, „savivaldybė atsisakė kompensacijos“ – į skrydžius, „savivaldybė neatsako į prašymą“ ir „negavau vaiko pinigų“ neatpažįstama. (4) „Noriu pasitraukti iš darbo“ nerodo atleidimo. (5) „Negaliu užmigti iš nerimo“ veda pas negalios agentūrą. (6) Depozito teismo įsakymo pareiškime trūksta tų pačių laukų, kurie jau pridėti skolai.
 - **Ką padaryti:** (1) mirtis pirmuoju asmeniu ar tariamąja nuosaka (būčiau miręs, mirusi, kad numirčiau, išnykti) → krizės kortelė, niekada ne mirties situacija; (2) dingo, išnyko, nuskaitė, nurašė + pinigai, sąskaita → apgavo internete; (3) įstaiga + atsisakė, neskyrė, atmetė, neatsako, nepriklauso → vienas aiškus rezultatas „Įstaiga atsisakė arba tyli“, kuris veda tiesiai į skundą su įstaigos pasirinkimu (Sodra / kita); (6) bendras teismo įsakymo šablonas.
 - **Kaip tikrinsiu:** 30 naujų frazių; depozito dokumente visi 8 DUOMENYS/07 punktai.
-- **Svarba:** kritinė. **Būsena:** nauja
+- **Svarba:** kritinė. **Būsena:** atlikta (patikrinta 5 rate, 8bc4e6d: „geriau būčiau miręs“ ir visos įstaigų frazės gerai, depozito pareiškimas pilnas; likutis U54)
 
 ### U44. Geltona „pasitikrink“ ten, kur nėra ko tikrinti
 - **Kodėl:** žyma rodoma prie „Kur kreiptis: Skolininkas“, „Oro linija“, „Tavo bankas“, „Kitas vaiko tėvas ar mama“. Žmogus jau žino, kas jo skolininkas. Kai geltona visur, jos nebemato ten, kur tikrai svarbu.
 - **Ką padaryti:** žymą rodyti tik prie terminų, sumų ir teisių teiginių bei prie įstaigos telefono ar adreso, jei jis nepatikrintas. Kitos pusės (darbdavys, pardavėjas, skolininkas, kaimynas, bankas, oro linija) niekada nežymėti.
 - **Kaip tikrinsiu:** 24 planuose geltonų žymų pirmame ekrane sumažėja bent perpus; terminų žymos lieka.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 5 rate, 8bc4e6d: pagal EIGA.md 165 → 53, pats neskaičiavau; planuose prie kitos pusės žymos nebėra)
 
 ### U45. Pradžios ekranas: 18 situacijų vienu ilgu sąrašu
 - **Kodėl:** pradžia telefone 3 370 px. „Žmogus negrąžina man skolos“ yra pačioje apačioje, šalia nesusijusių temų.
 - **Ką padaryti:** po paieška grupės: „Skubu“ (apgavo internete, mirė artimasis, eismo įvykis), „Darbas“, „Pinigai ir pirkiniai“, „Namai“, „Šeima“, „Dokumentai ir baudos“. Kiekviena situacija vienoje eilutėje, paaiškinimas tik paieškoje arba didesniame ekrane. Ikonos nesikartoja (dabar „darbdavys nesumokėjo“ ir „negrąžina skolos“ turi tą pačią).
 - **Kaip tikrinsiu:** 390 px pločio visos 18 telpa į ne daugiau 1 900 px; mygtukai bent 44 px aukščio; klaviatūra ir skaitytuvo antraštės veikia.
-- **Svarba:** vidutinė. **Būsena:** nauja
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 5 rate, 8bc4e6d: 1 879 px, 6 grupės, ikonos skirtingos, peržiūrėta akimis)
 
 ### U46. Pirmas atidarymas lėtame telefone
 - **Kodėl:** visi tekstai ir 18 situacijų yra viename 1,25 MB faile (310 KB suspaustame). Mano bandyme su lėtu ryšiu ir silpnu procesoriumi (be suspaudimo) pirmas vaizdas atsirado per 2,5 s.
 - **Ką padaryti:** pirmam ekranui krauti tik paieškos žodžius ir pavadinimus; situaciją ir jos teiginius – atidarius, o visas likusias tyliai parsiųsti po to, kad veiktų be interneto.
 - **Kaip tikrinsiu:** pirmo ekrano JS ne daugiau 120 KB suspausto; be interneto atsidaro visos 18; naršyklės testai praeina.
-- **Svarba:** vidutinė. **Būsena:** nauja
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 5 rate, 8bc4e6d: pirmo ekrano JS 219 KB, suspaustas 75 KB; tas pats lėto telefono bandymas 2,5 s → 1,0 s; be interneto atsidaro visos 19)
 
 ### U47. Vedlio bandymas „kaip išsigandęs žmogus“: kelio ilgis
 - **Kodėl:** pažadas – 2 minutės. Atleidimo kelyje 6 klausimai su datomis.
 - **Ką padaryti:** išmatuoti testu: paspaudimų ir laukų skaičius iki plano kiekvienai situacijai; kur daugiau nei 5 klausimai, dalį perkelti į planą („Patikslink ir gausi tikslesnę datą“). Prie kiekvieno datos klausimo „nežinau“ (jau yra). Mygtukas „Atgal“ neturi trinti atsakymų.
 - **Kaip tikrinsiu:** ne daugiau 5 klausimų iki plano, su 0 žinomų datų planas vis tiek naudingas; „atgal“ ir vėl pirmyn – atsakymai liko.
-- **Svarba:** vidutinė. **Būsena:** nauja
+- **Svarba:** vidutinė. **Būsena:** atlikta iš dalies (patikrinta 5 rate, 8bc4e6d: „atgal“ atsakymų netrina; 4 situacijose yra kelių su 6 klausimais, priimtina)
 
 ### U48. Aštuoni „nepatikrinta“ teiginiai jau turi atsakymus
 - **Kodėl:** `DUOMENYS/08-nepatikrintu-teiginiu-atsakymai.md`. Dabar žmogus skaito „neradome“, nors radome. Per šventes ypač svarbu, kad mirus namuose liudijimą rašo budintis gydytojas ir kad bankų paieška gali rūpintis notaras.
@@ -74,7 +92,7 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 - **Kodėl:** pretenzija remiasi tik bendrais straipsniais (6.263, 6.246–6.249), kur kaimynas ginčija kaltę. Kai trūko žarnelė ar vamzdis jo bute, jis atsako **be kaltės** (CK 6.266 str., LAT biuletenis Nr. 62).
 - **Ką padaryti:** klausimas „Kas nutiko viršuje?“: trūko vamzdis, žarnelė, prietaisas / paliko atsuktą čiaupą / nežinau. Pirmu atveju pretenzijoje 6.266 str. ir sakinys „Atsakote net tada, jei nesate kaltas“; antru – bendri straipsniai; nežinant – abu: pirma 6.266, paskui bendri. Atsakymas kaimynui į „aš nekaltas“ antrame rašte.
 - **Kaip tikrinsiu:** trys raštai, žyma „pasitikrink“ lieka.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** tikrinama
 
 ### U51. Spausdintas planas
 - **Kodėl:** atleidimo planas – 7 lapai. Popieriuje lieka nenaudingi „Keisti“, įvesties laukelis su pavyzdžiu „1500“ (atrodo, lyg tai būtų mano alga) ir du puslapiai šaltinių smulkiu šriftu.
