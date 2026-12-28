@@ -41,7 +41,7 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 
 - Kai programa uždaryta, ji pati neprimena. Reikia įsidėti `.ics` į kalendorių.
 - Didžiosios dalies įstatymų tekstų tiesiogiai atidaryti nepavyko. Tokie teiginiai pažymėti „pasitikrink“, o jų datos vadinamos preliminariomis.
-- 32 teiginiai liko „nepatikrinta“. Jų terminai datomis nerodomi.
+- 31 teiginys liko „nepatikrinta“. Jų terminai datomis nerodomi.
 - Turinio nepatvirtino teisininkas.
 - Neišbandyta tikrame telefone, „Safari“ ir su tikru ekrano skaitytuvu. Tikrinta tik su „Chromium“.
 - Programa niekur nepublikuota.
@@ -62,6 +62,9 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 - Kai kita pusė neatsakė, prie priedų vis tiek buvo įrašomas jos atsakymas.
 - Prašyme komisijai ta pati skola buvo prašoma dviem punktais.
 - Tekstai kreipėsi tik į vyrus („prieš siųsdamas“). Perrašyta neutraliai, tai tikrina testas.
+
+- Paieška ne mūsų temai rodydavo spėjimą („pasa pamečiau“ → „Atleido iš darbo“). Dabar sako „dar neturime“ ir parodo arčiausią įstaigą. Iš 85 svetimų sakinių testas leidžia praleisti ne daugiau kaip 1 iš 10.
+- Atleidimo ginčo mėnuo buvo skaičiuojamas nuo įspėjimo dienos. VDI rašo, kad paties įspėjimo komisija nenagrinėja, todėl dabar skaičiuojama nuo atleidimo.
 
 ## Turinio auditas (gruodžio 28 d.)
 

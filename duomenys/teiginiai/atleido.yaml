@@ -9,7 +9,16 @@
   terminas:
     kiek: 1
     vienetas: menesiai
-  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Tą patį nurodo dabartiniai VDI puslapiai: https://vdi.lrv.lt/lt/naujienos/dazniausios-darbuotoju-klaidos-kreipiantis-i-darbo-gincu-komisija-HAI/ . Šio straipsnio nėra matytoje XV-1058 (nuo 2026-11-01) keičiamų straipsnių sąrašo dalyje. '
+  pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Tą patį rašo VDI atmintinė apie neteisėtą atleidimą (vdi.lrv.lt, PDF): ją 2026-12-28 perskaitė projekto vadovas. Taip pat https://vdi.lrv.lt/lt/naujienos/dazniausios-darbuotoju-klaidos-kreipiantis-i-darbo-gincu-komisija-HAI/ . Šio straipsnio nėra matytoje XV-1058 (nuo 2026-11-01) keičiamų straipsnių sąrašo dalyje. '
+- id: atleido-dgk-ispejimas
+  teiginys: Paties įspėjimo apie atleidimą darbo ginčų komisija nenagrinėja. Ginčyti galima patį atleidimą, ir mėnuo skaičiuojamas nuo jo.
+  aktas: Darbo kodeksas
+  straipsnis: 220 str. 1 d.
+  nuoroda: https://vdi.lrv.lt/lt/naujienos/gavus-ispejima-apie-atleidima-svarbu-zinoti-savo-teises-ir-pareigas-H8r/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: pats įspėjimas apie atleidimą nėra ginčijamas darbo ginčų komisijoje
+  pastaba: VDI paaiškinimas matytas paieškos ištraukoje. Todėl terminą skaičiuojame nuo vėlesnės iš dviejų dienų – kai žmogus sužinojo ir kai baigėsi darbas.
 - id: atleido-dgk-terminas-kiti
   teiginys: Dėl kitų pažeidimų (nesumokėtos algos, išeitinės, atostogų pinigų) į darbo ginčų komisiją kreipkis per 3 mėnesius nuo dienos, kai sužinojai.
   aktas: Darbo kodeksas

@@ -97,6 +97,8 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .lenta .ikona { width: 1.8em; height: 1.8em; }
 .lenta :focus-visible { outline-color: var(--geltona); }
 .priminimai { margin: 0 0 2rem; }
+.neturime { max-width: 44rem; margin: 0 0 2rem; }
+.visos-h { margin-bottom: .75rem; }
 .priminimai h2 { margin-bottom: .6rem; }
 .priminimai ul { list-style: none; padding: 0; }
 .termino-eilute { background: var(--plotas); border-radius: var(--kampas); }

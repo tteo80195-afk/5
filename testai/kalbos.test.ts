@@ -4,7 +4,7 @@ import { atpazinkKrize, krizesKalba } from '../src/variklis/krize.ts';
 import { sukurkKalbuPaieska, sukurkPaieska } from '../src/variklis/paieska.ts';
 
 const d = ikelkDuomenis();
-const lt = sukurkPaieska(d.situacijos), kitaip = sukurkKalbuPaieska(d.situacijos, d.kalbos);
+const lt = (q: string) => visa(q).rasta, visa = sukurkPaieska(d.situacijos, d.kitosTemos), kitaip = sukurkKalbuPaieska(d.situacijos, d.kalbos);
 const rask = (q: string) => { const l = lt(q), k = kitaip(q, l); return [k?.kalba.id ?? 'lt', (k?.rasta ?? l)[0]?.situacija.id]; };
 
 /** Sąmoningai ne tos pačios frazės, kurios įrašytos duomenyse. */

@@ -12,9 +12,9 @@
     kaimynas: [Сосед шумит или затопил, соседи шумят, шум ночью, громкая музыка, затопили соседи, залил сосед, потоп сверху]
     eismo-ivykis: [Попал в аварию, дтп, авария на дороге, столкновение машин, разбил машину, виновник скрылся, страховая не платит]
     mirtis: [Умер близкий человек, умерла мама, умер отец, умер муж, похороны, наследство, пособие на похороны, свидетельство о смерти]
-    gime: [Родился ребенок, рождение ребенка, пособие на ребенка, зарегистрировать ребенка, декрет, беременность, новорожденный]
+    gime: [Родился ребенок, рождение ребенка, пособие на ребенка, зарегистрировать ребенка, декрет, беременность, новорожденный, родилась дочь]
     sukciai: [Меня обманули мошенники, мошенники, украли деньги с карты, обман в интернете, перевел деньги мошенникам, списали деньги, взломали банк]
-    saskaita: [Большой счет за отопление или электричество, счет за отопление, счет за электричество, отключили свет, отключат электричество, нечем платить за коммунальные, компенсация за отопление]
+    saskaita: [Большой счет за отопление или электричество, счет за отопление, счет за электричество, отключили свет, отключат электричество, нечем платить за коммунальные, компенсация за отопление, большой счет за свет]
     antstolis: [Судебный пристав или долг, пристав, арестовали счет, долги, взыскание долга, коллекторы, списывают с зарплаты, банкротство человека]
 - id: uk
   rasta: "Знайдено: {n}. Виберіть найближче."
@@ -56,11 +56,11 @@
   krize: "If someone's life is in danger, call 112. Below are numbers you can call to talk."
   situacijos:
     atleido: [I was fired from my job, fired, dismissed from work, laid off, lost my job, redundancy, unfair dismissal, my boss fired me]
-    nesumokejo: [My employer has not paid me, unpaid wages, salary not paid, late salary, employer owes me money, worked without contract, unpaid work]
+    nesumokejo: [My employer has not paid me, unpaid wages, salary not paid, late salary, employer owes me money, worked without contract, unpaid work, did not pay salary]
     pardavejas: [The seller will not refund me, refund, return an item, shop refuses refund, broken product, parcel not delivered, bought online, faulty product]
     bauda: [I got a fine and disagree, fine, speeding ticket, parking ticket, parking fine, appeal a fine, police fine]
     depozitas: [The landlord will not return my deposit, rental deposit, landlord keeps deposit, moved out of flat, rent apartment, security deposit]
-    kaimynas: [My neighbour is noisy or flooded my flat, noisy neighbours, neighbor noise, loud music at night, water leak from upstairs, flooded my apartment]
+    kaimynas: [My neighbour is noisy or flooded my flat, noisy neighbours, neighbor noise, loud music at night, water leak from upstairs, flooded my apartment, loud neighbors]
     eismo-ivykis: [I had a car accident, car crash, traffic accident, hit and run, damaged car, driver ran away, insurance will not pay]
     mirtis: [Someone close to me died, my mother died, my father died, husband died, funeral, inheritance, funeral benefit, death certificate]
     gime: [A baby was born, newborn, register a baby, child benefit, maternity leave, birth registration, pregnant]

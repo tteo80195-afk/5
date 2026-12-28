@@ -1,17 +1,9 @@
 /** Viskas saugoma tik šiame įrenginyje (localStorage). Į tinklą nesiunčiama nieko. */
 import { useEffect, useState } from 'preact/hooks';
+import { sujunk, tikTekstai, tvarkykBylas, type Byla, type Kopija, type SavasPriminimas } from './variklis/kopija.ts';
 import type { Atsakymai } from './variklis/tipai.ts';
 
-export interface SavasPriminimas { id: string; data: string; tekstas: string }
-export interface Byla {
-  id: string;
-  situacija: string;
-  atsakymai: Atsakymai;
-  sukurta: string;
-  atlikta: string[];
-  dokumentai: Record<string, Record<string, string>>;
-  priminimai: SavasPriminimas[];
-}
+export type { Byla, SavasPriminimas };
 export interface Nustatymai { tekstas: 'iprastas' | 'didelis' | 'labai_didelis'; tema: 'sistemos' | 'sviesi' | 'tamsi' }
 interface Busena {
   bylos: Byla[];
@@ -29,11 +21,9 @@ function skaityk(): Busena {
     const t = TUSCIA();
     if (!x || typeof x !== 'object') return t;
     const objektas = <T,>(v: T | undefined, kitaip: T) => (v && typeof v === 'object' && !Array.isArray(v) ? v : kitaip);
-    // Sugadintas įrašas neturi užblokuoti visos programos: netinkamą dalį praleidžiame, kitas paliekame.
     return {
-      bylos: (Array.isArray(x.bylos) ? x.bylos : []).filter((b) => b && typeof b.id === 'string' && typeof b.situacija === 'string' && b.atsakymai && typeof b.sukurta === 'string')
-        .map((b) => ({ ...b, atlikta: Array.isArray(b.atlikta) ? b.atlikta : [], dokumentai: objektas(b.dokumentai, {}), priminimai: Array.isArray(b.priminimai) ? b.priminimai : [] })),
-      siuntejas: objektas(x.siuntejas, {}), juodrasciai: objektas(x.juodrasciai, {}),
+      bylos: tvarkykBylas(x.bylos),
+      siuntejas: tikTekstai(x.siuntejas), juodrasciai: objektas(x.juodrasciai, {}),
       nustatymai: { ...t.nustatymai, ...objektas(x.nustatymai, t.nustatymai) },
     };
   } catch { return TUSCIA(); }
@@ -73,6 +63,13 @@ export function istrinkByla(id: string) {
     bylos: b.bylos.filter((x) => x.id !== id),
     juodrasciai: Object.fromEntries(Object.entries(b.juodrasciai).filter(([, j]) => j.byla !== id)),
   }));
+}
+
+/** Įkelia planus iš kopijos ir pasako, kiek jų pridėta, o kiek jau buvo. */
+export function ikelkKopija(k: Kopija): { prideta: number; buvo: number } {
+  const { prideta, buvo, ...liko } = sujunk(busena, k);
+  keisk(() => liko);
+  return { prideta, buvo };
 }
 
 export function istrinkViska() {

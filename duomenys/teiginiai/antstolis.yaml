@@ -272,23 +272,23 @@
   teiginys: Gavus teismo įsakymą, su kuriuo nesutinki, per 20 dienų nuo įteikimo raštu pateik prieštaravimus teismui. Priežasčių rašyti nebūtina.
   aktas: Civilinio proceso kodeksas
   straipsnis: 439 str.
-  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=a540a938-e125-4cbd-ac0a-ddb031be953f
+  nuoroda: https://e-justice.europa.eu/pdf-export/1365_lt
   busena: is_istraukos
   data: *id001
-  citata: per 20 dienų pareikšti prieštaravimus dėl kreditoriaus pareikšto reikalavimo
+  citata: 'Skolininko prieštaravimai dėl kreditoriaus pareiškimo turi būti pateikti raštu per dvidešimt dienų nuo pranešimo apie teismo įsakymo išdavimą įteikimo skolininkui dienos.'
   terminas:
     kiek: 20
     vienetas: dienos
-  pastaba: 2020 m. nutartis. Kad prieštaravimai „gali būti nemotyvuoti“, matyta CPK teksto ištraukoje. Pačios nutarties tekstą atsidariau, bet ji cituoja to meto redakciją; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403).
+  pastaba: 'Perskaityta oficialiame ES e. teisingumo portale, bet puslapis atnaujintas 2019-10-21. Naujesnio pakeitimo paieškoje nerasta; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403). Ten pat: prieštaravimų pagrindo nurodyti nereikia. Viename LRT straipsnyje skolininkui nurodytos 14 dienų, bet portale tiek laiko turi kreditorius pateikti ieškinį.'
 - id: antstolis-teismo-isakymas-pasekme
   teiginys: Nieko nedarant 20 dienų, teismo įsakymas įsigalioja ir skolą gali išieškoti antstolis. Pateikus prieštaravimus, kreditorius turi eiti į teismą su ieškiniu.
   aktas: Civilinio proceso kodeksas
   straipsnis: 439 str.
-  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.162435/
+  nuoroda: https://e-justice.europa.eu/pdf-export/1365_lt
   busena: is_istraukos
   data: *id001
-  citata: Teismo įsakymas įsiteisėja po 20 dienų nuo pranešimo skolininkui įteikimo
-  pastaba: Pavėlavus dėl svarbios priežasties, galima prašyti teismo atnaujinti terminą.
+  citata: 'Teismo įsakymas įsiteisėja, jeigu per dvidešimt dienų skolininkas nepareiškia prieštaravimų dėl kreditoriaus pareiškimo.'
+  pastaba: 'Perskaityta oficialiame ES e. teisingumo portale, bet puslapis atnaujintas 2019-10-21. Naujesnio pakeitimo paieškoje nerasta; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403). Pavėlavus dėl svarbios priežasties, galima prašyti teismo atnaujinti terminą.'
 - id: antstolis-senatis-bendra
   teiginys: Jei dėl skolos dar nebuvo teismo, bendras terminas kreiptis į teismą yra 10 metų.
   aktas: Civilinis kodeksas

@@ -242,7 +242,7 @@ function TerminoKortele({ t, b }: { t: PlanoTerminas; b: Byla }) {
       {busenaDabar(teiginys, siandien()) === 'is_istraukos' && <p class="smulku"><strong>Preliminari data.</strong> Pasitikrink įstaigoje ir nelauk paskutinės dienos.</p>}
       {r.anksciau && <p class="smulku">Tikroji paskutinė diena yra {dataEkranui(r.pradine)}, {dienosPavadinimas(r.pradine)}. Tada įstaigos nedirba, todėl spėk anksčiau.</p>}
       {r.perkelta && <p class="smulku">Terminas baigtųsi {dataEkranui(r.pradine)} ({r.priezastis}), todėl nukėlėme į kitą darbo dieną.</p>}
-      {bukle === 'praejo' && !atlikta && <p>{t.abejotina ? aprasas.atsarga!.tekstas : aprasas.praleidus}</p>}
+      {bukle === 'praejo' && !atlikta && <p>{aprasas.praleidus}</p>}
       <p class="smulku">Skaičiuota: {trukmeZodziais(teiginys.terminas!)} nuo {dataEkranui(t.nuo!)}</p>
       <label class="padaryta"><input type="checkbox" checked={atlikta} onChange={() => perjunk(b, raktas)} /><span>Padaryta</span></label>
       <Saltiniai ids={[teiginys.id]} />

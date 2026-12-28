@@ -201,27 +201,27 @@
   teiginys: Nuomotojas turi 20 dienų nuo teismo pranešimo gavimo raštu paprieštarauti. Jei tyli, įsakymas įsiteisėja ir su juo gali eiti pas antstolį.
   aktas: Civilinio proceso kodeksas
   straipsnis: 437–439 str.
-  nuoroda: https://e-justice.europa.eu/content_order_for_payment_procedures-296-lt-maximizeMS_EJN-lt.do?member=1
+  nuoroda: https://e-justice.europa.eu/pdf-export/1365_lt
   busena: is_istraukos
   data: 2026-12-28
-  citata: Teismo įsakymas įsiteisėja, jeigu per dvidešimt dienų skolininkas nepareiškia prieštaravimų.
+  citata: 'Teismo įsakymas įsiteisėja, jeigu per dvidešimt dienų skolininkas nepareiškia prieštaravimų dėl kreditoriaus pareiškimo.'
   terminas:
     kiek: 20
     vienetas: dienos
-  pastaba: 'Straipsnių numerius ir dabartinę redakciją pasitikrinti: ištrauka iš senesnio e. teisingumo puslapio.'
+  pastaba: 'Perskaityta oficialiame ES e. teisingumo portale, bet puslapis atnaujintas 2019-10-21. Naujesnio pakeitimo paieškoje nerasta; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403).'
 
 - id: depozitas-isakymas-priestarauja-14d
   teiginys: Jei nuomotojas paprieštarauja, teismas tau praneš, ir turėsi 14 dienų pateikti ieškinį ir primokėti mokestį.
   aktas: Civilinio proceso kodeksas
   straipsnis: 439 str.
-  nuoroda: https://e-justice.europa.eu/content_order_for_payment_procedures-296-lt-maximizeMS_EJN-lt.do?member=1
+  nuoroda: https://e-justice.europa.eu/pdf-export/1365_lt
   busena: is_istraukos
   data: 2026-12-28
-  citata: Kreditorius per keturiolika dienų nuo teismo pranešimo įteikimo turi teisę pareikšti ieškinį ir primokėti trūkstamą žyminio mokesčio dalį
+  citata: 'ne vėliau kaip per keturiolika dienų nuo teismo pranešimo įteikimo dienos turi teisę [...] pareikšti ieškinį ir primokėti trūkstamą žyminio mokesčio dalį'
   terminas:
     kiek: 14
     vienetas: dienos
-  pastaba: Sumokėtas mokestis įskaitomas į ieškinio mokestį. Praleidus 14 dienų pinigai negrąžinami (perskaityta e. teisingumo portale).
+  pastaba: 'Perskaityta oficialiame ES e. teisingumo portale, bet puslapis atnaujintas 2019-10-21. Naujesnio pakeitimo paieškoje nerasta; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403).'
 
 - id: depozitas-ieskinys-kaina
   teiginys: Už ieškinį iki 30 000 eurų moki 3 procentus sumos, bet ne mažiau kaip 20 eurų.

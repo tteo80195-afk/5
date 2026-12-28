@@ -3,6 +3,7 @@ pavadinimas: Atleido iš darbo
 trumpai: "Atleido, ruošiasi atleisti arba spaudžia išeiti savo noru"
 ikona: portfelis
 paieska: [atleido iš darbo, išmetė iš darbo, neteko darbo, netekau darbo, darbdavys atleidžia, nori kad išeičiau savo noru, spaudžia išeiti, atleidimas, atleidimo lapelis, šalių susitarimas, išeitinė, išeitinė išmoka, likau be darbo, bedarbis, nedarbo išmoka, bosas išvarė, etatų mažinimas, bandomasis laikotarpis, atleido per nėštumą, atleido sergant, neteisėtas atleidimas, šefas pasakė neateiti rytoj, nutraukė darbo sutartį, liepė išeiti savo noru, etatų mažinimas, baigėsi darbas, bandomasis laikotarpis, nebedirbu, direktorius atleido]
+raktai: [atleido, atleidžia, atleidimas, etatų, išeitinė, bedarbis, nebedirbu, darbdavys, išeinu darbo, šefas pareiškimą, neteko darbo, likau be darbo, išvarė darbo, išmetė darbo, savo noru, pasirašiau darbo, pareiškimą darbo]
 pradzia: kaip
 klausimai:
   kaip:
@@ -36,7 +37,7 @@ klausimai:
     nezinau: "pabaiga:atsiimk"
   kada:
     klausimas: Kurią dieną sužinojai apie atleidimą?
-    pagalba: "Dažniausiai tai diena, kai gavai raštą arba tau pasakė. Nuo jos skaičiuosime terminą."
+    pagalba: "Dažniausiai tai diena, kai gavai raštą arba tau pasakė. Nuo jos skaičiuojame, ar įspėjo laiku."
     tipas: data
     riba: praeitis
     i: pradzia_darbo
@@ -82,8 +83,7 @@ pabaigos:
     terminas: [dgk]
     skubu: "Ginčyti atleidimą dar gali, bet laiko mažai"
     praejo: "Laikas ginčyti praėjo, bet paprašyk jį atnaujinti"
-    abejotina: "Prašymą teik šiandien: gal dar nevėlu"
-    santrauka: "Kreipkis į darbo ginčų komisiją {t:atleido-dgk-terminas} nuo dienos, kai sužinojai apie atleidimą. Tai nemokama, advokatas nebūtinas."
+    santrauka: "Kreipkis į darbo ginčų komisiją {t:atleido-dgk-terminas} nuo atleidimo. Tai nemokama, advokatas nebūtinas."
   atsiskaitymas:
     antraste: "Patikrink, ar sumokėjo viską, ir registruokis Užimtumo tarnyboje"
     terminas: [dgk-pinigai]
@@ -248,11 +248,11 @@ veiksmai:
     iki: [dgk, dgk-pinigai]
     kai: {pabaiga: [gincyk]}
     kada: savaite
-    tekstas: "Pateik prašymą darbo ginčų komisijai {t:atleido-dgk-terminas} nuo dienos, kai sužinojai apie atleidimą."
-    kaip: ["Paruošk prašymą čia ir pasirašyk. Nepasirašyto nepriima.", "Užpildyk viską. Jei ko nors trūksta, komisija prašymą gali grąžinti.", "Pateik internetu per „Mano VDI“, el. paštu, registruotu laišku arba nunešk.", "Pridėk darbo sutartį, pranešimą apie atleidimą ir susirašinėjimą."]
+    tekstas: "Pateik prašymą darbo ginčų komisijai {t:atleido-dgk-terminas} nuo atleidimo."
+    kaip: ["Jei paskutinė darbo diena dar neatėjo, prašymą tik paruošk. Paties įspėjimo komisija nenagrinėja, todėl pateik jį iškart po tos dienos.", "Paruošk prašymą čia ir pasirašyk. Nepasirašyto nepriima.", "Užpildyk viską. Jei ko nors trūksta, komisija prašymą gali grąžinti.", "Pateik internetu per „Mano VDI“, el. paštu, registruotu laišku arba nunešk.", "Pridėk darbo sutartį, pranešimą apie atleidimą ir susirašinėjimą."]
     dokumentas: dgk-prasymas
     kur: dgk
-    teiginiai: [atleido-dgk-terminas, atleido-dgk-kaip, atleido-dgk-kaina, atleido-dgk-rekvizitai, atleido-dgk-trukumai]
+    teiginiai: [atleido-dgk-terminas, atleido-dgk-ispejimas, atleido-dgk-kaip, atleido-dgk-kaina, atleido-dgk-rekvizitai, atleido-dgk-trukumai]
   - id: patikrink-pinigus
     kai: {kaip: [nera_darbo, valia, kalte, isbandymas, neaisku]}
     kada: savaite
@@ -320,7 +320,7 @@ veiksmai:
     kaip: ["Nuo 2027 m. sausio 1 d. dingsta atostogos už 2023 metus, nebent negalėjai jų pasiimti."]
     teiginiai: [atleido-atostogos-kompensacija, atleido-atostogos-3-metai]
 terminai:
-  - {id: dgk, kai: {pabaiga: [gincyk]}, pavadinimas: Prašymas darbo ginčų komisijai, nuo: kada, teiginys: atleido-dgk-terminas, atsarga: {nuo: paskutine, tekstas: "Saugus terminas praėjo, bet nuo paskutinės darbo dienos mėnuo dar nesuėjo. Nuo kurios dienos skaičiuos komisija, nepatikrinome. Teik prašymą šiandien ir paprašyk atnaujinti terminą."}, praleidus: "Vis tiek rašyk komisijai. Paprašyk atnaujinti terminą ir paaiškink svarbią priežastį, pavyzdžiui, ligą."}
+  - {id: dgk, kai: {pabaiga: [gincyk]}, pavadinimas: Prašymas darbo ginčų komisijai, nuo: [kada, paskutine], teiginys: atleido-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Paprašyk atnaujinti terminą ir paaiškink svarbią priežastį, pavyzdžiui, ligą."}
   - {id: dgk-pinigai, kai: {pabaiga: [atsiskaitymas, gincyk]}, pavadinimas: Prašymas komisijai dėl nesumokėtų pinigų, nuo: paskutine, teiginys: atleido-dgk-terminas-kiti, praleidus: "Vis tiek rašyk komisijai ir paprašyk atnaujinti terminą. Paaiškink, kodėl pavėlavai."}
   - {id: dgk-susitarimas, kai: {pabaiga: [susitarimas]}, pavadinimas: Prašymas komisijai dėl nesumokėtų pinigų, nuo: paskutine_s, teiginys: atleido-dgk-terminas-kiti, praleidus: "Vis tiek rašyk komisijai ir paprašyk atnaujinti terminą. Paaiškink, kodėl pavėlavai."}
   - {id: atsiimti, kai: {pabaiga: [atsiimk]}, pavadinimas: Atsiimti prašymą išeiti savo noru, nuo: prasymo_data, teiginys: atleido-55-atsaukimas, praleidus: "Vėliau atsiimti gali tik darbdaviui sutikus. Vis tiek paprašyk raštu ir pasitark su teisininku."}
@@ -342,7 +342,7 @@ dokumentai:
       - {id: suzinojau, etikete: Kada sužinojai apie atleidimą, tipas: data, is: kada, neprivalomas: true}
       - {id: aplinkybes, etikete: "Kas nutiko, savais žodžiais", tipas: ilgas, pvz: "Vadovas pasakė, kad nuo rytojaus nedirbu. Priežasties raštu nedavė."}
       - {id: suma, etikete: Kiek pinigų tau liko skolingi (eurais), tipas: suma, pvz: "850", neprivalomas: {pabaiga: [gincyk]}, pagalba: "Jei tikslios sumos nežinai, rašyk apytikslę. Skaičiavimą paprašysime pateikti darbdavį."}
-      - {id: velavimas, kai: {bukle: [praejo, abejotina, nezinoma]}, etikete: Kodėl nespėjai kreiptis laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą, pavyzdžiui, gydytojo pažymą.", neprivalomas: {bukle: [nezinoma]}}
+      - {id: velavimas, kai: {bukle: [praejo, nezinoma]}, etikete: Kodėl nespėjai kreiptis laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą, pavyzdžiui, gydytojo pažymą.", neprivalomas: {bukle: [nezinoma]}}
       - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000, pagalba: "Komisija prašo ją nurodyti."}
       - {id: posedis, etikete: Kaip nori dalyvauti, tipas: pasirinkimas, neprivalomas: true, variantai: [{id: nuotoliu, tekstas: Noriu prisijungti vaizdo skambučiu}, {id: atvyksiu, tekstas: Atvyksiu į posėdį}, {id: rastu, tekstas: "Nedalyvausiu, spręskite pagal dokumentus"}]}
       - {id: valstybes, kai: {kaip: [valia]}, etikete: Ar darbdavys yra valstybės ar savivaldybės įstaiga, tipas: pasirinkimas, neprivalomas: true, pagalba: "Pavyzdžiui, mokykla, poliklinika, savivaldybės įmonė.", variantai: [{id: taip, tekstas: Taip}, {id: ne, tekstas: Ne arba nežinau}]}
@@ -373,7 +373,7 @@ dokumentai:
       - {skyrius: Reikalavimas}
       - "Prašau:"
       - sarasas:
-          - {kai: {bukle: [praejo, abejotina]}, tekstas: "Atnaujinti terminą kreiptis į komisiją {{str:atleido-dgk-praleistas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
+          - {kai: {bukle: [praejo]}, tekstas: "Atnaujinti terminą kreiptis į komisiją {{str:atleido-dgk-praleistas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
           - {kai: {bukle: [nezinoma]}, jei: velavimas, tekstas: "Atnaujinti terminą kreiptis į komisiją {{str:atleido-dgk-praleistas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
           - {kai: {pabaiga: [gincyk]}, tekstas: "Pripažinti, kad mane atleido neteisėtai {{str:atleido-pasekmes-neteisetas}}."}
           - {kai: {pabaiga: [gincyk], grizti: [taip]}, tekstas: "Grąžinti mane į darbą."}

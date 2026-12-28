@@ -3,6 +3,7 @@ pavadinimas: Darbdavys nesumokėjo
 trumpai: "Vėluoja alga, liko skolingas arba dirbai be sutarties"
 ikona: pinigai
 paieska: [darbdavys nesumokėjo, nesumokėjo algos, nemoka algos, vėluoja atlyginimas, vėluoja alga, negavau atlyginimo, darbo užmokestis, skolingas už darbą, išėjau ir nesumokėjo, nemoka už viršvalandžius, nesumokėjo už atostogas, dirbau nelegaliai, dirbau be sutarties, įmonė bankrutavo, šefas nemoka pinigų, alga vokelyje, neišmokėjo išeitinės, delspinigiai už algą, minimali alga, vokelis, nemoka už darbą, viršvalandžiai, viršininkas nemoka algos, žada sumokėti algą, šefas nemoka]
+raktai: [alga, algos, atlyginimas, viršvalandžiai, darbdavys, delspinigiai, atostoginiai, nesumokėjo atostogas, nemoka darbą]
 pradzia: padetis
 klausimai:
   padetis:
@@ -187,7 +188,7 @@ dokumentai:
       - {id: turejo, etikete: Kada turėjo sumokėti, tipas: data, is: diena}
       - {id: netesybos, kai: {padetis: [isejau]}, etikete: Kiek netesybų susidarė (eurais), tipas: suma, neprivalomas: true, pvz: "1500", pagalba: "Sumą parodys plano skaičiuoklė „Kiek dar priklauso už vėlavimą“."}
       - {id: aplinkybes, etikete: "Kas nutiko, savais žodžiais", tipas: ilgas, pvz: "Vadovas kelis kartus žadėjo sumokėti, bet nesumokėjo."}
-      - {id: velavimas, kai: {bukle: [praejo, abejotina, nezinoma]}, etikete: Kodėl nespėjai kreiptis laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą, pavyzdžiui, gydytojo pažymą.", neprivalomas: {bukle: [nezinoma]}}
+      - {id: velavimas, kai: {bukle: [praejo, nezinoma]}, etikete: Kodėl nespėjai kreiptis laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą, pavyzdžiui, gydytojo pažymą.", neprivalomas: {bukle: [nezinoma]}}
       - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000, pagalba: "Komisija prašo ją nurodyti."}
       - {id: posedis, etikete: Kaip nori dalyvauti, tipas: pasirinkimas, neprivalomas: true, variantai: [{id: nuotoliu, tekstas: Noriu prisijungti vaizdo skambučiu}, {id: atvyksiu, tekstas: Atvyksiu į posėdį}, {id: rastu, tekstas: "Nedalyvausiu, spręskite pagal dokumentus"}]}
     gavejas: [Darbo ginčų komisijai, "prie Valstybinės darbo inspekcijos", "Atsakovas: {{darbdavys}}, juridinio asmens kodas {{darbdavio_kodas}}, {{darbdavio_adresas}}"]
@@ -203,7 +204,7 @@ dokumentai:
       - {skyrius: Reikalavimas}
       - "Prašau:"
       - sarasas:
-          - {kai: {bukle: [praejo, abejotina]}, tekstas: "Atnaujinti terminą kreiptis į komisiją {{str:atleido-dgk-praleistas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
+          - {kai: {bukle: [praejo]}, tekstas: "Atnaujinti terminą kreiptis į komisiją {{str:atleido-dgk-praleistas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
           - {kai: {bukle: [nezinoma]}, jei: velavimas, tekstas: "Atnaujinti terminą kreiptis į komisiją {{str:atleido-dgk-praleistas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
           - {kai: {padetis: [dirbu, bankrotas]}, tekstas: "Priteisti nesumokėtą darbo užmokestį: {{suma}}."}
           - {kai: {padetis: [dirbu, bankrotas]}, tekstas: "Priteisti delspinigius už pavėluotą mokėjimą {{str:nesumokejo-147-delspinigiai}}."}

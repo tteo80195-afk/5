@@ -3,20 +3,20 @@ import duomenys from 'virtual:duomenys';
 import { atpazinkKrize, krizesKalba } from '../variklis/krize.ts';
 import { sukurkKalbuPaieska, sukurkPaieska } from '../variklis/paieska.ts';
 import { useBusena } from '../saugykla.ts';
-import { Antraste } from './bendra.tsx';
+import { Antraste, InstitucijaKortele } from './bendra.tsx';
 import { KrizesKortele } from './krize.tsx';
 import { Ikona } from './ikonos.tsx';
 import { artimiausi, TerminoEilute } from './bylos.tsx';
 
-const ieskok = sukurkPaieska(duomenys.situacijos);
+const ieskok = sukurkPaieska(duomenys.situacijos, duomenys.kitosTemos);
 const ieskokKitaip = sukurkKalbuPaieska(duomenys.situacijos, duomenys.kalbos);
 
 export function Pradzia() {
   const [q, setQ] = useState('');
   const { bylos } = useBusena();
-  const { rasta, kalba } = useMemo(() => {
-    const lt = ieskok(q), kita = ieskokKitaip(q, lt);
-    return { rasta: kita?.rasta ?? lt, kalba: kita?.kalba };
+  const { rasta, kalba, kitaTema } = useMemo(() => {
+    const { rasta: lt, kitaTema } = ieskok(q), kita = ieskokKitaip(q, lt);
+    return { rasta: kita?.rasta ?? lt, kalba: kita?.kalba, kitaTema: kita ? undefined : kitaTema };
   }, [q]);
   const ieskoma = q.trim().length >= 2;
   // „Ieškau kitko“ galioja tik tai pačiai temai: parašius ką nors naujo vėl tikriname.
@@ -24,6 +24,7 @@ export function Pradzia() {
   const rasta0 = useMemo(() => atpazinkKrize(q), [q]);
   const krize = rasta0 && rasta0 !== atmesta ? duomenys.krizes.find((k) => k.id === rasta0) : undefined;
   const rodomos = krize ? duomenys.situacijos.filter((s) => s.id === krize.situacija) : ieskoma && rasta.length ? rasta.map((r) => r.situacija) : duomenys.situacijos;
+  const neturime = ieskoma && !krize && !rasta.length;
   const skubus = artimiausi(bylos).filter((t) => t.liko >= -7 && t.liko <= 14).slice(0, 3);
   return (
     <>
@@ -37,16 +38,25 @@ export function Pradzia() {
           </div>
         </form>
         <p class="rezultatas" role="status">
-          {!krize && kalba && ieskoma ? <span lang={kalba.id}>{kalba.rasta.replace('{n}', String(rasta.length))} {kalba.eilute}</span> : krize ? 'Žemiau yra numeriai, kuriais gali paskambinti.' : ieskoma && (rasta.length ? `Tinka: ${rasta.length}. Pasirink, kas arčiausiai.` : 'Tokios situacijos dar neturime. Žemiau yra visos, kurias turime. Dėl kitų klausimų padės nemokama teisinė pagalba (meniu „Teisininkas“).')}
+          {!krize && kalba && ieskoma ? <span lang={kalba.id}>{kalba.rasta.replace('{n}', String(rasta.length))} {kalba.eilute}</span> : krize ? 'Žemiau yra numeriai, kuriais gali paskambinti.' : ieskoma && (rasta.length ? `Tinka: ${rasta.length}. Pasirink, kas arčiausiai.` : 'Tokios situacijos dar neturime. Žemiau parašyta, kur kreiptis.')}
         </p>
       </section>
       {krize && <KrizesKortele k={krize} kalba={duomenys.kalbos.find((x) => x.id === krizesKalba(q))} kitka={() => setAtmesta(krize.id)} />}
+      {neturime && (
+        <section class="neturime" aria-labelledby="neturime-h">
+          <h2 id="neturime-h">{kitaTema ? kitaTema.tema : 'Kur kreiptis'}</h2>
+          <p>{kitaTema ? 'Plano šiai temai dar neturime. Arčiausiai yra ši įstaiga:' : 'Plano tam dar neturime. Pradėk nuo savo savivaldybės: ji padeda pati arba pasako, kas atsako.'}</p>
+          <InstitucijaKortele i={duomenys.institucijos[kitaTema?.institucija ?? 'savivaldybe']!} />
+          <p>Jei su kuo nors ginčijiesi, <a href="#/pagalba">nemokamai pasikonsultuok su teisininku</a>.</p>
+        </section>
+      )}
       {!ieskoma && skubus.length > 0 && (
         <section class="priminimai" aria-labelledby="art-h">
           <h2 id="art-h">Tavo artimiausi terminai</h2>
           <ul>{skubus.map((t) => <TerminoEilute key={t.raktas} t={t} />)}</ul>
         </section>
       )}
+      {neturime && <h2 class="visos-h">Visos situacijos, kurioms turime planą</h2>}
       {rodomos.length > 0 && <nav class="lenta" aria-label="Situacijos">
         <ul>
           {rodomos.map((s) => (

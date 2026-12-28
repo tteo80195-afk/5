@@ -59,10 +59,10 @@ export interface Klausimas {
 
 /**
  * Kokia šiandien svarbiausio plano termino būsena:
- * yra – laiko pakanka; skubu – liko iki 7 dienų; abejotina – saugus terminas praėjo, bet pagal kitą dieną dar ne;
+ * yra – laiko pakanka; skubu – liko iki 7 dienų;
  * praejo; laukia – dar turi atsakyti kita pusė; nezinoma – datos nėra arba termino nepatikrinome.
  */
-export type PlanoBukle = 'yra' | 'skubu' | 'abejotina' | 'praejo' | 'laukia' | 'nezinoma';
+export type PlanoBukle = 'yra' | 'skubu' | 'praejo' | 'laukia' | 'nezinoma';
 
 export interface Pabaiga {
   antraste: string;
@@ -72,7 +72,6 @@ export interface Pabaiga {
   /** Antraštės pagal termino būseną; nenurodyta – lieka įprasta. */
   skubu?: string;
   praejo?: string;
-  abejotina?: string;
   /** Kol nepraėjo kitos pusės terminas, pirmiausia reikia palaukti. `{data}` – paskutinė jos diena. */
   laukia?: { terminas: string | string[]; kai?: Salyga; antraste: string; santrauka: string };
 }
@@ -103,13 +102,11 @@ export interface TerminoAprasas {
   id: string;
   kai?: Salyga;
   pavadinimas: string;
-  /** Datos klausimo id arba `siandien` – diena, kai žmogus atsakė į klausimus. */
-  nuo: string;
+  /** Datos klausimo id arba `siandien` – diena, kai žmogus atsakė į klausimus. Jei keli, imama vėliausia data. */
+  nuo: string | string[];
   teiginys: string;
   /** Ką daryti, jei terminas jau praėjo. */
   praleidus: string;
-  /** Kita galima skaičiavimo pradžia. Kol pagal ją terminas nepraėjęs, vilties dar yra. */
-  atsarga?: { nuo: string; tekstas: string };
   /** Teisės normos terminas, kuriam netaikomas perkėlimas į darbo dieną. */
   neperkelti?: boolean;
   /** Darbas atliekamas įstaigoje: jei nenukeliama diena nedarbo, rodoma ankstesnė darbo diena. */
@@ -178,6 +175,8 @@ export interface Situacija {
   trumpai: string;
   ikona: string;
   paieska: string[];
+  /** Žodžiai, kurių vieno pakanka temai atpažinti. Keli žodžiai per tarpą – turi būti visi. */
+  raktai: string[];
   pavojus?: string;
   /** Kada įspėjimą rodyti plane (prieš pirmą klausimą rodomas visada). */
   pavojus_kai?: Salyga;
@@ -217,7 +216,11 @@ export interface Kalba {
   situacijos: Record<string, string[]>;
 }
 
+/** Tema, kuriai plano neturime, bet žinome, kas padės. */
+export interface KitaTema { id: string; tema: string; institucija: string; raktai?: string[]; paieska: string[] }
+
 export interface Duomenys {
+  kitosTemos: KitaTema[];
   kalbos: Kalba[];
   krizes: Krize[];
   situacijos: Situacija[];

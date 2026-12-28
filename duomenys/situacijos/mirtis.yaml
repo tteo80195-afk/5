@@ -3,6 +3,7 @@ pavadinimas: Mirė artimas žmogus
 trumpai: "Ką daryti pirmą dieną, pašalpa, palikimas"
 ikona: zvake
 paieska: [mirė artimas, mirė mama, mirė tėtis, mirė vyras, mirė žmona, mirė močiutė, mirė senelis, numirė, mirtis namuose, laidotuvės, laidojimo pašalpa, palikimas, paveldėjimas, skolos po mirties, testamentas, notaras palikimas, mirties liudijimas, našlių pensija, paveldėjau skolas, paveldėti butą, mirė brolis sesuo, velionis, numirė artimas, kremavimas, kapinės, mirusio tėvo skolos, mirusio žmogaus butas]
+raktai: [mirė, miršta, numirė, mirtis, laidotuvės, laidojimo, palikimas, paveldėjimas, testamentas, velionis, kapinės]
 pavojus: "Jei abejoji, ar žmogus mirė, tuoj pat skambink 112 ir daryk, ką sako operatorius."
 pavojus_kai: {pabaiga: [namuose, neaisku]}
 pradzia: kada

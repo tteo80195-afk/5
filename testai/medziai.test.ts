@@ -65,7 +65,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
     for (const t of s.telefonai) expect(d.institucijos, t.id).toHaveProperty([t.kam]);
     for (const t of s.terminai) {
       expect(d.teiginiai, t.id).toHaveProperty([t.teiginys]);
-      if (t.nuo !== 'siandien') expect(s.klausimai[t.nuo]?.tipas, `${t.id} nuo ${t.nuo}`).toBe('data');
+      for (const nuo of [t.nuo].flat()) if (nuo !== 'siandien') expect(s.klausimai[nuo]?.tipas, `${t.id} nuo ${nuo}`).toBe('data');
       const teig = d.teiginiai[t.teiginys]!;
       if (teig.busena !== 'nepatikrinta') expect(teig.terminas, `${t.teiginys} be termino`).toBeTruthy();
     }
@@ -110,7 +110,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
   it('terminas skaičiuojamas tik nuo klausimo, kurį žmogus matė', () => {
     planai.forEach((p, i) => p.terminai.forEach((t) => {
       const { id, nuo } = t.aprasas;
-      if (nuo !== 'siandien') expect(keliai[i], `${p.pabaigosId}: ${id}`).toHaveProperty([nuo]);
+      for (const x of [nuo].flat()) if (x !== 'siandien') expect(keliai[i], `${p.pabaigosId}: ${id}`).toHaveProperty([x]);
     }));
   });
 

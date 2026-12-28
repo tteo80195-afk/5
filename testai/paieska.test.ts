@@ -1,8 +1,11 @@
 import { expect, it, describe } from 'vitest';
 import { ikelkDuomenis } from '../irankiai/duomenys.ts';
-import { paprastink, sukurkPaieska } from '../src/variklis/paieska.ts';
+import { paprastink, sukurkKalbuPaieska, sukurkPaieska } from '../src/variklis/paieska.ts';
+import { SVETIMI, SVETIMI_KITAIP } from './svetimi.ts';
 
-const ieskok = sukurkPaieska(ikelkDuomenis().situacijos);
+const d = ikelkDuomenis();
+const visa = sukurkPaieska(d.situacijos, d.kitosTemos);
+const ieskok = (q: string) => visa(q).rasta;
 
 /** Sakiniai sugalvoti atskirai nuo raktažodžių sąrašų: šnekamoji kalba, be nosinių, su klaidomis. */
 const SAKINIAI: Record<string, string[]> = {
@@ -35,7 +38,22 @@ const KITI: Record<string, string[]> = {
   saskaita: ['sildymas kainuoja per daug', 'negaliu susimoketi uz elektra'],
   antstolis: ['nebegaliu moketi greitojo kredito', 'antstoliai nuskaite visa alga'],
 };
-for (const [id, s] of Object.entries(KITI)) SAKINIAI[id]!.push(...s);
+/** Trečias rinkinys: parašytas jau griežtai atmetant svetimas temas. */
+const TRETI: Record<string, string[]> = {
+  atleido: ['sefe pasake kad mano etato nebebus', 'atleido per nestuma'],
+  nesumokejo: ['negavau atlyginimo uz lapkriti', 'nemoka atostoginiu isejus'],
+  pardavejas: ['internetu pirkti batai atejo suplysę', 'kursu organizatorius negrazina pinigu'],
+  bauda: ['atejo bauda uz telefona prie vairo', 'kontrolierius israse bauda autobuse'],
+  depozitas: ['negrazino uzstato uz buta', 'buto savininke sako kad sudauzem langa ir nieko negrazins'],
+  kaimynas: ['kaimyno suo loja visa nakti', 'laiptineje kas nakti vakareliai'],
+  'eismo-ivykis': ['apibraize durele prekybos centro aiksteleje', 'atsitrenkiau i stulpa'],
+  mirtis: ['mire tevas ir paliko buta', 'kas paveldi jei nera testamento'],
+  gime: ['zmona pagimde', 'kaip gauti pinigus gimus kudikiui'],
+  sukciai: ['is sasakaitos dingo 300 euru', 'paspaudziau nuoroda ir suvedziau banko duomenis'],
+  saskaita: ['atejo milzeniska saskaita uz dujas', 'atjunge elektra uz skola'],
+  antstolis: ['antstolis nuskaite pasalpa', 'greitojo kredito imone grasina teismu'],
+};
+for (const [id, s] of [...Object.entries(KITI), ...Object.entries(TRETI)]) SAKINIAI[id]!.push(...s);
 
 describe('paieška', () => {
   it('nuima nosines ir skyrybą', () => expect(paprastink('Išmetė, iš DARBO!')).toBe('ismete is darbo'));
@@ -52,5 +70,27 @@ describe('paieška', () => {
     const r = ieskok('nemoka pinigu').map((x) => x.situacija.id);
     expect(r).toContain('nesumokejo');
     expect(r.length).toBeGreaterThan(1);
+  });
+  it('svetimą temą pripažįsta: atmeta bent 9 iš 10', () => {
+    const praleista = SVETIMI.filter((s) => ieskok(s).length);
+    expect(SVETIMI.length).toBeGreaterThanOrEqual(80);
+    expect(praleista.length, praleista.join('; ')).toBeLessThanOrEqual(SVETIMI.length / 10);
+    // Pirmieji 30 – vadovo prašytas mažiausias rinkinys.
+    expect(SVETIMI.slice(0, 30).filter((s) => !ieskok(s).length).length).toBeGreaterThanOrEqual(27);
+  });
+  it('svetimą temą kita kalba taip pat atmeta', () => {
+    const kitaip = sukurkKalbuPaieska(d.situacijos, d.kalbos);
+    expect(SVETIMI_KITAIP.filter((s) => kitaip(s, ieskok(s))).length).toBeLessThanOrEqual(1);
+  });
+  it('pamestas pasas nėra nei atleidimas, nei mirtis', () => {
+    const r = visa('noriu pasidaryt pasa pamečiau');
+    expect(r.rasta).toEqual([]);
+    expect(r.kitaTema?.institucija).toBe('migracija');
+  });
+  it('kiekviena kita tema randa savo įstaigą', () => {
+    for (const k of d.kitosTemos) {
+      expect(d.institucijos[k.institucija], k.id).toBeDefined();
+      for (const f of k.paieska) expect([f, visa(f).kitaTema?.institucija, visa(f).rasta.length]).toEqual([f, k.institucija, 0]);
+    }
   });
 });

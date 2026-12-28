@@ -18,13 +18,13 @@ const ATL = { kaip: 'valia', kada: '2026-11-24', pradzia_darbo: '2020-01-06', ap
 
 describe('U1: veiksmas stovi ten, kur liepia jo terminas', () => {
   it('atleido, paskutinė diena šiandien: prašymas komisijai pirmas', () => {
-    const p = plan('atleido', ATL);
+    const p = plan('atleido', { ...ATL, paskutine: '2026-11-28' });
     expect(p.terminai[0]!.rezultatas!.data).toBe(DABAR);
     expect(p.veiksmai.dabar[0]!.id).toBe('dgk');
     expect(p.veiksmai.dabar[0]!.pastaba).toContain('šiandien');
   });
   it('tas pats išsaugotas planas persirikiuoja artėjant terminui', () => {
-    const kur = (dabar: string) => { const p = plan('atleido', ATL, dabar, '2026-11-25'); return (['dabar', 'siandien', 'savaite', 'veliau'] as const).find((k) => p.veiksmai[k].some((v) => v.id === 'dgk')); };
+    const kur = (dabar: string) => { const p = plan('atleido', { ...ATL, paskutine: '2026-11-28' }, dabar, '2026-11-25'); return (['dabar', 'siandien', 'savaite', 'veliau'] as const).find((k) => p.veiksmai[k].some((v) => v.id === 'dgk')); };
     expect(['2026-11-25', '2026-12-24', '2026-12-25', '2026-12-27', '2026-12-28', '2027-01-05'].map(kur)).toEqual(['savaite', 'savaite', 'siandien', 'dabar', 'dabar', 'dabar']);
   });
 
@@ -60,17 +60,21 @@ describe('U1: veiksmas stovi ten, kur liepia jo terminas', () => {
 
 describe('U2: praėjęs terminas neatbaido', () => {
   const yra = plan('atleido', { ...ATL, kada: '2026-12-17', paskutine: '2027-01-15' });
-  const abejotina = plan('atleido', { ...ATL, kada: '2026-11-20', paskutine: '2026-12-21' });
+  const skubu = plan('atleido', { ...ATL, kada: '2026-10-20', paskutine: '2026-11-28' });
   const praejo = plan('atleido', { ...ATL, kada: '2026-09-28', paskutine: '2026-09-30' });
   it('trys būsenos, trys antraštės', () => {
-    expect([yra, abejotina, praejo].map((p) => p.bukle)).toEqual(['yra', 'abejotina', 'praejo']);
-    expect(new Set([yra, abejotina, praejo].map((p) => p.antraste)).size).toBe(3);
-    expect(abejotina.santrauka).toContain('nuo paskutinės darbo dienos mėnuo dar nesuėjo');
-    expect(abejotina.santrauka).toContain('nepatikrinome');
-    expect([abejotina, praejo].map((p) => p.veiksmai.dabar[0]!.id)).toEqual(['dgk', 'dgk']);
+    expect([yra, skubu, praejo].map((p) => p.bukle)).toEqual(['yra', 'skubu', 'praejo']);
+    expect(new Set([yra, skubu, praejo].map((p) => p.antraste)).size).toBe(3);
+    expect([skubu, praejo].map((p) => p.veiksmai.dabar[0]!.id)).toEqual(['dgk', 'dgk']);
+  });
+  it('mėnuo skaičiuojamas nuo atleidimo, ne nuo įspėjimo (VDI)', () => {
+    const iki = (a: Atsakymai) => plan('atleido', { ...ATL, ...a }).terminai.find((t) => t.aprasas.id === 'dgk')!.rezultatas!.data;
+    expect(iki({ kada: '2026-10-20', paskutine: '2026-12-31' })).toBe('2027-02-01');
+    expect(iki({ kada: '2026-12-10', paskutine: '2026-12-04' })).toBe('2027-01-11');
+    expect(iki({ kada: '2026-12-10', paskutine: 'nezinau' })).toBe('2027-01-11');
   });
   it('prašymas atnaujinti terminą atsiranda tik praėjus', () => {
-    for (const p of [abejotina, praejo]) {
+    for (const p of [praejo]) {
       const { d, tekstas } = dok(p, 'dgk-prasymas', { velavimas: 'Gulėjau ligoninėje' });
       expect(trukstami(d, {}).map((l) => l.id)).toContain('velavimas');
       expect(tekstas).toMatch(/1\. Atnaujinti terminą kreiptis į komisiją \(Darbo kodekso 220 straipsnio 2 dalis\), nes .*Gulėjau ligoninėje\.\n/);

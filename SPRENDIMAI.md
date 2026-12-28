@@ -17,7 +17,7 @@ Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
 
 - Darbo kodekso 54, 55, 57, 58, 146 ir 147 straipsniai keisti nuo 2026-11-01 (įstatymas Nr. XV-1058). Viso naujo teksto nemačiau. Delspinigių procento nuo 2026-11-01 neradau, todėl sumos neskaičiuojame.
 - Energetikos įstatymo 34 straipsnis keistas nuo 2026-01-01. Ar įmonės 30 dienų terminas atsakyti išliko, matau tik iš VVTAT ir VERT ištraukų.
-- Civilinio proceso kodekso terminai (antstolis, teismo įsakymas) paimti iš senesnių teismo sprendimų ir Teisingumo ministerijos ištraukų.
+- Civilinio proceso kodekso terminai (antstolis, teismo įsakymas) paimti iš senesnių teismo sprendimų ir Teisingumo ministerijos ištraukų. 20 dienų prieštarauti teismo įsakymui perskaičiau ir ES e. teisingumo portale, bet tas puslapis atnaujintas 2019 m., todėl liko „pasitikrink“. Naujesnių šaltinių (LAT 2026 m. apžvalgos, antstolių portalo) atidaryti nepavyko.
 - Fizinių asmenų bankroto taisyklės keičiasi nuo 2027-01-01. Todėl bankroto dokumento nėra, tik nuoroda į teisininką.
 - Gegužės 1 d. ir visas švenčių sąrašas sudėti iš kelių šaltinių, viename oficialiame puslapyje viso sąrašo nemačiau.
 - Ar taisyklė „terminas nukeliamas į kitą darbo dieną“ vienodai taikoma visoms procedūroms, nepatvirtinta. Kai ji taikoma, programa parodo ir pradinę datą.
@@ -27,6 +27,9 @@ Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
 - Ar VERT ginčas nemokamas, ar uždrausta atjungti elektrą žiemą, nuo kokios skolos galima išieškoti iš vienintelio būsto: nepatvirtinta, vartotojui kaip taisyklė nerodoma.
 
 ## Produktas
+
+- **Paieška geriau atmeta, nei spėja.** Kad tema būtų rodoma, sakinys turi sutapti su žinoma fraze arba turėti temos raktažodį. Todėl kai kurie neįprastai pasakyti mūsų temos sakiniai irgi gali būti atmesti. Tada žmogus mato „dar neturime“, įstaigą ir visų situacijų sąrašą.
+- **Mėnuo ginčyti atleidimą skaičiuojamas nuo vėlesnės dienos**: kai sužinota arba kai baigėsi darbas. VDI puslapį matėme tik ištraukoje.
 
 - **Pavojaus kortelė svarbiau už tikslumą.** Jei frazė dviprasmė („man grasina“), rodome numerius, bet paliekame mygtuką „Ieškau kitko“.
 - **„Įspėjo laiku“ skaičiuojama nuo dienos, kai žmogus sužinojo.** Trys darbo dienos skaičiuojamos nuo kitos dienos po įspėjimo, paskutinė darbo diena įskaitoma. Ar komisija skaičiuoja lygiai taip, nepatikrinta.

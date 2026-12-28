@@ -49,5 +49,10 @@
 ## 7. Pasitikėjimas ir patogumas
 - [x] Plane matyti, ką žmogus atsakė (taip lengviau pastebėti klaidą)
 - [x] Seniai tikrintas teiginys pats pasako, kad jį reikia pasitikrinti iš naujo
-- [ ] Terminai, kurie dabar „pasitikrink“, dar kartą ieškoti atidaromuose šaltiniuose
+- [x] Terminai, kurie dabar „pasitikrink“, dar kartą ieškoti atidaromuose šaltiniuose
 - [x] Visi dokumentai perskaityti užpildyti, kiekvienai pabaigai
+
+## 8. Kad planas nedingtų ir liktų teisingas
+- [ ] Planų kopija: išsaugoti į failą ir įkelti kitame įrenginyje
+- [ ] Programa po Naujųjų: sumos, datos ir tekstai peržiūrėti su 2027 m. data
+- [ ] Pagalbos numeriai puslapyje „Teisininkas“, ne tik paieškoje

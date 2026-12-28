@@ -13,7 +13,7 @@ describe('pavojus žmogui paieškoje', () => {
     ['kaimynas grasina', 'kaimynas'], ['mire mama', 'mirtis'], ['mirė vyras', 'mirtis'], ['darbdavys grasina atleisti', 'atleido'], ['antstolis grasina arestuoti saskaita', 'antstolis'],
     ['bijau kad atleis is darbo', 'atleido'], ['nenoriu gyventi siame bute kaimynai triuksmauja', 'kaimynas'], ['nematau prasmes moketi baudos', 'bauda'], ['mūsų kaimynas triukšmauja', 'kaimynas'],
     ['privertė pasirašyti išėjimą savo noru', 'atleido'], ['prievarta pasirasiau pareiskima iseiti is darbo', 'atleido'], ['apdauze masina', 'eismo-ivykis'], ['grasina atjungti elektra', 'saskaita'], ['mire zmogus ka daryti', 'mirtis'], ['sukciai grasina', 'sukciai'], ['nuomotojas grasina iskeldinti', 'depozitas'], ['nebenoriu gyventi tokiame bute nuomotojas negrazina depozito', 'depozitas'], ['pasikartojo gedimas nauja preke', 'pardavejas'], ['kaimynas musa zmona', 'kaimynas'],
-  ])('kortelės nerodo: %s', (t, id) => { expect(atpazinkKrize(t)).toBeUndefined(); expect(ieskok(t).slice(0, 2).map((r) => r.situacija.id)).toContain(id); });
+  ])('kortelės nerodo: %s', (t, id) => { expect(atpazinkKrize(t)).toBeUndefined(); expect(ieskok(t).rasta.slice(0, 2).map((r) => r.situacija.id)).toContain(id); });
   it('netekus artimojo rodoma ir užuojauta, ir mirties situacija', () => {
     expect(atpazinkKrize('nusižudė brolis')).toBe('netektis');
     expect(d.krizes.find((k) => k.id === 'netektis')!.situacija).toBe('mirtis');

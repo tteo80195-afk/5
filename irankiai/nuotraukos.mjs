@@ -45,6 +45,7 @@ const ekranai = {
   'planas-atleido-netesybos': ['#/byla/x1', ['atleido_netesybos'], async (p) => { await p.locator('#nt-v').fill('2000'); await p.locator('#nt-s').fill('500'); }],
   'dokumentas-bankui': ['#/byla/x1/dok/pretenzija-bankui', ['neautor']], 'dokumentas-vairavo': ['#/byla/x1/dok/vairavo-kitas', ['vairavo']],
   'dokumentas-praejo': ['#/byla/x1/dok/dgk-prasymas', ['praejo']],
+  'paieska-pasas': ieskok('noriu pasidaryt pasa pamečiau'), 'paieska-neturime': ieskok('kaip iškepti kūčiukus'),
   pradzia: [''], paieska: ['', [], async (p) => { await p.getByRole('searchbox').fill('ismete is darbo'); }],
   'pradzia-terminai': ['', ['atleido']], klausimas: ['#/s/atleido'], data: ['#/s/atleido/1', [], null, { atleido: { atsakymai: { kaip: 'kalte' } } }],
   pavojus: ['#/s/sukciai'], planas: ['#/byla/x1', ['atleido']], 'planas-sukciai': ['#/byla/x2', ['sukciai']],

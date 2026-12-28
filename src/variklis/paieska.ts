@@ -1,4 +1,4 @@
-import type { Kalba, Situacija } from './tipai.ts';
+import type { Kalba, KitaTema, Situacija } from './tipai.ts';
 
 /** Mažosios raidės, be nosinių ir varnelių, tik raidės ir skaičiai. */
 export const paprastink = (t: string) =>
@@ -10,8 +10,9 @@ const saknis = (z: string) => {
   const s = z.replace(GALUNES, '').replace(KIRILICOS_GALUNES, '');
   return s.length >= 3 ? s : z;
 };
-const NESVARBUS = new Set('ir is as man mane mano ka kai kaip kad su be ar del nuo iki per po uz ant pas tai jis ji jie bet nes jau dar cia tik buvo yra esu reikia daryti noriu gal the savo labai kur меня мне мене мені мои моя мое моі мі нас вас я он она він вона не нет ні на в с з за и и і та у от від по до из із что що как як это это mnie mi moj moja moje nie na w z za i sie sa jest do od po co jak my me i the a an is was are to of for in on at with and not no it he she'.split(' '));
+const NESVARBUS = new Set('ir is as man mane mano ka kai kaip kad su be ar del nuo iki per po uz ant pas tai jis ji jie bet nes jau dar cia tik buvo yra esu reikia daryti noriu gal the savo labai kur меня мне мене мені мои моя мое моі мі нас вас я он она він вона не нет ні на в с з за и и і та у от від по до из із что що как як это это mnie mi moj moja moje nie na w z za i sie sa jest do od po co jak my me i the a an is was are to of for in on at with and not no it he she did does has have'.split(' '));
 
+const UZPILDAS = new Set('noriu noreciau galiu galima turiu gauti gavau kada kiek kuris kokia koks'.split(' '));
 /** Damerau-Levenshtein atstumas, nutraukiamas viršijus ribą. */
 export function atstumas(a: string, b: string, riba: number): number {
   if (Math.abs(a.length - b.length) > riba) return riba + 1;
@@ -43,42 +44,77 @@ function panasumas(q: string, z: string): number {
   return d <= riba ? 0.8 - d * 0.15 : 0;
 }
 
-interface Irasas { s: Situacija; zodziai: Map<string, number>; frazes: string[] }
+interface Irasas { zodziai: Map<string, number>; frazes: { f: string; z: string[] }[]; raktai: string[][] }
+/** Bet kas, ką galima rasti: situacija arba tema, kuriai plano neturime. */
+interface Tema { id: string; paieska: string[]; raktai?: string[] | undefined; pavadinimas?: string; trumpai?: string }
 export interface Rastas { situacija: Situacija; balai: number }
+export interface Atsakymas { rasta: Rastas[]; kitaTema?: KitaTema }
 
-export function sukurkPaieska(situacijos: Situacija[]): (uzklausa: string) => Rastas[] {
-  const irasai: Irasas[] = situacijos.map((s) => {
-    const zodziai = new Map<string, number>();
-    const dek = (t: string, svoris: number) => {
-      for (const z of paprastink(t).split(' ')) if (z.length > 1 && !NESVARBUS.has(z)) zodziai.set(z, Math.max(zodziai.get(z) ?? 0, svoris));
-    };
-    dek(s.pavadinimas, 1.2); dek(s.trumpai, 0.5); s.paieska.forEach((f) => dek(f, 1));
-    return { s, zodziai, frazes: [s.pavadinimas, ...s.paieska].map(paprastink) };
+/** Kiek užklausa turi sutapti su žinoma fraze (0–1), kad tikėtume, jog tai ta tema. Išmatuota su testų sakiniais. */
+const RIBA = 0.65, SILPNA = 0.35;
+const zodziai = (t: string) => [...new Set(paprastink(t).split(' ').filter((z) => z.length > 1 && !NESVARBUS.has(z) && !UZPILDAS.has(z)))];
+
+function sukurkVertinima<T extends Tema>(temos: T[]) {
+  const irasai: Irasas[] = temos.map((t) => {
+    const zod = new Map<string, number>();
+    const dek = (x: string, svoris: number) => { for (const z of zodziai(x)) zod.set(z, Math.max(zod.get(z) ?? 0, svoris)); };
+    dek(t.pavadinimas ?? '', 1.2); dek(t.trumpai ?? '', 0.5); t.paieska.forEach((f) => dek(f, 1));
+    return { zodziai: zod, frazes: [t.pavadinimas ?? '', ...t.paieska].filter(Boolean).map((f) => ({ f: paprastink(f), z: zodziai(f) })), raktai: (t.raktai ?? []).map(zodziai) };
   });
-  /** Žodis, esantis daugelyje situacijų („pinigai“), sveria mažiau. */
-  const retumas = (z: string) => {
-    const n = irasai.filter((i) => i.zodziai.has(z)).length;
-    return Math.log(1 + situacijos.length / Math.max(1, n));
+  /** Žodis, esantis daugelyje temų („pinigai“), sveria mažiau. Nežinomas žodis sveria daugiausia: jis rodo kitą temą. */
+  const svoriai = new Map<string, number>();
+  const kur = new Map<string, Set<number>>();
+  irasai.forEach((i, n) => i.frazes.forEach((f) => f.z.forEach((z) => kur.set(saknis(z), (kur.get(saknis(z)) ?? new Set()).add(n)))));
+  const svoris = (z: string) => {
+    let w = svoriai.get(z);
+    if (w === undefined) svoriai.set(z, w = Math.log(1 + temos.length / Math.max(1, kur.get(saknis(z))?.size ?? 1)));
+    return w;
   };
-  return (uzklausa) => {
-    const visa = paprastink(uzklausa);
+  return (uzklausa: string) => {
+    const visa = paprastink(uzklausa), q = zodziai(uzklausa);
     if (visa.length < 2) return [];
-    const q = visa.split(' ').filter((z) => z.length > 1 && !NESVARBUS.has(z));
-    const rez = irasai.map(({ s, zodziai, frazes }) => {
+    return irasai.map((i, n) => {
       let balai = 0;
       for (const z of q) {
         let ger = 0;
-        for (const [zinomas, svoris] of zodziai) {
-          const p = panasumas(z, zinomas);
-          if (p > 0) ger = Math.max(ger, p * svoris * retumas(zinomas));
-        }
+        for (const [zinomas, s] of i.zodziai) { const p = panasumas(z, zinomas); if (p > 0) ger = Math.max(ger, p * s * svoris(zinomas)); }
         balai += ger;
       }
-      if (visa.length >= 4 && frazes.some((f) => f.includes(visa) || (f.length >= 5 && visa.includes(f)))) balai += 2;
-      return { situacija: s, balai };
+      const pazodziui = visa.length >= 4 && i.frazes.some(({ f }) => f.includes(visa) || (f.length >= 5 && ` ${visa} `.includes(` ${f} `)));
+      if (pazodziui) balai += 2;
+      let tikrumas = i.frazes.some(({ f }) => f === visa) ? 1 : pazodziui ? 0.85 : 0;
+      for (const { z } of i.frazes) {
+        let sutampa = 0, visoQ = 0, visoF = 0;
+        for (const a of q) {
+          let p = 0, w = svoris(a);
+          for (const b of z) { const x = panasumas(a, b); if (x > p) { p = x; w = svoris(b); } }
+          sutampa += p * w; visoQ += w;
+        }
+        for (const b of z) visoF += svoris(b);
+        if (visoQ && visoF) tikrumas = Math.max(tikrumas, sutampa / Math.sqrt(visoQ * visoF));
+      }
+      const yra = (r: string) => q.some((a) => { const p = panasumas(a, r); return p >= 0.95 || (p >= 0.6 && Math.min(a.length, r.length) >= 7 && Math.abs(a.length - r.length) <= 2); });
+      if (i.raktai.some((r) => r.length > 0 && r.every(yra))) tikrumas = Math.max(tikrumas, RIBA);
+      return { tema: temos[n]!, balai, tikrumas };
     });
-    const max = Math.max(...rez.map((r) => r.balai), 0);
-    return rez.filter((r) => r.balai > 0.8 && r.balai >= max * 0.35).sort((a, b) => b.balai - a.balai);
+  };
+}
+
+/** Geriau pasakyti „neturime“, nei pasimetusiam žmogui parodyti ne tą situaciją. */
+export function sukurkPaieska(situacijos: Situacija[], kitosTemos: KitaTema[] = [], riba = RIBA): (uzklausa: string) => Atsakymas {
+  const vertink = sukurkVertinima<Situacija | KitaTema>([...situacijos, ...kitosTemos]);
+  const musu = new Set<unknown>(situacijos);
+  return (uzklausa) => {
+    const visi = vertink(uzklausa).map((r) => ({ ...r, balai: r.balai * (0.5 + r.tikrumas) })).sort((a, b) => b.balai - a.balai);
+    const savi = visi.filter((r) => musu.has(r.tema)), kiti = visi.filter((r) => !musu.has(r.tema));
+    const kita = kiti.sort((a, b) => b.tikrumas - a.tikrumas || b.balai - a.balai)[0];
+    const kitaTema = kita && kita.tikrumas >= SILPNA ? (kita.tema as KitaTema) : undefined;
+    const tikri = savi.filter((r) => r.tikrumas >= riba);
+    const geriausias = Math.max(0, ...tikri.map((r) => r.tikrumas));
+    if (!tikri.length || (kita && kita.tikrumas > geriausias && kita.tikrumas >= riba)) return { rasta: [], ...(kitaTema && { kitaTema }) };
+    const max = tikri[0]!.balai;
+    const rodyti = savi.filter((r) => r.tikrumas >= SILPNA && r.balai >= max * 0.25 && r.balai <= max);
+    return { rasta: rodyti.map((r) => ({ situacija: r.tema as Situacija, balai: r.balai })) };
   };
 }
 
@@ -88,7 +124,7 @@ export interface KitaKalba { kalba: Kalba; rasta: Rastas[] }
 export function sukurkKalbuPaieska(situacijos: Situacija[], kalbos: Kalba[]): (uzklausa: string, lietuviskai: Rastas[]) => KitaKalba | undefined {
   const tikros = new Map(situacijos.map((s) => [s.id, s]));
   const ieskikliai = kalbos.map((kalba) => ({
-    kalba, ieskok: sukurkPaieska(situacijos.map((s) => ({ ...s, pavadinimas: kalba.situacijos[s.id]![0]!, trumpai: '', paieska: kalba.situacijos[s.id]! }))),
+    kalba, ieskok: sukurkPaieska(situacijos.map((s) => ({ ...s, pavadinimas: kalba.situacijos[s.id]![0]!, trumpai: '', raktai: [], paieska: kalba.situacijos[s.id]! })), [], 0.45),
   }));
   return (uzklausa, lietuviskai) => {
     const mazosios = uzklausa.toLowerCase();
@@ -96,7 +132,7 @@ export function sukurkKalbuPaieska(situacijos: Situacija[], kalbos: Kalba[]): (u
     const tinkamos = ieskikliai.filter(({ kalba }) => (kirilica ? (/[іїєґ]/.test(mazosios) ? kalba.id === 'uk' : /[ыэъё]/.test(mazosios) ? kalba.id === 'ru' : kalba.id === 'ru' || kalba.id === 'uk') : kalba.id === 'pl' || kalba.id === 'en'));
     let ger: KitaKalba | undefined;
     for (const { kalba, ieskok } of tinkamos) {
-      const rasta = ieskok(uzklausa).map((r) => ({ ...r, situacija: tikros.get(r.situacija.id)! }));
+      const rasta = ieskok(uzklausa).rasta.map((r) => ({ ...r, situacija: tikros.get(r.situacija.id)! }));
       if (rasta[0] && rasta[0].balai > (ger?.rasta[0]!.balai ?? 0)) ger = { kalba, rasta };
     }
     return ger && ger.rasta[0]!.balai > (lietuviskai[0]?.balai ?? 0) * 1.15 ? ger : undefined;

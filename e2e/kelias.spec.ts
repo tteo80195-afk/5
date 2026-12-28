@@ -161,7 +161,7 @@ test('atleidimo plane pirmas darbas tas, kurio terminas šiandien; pažymimos ke
   await expect(page.getByLabel('Niekas netinka')).not.toBeChecked();
   await page.getByLabel(/nedarbingumą/).check();
   await page.getByRole('button', { name: 'Toliau' }).click();
-  await data('2026-12-31');
+  await data('2026-11-28');
   await page.getByRole('button', { name: /Atleido neteisingai/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ginčyti atleidimą dar gali, bet laiko mažai');
   const pirmas = page.locator('li:has(> .veiksmo-kunas), :has(> .veiksmo-kunas)').first();
@@ -227,4 +227,13 @@ test('netesybų skaičiuoklė: suma iškart, klaidos paaiškinamos, sumos neišs
   await sk.getByLabel('Kiek liko skolingi').fill('daug');
   await expect(sk).toContainText('Sumą rašyk skaičiais');
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('2000');
+});
+
+test('ne mūsų tema: programa nespėlioja, o parodo įstaigą', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('noriu pasidaryt migracijos leidimą gyventi');
+  await expect(page.getByRole('status')).toContainText('Tokios situacijos dar neturime');
+  await expect(page.getByRole('heading', { name: 'Asmens dokumentai ir leidimai gyventi' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '+370 707 67000' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Visos situacijos, kurioms turime planą' })).toBeVisible();
 });
