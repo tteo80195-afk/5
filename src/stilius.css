@@ -55,7 +55,7 @@ main .siauras h1 + :is(section, fieldset, h2), main h1 + :is(section, fieldset, 
 .virsus nav a[aria-current] { box-shadow: inset 0 -4px var(--nuoroda); }
 .virsus .namo { font-weight: 750; }
 .virsus .namo .ikona { display: none; }
-.sos { display: flex; gap: .4rem; align-items: center; justify-content: center; min-height: 3rem; padding: .25rem 1rem; background: var(--raudona); color: #fff; text-decoration: none; }
+.sos { display: flex; flex-wrap: wrap; text-align: center; gap: 0 .4rem; align-items: center; justify-content: center; min-height: 3rem; padding: .25rem 1rem; background: var(--raudona); color: #fff; text-decoration: none; }
 .sos strong { text-decoration: underline; text-underline-offset: .18em; }
 
 .mygtukai { display: flex; flex-wrap: wrap; gap: .75rem; margin: .75rem 0; }
@@ -87,12 +87,26 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .paieskos-laukas .ikona { position: absolute; left: .9rem; top: 50%; translate: 0 -50%; }
 .paieskos-laukas input { padding-left: 3.2rem; min-height: 3.75rem; border-color: var(--nuoroda); font-size: 1.1rem; }
 .lenta { background: var(--zalia); color: var(--ant-zalios); border-radius: 1rem; padding: .5rem; }
-.lenta ul { list-style: none; margin: 0; padding: 0 1rem; border: 3px solid var(--ant-zalios); border-radius: .7rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); column-gap: 2.5rem; }
-.lenta ul { overflow: clip; }
+.lenta > ul, .lenta.grupes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); column-gap: 2.5rem; }
+.lenta ul { list-style: none; margin: 0; padding: 0; }
+.lenta > ul { padding: 0 1rem; border: 3px solid var(--ant-zalios); border-radius: .7rem; overflow: clip; }
 .lenta li { margin: 0 0 -1px; border-bottom: 1px solid rgb(255 255 255 / .38); display: flex; }
-.lenta a { flex: 1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem; min-height: 4.5rem; padding: .7rem 0; color: inherit; text-decoration: none; }
+.lenta a { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; min-height: 4.5rem; padding: .7rem 0; color: inherit; text-decoration: none; }
 .lenta strong { display: block; font-size: 1.15rem; line-height: 1.25; }
 .lenta small { display: block; color: inherit; line-height: 1.35; margin-top: .15rem; }
+/* Visos situacijos: telefone po vieną eilutę, paaiškinimai tik plačiame ekrane. */
+.lenta.grupes { padding: 1rem 1.25rem 1.25rem; row-gap: 1rem; box-shadow: inset 0 0 0 .4rem var(--zalia), inset 0 0 0 calc(.4rem + 3px) var(--ant-zalios); }
+.grupes :is(h2, h3) { margin: 0; padding: .35rem 0; font-size: 1.05rem; font-weight: 400; border-bottom: 3px solid var(--ant-zalios); }
+.grupes li:last-child { border-bottom: 0; }
+@media (max-width: 61.99rem) {
+  .lenta.grupes { padding: .85rem .95rem 1rem; row-gap: .75rem; }
+  .grupes :is(h2, h3) { padding: .15rem 0; }
+  .grupes a { gap: .65rem; min-height: 2.45rem; padding: .25rem 0; }
+  .grupes strong { font-size: .95rem; }
+  .grupes small { display: none; }
+  .grupes .ikona { width: 1.4em; height: 1.4em; }
+  .grupes .ikona:last-child { display: none; }
+}
 .lenta a:hover strong { text-decoration: underline; }
 .lenta a:hover > .ikona:last-child { translate: 4px 0; }
 .lenta .ikona { width: 1.8em; height: 1.8em; }
@@ -131,7 +145,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .paaiskinimas { font-size: 1.05rem; }
 .atsakymai { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 .atsakymai li { margin: 0; }
-.atsakymai button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; width: 100%; min-height: 4.25rem; padding: .8rem 1.1rem; font: inherit; text-align: left; color: var(--tekstas); background: var(--lapas); border: 2px solid var(--linija); border-radius: var(--kampas); cursor: pointer; }
+.atsakymai button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; width: 100%; min-height: 4.25rem; padding: .8rem 1.1rem; font: inherit; text-align: left; color: var(--tekstas); background: var(--lapas); border: 2px solid var(--linija); border-radius: var(--kampas); cursor: pointer; }
 .atsakymai button:hover, .atsakymai button.pasirinktas { border-color: var(--nuoroda); background: var(--plotas); }
 .atsakymai strong { display: block; font-size: 1.1rem; line-height: 1.3; }
 .atsakymai small { display: block; margin-top: .2rem; }
@@ -149,7 +163,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .krize ul { list-style: none; margin: 1.2rem 0; padding: 0; display: grid; gap: .9rem; }
 .krize small { display: block; margin-top: .2rem; }
 .skambutis { display: flex; align-items: center; gap: .8rem; min-height: 3.5rem; padding: .5rem 1.1rem; background: var(--zalia); color: var(--ant-zalios); border-radius: var(--kampas); text-decoration: none; max-width: 30rem; }
-.skambutis strong { display: block; font-size: 1.35rem; line-height: 1.2; }
+.skambutis strong { display: block; white-space: nowrap; font-size: 1.35rem; line-height: 1.2; }
 .krize-dabar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .krize-dabar p { flex-basis: 100%; margin: 0; }
 .krize .tekstinis { margin-top: 1rem; }
@@ -171,7 +185,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .skyrius, .kita-puse { margin-top: 0; }
 .skyrius > details { border-top: 1px solid var(--linija); }
 .kiti-skyriai > .skyrius:last-child > details { border-bottom: 1px solid var(--linija); }
-.skyrius > details > summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; min-height: 3.75rem; padding: .6rem 0; list-style: none; text-decoration: none; }
+.skyrius > details > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; min-height: 3.75rem; padding: .6rem 0; list-style: none; text-decoration: none; }
 .skyrius > details > summary::-webkit-details-marker, .kita-puse summary::-webkit-details-marker { display: none; }
 .skyrius > details > summary::after, .kita-puse summary::after { content: ''; width: .7rem; height: .7rem; margin-right: .35rem; border: solid currentColor; border-width: 0 3px 3px 0; transform: translateY(-.2rem) rotate(45deg); }
 .skyrius > details[open] > summary::after, .kita-puse details[open] > summary::after { transform: translateY(.2rem) rotate(225deg); }
@@ -189,7 +203,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .pradek > .darbai > li:first-child { border-top: 0; padding-top: 0; }
 .kita-puse details { background: var(--plotas); border-radius: var(--kampas); padding: 0 1rem; margin-bottom: 1rem; }
 .kita-puse details[open] { padding-bottom: 1rem; }
-.kita-puse summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; min-height: 3.75rem; padding: .7rem 0; list-style: none; text-decoration: none; }
+.kita-puse summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; min-height: 3.75rem; padding: .7rem 0; list-style: none; text-decoration: none; }
 .kita-puse summary strong { display: block; font-size: 1.2rem; line-height: 1.3; }
 .kita-puse summary small { display: block; }
 .kita-puse summary:hover strong { text-decoration: underline; }
@@ -212,7 +226,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .a4 .kam { font-size: .8em; margin: 0; }
 .a4 .langas { border: .12em solid #000; border-radius: .25em; padding: .25em .45em; }
 .a4 ol { list-style: none; margin: .4em 0; padding: 0; }
-.a4 li { display: grid; grid-template-columns: auto 1fr; gap: .45em; margin: 0; padding: .28em 0; border-top: 1px solid #000; }
+.a4 li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .45em; margin: 0; padding: .28em 0; border-top: 1px solid #000; }
 .a4 li[hidden] { display: none; }
 .a4 li i { width: .95em; height: .95em; margin-top: .12em; border: .1em solid #000; }
 .a4 .dar { font-size: .7em; }
@@ -263,7 +277,7 @@ summary { cursor: pointer; min-height: 2.75rem; padding: .55rem 0; color: var(--
 .savi form .mygtukas { margin-top: .9rem; }
 .korteles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: .75rem; }
 .korteles li { margin: 0; display: grid; }
-.korteles a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem; min-height: 4.25rem; padding: .8rem 1rem; border: 2px solid var(--linija); border-radius: var(--kampas); color: var(--tekstas); text-decoration: none; }
+.korteles a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; min-height: 4.25rem; padding: .8rem 1rem; border: 2px solid var(--linija); border-radius: var(--kampas); color: var(--tekstas); text-decoration: none; }
 .korteles a:hover { border-color: var(--nuoroda); background: var(--plotas); }
 .korteles .ikona { color: var(--nuoroda); }
 .korteles strong { line-height: 1.3; }
@@ -291,7 +305,7 @@ blockquote { margin: .5rem 0; padding: .7rem 1rem; background: var(--plotas); bo
 /* Bylos ir kita */
 .bylu-sarasas { list-style: none; padding: 0; }
 .bylu-sarasas li { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: 1rem 0; border-top: 1px solid var(--linija); margin: 0; }
-.bylu-sarasas li > a { flex: 1 1 18rem; display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: center; color: var(--tekstas); text-decoration: none; }
+.bylu-sarasas li > a { flex: 1 1 18rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .9rem; align-items: center; color: var(--tekstas); text-decoration: none; }
 .bylu-sarasas li > a:hover strong { text-decoration: underline; }
 .bylu-sarasas small { display: block; }
 .zymos { list-style: none; padding: 0; }
@@ -308,6 +322,35 @@ blockquote { margin: .5rem 0; padding: .7rem 1rem; background: var(--plotas); bo
   .savi li .mygtukas { width: auto !important; }
   .veiksmo-kunas { padding-left: 0; }
   .stotele { padding-left: 2rem; }
+}
+/* Didžiausias tekstas siaurame telefone (`data-plotis` nustato `matuokPloti`): atsisakome puošmenų, kad žodžiai nelūžtų per pusę. */
+@media screen {
+  :root[data-plotis] main { padding-inline: .6rem; hyphens: auto; }
+  :root[data-plotis] h1 { font-size: min(2rem, 9.5vw); }
+  :root[data-plotis] .didele { font-size: min(2.3rem, 12vw); }
+  :root[data-plotis] :is(.lenta, .lenta.grupes) { padding: .5rem .6rem; box-shadow: none; }
+  :root[data-plotis] .lenta > ul { padding: 0; border: 0; }
+  :root[data-plotis] :is(.lenta a > .ikona:last-child, .korteles a > .ikona, .atsakymai button > .ikona) { display: none; }
+  :root[data-plotis] .lenta a { grid-template-columns: auto minmax(0, 1fr); gap: .5rem; }
+  :root[data-plotis] :is(.lenta strong, .atsakymai strong, .kita-puse summary strong) { font-size: 1rem; }
+  :root[data-plotis] :is(.korteles a, .atsakymai button) { grid-template-columns: minmax(0, 1fr); padding-inline: .7rem; }
+  :root[data-plotis] .skydas { padding: .9rem .8rem; box-shadow: none; }
+  :root[data-plotis] .artimiausias { padding-inline: .7rem; }
+  :root[data-plotis] .veiksmo-kunas { padding-left: 0; }
+  :root[data-plotis] .stotele { padding-left: 1.4rem; }
+  :root[data-plotis] .stotele::before { left: .35rem; }
+  :root[data-plotis] .stotele::after { width: 1rem; height: 1rem; border-width: .25rem; }
+  :root[data-plotis] :is(.krize, .terminas, .skaiciai > div, .kita-puse details, .irodymai > details, .uz-laukai) { padding-inline: .7rem; }
+  :root[data-plotis] .skambutis { gap: .5rem; padding-inline: .7rem; }
+  :root[data-plotis] .mygtukas { padding-inline: .7rem; }
+  :root[data-plotis] .paieskos-laukas input { padding-left: 2.6rem; }
+  :root[data-plotis] .paieskos-laukas .ikona { left: .6rem; }
+}
+/* Mažas ekranas ir didžiausias tekstas: čia ir ikona atima vietą žodžiui. */
+@media screen {
+  :root[data-plotis='labai-siauras'] .lenta a { grid-template-columns: minmax(0, 1fr); }
+  :root[data-plotis='labai-siauras'] :is(.lenta a, .skambutis) > .ikona { display: none; }
+  :root[data-plotis='labai-siauras'] :is(.lenta strong, .atsakymai strong, .korteles strong, h3) { font-size: .95rem; }
 }
 @media (prefers-reduced-motion: no-preference) { .lenta .ikona:last-child { transition: translate .15s; } }
 @media (forced-colors: active) { .zyma, .mygtukas { border: 2px solid; } }

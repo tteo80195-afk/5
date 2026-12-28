@@ -1,0 +1,7 @@
+# Pradžios ekrano grupės: kiekviena situacija turi būti lygiai vienoje.
+- {id: skubu, pavadinimas: Skubu, situacijos: [sukciai, mirtis, eismo-ivykis]}
+- {id: darbas, pavadinimas: Darbas, situacijos: [atleido, nesumokejo, nedarbas]}
+- {id: pinigai, pavadinimas: Pinigai ir pirkiniai, situacijos: [pardavejas, skola, antstolis, skrydis]}
+- {id: namai, pavadinimas: Namai, situacijos: [depozitas, kaimynas, saskaita]}
+- {id: seima, pavadinimas: Šeima, situacijos: [gime, islaikymas, skyrybos]}
+- {id: dokumentai, pavadinimas: Dokumentai ir baudos, situacijos: [dokumentai, bauda]}

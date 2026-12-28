@@ -1,7 +1,7 @@
 id: islaikymas
 pavadinimas: Negaunu išlaikymo vaikui
 trumpai: "Alimentai, teismas, antstolis, „Sodros“ išmoka"
-ikona: vaikas
+ikona: seima
 paieska: [negaunu alimentų, tėvas nemoka alimentų, mama nemoka alimentų, vaiko išlaikymas, išlaikymas vaikui, alimentai, priteisti alimentus, vaiko tėvas neduoda pinigų, buvęs vyras nemoka už vaikus, buvusi žmona nemoka už vaiką, kiek alimentų priklauso, sumažinti alimentus, nebegaliu mokėti alimentų, sodra alimentai, vaiko tėvas dingo]
 pavojus: "Jei bijai arba jau trenkė, skambink 112. Pirma pasirūpink savo ir vaiko saugumu."
 pavojus_kai: {saugu: [ne]}

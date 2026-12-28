@@ -2,6 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
 import { arApieVaika, arDarbe, arVaikas, atpazinkKrize, krizesKalba } from '../variklis/krize.ts';
 import { sukurkKalbuPaieska, sukurkPaieska } from '../variklis/paieska.ts';
+import type { Kalba, Situacija } from '../variklis/tipai.ts';
 import { useBusena } from '../saugykla.ts';
 import { Antraste, InstitucijaKortele } from './bendra.tsx';
 import { KrizesKortele } from './krize.tsx';
@@ -10,6 +11,16 @@ import { artimiausi, TerminoEilute } from './bylos.tsx';
 
 const ieskok = sukurkPaieska(duomenys.situacijos, duomenys.kitosTemos);
 const ieskokKitaip = sukurkKalbuPaieska(duomenys.situacijos, duomenys.kalbos);
+
+const SituacijosEilute = ({ s, kalba }: { s: Situacija; kalba?: Kalba | undefined }) => (
+  <li>
+    <a href={`#/s/${s.id}`}>
+      <Ikona v={s.ikona} />
+      <span><strong>{s.pavadinimas}</strong>{kalba ? <small lang={kalba.id}>{kalba.situacijos[s.id]![0]}</small> : <small>{s.trumpai}</small>}</span>
+      <Ikona v="rodykle" />
+    </a>
+  </li>
+);
 
 export function Pradzia() {
   const [q, setQ] = useState('');
@@ -24,7 +35,8 @@ export function Pradzia() {
   const rasta0 = useMemo(() => atpazinkKrize(q), [q]);
   const krize = rasta0 && rasta0 !== atmesta ? duomenys.krizes.find((k) => k.id === rasta0) : undefined;
   const darbe = krize?.id === 'smurtas' && arDarbe(q);
-  const rodomos = krize && !krize.svelni ? duomenys.situacijos.filter((s) => s.id === (krize.situacija ?? (darbe ? 'atleido' : undefined))) : ieskoma && rasta.length ? rasta.map((r) => r.situacija) : duomenys.situacijos;
+  const rodomos = krize && !krize.svelni ? duomenys.situacijos.filter((s) => s.id === (krize.situacija ?? (darbe ? 'atleido' : undefined))) : ieskoma ? rasta.map((r) => r.situacija) : [];
+  const visos = !(krize && !krize.svelni) && !(ieskoma && rasta.length);
   const neturime = ieskoma && !krize && !rasta.length;
   const tevams = arApieVaika(q);
   const skubus = artimiausi(bylos).filter((t) => t.liko >= -7 && t.liko <= 14).slice(0, 3);
@@ -67,19 +79,20 @@ export function Pradzia() {
         </section>
       )}
       {neturime && <h2 class="visos-h">Visos situacijos, kurioms turime planą</h2>}
-      {rodomos.length > 0 && <nav class="lenta" aria-label="Situacijos">
-        <ul>
-          {rodomos.map((s) => (
-            <li key={s.id}>
-              <a href={`#/s/${s.id}`}>
-                <Ikona v={s.ikona} />
-                <span><strong>{s.pavadinimas}</strong>{kalba && ieskoma ? <small lang={kalba.id}>{kalba.situacijos[s.id]![0]}</small> : <small>{s.trumpai}</small>}</span>
-                <Ikona v="rodykle" />
-              </a>
-            </li>
+      {visos ? (
+        <nav class="lenta grupes" aria-label="Situacijos">
+          {duomenys.grupes.map((g) => (
+            <section key={g.id} aria-labelledby={`g-${g.id}`}>
+              {neturime ? <h3 id={`g-${g.id}`}>{g.pavadinimas}</h3> : <h2 id={`g-${g.id}`}>{g.pavadinimas}</h2>}
+              <ul>{g.situacijos.map((id) => <SituacijosEilute key={id} s={duomenys.situacijos.find((s) => s.id === id)!} />)}</ul>
+            </section>
           ))}
-        </ul>
-      </nav>}
+        </nav>
+      ) : rodomos.length > 0 && (
+        <nav class="lenta" aria-label="Situacijos">
+          <ul>{rodomos.map((s) => <SituacijosEilute key={s.id} s={s} kalba={kalba} />)}</ul>
+        </nav>
+      )}
     </>
   );
 }

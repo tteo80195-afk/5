@@ -16,6 +16,9 @@ export const teiginiaiSchema = z.array(z.strictObject({
 }).refine((t) => t.busena === 'nepatikrinta' || t.nuoroda, 'patikrintas teiginys privalo turėti nuorodą'));
 
 const laikotarpis = z.string().regex(/^\d{1,2}\.\d{2}–\d{1,2}\.\d{2}$/);
+/** Pradžios ekrano grupės. */
+export const grupesSchema = z.array(z.strictObject({ id, pavadinimas: tekstas, situacijos: z.array(id).min(1) })).min(1);
+
 export const institucijosSchema = z.array(z.strictObject({
   id, pavadinimas: tekstas, ka_daro: tekstas, telefonas: tekstas.nullish(), nuoroda: url.nullish(), busena, data,
   darbo_laikas: z.strictObject({ i_iv: laikotarpis, v: laikotarpis, pietus: laikotarpis.optional() }).optional(),
