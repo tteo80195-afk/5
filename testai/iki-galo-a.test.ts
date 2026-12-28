@@ -23,11 +23,13 @@ describe.each(['nesumokejo', 'atleido', 'nedarbas', 'istaiga', 'gime'])('%s: kel
     expect(pasiekta).toContain('pralaimejau');
     expect(pasiekta).toContain(['nesumokejo', 'atleido'].includes(id) ? 'laimejau' : 'istaiga_vykdo');
   });
-  it('raštas, kurį žada atsakymas, yra ir turi savo darbą', () => {
+  it('raštas, kurį žada atsakymas, yra ir jį mini vienas iš trijų pirmų darbų', () => {
     for (const p of planai.filter((x) => x.padetis.zingsniai.length)) {
       const zada = p.padetis.zingsniai.at(-1)!.atsakas.dokumentas;
       expect(p.dokumentai.map((x) => x.id), p.pabaigosId).toContain(zada);
-      expect(Object.values(p.veiksmai).flat().map((v) => v.dokumentas), p.pabaigosId).toContain(zada);
+      // Kartais pirma reikia paskambinti ar surasti terminą, todėl raštas gali būti antras ar trečias darbas.
+      const pirmi = Object.values(p.veiksmai).flat().filter((v) => pirmiDarbai(p, []).slice(0, 3).includes(v.id) || (p.bukle === 'laukia' && v.palauk));
+      expect(pirmi.map((v) => v.dokumentas), p.pabaigosId).toContain(zada);
     }
   });
 });

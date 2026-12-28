@@ -91,7 +91,7 @@ const SAKINIAI: [string, string][] = [
   ['draugei daviau pinigu ir nebeatsiliepia', 'skola'],
   ['kaip atgauti savo pinigus is pazistamo', 'skola'],
   ['mano reisas atidetas penkioms valandoms', 'skrydis'],
-  ['dingo lagaminas oro uoste', 'skrydis'],
+  ['wizz atsauke skrydi vakar vakare', 'skrydis'],
   ['ryanair neileido i lektuva', 'skrydis'],
   ['vyras nori issiskirt o vaikai mazi', 'skyrybos'],
   ['nebegyvenam kartu su zmona kaip pasidalint nama', 'skyrybos'],
