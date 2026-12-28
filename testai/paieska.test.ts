@@ -24,7 +24,7 @@ const SAKINIAI: Record<string, string[]> = {
 const KITI: Record<string, string[]> = {
   atleido: ['direktorius sake kad nuo rytojaus nebedirbu', 'prasau parasyti kad iseinu pats is darbo'],
   nesumokejo: ['jau du menesiai be atlyginimo', 'virsininkas vis zada sumoketi alga'],
-  pardavejas: ['nusipirkau suknele netinka dydis', 'uzsakiau telefona o jis neatejo'],
+  pardavejas: ['nusipirkau suknele netinka dydis', 'uzsakiau telefona o jis neatejo', 'temu negrazina pinigu', 'sporto klubas negrazina pinigu uz abonementa', 'parduotuve bankrutavo', 'atsauke koncerta negrazina uz bilietus'],
   bauda: ['atejo laiskas kad virsijau greiti', 'nubaude uz stovejima neigaliuju vietoje'],
   depozitas: ['isikrausciau o uzstato negrazina', 'savininkas sako kad sugadinau buta ir neatiduos depozito'],
   kaimynas: ['is virsaus bega vanduo', 'negaliu miegoti nes kaimynas leidzia muzika'],

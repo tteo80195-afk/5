@@ -12,7 +12,7 @@ export function Saltiniu() {
       <Antraste pavadinimas="Šaltiniai">Šaltiniai ir kas patikrinta</Antraste>
       <p>Kiekvienas teisinis teiginys turi šaltinį, patikrinimo datą ir žymą. Žymos reiškia:</p>
       <ul class="zymos">
-        <li><Zyma b="patikrinta" /> Perskaitėme pačiame oficialiame puslapyje. Tokių: {kiek('patikrinta')}.</li>
+        <li><Zyma b="patikrinta" /> Perskaitėme oficialiame puslapyje arba dabartiniame įstatymo tekste. Dalį tekstų skaitėme ne oficialiame registre, tada tai parašyta pastaboje. Plane tokių vietų atskirai nežymime. Tokių: {kiek('patikrinta')}.</li>
         <li><Zyma b="is_istraukos" /> Matėme oficialaus šaltinio ištrauką paieškoje, bet paties puslapio atidaryti nepavyko. Datos rodomos kaip preliminarios. Tokių: {kiek('is_istraukos')}.</li>
         <li><Zyma b="nepatikrinta" /> Patvirtinti nepavyko. Tokių terminų datomis nerodome. Tokių: {kiek('nepatikrinta')}.</li>
       </ul>

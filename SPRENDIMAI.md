@@ -46,3 +46,6 @@ Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
 - Service worker parašytas pačių (apie 10 eilučių), nes reikia tik vieno: išsaugoti visus failus pirmo atidarymo metu.
 - PDF ir .docx kuriami naršyklėje, biblioteka įkeliama tik paspaudus.
 - PDF šriftas yra sutrumpinta „Liberation Serif“ kopija kitu vardu, kaip leidžia OFL licencija. Yra lietuviškos, lenkiškos ir kirilicos raidės.
+- **U12, „patikrinta“.** Pakėliau tik teiginius, kuriuos DUOMENYS/01 ir /02 žymi „perskaityta“. Juos skaitė projekto vadovas, dalį neoficialioje svetainėje, ir tai parašyta teiginio pastaboje. Užduotis prašo nuorodos iš lentelės, bet žmogui rodau oficialų aktą (e-tar, VVTAT, VDI): to prašo pradinė užduotis, o temidy ir infolex nusprendžiau necituoti.
+- **Kuponas vietoj pinigų.** Sakinys apie tą patį mokėjimo būdą yra DUOMENYS/02 medyje, bet ne lentelėje, todėl lieka „pasitikrink“.
+- **Laukimas atsižvelgia į atsakymą.** Jei pardavėjas atsisakė arba siūlo kuponą, tarnyba siūloma iškart. Jei tyli arba tik žada, laukiama 14 dienų. Pradžia skaičiuojama nuo rašto išsiuntimo, nors įstatymas skaičiuoja nuo gavimo. Todėl pardavėjui laiškas gali ateiti diena kita vėliau.

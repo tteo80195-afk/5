@@ -36,3 +36,4 @@
 - {id: eso, pavadinimas: "ESO (elektros ir dujų tinklai)", ka_daro: "Tvarko skaitiklius ir gedimus. Dirba visą parą.", telefonas: "1852", nuoroda: "https://www.eso.lt/", busena: is_istraukos, data: 2026-12-28}
 - {id: antstoliai-lt, pavadinimas: "Portalas antstoliai.lt", ka_daro: "Čia nemokamai matai savo vykdomąsias bylas.", telefonas: null, nuoroda: "https://www.antstoliai.lt", busena: patikrinta, data: 2026-12-28}
 - {id: kreditorius, pavadinimas: "Įmonė ar žmogus, kuriam esi skoloje", ka_daro: "Gali sutikti, kad mokėtum dalimis. Turi parodyti, iš ko susideda skola.", telefonas: null, nuoroda: null, busena: patikrinta, data: 2026-12-28}
+- {id: avnt, pavadinimas: "Audito ir nemokumo tarnyba (AVNT)", ka_daro: "Jos svetainėje matyti, ar įmonė bankrutuoja ir kas yra jos administratorius.", telefonas: null, nuoroda: "https://avnt.lt/", busena: is_istraukos, data: 2026-12-28}

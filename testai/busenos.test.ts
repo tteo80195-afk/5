@@ -131,3 +131,60 @@ describe('U5, U8, U9: apsaugos ir pagrindai', () => {
     expect(dok(su('kalte', 'ne'), 'dgk-prasymas', { valstybes: 'taip' }).tekstas).not.toContain('savivaldybės įstaiga');
   });
 });
+
+describe('U4, U7, U11, U13: pardavėjas', () => {
+  const BAZE = { kur: 'internetu', kas_internetu: 'persigalvojau', gavimo_data: '2026-12-20', rasei_atsisakymas: 'taip' };
+  const g = (rasymo_data: string, atsake: string, dabar = DABAR) => plan('pardavejas', { ...BAZE, rasymo_data, atsake }, dabar);
+  const kur = (p: Planas, id: string) => (Object.keys(p.veiksmai) as (keyof Planas['veiksmai'])[]).find((k) => p.veiksmai[k].some((v) => v.id === id));
+  it('vakar parašyta, pardavėjas tyli: laukti, tarnyba tik vėliau', () => {
+    const p = g('2026-12-27', 'tyli');
+    expect(p.bukle).toBe('laukia');
+    expect(p.antraste).toBe('Palauk atsakymo iki 2027 m. sausio 11 d.');
+    expect(kur(p, 'vvtat')).toBe('veliau');
+    expect(p.veiksmai.veliau.find((v) => v.id === 'vvtat')!.pastaba).toContain('2027 m. sausio 11 d.');
+    expect(p.terminai.find((t) => t.aprasas.id === 'grazinti-pinigus')!.rezultatas!.data).toBe('2027-01-11');
+  });
+  it('pažadėjo, bet 14 dienų nepraėjo: taip pat laukti', () => expect(kur(g('2026-12-27', 'pazadejo'), 'vvtat')).toBe('veliau'));
+  it('atsisakė: į tarnybą iškart', () => {
+    const p = g('2026-12-27', 'atsisake');
+    expect(p.antraste).toBe('Kreipkis nemokamos pagalbos dėl ginčo');
+    expect([kur(p, 'vvtat-iskart'), kur(p, 'vvtat')]).toEqual(['siandien', undefined]);
+  });
+  it('tylėjo daugiau nei 14 dienų: kreiptis', () => {
+    for (const p of [g('2026-12-01', 'tyli'), g('2026-12-27', 'tyli', '2027-01-12')]) expect([p.bukle, kur(p, 'vvtat')]).toEqual(['yra', 'savaite']);
+  });
+  it('kitoje ES šalyje laukimas galioja ir Europos centrui', () => expect(kur(plan('pardavejas', { ...BAZE, kur: 'es', rasymo_data: '2026-12-27', atsake: 'tyli' }), 'ecc')).toBe('veliau'));
+  it('ne ES parduotuvė: platforma ir bankas, jokio pažado dėl VVTAT ar ECC', () => {
+    const p = plan('pardavejas', { kur: 'toli' });
+    expect(visi(p).map((v) => v.kur)).toEqual(expect.arrayContaining(['bankas']));
+    expect(visi(p).some((v) => v.kur === 'ecc' || v.kur === 'vvtat')).toBe(false);
+    expect(p.teiginiai.map((t) => t.id)).not.toContain('pardavejas-kita-es-salis');
+  });
+  it('apie gedimą pranešti per 2 mėnesius', () => {
+    const b = (d: string, dabar = d) => plan('pardavejas', { kur: 'parduotuveje', kas_parduotuveje: 'brokas', pastebejo_data: d, rasei_brokas: 'ne' }, dabar);
+    const data = (p: Planas) => p.terminai.find((t) => t.aprasas.id === 'pranesti')!.rezultatas!.data;
+    expect([data(b('2026-12-31')), data(b('2026-10-31'))]).toEqual(['2027-03-01', '2026-12-31']);
+    const velu = b('2026-09-01', DABAR);
+    expect(velu.antraste).toContain('Parašyk pretenziją šiandien');
+    expect(velu.terminai.find((t) => t.aprasas.id === 'pranesti')!.aprasas.praleidus).toContain('turi įrodyti pardavėjas');
+    expect(dok(b('2026-12-20'), 'pretenzija', { pastebejau: '2026-12-20' }).tekstas).toContain('Gedimą pastebėjau 2026 m. gruodžio 20 d.');
+  });
+  it('prašymas tarnybai: privalomi duomenys ir kad ginčas nenagrinėjamas kitur', () => {
+    const p = g('2026-12-01', 'atsisake');
+    const { d, tekstas } = dok(p, 'prasymas-vvtat', { reikalauju: '59,90', kitur: 'ne', atsakymas: 'Per vėlu' });
+    expect(trukstami(d, {}).map((l) => l.id)).toEqual(expect.arrayContaining(['telefonas', 'adresas', 'buveine', 'reikalauju', 'kitur']));
+    for (const x of ['Reikalavimo suma: 59,90', 'Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje.', 'Pardavėjas atsisakė. Jo atsakymas: Per vėlu.']) expect(tekstas).toContain(x);
+    expect(dok(g('2026-12-01', 'tyli'), 'prasymas-vvtat').tekstas).toContain('Atsakymo negavau.');
+  });
+});
+
+describe('U12: būsenos', () => {
+  it('atleidimo plane „pasitikrink“ žymų mažiau nei pusė', () => {
+    const v = visi(plan('atleido', { ...ATL, kaip: 'nera_darbo' }));
+    const geltoni = v.filter((x) => x.teiginiai?.some((id) => duomenys.teiginiai[id]!.busena !== 'patikrinta'));
+    expect(geltoni.length, geltoni.map((x) => x.id).join()).toBeLessThan(v.length / 2);
+  });
+  it('nė viena nuoroda neveda į svetaines, kurių nusprendėme necituoti', () => {
+    for (const t of Object.values(duomenys.teiginiai)) expect(t.nuoroda ?? '', t.id).not.toMatch(/temidy|infolex|lrvalstybe/);
+  });
+});

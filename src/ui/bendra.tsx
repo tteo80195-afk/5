@@ -51,7 +51,7 @@ export function Saltiniai({ ids, i }: { ids: string[] | undefined; i?: Instituci
   const blogiausia = RIMTUMAS[Math.max(...t.map((x) => RIMTUMAS.indexOf(busenaDabar(x, siandien()))))];
   return (
     <details class="saltinis">
-      <summary>{i ? `Kur kreiptis: ${i.pavadinimas}` : 'Kuo remiamės'}{blogiausia && <Zyma b={blogiausia} />}</summary>
+      <summary>{i ? `Kur kreiptis: ${i.pavadinimas}` : 'Kuo remiamės'}{blogiausia && blogiausia !== 'patikrinta' && <Zyma b={blogiausia} />}</summary>
       {i && <InstitucijaKortele i={i} />}
       {i && t.length > 0 && <p><strong>Kuo remiamės</strong></p>}
       {t.length > 0 && <ul>{t.map((x) => <li key={x.id}><TeiginioTekstas t={x} /></li>)}</ul>}

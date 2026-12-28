@@ -41,29 +41,29 @@
   teiginys: 'Jei darbas jau baigėsi, o darbdavys ne dėl tavo kaltės neatsiskaitė, jis moka netesybas: tavo vidutinis mėnesio atlyginimas už kiekvieną uždelstą mėnesį.'
   aktas: Darbo kodeksas
   straipsnis: 147 str. 2 d.
-  nuoroda: https://kizne.legal/2025/02/07/atsiskaitymas-su-darbuotoju/
-  busena: is_istraukos
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
+  busena: patikrinta
   data: 2026-12-28
   citata: null
-  pastaba: 'Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01): 6 mėnesių ribos nebėra, jei atsiskaityti turėjo 2026-06-07 ar vėliau. Komisija ar teismas gali sumą mažinti kaip neproporcingą.'
+  pastaba: '6 mėnesių ribos nebėra, jei atsiskaityti turėjo 2026-06-07 ar vėliau. Komisija ar teismas gali sumą mažinti kaip neproporcingą. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: nesumokejo-147-netesybos-riba
   teiginys: 'Jei darbdavys atsiskaityti turėjo iki 2026 m. birželio 6 d., netesybos skaičiuojamos ne daugiau kaip už 6 mėnesius.'
   aktas: Darbo kodeksas
   straipsnis: 147 str. 2 d.
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=57a788a7-6e6d-48af-b78d-59696b3a87a0
-  busena: is_istraukos
+  busena: patikrinta
   data: 2026-12-28
   citata: darbuotojo vidutinis darbo užmokestis per mėnesį, padaugintas iš uždelstų mėnesių skaičiaus, tačiau ne daugiau kaip iš šešių
-  pastaba: Ankstesnė redakcija, cituota teismo sprendime. Kam ji dar taikoma, žr. DUOMENYS/01.
+  pastaba: 'Pereinamojo laikotarpio datą nurodo advokatų svetainė, ne pats registras. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: nesumokejo-147-netesybos-maza-suma
   teiginys: Jei darbdavys liko skolingas mažiau nei vieną vidutinį atlyginimą, netesybos skaičiuojamos nuo skolos sumos, ne nuo viso atlyginimo.
   aktas: Darbo kodeksas
   straipsnis: 147 str. 2 d.
-  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=57a788a7-6e6d-48af-b78d-59696b3a87a0
-  busena: is_istraukos
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
+  busena: patikrinta
   data: 2026-12-28
   citata: Jeigu uždelsta suma yra mažesnė negu darbuotojo vieno mėnesio vidutinis darbo užmokestis, netesybų dydį sudaro darbdavio uždelsta suma, padauginta iš uždelstų mėnesių skaičiaus
-  pastaba: Citata iš ankstesnės redakcijos, cituotos teismo sprendime; tą patį dabartinėje redakcijoje perskaitė projekto vadovas (DUOMENYS/01). Jei vėluoja trumpiau nei mėnesį – proporcingai.
+  pastaba: 'Jei vėluoja trumpiau nei mėnesį, skaičiuojama proporcingai. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: nesumokejo-50-sustabdymas
   teiginys: Jei darbdavys nemoka visos algos 2 mėnesius ar ilgiau, gali laikinai (iki 3 mėnesių) sustabdyti darbą. Apie tai raštu įspėk darbdavį prieš 3 darbo dienas.
   aktas: Darbo kodeksas

@@ -146,7 +146,12 @@ test('atleidimo plane pirmas darbas tas, kurio terminas šiandien; pažymimos ke
   await page.clock.setFixedTime(new Date('2026-12-28T10:00:00+02:00'));
   await page.goto('/#/s/atleido');
   await page.getByRole('button', { name: /Darbdavio valia/ }).click();
-  const data = async (d: string) => { await page.getByLabel('Arba pasirink dieną').fill(d); await page.getByRole('button', { name: 'Toliau' }).click(); };
+  const data = async (d: string) => {
+    const klausimas = (await page.getByRole('heading', { level: 1 }).textContent())!;
+    await page.getByLabel('Arba pasirink dieną').fill(d);
+    await page.getByRole('button', { name: 'Toliau' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(klausimas); // kitas klausimas gali būti irgi data
+  };
   await data('2026-11-24');
   await data('2020-01-06');
   await page.getByRole('button', { name: 'Toliau' }).click();
