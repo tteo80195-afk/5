@@ -35,23 +35,58 @@ pabaigos:
         santrauka: "Namo grįši su pasu ar asmens kortele. Nevairuok, kol nepaklausei, ar be pažymėjimo gali."
       - kai: {ka: [pinigine]}
         santrauka: "Pirma apsaugok pinigus. Ambasada arba konsulatas pasakys, su kuo galėsi grįžti namo."
+  gavau:
+    antraste: "Turi naują dokumentą? Patikrink, ar senuoju niekas nepasinaudojo"
+    santrauka: "Dažniausiai viskas gerai. Jei vis dėlto atsirado svetima paskola ar sutartis, ginčyk ją tuoj pat raštu."
 eiga:
   - kai: {pabaiga: [lietuvoje, uzsienyje], ka: [teises]}
     klausimas: Ką atsakė „Regitra“ dėl naujo pažymėjimo?
     atsakymai:
+      - {id: laimejau, tekstas: "Naują dokumentą gavau", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
       - {id: atsisake, tekstas: "Atsisakė išduoti ar priimti prašymą", diena: "Kurią dieną atsisakė?", i: istaiga_regitra, dokumentas: prasymas-perziureti}
       - {id: tyli, tekstas: "Tyli arba vėluoja", diena: "Kurią dieną pateikei prašymą?", i: istaiga_regitra, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [uzsienyje]}
     klausimas: Ką atsakė ambasada ar konsulatas?
     atsakymai:
+      - {id: laimejau, tekstas: "Naują dokumentą gavau", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
       - {id: atsisake, tekstas: "Atsisakė išduoti ar priimti prašymą", diena: "Kurią dieną atsisakė?", i: istaiga_ambasada, dokumentas: prasymas-perziureti}
       - {id: tyli, tekstas: "Tyli arba vėluoja", diena: "Kurią dieną pateikei prašymą?", i: istaiga_ambasada, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [lietuvoje]}
     klausimas: Ką atsakė įstaiga dėl naujo dokumento?
     atsakymai:
+      - {id: laimejau, tekstas: "Naują dokumentą gavau", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
       - {id: atsisake, tekstas: "Atsisakė išduoti ar priimti prašymą", diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
       - {id: tyli, tekstas: "Tyli arba vėluoja", diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
+  - kai: {pabaiga: [istaiga, istaiga_regitra, istaiga_ambasada]}
+    klausimas: Ką atsakė į tavo raštą?
+    atsakymai:
+      - {id: laimejau, tekstas: "Naują dokumentą gavau", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
+      - {id: atsisake, tekstas: "Vėl atsisakė arba tyli", diena: "Kurią dieną atsisakė arba kada rašei paskutinį kartą?", i: teismas, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [teismas]}
+    klausimas: Kuo baigėsi skundas?
+    atsakymai:
+      - {id: laimejau, tekstas: "Naują dokumentą gavau", diena: "Kurią dieną gavai?", i: gavau, dokumentas: svetima-skola}
+      - {id: pralaimejau, tekstas: "Skundą atmetė", diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
 sablonai:
+  pralaimejau:
+    laukas: {id: istaiga, etikete: Kuri įstaiga atsisakė, pvz: Migracijos departamentas}
+    lauko_id: istaiga
+    prasau_pvz: "Išduoti naują asmens tapatybės kortelę."
+    atsake_pvz: "Nusprendė, kad trūksta tapatybę patvirtinančių dokumentų."
+    kodel_pvz: "Neatsižvelgė į pateiktą gimimo liudijimą."
+    kiti_keliai: "Jei skųsti neverta, paklausk įstaigos, kokio dokumento trūksta. Jį gavus prašymą pateik iš naujo."
+  teismas:
+    laukas: {id: istaiga, etikete: Kuri įstaiga atsisakė, pvz: Migracijos departamentas}
+    lauko_id: istaiga
+    paantraste: DĖL ATSISAKYMO IŠDUOTI DOKUMENTĄ
+    antraste: "Vėl atsisakė? Užsirašyk pas teisininką dėl skundo"
+    santrauka: "Laikas skųsti gali būti trumpas. Teisininkas pasakys, kam skųsti būtent šį sprendimą."
+    sprendimo_etikete: Kada atsisakė arba kada rašei paskutinį kartą
+    padaryta: "Pateikiau prašymą dėl naujo dokumento ir raštu prašiau jį peržiūrėti. Klausimas neišspręstas."
+    termino_veiksmas: "Atsisakymo rašte surask, kam ir iki kada gali skųsti. Jei neparašyta, paklausk įstaigos."
+    kodel_pvz: "Pamečiau asmens tapatybės kortelę, prašymą pateikiau su visais dokumentais."
+    atsake_pvz: "Sako, kad trūksta dokumentų, bet neparašo, kokių."
+    prasau_pvz: "Gauti naują asmens tapatybės kortelę."
   istaiga_regitra:
     sablonas: istaiga
     antraste: "„Regitra“ atsisakė? Prašyk priežasties raštu"
@@ -109,8 +144,36 @@ veiksmai:
   - {id: u-teises, kai: {pabaiga: [uzsienyje], ka: [teises]}, kada: siandien, tekstas: "Kol nežinai, ar gali vairuoti be pažymėjimo, nevairuok. Paklausk „Regitros“ ir vietos policijos.", kaip: ["Jei automobilis nuomotas, paskambink ir nuomos įmonei."], kur: regitra}
   - {id: u-lietuvoje-t, kai: {pabaiga: [uzsienyje], ka: [teises]}, kada: veliau, tekstas: "Pranešk „Regitrai“ ir užsisakyk naują pažymėjimą. Paklausk, ar gali tai padaryti dar negrįžus.", dokumentas: pranesimas, kur: regitra, teiginiai: [dokumentai-regitra, dokumentai-regitra-internetu]}
   - {id: u-lietuvoje, kai: {pabaiga: [uzsienyje], ka: [pinigine]}, kada: veliau, tekstas: "Jei dingo ir vairuotojo pažymėjimas, grįžus pranešk „Regitrai“ ir užsisakyk naują.", kur: regitra, teiginiai: [dokumentai-regitra]}
+  - {id: gavau-tikrink, kai: {pabaiga: [gavau]}, kada: siandien, tekstas: "Peržiūrėk banko išrašą, el. paštą ir laiškus nuo dingimo dienos.", kaip: ["Ieškok svetimų mokėjimų, paskolų pasiūlymų ir sutarčių, kurių nesudarei."]}
+  - {id: gavau-duomenys, kai: {pabaiga: [gavau]}, kada: siandien, tekstas: "Pakeisk dokumento numerį ten, kur jis įrašytas: banke, darbe, kelionių bilietuose.", kur: bankas}
+  - {id: gavau-stop, kai: {pabaiga: [gavau]}, kada: savaite, tekstas: "Jei dar neįsirašei į sąrašą „STOP vartojimo kreditams“, padaryk tai dabar. Tai nemokama.", kur: lietuvos-bankas, teiginiai: [sukciai-stop-kreditams, sukciai-stop-sutartis-negalioja]}
+  - {id: gavau-skola, kai: {pabaiga: [gavau]}, kada: savaite, tekstas: "Radai svetimą skolą ar sutartį? Tą pačią dieną raštu ją ginčyk ir pranešk policijai.", dokumentas: svetima-skola, kur: epolicija, teiginiai: [sukciai-policija]}
+  - {id: gavau-senas, kai: {pabaiga: [gavau]}, kada: veliau, tekstas: "Jei senasis dokumentas atsiras, nebenaudok jo. Paklausk įstaigos, kur jį atiduoti.", teiginiai: [dokumentai-rastas-senas]}
 terminai: []
 dokumentai:
+  - id: svetima-skola
+    kai: {pabaiga: [gavau]}
+    pavadinimas: Svetimos skolos ar sutarties ginčijimas
+    paaiskinimas: "Prireiks tik tada, jei kas nors pasinaudojo tavo dingusiu dokumentu."
+    laukai:
+      - {id: imone, etikete: Kam rašai, pvz: "UAB „Pavyzdžio kreditai“"}
+      - {id: sutartis, etikete: Kokią sutartį ar skolą ginčiji, pvz: "Paskolos sutartis Nr. 0000, 500 eurų"}
+      - {id: suzinojau, etikete: Kada apie ją sužinojai, tipas: data}
+      - {id: dokumentas, etikete: Koks dokumentas buvo dingęs, pvz: "Asmens tapatybės kortelė"}
+      - {id: dingo, etikete: Kada jis dingo, tipas: data}
+      - {id: pranesiau, etikete: Kam ir kada pranešei apie dingimą, tipas: ilgas, pvz: "Migracijos departamentui, gruodžio 1 d."}
+      - {id: iki, etikete: Iki kurios dienos lauksi atsakymo, tipas: data, pagalba: "Dažnai duoda 7 ar 14 dienų."}
+    gavejas: ["{{imone}}"]
+    antraste: PRETENZIJA
+    paantraste: DĖL SUTARTIES, KURIOS NESUDARIAU
+    pastraipos:
+      - "{{suzinojau}} sužinojau, kad mano vardu yra: {{sutartis}}."
+      - "Šios sutarties nesudariau, jos nepasirašiau ir pinigų ar prekių pagal ją negavau. Skolos nepripažįstu."
+      - "Dokumentas „{{dokumentas}}“ dingo {{dingo}}. Apie tai pranešiau: {{pranesiau}}"
+      - "Prašau iki {{iki}}:"
+      - sarasas: ["Sustabdyti reikalavimus ir neperduoti skolos kitiems.", "Atsiųsti sutarties, tapatybės patikros ir pinigų pervedimo dokumentų kopijas.", "Raštu patvirtinti, kad skolos man nepriskiriate, ir ištaisyti duomenis skolininkų sąrašuose."]
+    priedai: [Pranešimo apie dingusį dokumentą patvirtinimas]
+    kaip_pateikti: ["Siųsk el. paštu ir registruotu laišku. Pasilik įrodymą.", "Tą pačią dieną pranešk policijai ir pridėk šio rašto kopiją."]
   - id: pranesimas
     kai: {pabaiga: [lietuvoje, uzsienyje]}
     pavadinimas: Pranešimas apie prarastą dokumentą
@@ -161,6 +224,7 @@ dokumentai:
       - "Prašau pradėti tyrimą, išsaugoti vaizdo kamerų įrašus ir raštu pranešti pareiškimo numerį bei sprendimą. Vaizdo įrašus prašau paimti skubiai, nes jie greitai ištrinami."
     kaip_pateikti: ["Pateik per epolicija.lt arba komisariate.", "Išsaugok pranešimo numerį."]
 telefonai:
+  - {id: del-skolos, kai: {pabaiga: [gavau]}, kam: bankas, tikslas: Skambutis bankui dėl svetimų mokėjimų, sakyk: ["Laba diena. Buvo dingę mano dokumentai. Noriu pasitikrinti, ar niekas nebandė jais pasinaudoti."], klausk: ["Ar po dingimo buvo naujų sutarčių ar kortelių mano vardu?", "Kaip pakeisti dokumento numerį jūsų sistemoje?"], uzsirasyk: [Pokalbio diena, Darbuotojo vardas]}
   - {id: bankui, kai: {ka: [pinigine], pabaiga: [lietuvoje, uzsienyje]}, kam: bankas, tikslas: Skambutis bankui, sakyk: ["Laba diena. Dingo mano piniginė su banko kortelėmis. Prašau jas užblokuoti dabar."], klausk: ["Ar po dingimo buvo mokėjimų?", "Kaip juos ginčyti?", "Kada gausiu naują kortelę?"], uzsirasyk: [Pokalbio laikas, Darbuotojo vardas]}
   - {id: migracijai, kai: {pabaiga: [lietuvoje], ka: [pinigine, asmens]}, kam: migracija, tikslas: Skambutis Migracijos departamentui, sakyk: ["Laba diena. Dingo mano asmens dokumentas. Noriu pranešti ir užsisakyti naują."], klausk: ["Ar galiu pranešti telefonu ar internetu?", "Kada artimiausias laikas atvykti?", "Kiek kainuoja ir kiek užtruks? Ar galima skubiai?"], uzsirasyk: [Pranešimo numeris, Vizito laikas, Kaina]}
   - {id: regitrai, kai: {pabaiga: [lietuvoje, uzsienyje], ka: [teises]}, kam: regitra, tikslas: Skambutis „Regitrai“, sakyk: ["Laba diena. Dingo mano vairuotojo pažymėjimas. Noriu pranešti ir užsisakyti naują."], klausk: ["Ar iki naujo pažymėjimo galiu vairuoti?", "Ar tinka mano sveikatos pažyma?", "Kiek kainuos ir kada bus?"], uzsirasyk: [Pranešimo diena, Kaina ir data]}

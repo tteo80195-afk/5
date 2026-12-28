@@ -65,6 +65,7 @@ eiga:
     klausimas: Kas nutiko toliau?
     atsakymai:
       - {id: atsisake, tekstas: Paprieštaravo teismo įsakymui, diena: "Kurią dieną gavai teismo laišką?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: atmete, tekstas: "Skolininkas užsienyje arba nežinau, kur gyvena ir dirba", diena: "Kurią dieną išsiuntei jam raštą?", i: ieskinys_reikia, dokumentas: santrauka-teisininkui}
       - {id: laimejau, tekstas: "Teismas išdavė įsakymą, skolininkas neprieštaravo", diena: "Kurią dieną gavai teismo pranešimą?", i: laimejau, dokumentas: prasymas-vykdyti}
       - {id: puse, tekstas: "Siūlo dalį arba mokėti dalimis", diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
   - kai: {pabaiga: [derybos], rasei: [taip]}
@@ -241,6 +242,14 @@ dokumentai:
       - {id: skolininko_gimimas, etikete: Skolininko gimimo data arba asmens kodas, nesaugoti: true, pvz: "1990-01-01", pagalba: "Reikia bent vieno, kad teismas atpažintų žmogų. Neišsaugosime."}
       - {id: adresas_skol, etikete: Skolininko adresas, pvz: "Gatvės g. 5, Miestas", pagalba: "Jei nežinai, parašyk „nežinomas“, bet tada nurodyk darbovietę."}
       - {id: darboviete, etikete: Kur dirba skolininkas, neprivalomas: true, pvz: UAB „Pavyzdys“}
+      - id: kliutys
+        kai: {ne: {vieta: [taip]}}
+        etikete: Kur gyvena skolininkas
+        tipas: pasirinkimas
+        pagalba: "Jei gyvena užsienyje arba nežinai, kur gyvena ir kur dirba, šis raštas netinka. Grįžk į planą ir pažymėk tai prie klausimo „Kas nutiko toliau?“."
+        variantai:
+          - {id: nera, tekstas: "Lietuvoje, žinau adresą arba darbovietę"}
+          - {id: yra, tekstas: "Užsienyje arba nežinau"}
       - {id: suma, etikete: Kiek liko skolos, tipas: suma, pvz: "800"}
       - {id: kada, etikete: Kada paskolinai, tipas: data}
       - {id: palukanu_suma, etikete: Kiek palūkanų prašai, tipas: suma, neprivalomas: true, pvz: "10", pagalba: "5 procentai per metus nuo dienos, kai turėjo grąžinti. Už 800 eurų ir 3 mėnesius tai 10 eurų. Gali ir neprašyti."}
@@ -258,11 +267,13 @@ dokumentai:
       - {skyrius: Aplinkybės}
       - "Skolininkui (-ei) paskolinau pinigų. Tai buvo paskola, o ne dovana. Paskolos diena: {{kada}}. Negrąžinta suma: {{suma}}."
       - {kai: {diena: [praejo]}, tekstas: "Sutarta grąžinimo diena praėjo."}
-      - {kai: {diena: [nesutarta]}, tekstas: "Grąžinimo diena nebuvo sutarta, todėl skolos pareikalavau raštu. Per 30 dienų ji negrąžinta {{str:skola-30d}}."}
+      - {kai: {diena: [nesutarta]}, tekstas: "Grąžinimo diena nebuvo sutarta, todėl skolos pareikalavau raštu."}
+      - {kai: {diena: [nesutarta], ne: [{bukle: [laukia]}, {reikalavimo_data: [nezinau]}]}, tekstas: "Per 30 dienų nuo pareikalavimo ji negrąžinta {{str:skola-30d}}."}
       - "Raštu grąžinti pinigus pareikalavau {{reikalavimas}}. Skola nesumokėta."
       - "Reikalavimą patvirtina šie įrodymai: {{pagrindas}}"
       - "Reikalavimas nekyla iš vartojimo kredito sutarties. Tai paskola tarp dviejų žmonių."
-      - "Patvirtinu, kad nėra kliūčių išduoti teismo įsakymą {{str:isakymas-kliutys}}."
+      - {kai: {vieta: [taip]}, tekstas: "Patvirtinu, kad nėra kliūčių išduoti teismo įsakymą {{str:isakymas-kliutys}}."}
+      - {kai: {kliutys: [nera]}, tekstas: "Skolininkas (-ė) gyvena Lietuvoje. Patvirtinu, kad nėra kliūčių išduoti teismo įsakymą {{str:isakymas-kliutys}}."}
       - {skyrius: Prašymas}
       - "Prašau išduoti teismo įsakymą ir priteisti iš skolininko (-ės):"
       - sarasas:
