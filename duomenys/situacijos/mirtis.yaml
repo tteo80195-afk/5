@@ -139,7 +139,7 @@ dokumentai:
       - "Mirė mano šeimos narys ({{rysys}})."
       - "Prašau suteikti man nemokamas atostogas nuo {{nuo}} iki {{iki}} {{str:mirtis-atostogos}}."
       - "Jei įmonėje numatytos mokamos dienos ar pašalpa mirus artimajam, prašau jas taip pat skirti."
-      - "Prašau atsakyti raštu."
+      - "Prašau atsakyti raštu dar šiandien. Jei laisvų dienų nesuteiktumėte, nurodykite priežastį."
     kaip_pateikti: ["Išsiųsk el. paštu arba žinute vadovui ir personalui.", "Mirties dokumentą galėsi atnešti vėliau."]
   - id: pasalpa
     kai: {pabaiga: [laidotuves, palikimas, palikimas_skolos, uzsienyje]}
@@ -158,7 +158,7 @@ dokumentai:
       - "Prašau skirti laidojimo pašalpą {{str:mirtis-pasalpa-kam}}."
       - "Mirusio žmogaus vardas ir pavardė: {{mirusysis}}. Mirties data: {{data}}."
       - "Paskutinė gyvenamoji vieta: {{vieta}}."
-      - "Laidotuvėmis rūpinuosi aš. Pašalpą prašau pervesti į sąskaitą {{saskaita}}."
+      - "Laidotuvėmis rūpinuosi aš. Mano žiniomis, kitas žmogus dėl šios pašalpos nesikreipė. Pašalpą prašau pervesti į sąskaitą {{saskaita}}."
     priedai: [Mirtį patvirtinantis dokumentas, Asmens dokumento kopija]
     kaip_pateikti: ["Lengviausia per spis.lt.", "Arba nunešk į savivaldybę ar seniūniją. Pasiimk asmens dokumentą."]
   - id: skolu-pazyma
@@ -176,7 +176,7 @@ dokumentai:
     pastraipos:
       - "Turiu teisę paveldėti. Mano ryšys su mirusiuoju: {{rysys}}."
       - "Prašau pažymos apie vykdomąsias bylas, kuriose skolininkas yra {{mirusysis}}. Gimimo data: {{gimimo_data}}. Mirties data: {{data}}."
-      - "Pažyma reikalinga, kad galėčiau nuspręsti dėl palikimo priėmimo."
+      - "Pažyma reikalinga, kad galėčiau nuspręsti dėl palikimo priėmimo. Šis prašymas nėra palikimo priėmimas."
       - "Prašau atsakyti el. paštu ir nurodyti, kaip sumokėti už pažymą."
     priedai: [Mirtį patvirtinantis dokumentas, Giminystę patvirtinantis dokumentas, Asmens dokumento kopija]
     kaip_pateikti: ["Pirma paskambink į rūmus ir paklausk, kokių priedų reikia.", "Siųsk pasirašytą el. parašu arba registruotu laišku."]
@@ -203,7 +203,7 @@ dokumentai:
       - "Žinomas turtas: {{turtas}}"
       - {jei: skolos, tekstas: "Žinomos skolos: {{skolos}}"}
       - "Klausimai notarui:"
-      - {sarasas: ["Ar yra testamentas?", "Ar man geriau priimti palikimą su turto apyrašu, ar jo atsisakyti?", "Kokių dokumentų dar trūksta ir kiek viskas kainuos?", "Ar turėsiu mokėti paveldimo turto mokestį?"]}
+      - {sarasas: ["Ar yra testamentas?", "Ar man geriau priimti palikimą su turto apyrašu, ar jo atsisakyti?", "Kokių dokumentų dar trūksta ir kiek viskas kainuos?", "Ar turėsiu mokėti paveldimo turto mokestį?", "Ar jau naudojant mirusio žmogaus daiktus ar pinigus laikoma, kad palikimas priimtas?"]}
     kaip_pateikti: ["Atspausdink ir pasiimk pas notarą.", "Kartu pasiimk asmens dokumentą, mirties įrašo išrašą ir giminystės dokumentus."]
 telefonai:
   - {id: t112, kai: {pabaiga: [namuose, neaisku]}, kam: "112", tikslas: Skambutis 112, sakyk: ["Mirė žmogus arba jis nekvėpuoja. Adresas toks.", "Pasakyk žmogaus amžių ir ar jis sirgo.", "Jei abejoji, ar jis mirė, taip ir sakyk. Tau padės gaivinti."], klausk: ["Kas atvyks ir kada?", "Ką man daryti dabar?"], uzsirasyk: [Skambučio laikas, Atvykusio mediko vardas]}

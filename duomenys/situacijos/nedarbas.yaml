@@ -116,6 +116,7 @@ dokumentai:
     pastraipos:
       - "Prašau skirti man nedarbo išmoką."
       - "Bedarbio statuso data: {{statusas}}."
+      - "Išmokos prašau nuo pirmos dienos, nuo kurios ji man priklauso."
       - "Paskutinis mano darbdavys: {{darbdavys}}. Paskutinė darbo diena: {{atleido}}."
       - "Išmoką prašau pervesti į sąskaitą {{saskaita}}."
       - "Jei trūksta stažo ar dokumentų, prašau raštu nurodyti, kurių laikotarpių ar dokumentų trūksta."
@@ -140,7 +141,7 @@ dokumentai:
       - {sarasas: ["Pažymą apie mano darbo laikotarpį ir priskaičiuotą algą.", "Atleidimo dokumento kopiją su nurodyta priežastimi."]}
       - {jei: klaida, tekstas: "Pastebėjau netikslumą: {{klaida}}"}
       - {jei: klaida, tekstas: "Prašau patikslinti „Sodrai“ pateiktus duomenis ir man apie tai parašyti."}
-      - "Šie dokumentai reikalingi nedarbo išmokai."
+      - "Šie dokumentai reikalingi nedarbo išmokai. Jei dėl jų vėlavimo išmokos negausiu, kreipsiuosi į Valstybinę darbo inspekciją."
     kaip_pateikti: ["Siųsk el. paštu buhalterijai ir vadovui.", "Jei neatsako, paskambink Valstybinei darbo inspekcijai."]
   - id: prasymas-savivaldybei
     kai: {pabaiga: [be_stazo]}
@@ -156,6 +157,7 @@ dokumentai:
       - "Netekau pajamų. Mano padėtis: {{situacija}}"
       - "Prašau įvertinti, kokia parama man priklauso:"
       - {sarasas: ["Socialinė pašalpa.", "Būsto šildymo ir vandens išlaidų kompensacija.", "Parama maistu ar vienkartinė pašalpa."]}
+      - "Prašau užregistruoti šį prašymą jo gavimo dieną."
       - "Prašau raštu pranešti, kokių dokumentų trūksta ir kada bus priimtas sprendimas."
     kaip_pateikti: ["Pildyk per spis.lt arba nunešk į savivaldybę ar seniūniją.", "Pasiimk asmens dokumentą ir banko išrašą."]
 telefonai:

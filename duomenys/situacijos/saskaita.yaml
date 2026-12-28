@@ -220,6 +220,7 @@ dokumentai:
       - "Su ja nesutinku. Kodėl: {{kodel}}"
       - "Prašau:"
       - {sarasas: ["Raštu paaiškinti, kaip apskaičiuota suma ir kokie rodmenys naudoti.", "Perskaičiuoti sąskaitą, jei yra klaida.", "Kol atsakysite, neskaičiuoti delspinigių už ginčijamą dalį ir nestabdyti paslaugos."]}
+      - "Ginčiju tik dalį, kurios nepatvirtina rodmenys. Kitą dalį sumokėsiu laiku."
       - "Prašau atsakyti raštu {{str:saskaita-tiekejas-atsako}}. Jei nesusitarsime, kreipsiuosi į Valstybinę energetikos reguliavimo tarybą."
     priedai: [Sąskaitos kopija, Skaitiklio nuotrauka]
     kaip_pateikti: ["Siųsk per įmonės savitarną arba el. paštu.", "Išsaugok įrodymą, kurią dieną išsiuntei."]
@@ -243,7 +244,7 @@ dokumentai:
       - {kai: {ne: {ar_rasei: [tyli]}}, tekstas: "Įmonės atsakymas: {{atsakymas}}"}
       - {kai: {ar_rasei: [tyli]}, tekstas: "Atsakymo negavau."}
       - "Kas neteisinga: {{esme}}"
-      - "Ginčo suma: {{suma}}."
+      - "Ginčo suma: {{suma}}. Neginčijamą sąskaitos dalį moku."
       - "Prašau įpareigoti įmonę perskaičiuoti sąskaitą ir grąžinti permoką, jei ji susidarė."
     priedai: [Sąskaitų kopijos, Mano raštas įmonei, {kai: {ne: {ar_rasei: [tyli]}}, tekstas: Įmonės atsakymas}, Skaitiklio nuotraukos]
     kaip_pateikti: ["Paskambink į VERT ir paklausk, kurią formą pildyti.", "Internetu reikia el. parašo arba prisijungimo per valdžios vartus."]
@@ -265,7 +266,7 @@ dokumentai:
       - "Kartu gyvena: {{nariai}}."
       - "Mėnesio pajamos į rankas: {{pajamos}}."
       - "Būsto plotas: {{plotas}} kv. m. Šilumą tiekia {{tiekejas}}."
-      - "Prašau skirti kompensaciją už visą laiką, už kurį ji man priklauso. Jei trūksta duomenų, prašau pranešti raštu."
+      - "Prašau užregistruoti šį prašymą jo gavimo dieną. Prašau skirti kompensaciją už visą laiką, už kurį ji man priklauso. Jei trūksta duomenų, prašau pranešti raštu."
     priedai: [Pajamų dokumentai, Sąskaitos už šildymą kopija]
     kaip_pateikti: ["Pildyk internetu per spis.lt.", "Arba nunešk į savivaldybę ar seniūniją. Ten padės užpildyti formą."]
   - id: dalimis
@@ -290,6 +291,7 @@ dokumentai:
       - {kai: {pabaiga: [atjungta], parama_a: [taip]}, tekstas: "Gaunu socialinę paramą arba turiu negalią. Prašau patikrinti, ar atjungėte ne penktadienį, savaitgalį, per šventes, prieš jas ar per didelius šalčius {{str:saskaita-elektra-ziema-sventes}}. Jei taip, prašau elektrą įjungti nedelsiant."}
       - {kai: {pabaiga: [atjungta]}, tekstas: "Elektrą jau atjungėte. Prašau pranešti, kiek tiksliai turiu sumokėti ir kurią dieną ją vėl įjungsite."}
       - {kai: {pabaiga: [atjungimas]}, tekstas: "Man pranešėte apie elektros atjungimą. Prašau jos neatjungti, kol svarstote šį prašymą ir kol laikausi plano."}
+      - "Prašau atsiųsti skolos skaičiavimą pagal mėnesius. Prašymas mokėti dalimis nereiškia, kad sutinku su klaidomis jame."
       - "Prašau atsakyti raštu."
     kaip_pateikti: ["Pirma paskambink, tada išsiųsk šį raštą.", "Kol negavai sutikimo, mokėk tiek, kiek pasiūlei."]
 telefonai:

@@ -162,8 +162,9 @@ dokumentai:
           - {jei: islaidos, tekstas: "Maisto, viešbučio ir kitas būtinas išlaidas: {{islaidos}}."}
       - "Pinigus prašau pervesti į sąskaitą {{saskaita}}. Kupono vietoj pinigų nepageidauju."
       - "Jei atsisakysite, prašau raštu nurodyti tikslią priežastį ir atsiųsti ją patvirtinančius dokumentus."
+      - {kai: {ne: {pabaiga: [kitos_taisykles, tik_pinigai]}}, tekstas: "Ypatingas aplinkybes turi įrodyti oro linija (5 straipsnio 3 dalis). Vien žodžių „techninės priežastys“ nepakanka."}
       - {kai: {ne: {pabaiga: [kitos_taisykles]}}, tekstas: "Jei nesutarsime, kreipsiuosi į keleivių teises prižiūrinčią įstaigą."}
-    priedai: [Bilietai ir įlaipinimo kortelės, Išlaidų čekiai]
+    priedai: [Bilietai ir įlaipinimo kortelės, Išlaidų čekiai, "Kitų keleivių įgaliojimai, jei rašai ir jų vardu"]
     kaip_pateikti: ["Pateik per formą oro linijos svetainėje arba el. paštu.", "Išsaugok prašymo numerį ir išsiuntimo dieną."]
   - id: skundas-ltsa
     kai: {pabaiga: [skundas]}
@@ -199,7 +200,7 @@ dokumentai:
           - "Pareikalauti iš jos įrodymų, jei ji remiasi ypatingomis aplinkybėmis."
           - "Pripažinti, kad man ir kartu skridusiems keleiviams priklauso {{suma}}."
           - "Atsakymą atsiųsti raštu."
-    priedai: [Bilietai ir įlaipinimo kortelės, Prašymas oro linijai, {kai: {atsakas: [atsisake]}, tekstas: Oro linijos atsakymas}, Išlaidų čekiai]
+    priedai: [Bilietai ir įlaipinimo kortelės, Prašymas oro linijai, {kai: {atsakas: [atsisake]}, tekstas: Oro linijos atsakymas}, Išlaidų čekiai, "Kitų keleivių įgaliojimai, jei skundą teiki ir jų vardu"]
     kaip_pateikti: ["Kaip pateikti, žiūrėk įstaigos svetainėje, skiltyje apie oro keleivių teises.", "Jei skundą siunti kitos šalies įstaigai, pakeisk gavėją ir rašyk angliškai."]
 telefonai:
   - {id: oro-linija, kai: {pabaiga: [oro_uoste, kompensacija, tik_pinigai, kitos_taisykles]}, kam: oro-linija, tikslas: Skambutis oro linijai, sakyk: ["Laba diena. Skambinu dėl atšaukto ar vėlavusio skrydžio. Mano užsakymo numeris..."], klausk: ["Kokia tiksli priežastis?", "Kur pateikti prašymą dėl kompensacijos?", "Kada gausiu atsakymą?"], uzsirasyk: [Pokalbio diena ir žmogaus vardas, Nurodyta priežastis, Prašymo numeris]}

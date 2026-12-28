@@ -362,7 +362,7 @@ dokumentai:
       - "Jūsų siūlymą sumokėti {{siulo}} gavau {{atsakas_data}}."
       - {kai: {ne: {sprendimas: [taip]}}, tekstas: "Su siūlymu nesutinku, nes mokestis nepagrįstas."}
       - {kai: {ne: {sprendimas: [taip]}}, jei: kodel_nesutinku, tekstas: "Priežastis: {{kodel_nesutinku}}"}
-      - {kai: {ne: {sprendimas: [taip]}}, tekstas: "Prašau mokestį panaikinti ir tai patvirtinti raštu. Jei nesutiksite, kreipsiuosi į Valstybinę vartotojų teisių apsaugos tarnybą. Kol ginčas neišspręstas, prašau neperduoti jo skolų išieškotojams."}
+      - {kai: {ne: {sprendimas: [taip]}}, tekstas: "Prašau mokestį panaikinti ir tai patvirtinti raštu. Jei nesutiksite, kreipsiuosi į Valstybinę vartotojų teisių apsaugos tarnybą. Kol ginčas neišspręstas, prašau neperduoti jo skolų išieškotojams. Šis raštas nėra skolos pripažinimas."}
       - {kai: {sprendimas: [taip]}, tekstas: "Sutinku sumokėti {{siulo}}, jei tai bus galutinis atsiskaitymas."}
       - {kai: {sprendimas: [taip]}, tekstas: "Prieš mokėjimą prašau raštu patvirtinti, kad sumokėjus daugiau jokių reikalavimų dėl šio pranešimo neturėsite."}
     kaip_pateikti: ["Siųsk el. paštu, kuris nurodytas pranešime ar atsakyme.", "Mokėk tik gavus patvirtinimą raštu."]
@@ -389,6 +389,9 @@ dokumentai:
       - {kai: {kodel_nutarimas: [klaida]}, tekstas: "Nusižengimo, dėl kurio nubaudė, nepadariau arba aplinkybės nustatytos neteisingai."}
       - {kai: {kodel_nutarimas: [per_didele]}, tekstas: "Pažeidimą pripažįstu, bet paskirta bauda per didelė."}
       - "Paaiškinimas: {{kodel}}"
+      - {kai: {kodel_nutarimas: [klaida]}, tekstas: "Prašau įvertinti, ar įstaigos įrodymai tikrai patvirtina pažeidimą. Abejones prašau vertinti mano naudai."}
+      - {kai: {kodel_nutarimas: [ne_as]}, tekstas: "Prašau įvertinti, ar byloje yra bent vienas įrodymas, kad vairavau būtent aš."}
+      - {kai: {kodel_nutarimas: [per_didele]}, tekstas: "Skundžiu tik baudos dydį."}
       - "Prašau:"
       - sarasas:
           - {kai: {bukle: [praejo]}, tekstas: "Atnaujinti terminą skųsti nutarimą, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
@@ -420,7 +423,7 @@ dokumentai:
     paantraste: DĖL ASMENS, VAIRAVUSIO TRANSPORTO PRIEMONĘ
     pastraipos:
       - "Gavau protokolą, ROIK {{numeris}}, data {{data}}."
-      - "Automobiliu {{auto}} pažeidimo dieną, {{kada}}, važiavo kitas asmuo. Aš nevairavau."
+      - "Automobiliu {{auto}} pažeidimo dieną, {{kada}}, važiavo kitas asmuo. Aš nevairavau. Jo patvirtinimą raštu pridedu."
       - "Vairuotojas: {{vairuotojas}}, asmens kodas arba gimimo data: {{vairuotojo_kodas}}."
       - "Vairuotojo adresas: {{vairuotojo_adresas}}. Vairuotojo pažymėjimo numeris: {{pazymejimas}}."
       - {kai: {bukle: [praejo]}, tekstas: "Pranešu vėliau, nes: {{velavimas}}"}
@@ -444,10 +447,10 @@ dokumentai:
       - {kai: {ne: {kodel_protokolas: [per_didele]}}, tekstas: "Su nurodytu pažeidimu nesutinku."}
       - {kai: {kodel_protokolas: [per_didele]}, tekstas: "Pažeidimą pripažįstu, bet prašau skirti kuo mažesnę nuobaudą."}
       - "Paaiškinimas: {{kodel}}"
-      - {kai: {ne: {kodel_protokolas: [per_didele]}}, tekstas: "Prašau įvertinti šias aplinkybes bei įrodymus ir bylą nutraukti. Apie sprendimą prašau pranešti raštu."}
+      - {kai: {ne: {kodel_protokolas: [per_didele]}}, tekstas: "Prašau įvertinti šias aplinkybes bei įrodymus ir bylą nutraukti. Jei turite priešingų įrodymų, prašau pirma man juos parodyti. Apie sprendimą prašau pranešti raštu."}
       - {kai: {kodel_protokolas: [per_didele]}, tekstas: "Prašau įvertinti šias aplinkybes ir pridėtus dokumentus. Apie sprendimą prašau pranešti raštu."}
     priedai: ["Įrodymai: nuotraukos, kvitai, dokumentai"]
-    kaip_pateikti: ["Jei gavai protokolą, pateik per epaslaugos.ird.lt arba el. paštu įstaigai, kuri jį surašė.", "Jei turi tik lapelį, siųsk savivaldybei el. paštu. Adresas parašytas lapelyje arba savivaldybės svetainėje.", "Pasilik išsiuntimo įrodymą."]
+    kaip_pateikti: ["Pasitikrink, ar pasirinkai teisingai. Jei raštu pripažinsi pažeidimą, vėliau jį ginčyti bus sunku.", "Jei gavai protokolą, pateik per epaslaugos.ird.lt arba el. paštu įstaigai, kuri jį surašė.", "Jei turi tik lapelį, siųsk savivaldybei el. paštu. Adresas parašytas lapelyje arba savivaldybės svetainėje.", "Pasilik išsiuntimo įrodymą."]
   - id: prasymas-medziagos
     kai: {pabaiga: [protokolas, protokolas_kitas, protokolas_didele, nutarimas, issiaiskink]}
     pavadinimas: Prašymas parodyti bylos medžiagą
@@ -462,7 +465,7 @@ dokumentai:
       - "Prašau leisti susipažinti su administracinio nusižengimo bylos medžiaga. Bylos numeris: {{numeris}}."
       - "Prašau atsiųsti:"
       - {sarasas: ["Protokolo ar nutarimo kopiją.", "Nuotraukas ir vaizdo įrašą.", "Matavimo prietaiso patikros dokumentą, jei buvo matuota.", "Kitus įrodymus, kuriais remiatės."]}
-      - "Prašau atsakyti kuo greičiau, nes turiu ribotą laiką ginti savo teises."
+      - "Prašau atsakyti kuo greičiau, nes turiu ribotą laiką ginti savo teises. Kol medžiagos negavau, prašau nelaikyti, kad su pažeidimu sutinku."
     kaip_pateikti: ["Siųsk įstaigai el. paštu, pasirašytą el. parašu, arba pateik jos skyriuje.", "Nelauk atsakymo, jei baigiasi skundo terminas. Skundą pateik laiku, įrodymus galėsi pridėti vėliau."]
   - id: pretenzija-aikstelei
     kai: {pabaiga: [privati]}
@@ -482,7 +485,8 @@ dokumentai:
       - "Gavau jūsų pranešimą Nr. {{numeris}} dėl automobilio {{auto}}. Data: {{data}}. Prašote sumokėti {{suma}}."
       - "Su šiuo mokesčiu nesutinku. Kodėl: {{kodel}}"
       - "Prašau:"
-      - {sarasas: ["Panaikinti mokestį.", "Atsiųsti nuotraukas ir taisykles, kuriomis remiatės.", "Atsakyti raštu."]}
+      - {sarasas: ["Panaikinti mokestį.", "Atsiųsti nuotraukas ir taisykles, kuriomis remiatės.", "Parodyti, kur įvažiuojant buvo parašyta apie šį mokestį ir jo dydį.", "Atsakyti raštu."]}
+      - "Kol ginčas neišspręstas, prašau neskaičiuoti papildomų mokesčių. Šis raštas nėra skolos pripažinimas."
       - "Jei nesusitarsime, kreipsiuosi į Valstybinę vartotojų teisių apsaugos tarnybą."
     priedai: [Pranešimo nuotrauka, Bilietas ar mokėjimo kvitas, Ženklų nuotraukos]
     kaip_pateikti: ["Siųsk el. paštu arba per įmonės pretenzijų formą.", "Pasilik išsiuntimo įrodymą."]
@@ -508,6 +512,7 @@ dokumentai:
       - "Įmonei raštu parašiau {{rasiau}}."
       - {kai: {rasei_aikstelei: [atsisake]}, tekstas: "Jos atsakymas: {{atsakymas}}"}
       - {kai: {rasei_aikstelei: [tyli]}, tekstas: "Atsakymo negavau."}
+      - "Prašau įpareigoti įmonę įrodyti, kad ženklai buvo matomi, o mokestis juose nurodytas."
       - "Prašau pripažinti, kad šio mokesčio mokėti neprivalau. Reikalavimo suma: {{suma}}."
       - {kai: {kitur: [ne]}, tekstas: "Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje."}
       - {kai: {kitur: [taip]}, tekstas: "Šį ginčą jau nagrinėja teismas arba kita institucija."}

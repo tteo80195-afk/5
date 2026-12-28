@@ -57,7 +57,7 @@ derybos:
       antraste: ATSAKYMAS
       paantraste: "DĖL PASIŪLYMO SUMOKĖTI DALĮ SUMOS"
       pastraipos:
-        - "Pasiūlymą [[dalykas]] sumokėti {{siulo}} gavau {{atsakas_data}}."
+        - "{{atsakas_data}} gavau jūsų pasiūlymą [[dalykas]] sumokėti {{siulo}}."
         - {kai: {ne: {sprendimas: [dalis, sutinku]}}, tekstas: "Su šia suma nesutinku. Man priklauso {{suma}}."}
         - {kai: {sprendimas: [dalis]}, tekstas: "Man priklauso {{suma}}. Siūlomus {{siulo}} priimu tik kaip dalį šios sumos. Likusios dalies neatsisakau."}
         - {kai: {sprendimas: [sutinku]}, tekstas: "Su pasiūlymu sutinku. Kai gausiu visus {{siulo}}, šį ginčą laikysiu baigtu."}
@@ -66,7 +66,7 @@ derybos:
         - {kai: {sprendimas: [dalis]}, tekstas: "Prašau iki {{iki}}:"}
         - {kai: {sprendimas: [dalis]}, sarasas: ["Pervesti {{siulo}} į sąskaitą {{saskaita}}.", "Raštu patvirtinti, kad tai yra tik dalis sumos.", "Raštu nurodyti, kada sumokėsite likusią dalį."]}
         - {kai: {sprendimas: [sutinku]}, tekstas: "Prašau pinigus pervesti iki {{iki}} į sąskaitą {{saskaita}}. Jei iki tos dienos visos sumos negausiu, šis sutikimas nebegalios."}
-        - {kai: {ne: {sprendimas: [sutinku]}}, tekstas: "Jei nesusitarsime, [[toliau]]."}
+        - {kai: {ne: {sprendimas: [sutinku]}}, tekstas: "Šis raštas nėra sutikimas baigti ginčą. Jei nesusitarsime, [[toliau]]."}
       priedai: ["Pasiūlymo kopija", {kai: {ne: {sprendimas: [sutinku]}}, tekstas: "Skaičiavimas arba dokumentai, kurie rodo visą sumą"}]
       kaip_pateikti: ["Siųsk el. paštu arba registruotu laišku. Jei kalbėjote telefonu, vis tiek išsiųsk raštą.", "Pasilik išsiuntimo įrodymą."]
   telefonai:
@@ -91,7 +91,7 @@ paskutinis:
     toliau_teiginiai: []
     prasau_pvz: "Sumokėti 500 eurų į mano sąskaitą."
     atsakymo_prasymas: "Prašau atsakyti raštu. Jei vėl nesutiksite, nurodykite tikslią priežastį ir pridėkite ją patvirtinančius dokumentus."
-    antro_priedai: ["Pirmojo rašto kopija", {kai: {atsakas: [atsisake, puse]}, tekstas: "Gauto atsakymo kopija"}, "Įrodymai, kuriais remiuosi"]
+    antro_priedai: ["Pirmojo rašto kopija ir išsiuntimo įrodymas", {kai: {atsakas: [atsisake, puse]}, tekstas: "Gauto atsakymo kopija"}, "Įrodymai, kuriais remiuosi"]
   pabaiga:
     kartu: true
     antraste: "Nesustok. Parašyk antrą, griežtesnį raštą"
@@ -224,7 +224,7 @@ komisijoje:
         - "Prašau:"
         - sarasas:
             - "Pridėti šį paaiškinimą ir įrodymus prie bylos."
-            - {kai: {atsakas: [atsisake]}, tekstas: "Įpareigoti darbdavį pateikti dokumentus, kuriais jis grindžia savo teiginius."}
+            - {kai: {atsakas: [atsisake]}, tekstas: "Įpareigoti darbdavį pateikti dokumentus, kuriais jis grindžia savo teiginius. Jei jų nepateiks, į tai atsižvelgti."}
             - {kai: {atsakas: [tyli]}, tekstas: "Įpareigoti darbdavį pateikti mano darbo sutartį, darbo laiko ir atsiskaitymo dokumentus."}
             - {kai: {atsakas: [tyli]}, tekstas: "Jei darbdavys nedalyvaus, ginčą išspręsti pagal byloje esančius įrodymus."}
             - "Mano prašymą patenkinti."
@@ -306,7 +306,7 @@ teismas:
         - "{{kas_nutiko}}"
         - {skyrius: Kas jau padaryta}
         - "[[padaryta]]"
-        - "Atsakymo ar sprendimo diena: {{atsakas_data}}. Jo esmė: {{ka_atsake}}"
+        - "Atsakymo ar sprendimo diena: {{atsakas_data}}. Esmė: {{ka_atsake}}"
         - "Nesutinku, nes: {{kodel_nesutinku}}"
         - {skyrius: Terminas}
         - {kai: {bukle: [yra, skubu]}, tekstas: "Mano skaičiavimu, į teismą reikia kreiptis iki {{f:iki}}. Prašau tai patikrinti pirmiausia."}
@@ -314,7 +314,7 @@ teismas:
         - {kai: {bukle: [nezinoma, laukia]}, tekstas: "Termino kreiptis į teismą nežinau. Prašau jį pasakyti pirmiausia."}
         - {skyrius: Ko noriu ir ko klausiu}
         - "Noriu: {{noriu}}"
-        - sarasas: ["Ar verta kreiptis į teismą? Kokia tikimybė laimėti?", "Kokį dokumentą rašyti ir kuriam teismui?", "Kiek kainuos ir kas mokės, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?"]
+        - sarasas: ["Ar verta kreiptis į teismą? Kokia tikimybė laimėti?", "Kokį dokumentą rašyti ir kuriam teismui?", "Kiek kainuos ir kas mokės, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?", "Kuri mano bylos vieta silpniausia ir kokio įrodymo trūksta?"]
         - "Turimi įrodymai: {{irodymai}}"
       priedai: ["Sprendimo arba atsakymo kopija", "Mano ankstesni raštai", "Įrodymai"]
       kaip_pateikti: ["Atsispausdink ir pasiimk į konsultaciją kartu su dokumentais.", "Jei konsultacija telefonu, turėk lapą prieš akis."]
@@ -393,6 +393,7 @@ istaiga:
             - "Jei atsisakysite, nurodyti teisės akto straipsnį ir faktus, kuriais remiatės."
             - "Nurodyti, kam ir iki kurios dienos galiu sprendimą skųsti."
             - "Jei trūksta dokumentų, parašyti, kokių tiksliai."
+        - "Šis prašymas nereiškia, kad atsisakau teisės skųsti sprendimą."
       priedai: ["Pirmojo prašymo kopija", {kai: {atsakas: [atsisake]}, tekstas: "Atsisakymo kopija"}]
       kaip_pateikti: ["Siųsk per e. pristatymą, el. paštu arba atnešk į įstaigą.", "Paprašyk registracijos numerio. Tai įrodymas, kad prašymą gavo."]
   telefonai:

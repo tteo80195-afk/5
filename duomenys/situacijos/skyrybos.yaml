@@ -137,6 +137,7 @@ dokumentai:
       - {skyrius: Kita}
       - "Vienas kito išlaikymas: {{vienas_kitam}}"
       - "Pavardės: {{pavardes}}"
+      - "Abu patvirtiname, kad surašėme visą žinomą turtą ir skolas."
       - "Šis lapas nėra galutinė sutartis. Ji galios tik tada, kai ją patvirtins notaras arba teismas."
     kaip_pateikti: ["Perskaitykite abu ramiai, ne ginčo metu.", "Nieko nepasirašykite, kol lapo neperžiūrėjo notaras ar teisininkas."]
   - id: pasiulymas
@@ -156,6 +157,7 @@ dokumentai:
       - "Siūlau: {{siulau}}"
       - {kai: {vaikai: [taip]}, tekstas: "Dėl vaikų siūlau: {{vaikai_siulau}}"}
       - "Jei kuri nors sąlyga netinka, parašyk, kokia tiktų. Galime pasikviesti ir taikintoją (mediatorių)."
+      - "Šis pasiūlymas galioja tik kaip visuma. Teisme galiu prašyti kitokių sąlygų."
       - "Atsakymo lauksiu iki {{iki}}. Jei susitarti nepavyks, dėl skyrybų kreipsiuosi į teismą."
     kaip_pateikti: ["Siųsk el. paštu arba žinute, kad liktų įrodymas.", "Jei bijai kito reakcijos, šio laiško nesiųsk. Pirma skambink pagalbos centrui."]
   - id: santrauka-advokatui
@@ -190,6 +192,7 @@ dokumentai:
           - "Kaip apsaugoti bendrą turtą, kol vyksta byla?"
           - {kai: {pabaiga: [nesaugu]}, tekstas: "Kaip uždrausti smurtautojui artintis prie manęs ir vaikų?"}
           - "Ar prieš teismą privaloma mediacija?"
+          - "Kuo mano padėtis silpniausia ir kokių įrodymų trūksta?"
           - "Kiek tai kainuos ir ar man priklauso nemokamas advokatas?"
     priedai: [Santuokos liudijimo kopija, Turto ir paskolų dokumentai]
     kaip_pateikti: ["Pasiimk į konsultaciją.", "Lapą laikyk ten, kur kitas sutuoktinis jo neras."]

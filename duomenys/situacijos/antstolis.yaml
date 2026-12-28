@@ -248,7 +248,7 @@ dokumentai:
       - "Visos sumos iš karto sumokėti negaliu. Priežastis: {{priezastis}}"
       - "Siūlau mokėti taip: {{planas}}"
       - "Prašau perduoti šį pasiūlymą išieškotojui. Kol mokėsiu pagal planą, prašau netaikyti kitų priverstinių priemonių."
-      - "Prašau atsakyti raštu."
+      - "Prašau raštu nurodyti, kiek šios sumos sudaro skola, palūkanos ir vykdymo išlaidos. Prašymas mokėti dalimis nereiškia, kad sutinku su klaidomis skaičiavime."
     priedai: [Pajamų dokumentai]
     kaip_pateikti: ["Siųsk antstolio el. paštu, kuris nurodytas laiške.", "Pirmą įmoką sumokėk iš karto, atsakymo nelauk."]
   - id: skundas
@@ -274,7 +274,7 @@ dokumentai:
       - "Prašau: {{prasymas}}"
       - {kai: {bukle: [praejo]}, tekstas: "Taip pat prašau atnaujinti terminą skųsti {{str:antstolis-skundas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
       - {kai: {bukle: [nezinoma]}, jei: velavimas, tekstas: "Taip pat prašau atnaujinti terminą skųsti {{str:antstolis-skundas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
-      - "Taip pat prašau sustabdyti vykdomąją bylą, kol skundas bus išnagrinėtas."
+      - "Taip pat prašau sustabdyti vykdomąją bylą, kol skundas bus išnagrinėtas, ir iki tol nepervesti pinigų išieškotojui."
       - "Jei su skundu nesutinkate, prašau jį persiųsti teismui {{str:antstolis-skundas-kam}}."
     priedai: [Antstolio laiško kopija, Sąskaitos išrašas ar kiti įrodymai]
     kaip_pateikti: ["Paduok antstolio kontoroje arba siųsk registruotu laišku.", "Išsaugok įrodymą, kurią dieną padavei.", "Prieš siunčiant parodyk teisininkui. Pirma konsultacija savivaldybėje nemokama."]
@@ -292,7 +292,7 @@ dokumentai:
     paantraste: DĖL PINIGŲ, IŠ KURIŲ NEGALIMA IŠIEŠKOTI
     pastraipos:
       - "Vykdomosios bylos numeris: {{byla}}. Areštuota sąskaita: {{saskaita}}."
-      - "Į šią sąskaitą gaunu: {{pajamos}}"
+      - "Į šią sąskaitą gaunu: {{pajamos}} Tai matyti pridėtame išraše."
       - "Prašau:"
       - {sarasas: ["Nustatyti sumą, kuria galiu laisvai naudotis kiekvieną mėnesį {{str:antstolis-suma-saskaitoje-2026}}.", "Grąžinti pinigus, kurių skolai imti negalima, jei jie jau nuskaityti {{str:antstolis-negalima-isieskoti-ismoku}}.", "Atsakyti raštu."]}
     priedai: [Sąskaitos išrašas už 2 paskutinius mėnesius]
@@ -316,7 +316,7 @@ dokumentai:
       - {kai: {vaikai: [taip]}, tekstas: "Išlaikau: {{islaikau}}."}
       - {kai: {vaikai: [taip]}, tekstas: "Prašau sumažinti išskaitas, nes turiu išlaikytinių {{str:antstolis-iskaitos-islaikytiniai}}."}
       - "Prašau patikrinti, ar išskaitų dydis teisingas {{str:antstolis-iskaitos-iki-mma}}, ir raštu pateikti skaičiavimą."
-      - "Jei išskaityta per daug, prašau permoką grąžinti."
+      - "Jei išskaityta per daug, prašau permoką grąžinti ir raštu pranešti mano darbdaviui teisingą dydį."
     priedai: [Algos lapelis, {kai: {vaikai: [taip]}, tekstas: Vaikų gimimo ar išlaikymo dokumentai}]
     kaip_pateikti: ["Siųsk antstolio el. paštu, kuris nurodytas laiške.", "Kopiją duok savo buhalterijai."]
   - id: priestaravimai
@@ -339,6 +339,7 @@ dokumentai:
       - "Teismo įsakymą gavau {{data}}."
       - "Nesutinku su reikalavimu ir pateikiu prieštaravimus {{str:antstolis-teismo-isakymas-terminas}}. Nesutikimo apimtis: {{dalis}}."
       - {jei: kodel, tekstas: "Kodėl: {{kodel}}"}
+      - {kai: {ne: {dalis: [dalis]}}, tekstas: "Jokios šio reikalavimo dalies nepripažįstu."}
       - {kai: {bukle: [praejo]}, tekstas: "Prašau atnaujinti terminą prieštaravimams pareikšti, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
       - {kai: {bukle: [nezinoma]}, jei: velavimas, tekstas: "Prašau atnaujinti terminą prieštaravimams pareikšti, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
       - "Prašau teismo įsakymą panaikinti."
@@ -357,7 +358,7 @@ dokumentai:
     paantraste: DĖL SKOLOS GRĄŽINIMO DALIMIS
     pastraipos:
       - "Sutarties ar bylos numeris: {{sutartis}}. Skolos suma: {{skola}}."
-      - "Skolą noriu grąžinti, bet visos sumos dabar neturiu."
+      - "Noriu sutarti taikiai, bet visos sumos dabar neturiu. Šis pasiūlymas nereiškia, kad sutinku su delspinigiais ar klaidomis skaičiavime."
       - "Siūlau mokėti taip: {{planas}}"
       - "Kol laikausi plano, prašau neskaičiuoti papildomų delspinigių ir neperduoti skolos antstoliui."
       - "Prašau atsakyti raštu ir atsiųsti susitarimą bei tikslų skolos skaičiavimą."
@@ -376,10 +377,10 @@ dokumentai:
     paantraste: PAGRĮSTI REIKALAUJAMĄ SKOLĄ
     pastraipos:
       - "Gavau jūsų reikalavimą Nr. {{numeris}}. Reikalaujama suma: {{skola}}."
-      - "Šios skolos nepripažįstu, kol nepateikėte įrodymų."
+      - "Šios skolos nepripažįstu, kol nepateikėte įrodymų. Nei šis raštas, nei mūsų pokalbiai nėra skolos pripažinimas."
       - {jei: kodel, tekstas: "Kodėl abejoju: {{kodel}}"}
       - "Prašau atsiųsti:"
-      - {sarasas: ["Sutartį ar kitą dokumentą, iš kurio kilo skola.", "Skaičiavimą: kiek yra skola, palūkanos ir delspinigiai.", "Dokumentą, kad turite teisę reikalauti šios skolos."]}
+      - {sarasas: ["Sutartį ar kitą dokumentą, iš kurio kilo skola.", "Skaičiavimą: kiek yra skola, palūkanos ir delspinigiai.", "Dokumentą, kad turite teisę reikalauti šios skolos.", "Datą, kada skolą turėjau sumokėti, kad galėčiau patikrinti, ar reikalavimas ne per senas."]}
       - "Prašau bendrauti raštu ir neskambinti mano artimiesiems bei darbdaviui."
     kaip_pateikti: ["Siųsk el. paštu, kad liktų įrodymas.", "El. pašto adresą imk iš oficialios įmonės svetainės."]
 telefonai:

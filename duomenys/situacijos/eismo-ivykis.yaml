@@ -212,7 +212,8 @@ dokumentai:
       - "Mano transporto priemonė: {{mano_auto}}. Kito dalyvio transporto priemonė: {{kitas_auto}}."
       - {jei: kitas_vardas, tekstas: "Kitas vairuotojas: {{kitas_vardas}}."}
       - "Kaip įvyko: {{eiga}}"
-      - "Žala: {{zala}}"
+      - "Matoma žala: {{zala}}"
+      - "Paslėpti gedimai gali paaiškėti vėliau, serviso apžiūroje."
       - {jei: liudytojai, tekstas: "Liudytojai: {{liudytojai}}."}
       - "Kito dalyvio parašas: ______________________"
     priedai: [Įvykio vietos schema, Nuotraukos]
@@ -241,7 +242,8 @@ dokumentai:
       - {kai: {kaltas: [neapdraustas]}, tekstas: "Mano žiniomis, kaltininko transporto priemonė buvo neapdrausta {{str:eismo-ivykis-neapdraustas}}."}
       - {kai: {kaltas: [pabego]}, tekstas: "Kaltininkas pasišalino iš įvykio vietos."}
       - "Kaip įvyko: {{eiga}}"
-      - "Žala: {{zala}}"
+      - "Dabar žinoma žala: {{zala}}"
+      - "Jei serviso apžiūroje paaiškės paslėptų gedimų, žalos sumą patikslinsiu."
       - "Prašau:"
       - {sarasas: ["Apžiūrėti sugadintą transporto priemonę {{str:eismo-ivykis-apziura}}.", "Atlyginti žalą ir pervesti pinigus į sąskaitą {{saskaita}} {{str:eismo-ivykis-ismoka-30-dienu}}.", "Raštu pranešti, kokių dar dokumentų reikia."]}
       - "Apžiūra galima čia: {{apziura}}."
@@ -267,6 +269,7 @@ dokumentai:
       - {jei: polisas, tekstas: "Draudimo liudijimo numeris: {{polisas}}."}
       - "Mano transporto priemonė: {{mano_auto}}. Kito dalyvio transporto priemonė: {{kitas_auto}}."
       - "Kaip įvyko: {{eiga}}"
+      - "Čia aprašau tik faktus. Kas ir kiek kaltas, turi nuspręsti draudikas arba policija."
       - "Prašau užregistruoti įvykį ir raštu pranešti, kokių dokumentų dar reikia."
     priedai: [Eismo įvykio deklaracija arba policijos dokumentas, Nuotraukos]
     kaip_pateikti: ["Siųsk per draudiko savitarną arba el. paštu.", "Išsaugok patvirtinimą, kurią dieną gavo."]
@@ -289,7 +292,7 @@ dokumentai:
       - "Jūsų sprendimas: {{sprendimas}}"
       - "Su juo nesutinku. Kodėl: {{kodel}}"
       - "Prašau:"
-      - {sarasas: ["Sumokėti {{suma}}.", "Atsiųsti visą žalos skaičiavimą ir dokumentus, kuriais remiatės.", "Atsakyti raštu."]}
+      - {sarasas: ["Sumokėti {{suma}}.", "Atsiųsti visą žalos skaičiavimą ir dokumentus, kuriais remiatės.", "Nurodyti, kurių mano sąmatos eilučių nepripažįstate ir kodėl.", "Neginčijamą dalį išmokėti jau dabar.", "Atsakyti raštu."]}
       - "Jei nesusitarsime, kreipsiuosi dėl ginčo toliau: į Lietuvos banką arba teismą."
     priedai: [Kita sąmata ar vertintojo išvada, Nuotraukos, Išlaidų čekiai]
     kaip_pateikti: ["Siųsk per draudiko savitarną arba el. paštu.", "Įsidėmėk išsiuntimo dieną. Nuo jos skaičiuosi kitus terminus."]

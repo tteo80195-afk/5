@@ -194,7 +194,7 @@ dokumentai:
       - {jei: liudytojai, tekstas: "Tai gali patvirtinti: {{liudytojai}}."}
       - {kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat]}, tekstas: "Prašau įvertinti, ar pažeista viešoji rimtis, ir imtis priemonių {{str:kaimynas-bauda-pirma}}."}
       - {kai: {pabaiga: [pavojus]}, tekstas: "Bijau dėl savo saugumo. Prašau pradėti tyrimą ir imtis priemonių mane apsaugoti."}
-      - "Prašau raštu pranešti, koks sprendimas priimtas."
+      - "Galiu duoti paaiškinimus ir perduoti įrašus. Prašau raštu pranešti pareiškimo numerį ir koks sprendimas priimtas."
     priedai: [Triukšmo ar įvykių užrašai, Garso ar vaizdo įrašai]
     kaip_pateikti: ["Atidaryk epolicija.lt, prisijunk ir įklijuok tekstą.", "Jei internetu nepavyksta, nunešk į komisariatą.", "Jei pavojus gresia dabar, neberašyk. Skambink 112."]
   - id: laiskas-kaimynui
@@ -211,7 +211,7 @@ dokumentai:
     pastraipos:
       - "Laba diena. Gyvenu kaimynystėje. Mūsų bute labai girdisi: {{triuksmas}}. Labiausiai trukdo {{laikai}}."
       - "Mano pasiūlymas: {{siulymas}}"
-      - "Norėčiau susitarti gražiuoju. Prašau man paskambinti arba užeiti."
+      - "Norėčiau susitarti gražiuoju. Prašau man paskambinti arba užeiti. Jei siūlomas laikas netinka, parašykite, koks tiktų jums."
       - "Ačiū už supratimą."
     kaip_pateikti: ["Įmesk į pašto dėžutę arba paduok po ramaus pokalbio.", "Pasilik kopiją. Vėliau ji parodys, kad bandei susitarti."]
   - id: aktas
@@ -224,6 +224,7 @@ dokumentai:
       - {id: is_kur_vanduo, etikete: Iš kur bėgo vanduo, pvz: "Iš 9 buto vonios kambario"}
       - {id: zala, etikete: "Kas sugadinta, po kambarį", tipas: ilgas, pvz: "Virtuvė: dėmė lubose apie 1 m, atšokęs laminatas. Kambarys: šlapia siena."}
       - {id: liudytojai, etikete: Kas dalyvauja apžiūroje, pvz: "Vardas, pavardė, butas arba pareigos"}
+      - {id: savininkas, etikete: Ar dalyvavo kaimynas iš viršaus, tipas: pasirinkimas, pagalba: "Vėliau kaimynas gali sakyti, kad akto nematė.", variantai: [{id: dalyvavo, tekstas: "Dalyvavo apžiūroje."}, {id: neatejo, tekstas: "Pakviestas (-a), bet neatvyko."}, {id: atsisake, tekstas: "Dalyvavo, bet pasirašyti atsisakė."}, {id: nerado, tekstas: "Rasti nepavyko."}]}
     gavejas: ["Dalyvauja: {{liudytojai}}"]
     antraste: AKTAS
     paantraste: DĖL BUTO UŽLIEJIMO
@@ -232,6 +233,7 @@ dokumentai:
       - "Iš kur bėgo vanduo: {{is_kur_vanduo}}."
       - "Apžiūros metu matyti: {{zala}}"
       - "Žalos nuotraukos pridedamos."
+      - "Buto, iš kurio bėgo vanduo, savininkas (-ė): {{savininkas}}"
       - "Apžiūroje dalyvavusio asmens parašas: ______________________"
     priedai: [Nuotraukos ir vaizdo įrašai]
     kaip_pateikti: ["Pakviesk administratorių, kaimyną iš viršaus ir dar vieną liudytoją.", "Atspausdink ir visi pasirašykite. Jei kaimynas atsisako, tai ir parašyk."]
@@ -256,7 +258,8 @@ dokumentai:
       - {kai: {is_kur: [bendras]}, tekstas: "Vanduo atbėgo iš bendro naudojimo įrangos ar stogo, kurį jūs prižiūrite {{str:kaimynas-zala-bendri-vamzdziai}}."}
       - {kai: {is_kur: [neaisku]}, tekstas: "Prašau raštu atsakyti, ar vanduo atbėgo iš jūsų buto ar jūsų prižiūrimos įrangos. Jei manote, kad ne, prašau paaiškinti kodėl."}
       - "Sugadinta: {{zala}}"
-      - "Žalos suma: {{suma}}. Prašau ją sumokėti iki {{iki}} į sąskaitą {{saskaita}}."
+      - "Žalos suma: {{suma}}. Ji apskaičiuota pagal pridėtą sąmatą. Iki sumokėjimo dienos butą galite apžiūrėti patys arba su savo meistru."
+      - "Prašau pinigus sumokėti iki {{iki}} į sąskaitą {{saskaita}}."
       - "Jei turite draudimą, prašau pranešti savo draudikui ir atsiųsti man jo pavadinimą."
       - "Jei nesusitarsime, dėl žalos atlyginimo kreipsiuosi į teismą."
     priedai: [Užliejimo aktas, Nuotraukos, Remonto sąmata]

@@ -465,7 +465,7 @@ dokumentai:
     pastraipos:
       - "Man siūloma išeiti iš darbo savo noru. Paskutinį kartą tai buvo {{atsakas_data}}. Su manimi kalbėjo {{kas_kalbejo}}."
       - "Man buvo pasakyta: {{ka_sake}}"
-      - "Pranešu, kad išeiti savo noru nesutinku ir tokio prašymo nerašysiu. Dirbu toliau pagal darbo sutartį."
+      - "Pranešu, kad išeiti savo noru nesutinku ir tokio prašymo nerašysiu. Dirbu toliau pagal darbo sutartį. Jokie mano žodžiai per pokalbį nėra sutikimas išeiti."
       - "Prašau:"
       - sarasas: ["Daugiau nespausti manęs pasirašyti prašymo ar susitarimo.", "Visus pasiūlymus dėl darbo pabaigos pateikti raštu ir duoti laiko pagalvoti.", "Patvirtinti, kad šį raštą gavote."]
       - "Jei spaudimas tęsis, kreipsiuosi į Valstybinę darbo inspekciją."
@@ -530,7 +530,7 @@ dokumentai:
           - {kai: {pabaiga: [gincyk], gincytina: [taip]}, tekstas: "Jei komisija manytų, kad terminą skaičiuoti reikia nuo įspėjimo dienos, atnaujinti terminą {{str:atleido-dgk-praleistas-terminas}}. Kreipiausi tada, kai sužinojau, kad darbas tikrai baigėsi."}
           - {kai: {bukle: [nezinoma]}, jei: velavimas, tekstas: "Atnaujinti terminą kreiptis į komisiją {{str:atleido-dgk-praleistas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
           - {kai: {pabaiga: [gincyk]}, tekstas: "Pripažinti, kad mane atleido neteisėtai {{str:atleido-pasekmes-neteisetas}}."}
-          - {kai: {pabaiga: [gincyk], grizti: [taip]}, tekstas: "Grąžinti mane į darbą."}
+          - {kai: {pabaiga: [gincyk], grizti: [taip]}, tekstas: "Grąžinti mane į darbą, o jei tai neįmanoma, priteisti kompensaciją, kurią nustato Darbo kodeksas."}
           - {kai: {pabaiga: [gincyk], grizti: [ne]}, tekstas: "Negrąžinti manęs į darbą ir priteisti kompensaciją, kurią nustato Darbo kodeksas."}
           - {kai: {pabaiga: [gincyk], ne: {grizti: [taip, ne]}}, tekstas: "Grąžinti mane į darbą, o jei negrąžinate, priteisti kompensaciją, kurią nustato Darbo kodeksas."}
           - {kai: {pabaiga: [gincyk]}, tekstas: "Priteisti vidutinį darbo užmokestį už laiką, kurį dėl neteisėto atleidimo negaliu dirbti."}
@@ -564,7 +564,7 @@ dokumentai:
       - {kai: {pabaiga: [susitarimas]}, sarasas: ["Sumokėti visas susitarime nurodytas sumas.", "Atsiųsti skaičiavimą: darbo užmokestis, pinigai už nepanaudotas atostogas, išeitinė.", "Atsiųsti pasirašyto susitarimo kopiją."]}
       - {kai: {ne: {pabaiga: [susitarimas]}}, sarasas: ["Raštu nurodyti, kodėl baigiasi mano darbo sutartis.", "Atsiųsti įsakymo dėl atleidimo ir darbo sutarties kopijas.", "Atsiųsti skaičiavimą: darbo užmokestis, pinigai už nepanaudotas atostogas, išeitinė.", "Sumokėti visas man priklausančias sumas {{str:atleido-146-atsiskaitymas}}."]}
       - {jei: saskaita, tekstas: "Pinigus prašau pervesti į sąskaitą {{saskaita}}."}
-      - "Prašau atsakyti raštu."
+      - "Prašau atsakyti raštu per 5 darbo dienas. Šis raštas nereiškia, kad su atleidimu sutinku."
     kaip_pateikti: ["Išsiųsk el. paštu iš savo asmeninio adreso. Darbo paštas gali būti išjungtas.", "Jei atneši ranka, paprašyk parašo ir datos ant tavo kopijos."]
   - id: pasiaiskinimas
     kai: {kaip: [kalte], ne: {paskutine_jau: [taip]}}
@@ -573,6 +573,7 @@ dokumentai:
     laukai:
       - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
       - {id: ivykis, etikete: Dėl ko tave kaltina, pvz: "pavėlavimas gruodžio 1 dieną"}
+      - {id: pozicija, etikete: Kuris sakinys teisingas, tipas: pasirinkimas, pagalba: "Prisipažinimas raštu gali būti panaudotas prieš tave. Rinkis tik tai, kas tiesa.", variantai: [{id: nebuvo, tekstas: "Pažeidimo nepadariau."}, {id: aplinkybes, tekstas: "Taip nutiko ne dėl mano kaltės."}, {id: nezinau, tekstas: "Nesuprantu, kuo tiksliai mane kaltina."}]}
       - {id: paaiskinimas, etikete: Kaip viskas buvo iš tikrųjų, tipas: ilgas, pvz: "Vėlavau, nes sugedo autobusas. Apie tai parašiau vadovui 7.40 val."}
       - {id: irodymai, etikete: Kas tai gali patvirtinti, pvz: "Žinutė vadovui, kolegos vardas", neprivalomas: true}
     gavejas: ["{{darbdavys}} vadovui"]
@@ -580,9 +581,10 @@ dokumentai:
     paantraste: DĖL GALIMO DARBO PAREIGŲ PAŽEIDIMO
     pastraipos:
       - "Rašau dėl šio kaltinimo: {{ivykis}}."
+      - "Mano pozicija: {{pozicija}}"
       - "Mano paaiškinimas: {{paaiskinimas}}"
       - {jei: irodymai, tekstas: "Tai gali patvirtinti: {{irodymai}}."}
-      - "Prašau įvertinti šias aplinkybes prieš priimant sprendimą. Prašau apie sprendimą pranešti raštu."
+      - "Prašau parodyti man visus dokumentus ir pranešimus, kuriais remiatės. Prašau įvertinti šias aplinkybes prieš priimant sprendimą. Prašau apie sprendimą pranešti raštu."
     kaip_pateikti: ["Atiduok iki dienos, kurią nurodė darbdavys.", "Pasilik kopiją su gavimo data arba siųsk el. paštu."]
   - id: atsiemimas
     kai: {pabaiga: [atsiimk]}
@@ -600,7 +602,7 @@ dokumentai:
       - "{{prasymas}} pateikiau prašymą nutraukti darbo sutartį mano iniciatyva. Mano pareigos: {{pareigos}}."
       - "Šį prašymą atšaukiu {{str:atleido-55-atsaukimas}}. Noriu dirbti toliau."
       - {jei: priezastis, tekstas: "{{priezastis}}"}
-      - "Prašau raštu patvirtinti, kad gavote šį pranešimą ir kad darbo sutartis tęsiasi."
+      - "Prašau raštu patvirtinti, kad gavote šį pranešimą ir kad darbo sutartis tęsiasi. Į darbą ateisiu kaip įprasta."
     kaip_pateikti: ["Išsiųsk šiandien el. paštu, kad matytųsi laikas.", "Rytoj ateik į darbą kaip įprasta, nebent darbdavys raštu nurodė kitaip."]
   - id: atsakymas-i-siulyma
     kai: {pabaiga: [nepasirasyk]}
@@ -617,7 +619,7 @@ dokumentai:
       - "Šiuo metu tam nesutinku ir jokio prašymo išeiti savo noru neteikiu."
       - "Jei norite siūlyti susitarimą, prašau raštu nurodyti:"
       - {sarasas: ["Kodėl siūlote nutraukti sutartį.", "Kokia būtų paskutinė darbo diena.", "Kokią išeitinę ir kitas sumas sumokėsite ir kada."]}
-      - "Kai gausiu siūlymą raštu, jį apsvarstysiu ir atsakysiu. Iki tol dirbu toliau."
+      - "Kai gausiu siūlymą raštu, jį apsvarstysiu ir atsakysiu. Iki tol dirbu toliau. Jei į kurį nors siūlymą neatsakysiu, tai nebus mano sutikimas."
     kaip_pateikti: ["Siųsk el. paštu iš asmeninio adreso.", "Toliau eik į darbą. Neatėjimas gali tapti priežastimi atleisti."]
 telefonai:
   - id: vdi-pats

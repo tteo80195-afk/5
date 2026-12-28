@@ -143,7 +143,7 @@ dokumentai:
       - {sarasas: ["Vienkartinę išmoką vaikui {{str:gime-vienkartine-terminas}}.", "Vaiko pinigus nuo gimimo dienos."]}
       - {kai: {pabaiga: [gime_nedirba]}, tekstas: "Taip pat prašau įvertinti, ar man priklauso išmoka vaikui prižiūrėti, nes neturiu reikiamo darbo stažo."}
       - "Pinigus prašau pervesti į sąskaitą {{saskaita}}."
-      - "Prašau raštu pranešti, jei trūksta dokumentų ar duomenų."
+      - "Prašau patvirtinti prašymo gavimo dieną ir raštu pranešti, jei trūksta dokumentų ar duomenų."
     priedai: [Asmens dokumento kopija]
     kaip_pateikti: ["Greičiausia prašymą pildyti per spis.lt.", "Arba nunešk į savivaldybę ar seniūniją."]
   - id: atostogos-tevystes
@@ -161,7 +161,7 @@ dokumentai:
     pastraipos:
       - "Man gimė vaikas. Gimimo data: {{data}}."
       - "Prašau suteikti tėvystės atostogas nuo {{nuo}} iki {{iki}} {{str:gime-tevystes-atostogos-trukme}}."
-      - "Prašau patvirtinti raštu ir perduoti Sodrai duomenis, kurių reikia tėvystės išmokai."
+      - "Jei prieštaraujate dėl datų, prašau parašyti priežastį iki atostogų pradžios. Prašau patvirtinti raštu ir perduoti „Sodrai“ duomenis, kurių reikia tėvystės išmokai."
     priedai: [Vaiko gimimo įrašą patvirtinantis dokumentas]
     kaip_pateikti: ["Išsiųsk el. paštu arba įteik su parašu.", "Išmokos prašyk atskirai, savo paskyroje sodra.lt."]
   - id: atostogos-prieziuros
@@ -179,7 +179,7 @@ dokumentai:
     pastraipos:
       - "Auginu vaiką, kurio gimimo data yra {{data}}."
       - "Prašau suteikti atostogas vaikui prižiūrėti nuo {{nuo}} iki {{iki}} {{str:gime-prieziuros-atostogos}}."
-      - "Prašau patvirtinti raštu. Jei planai keisis, iš anksto pranešiu."
+      - "Jei prieštaraujate dėl datų, prašau parašyti priežastį iki atostogų pradžios. Prašau patvirtinti raštu. Jei planai keisis, iš anksto pranešiu."
     kaip_pateikti: ["Išsiųsk el. paštu arba įteik su parašu.", "Išmokos prašyk atskirai, savo paskyroje sodra.lt."]
   - id: pranesimas-darbdaviui
     kai: {pabaiga: [laukia_mama, laukia_tetis]}
@@ -196,8 +196,10 @@ dokumentai:
       - "Pranešu, kad laukiu vaiko. Numatoma gimimo data: {{numatoma}}."
       - "Mano planas: {{planas}}"
       - {kai: {pabaiga: [laukia_tetis]}, tekstas: "Gimus vaikui, pateiksiu prašymą dėl tėvystės atostogų {{str:gime-tevystes-atostogos-trukme}}."}
+      - {kai: {pabaiga: [laukia_mama]}, tekstas: "Gydytojo pažymą apie nėštumą pridedu, kad galiotų nėščiai darbuotojai skirta apsauga."}
       - {kai: {pabaiga: [laukia_mama]}, tekstas: "Kai gydytojas išrašys nėštumo ir gimdymo atostogas, apie tai pranešiu papildomai."}
       - "Prašau raštu patvirtinti, kad gavote šį pranešimą."
+    priedai: [{kai: {pabaiga: [laukia_mama]}, tekstas: Gydytojo pažyma apie nėštumą}]
     kaip_pateikti: ["Išsiųsk el. paštu arba įteik su parašu.", "Pasilik kopiją."]
 telefonai:
   - {id: metrikacija, kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [taip]}, kam: metrikacija, tikslas: Skambutis į metrikacijos skyrių, sakyk: ["Laba diena. Gimė vaikas, noriu jį užregistruoti."], klausk: ["Ar galima viską padaryti internetu?", "Ar turi atvykti abu tėvai?", "Kokių dokumentų reikia?"], uzsirasyk: [Reikalingi dokumentai, Vizito laikas]}

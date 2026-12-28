@@ -241,7 +241,7 @@ dokumentai:
     antraste: PRANEŠIMAS
     paantraste: DĖL ATLAISVINTO BŪSTO IR DEPOZITO
     pastraipos:
-      - "Pranešu, kad iš būsto adresu {{butas}} išsikrausčiau. Būsto būklę nufilmavau."
+      - "Pranešu, kad iš būsto adresu {{butas}} išsikrausčiau. Būsto būklę nufilmavau. Vaizdo įrašas saugomas ir gali būti parodytas teismui."
       - "Kviečiau jus pasirašyti būsto grąžinimo aktą. Atsisakymo diena: {{atsakas_data}}. Kaip tai buvo: {{ka_atsake}}"
       - "Skaitiklių rodmenys: {{skaitikliai}}"
       - "Raktai: {{raktai}}"
@@ -269,9 +269,9 @@ dokumentai:
       - "Iš jūsų nuomojausi būstą adresu {{butas}}. Nuomos sutarties data: {{sutartis}}. Išsikrausčiau ir raktus grąžinau {{iskelei}}."
       - "Sudarant sutartį sumokėjau depozitą: {{suma}}. Jis man negrąžintas."
       - {jei: pastabos, tekstas: "{{pastabos}}"}
-      - {kai: {priezastis: [zala]}, tekstas: "Jei teigiate, kad kažkas sugadinta, prašau atsiųsti nuotraukas ir taisymo sąskaitas. Už normalų nusidėvėjimą nuomininkas nemoka {{str:depozitas-nusidevejimas}}."}
+      - {kai: {priezastis: [zala]}, tekstas: "Žalos nepripažįstu. Jei teigiate, kad kažkas sugadinta, prašau atsiųsti nuotraukas ir taisymo sąskaitas. Už normalų nusidėvėjimą nuomininkas nemoka {{str:depozitas-nusidevejimas}}."}
       - {kai: {priezastis: [anksti]}, tekstas: "Prašau nurodyti, kuriuo sutarties punktu remdamiesi pasiliekate depozitą."}
-      - {kai: {priezastis: [mokesciai]}, tekstas: "Prašau atsiųsti neapmokėtų sąskaitų kopijas. Jei skola pagrįsta, sutinku, kad ją atimtumėte iš depozito, o likutį grąžintumėte."}
+      - {kai: {priezastis: [mokesciai]}, tekstas: "Prašau atsiųsti neapmokėtų sąskaitų kopijas. Sutinku tik su ta dalimi, kurią patvirtina sąskaitos už laiką, kai bute gyvenau. Likutį prašau grąžinti."}
       - "Prašau per 7 dienas nuo šio rašto gavimo pervesti {{suma}} į sąskaitą {{saskaita}} {{str:depozitas-7d}}."
       - "Jei pinigų negausiu, kreipsiuosi į teismą arba kitą ginčus sprendžiančią įstaigą. Prašysiu ir palūkanų {{str:depozitas-palukanos-5}}."
     priedai: [Nuomos sutarties kopija, Depozito sumokėjimo įrodymas]
@@ -296,6 +296,7 @@ dokumentai:
       - "Pranešu, kad išsikraustau {{iskelsi}}. Priežastis: {{kodel}}."
       - "Prašau tą dieną:"
       - {sarasas: ["Kartu apžiūrėti būstą ir pasirašyti grąžinimo aktą.", "Priimti raktus ir užrašyti skaitiklių rodmenis.", "Grąžinti depozitą {{suma}} į sąskaitą {{saskaita}}."]}
+      - "Jei manote, kad turėjau pranešti anksčiau, per 5 dienas nurodykite sutarties punktą."
       - "Prašau patvirtinti, kad šį pranešimą gavote."
     kaip_pateikti: ["Siųsk taip, kaip numatyta sutartyje. Jei nenumatyta, siųsk registruotu laišku ir el. paštu."]
   - id: aktas
@@ -316,7 +317,7 @@ dokumentai:
     pastraipos:
       - "Nuomininkas grąžina, o nuomotojas priima būstą adresu {{butas}}."
       - "Skaitiklių rodmenys: {{skaitikliai}}."
-      - "Būsto būklė: {{bukle}}."
+      - "Būsto būklė: {{bukle}}. Kitų pastabų dėl būsto nuomotojas neturi."
       - "Grąžinti raktai: {{raktai}}."
       - "Nuomotojas grąžins depozitą {{suma}} iki {{iki}}."
       - "Aktas surašytas dviem egzemplioriais, po vieną kiekvienai pusei."
@@ -325,7 +326,7 @@ dokumentai:
     kaip_pateikti: ["Atsispausdink du egzempliorius.", "Užpildykite kartu bute ir abu pasirašykite."]
   - id: duomenys-teismui
     kai: {pabaiga: [toliau]}
-    pavadinimas: Paruoštukas teismo įsakymui
+    pavadinimas: Pareiškimo dėl teismo įsakymo juodraštis
     paaiskinimas: "Trumpas skolos aprašymas. Jį perrašysi į teismo formą. Pati forma yra e.teismas.lt."
     laukai:
       - {id: teismas, etikete: Apylinkės teismo pavadinimas, pvz: Kauno apylinkės teismas, pagalba: "Kuriam teismui teikti, paklausk teismo raštinės."}
@@ -336,11 +337,12 @@ dokumentai:
       - {id: iskelei, etikete: Kada išsikraustei, tipas: data}
       - {id: reikalavau, etikete: Kada pareikalavai pinigų raštu, tipas: data, is: reikalavimo_data}
       - {id: suma, etikete: Negrąžinta suma (eurais), tipas: suma, pvz: "500"}
+      - {id: irodo, etikete: Kas patvirtina depozitą, pvz: "Banko pavedimas ir nuomos sutarties 5 punktas"}
     gavejas: ["{{teismas}}", "Skolininkas: {{nuomotojas}}, {{nuomotojo_adresas}}"]
     antraste: PAREIŠKIMAS
     paantraste: DĖL TEISMO ĮSAKYMO IŠDAVIMO
     pastraipos:
-      - "Pagal nuomos sutartį (data: {{sutartis}}) nuomojausi būstą adresu {{butas}}. Sumokėjau depozitą {{suma}}."
+      - "Pagal nuomos sutartį (data: {{sutartis}}) nuomojausi būstą adresu {{butas}}. Sumokėjau depozitą {{suma}}. Tai patvirtina: {{irodo}}."
       - "Išsikrausčiau {{iskelei}}. Skolininkas depozito negrąžino."
       - "Raštu grąžinti pinigus pareikalavau {{reikalavau}}. Skola nesumokėta."
       - "Prašau išduoti teismo įsakymą ir priteisti iš skolininko:"
@@ -368,7 +370,7 @@ dokumentai:
       - "Iš {{nuomotojas}} nuomojausi būstą adresu {{butas}}. Nuomotojas negrąžina depozito: {{suma}}."
       - "Kas nutiko: {{aplinkybes}}"
       - "Raštu kreipiausi {{reikalavau}}. Atsakymas: {{atsakymas}}"
-      - "Prašau įpareigoti nuomotoją grąžinti {{suma}}."
+      - "Prašau įpareigoti nuomotoją grąžinti {{suma}}. Jei jis remiasi žala ar skola, prašau reikalauti nuotraukų, sąmatų ir sąskaitų."
       - "Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje."
     priedai: [Nuomos sutartis, Mano reikalavimas, {kai: {ne: {priezastis: [tyli]}}, tekstas: Nuomotojo atsakymas}, Sumokėjimo įrodymas, Būsto nuotraukos]
     kaip_pateikti: ["Pateik internetu per vtis.lt.", "Pridėk įrodymą, kad pirma rašei nuomotojui."]

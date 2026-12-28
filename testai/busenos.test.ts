@@ -97,7 +97,7 @@ describe('U3: DGK prašymo rekvizitai (DK 223 str. 2 d.)', () => {
     const r = { vardas: 'Vardenė Pavardenė', asmens_kodas: '00000000000', telefonas: '+370 600 00000', darbdavys: 'UAB „Pavyzdys“', darbdavio_kodas: '000000000' };
     const t = dok(p, 'dgk-prasymas', { ...r, grizti: 'ne' }).tekstas;
     for (const x of ['Ieškovas (-ė): Vardenė Pavardenė', 'Asmens kodas arba gimimo data: 00000000000', 'Tel. +370 600 00000', 'Atsakovas: UAB „Pavyzdys“, juridinio asmens kodas 000000000', 'APLINKYBĖS', 'REIKALAVIMAS', 'priteisti kompensaciją']) expect(t).toContain(x);
-    expect(dok(p, 'dgk-prasymas', { ...r, grizti: 'taip' }).tekstas).toMatch(/\d\. Grąžinti mane į darbą\.\n/);
+    expect(dok(p, 'dgk-prasymas', { ...r, grizti: 'taip' }).tekstas).toMatch(/\d\. Grąžinti mane į darbą, o jei tai neįmanoma, priteisti kompensaciją/);
   });
   it('asmens kodas pažymėtas kaip nesaugomas visuose dokumentuose', () => {
     for (const s of duomenys.situacijos) for (const d of s.dokumentai) for (const l of d.laukai) if (/asmens.*kodas/i.test(l.etikete)) expect(l.nesaugoti, `${s.id}/${d.id}/${l.id}`).toBe(true);

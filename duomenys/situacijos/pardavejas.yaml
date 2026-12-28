@@ -529,6 +529,7 @@ dokumentai:
     paantraste: DĖL KORTELĖS MOKĖJIMO GINČO
     pastraipos:
       - "Kortele, kurios paskutiniai skaičiai {{korteles_galas}}, {{pirkau}} sumokėjau {{suma}}. Pinigų gavėjas: {{pardavejas}}. Pirkinys: {{preke}}."
+      - "Kortele mokėjau aš, bet už pinigus negavau to, ką pardavėjas žadėjo. Todėl ginčiju pirkimą, o ne kortelės vagystę."
       - "Kas negerai: {{problema}}"
       - {kai: {atsakas: [atsisake]}, tekstas: "Su pardavėju susitarti nepavyko. Atsisakymą grąžinti pinigus gavau {{atsakas_data}}."}
       - {kai: {atsakas: [tyli]}, tekstas: "Pardavėjui rašiau {{atsakas_data}}. Atsakymo ir pinigų negavau."}
@@ -554,9 +555,10 @@ dokumentai:
       - "Pranešu, kad atsisakau sutarties dėl šios prekės: {{preke}} {{str:pardavejas-internetu-14d}}."
       - {jei: uzsakymas, tekstas: "Užsakymo numeris: {{uzsakymas}}."}
       - "Prekę gavau {{gavau}}."
+      - {kai: {bukle: [yra, skubu]}, tekstas: "Šį pranešimą siunčiu, kol 14 dienų terminas dar nepasibaigė."}
       - "Prašau grąžinti visą mano sumokėtą sumą, įskaitant pristatymą: {{suma}} {{str:pardavejas-internetu-pinigai-14d}}."
       - {jei: saskaita, tekstas: "Pinigus prašau pervesti į sąskaitą {{saskaita}}."}
-      - "Prašau parašyti, kokiu adresu išsiųsti prekę."
+      - "Prekę grąžinsiu. Prašau parašyti, kokiu adresu ją išsiųsti. Jei neatsakysite, siųsiu adresu, nurodytu jūsų svetainėje."
     kaip_pateikti: ["Siųsk el. paštu arba per parduotuvės grąžinimo formą.", "Pasidaryk išsiųsto laiško ar formos nuotrauką.", "Prekę siųsk su siuntos numeriu."]
   - id: pretenzija
     kai: {pabaiga: [nepristatyta, brokas, parduotuvei, privatus, toli]}
@@ -568,28 +570,32 @@ dokumentai:
       - {id: pirkau, etikete: Kada pirkai, tipas: data, is: uzsakymo_data}
       - {id: suma, etikete: Kiek sumokėjai (eurais), tipas: suma, pvz: "349"}
       - {id: pastebejau, kai: {pabaiga: [brokas]}, etikete: Kada pastebėjai gedimą, tipas: data, is: pastebejo_data}
-      - {id: problema, kai: {ne: {pabaiga: [parduotuvei]}}, etikete: Kas negerai, tipas: ilgas, pvz: "Prekės negavau iki šiol. Arba: po mėnesio ji sugedo."}
+      - {id: problema, kai: {ne: {pabaiga: [parduotuvei, nepristatyta]}}, etikete: Kas negerai, tipas: ilgas, pvz: "Po mėnesio nustojo veikti, nors naudota pagal instrukciją."}
+      - {id: pazadas, kai: {pabaiga: [nepristatyta]}, etikete: Kada žadėjo pristatyti, pvz: "iki gruodžio 10 d."}
       - {id: iki, etikete: Iki kurios dienos lauki, tipas: data, pagalba: "Tai tavo pasirinkta diena. Dažnai duodama viena arba dvi savaitės."}
       - id: noras
+        kai: {ne: {pabaiga: [nepristatyta]}}
         etikete: Ko prašai
         tipas: pasirinkimas
         variantai:
           - {id: grazinti, tekstas: Grąžinti pinigus}
           - {id: pataisyti, tekstas: Nemokamai pataisyti prekę}
           - {id: pakeisti, tekstas: Pakeisti prekę kita}
-          - {id: pristatyti, tekstas: Pristatyti prekę}
     gavejas: ["{{pardavejas}}"]
     antraste: PRETENZIJA
     paantraste: DĖL PIRKINIO
     pastraipos:
       - "{{pirkau}} iš jūsų pirkau prekę: {{preke}}. Sumokėjau {{suma}}."
-      - {kai: {ne: {pabaiga: [parduotuvei]}}, tekstas: "Kas negerai: {{problema}}"}
+      - {kai: {ne: {pabaiga: [parduotuvei, nepristatyta]}}, tekstas: "Kas negerai: {{problema}}"}
+      - {kai: {pabaiga: [nepristatyta]}, tekstas: "Prekės iki šiol negavau. Pristatyti žadėjote: {{pazadas}}"}
       - {kai: {pabaiga: [parduotuvei]}, tekstas: "Prekė man netiko, noriu ją grąžinti {{str:pardavejas-parduotuveje-14d}}. Ji nenaudota ir nesugadinta."}
       - {kai: {pabaiga: [brokas]}, tekstas: "Gedimą pastebėjau {{pastebejau}}. Apie jį jums pranešu šiuo raštu {{str:pardavejas-trukumas-pranesti-2m}}."}
       - {kai: {pabaiga: [brokas]}, tekstas: "Pardavėjas atsako už prekės trūkumus {{str:pardavejas-garantija-2m}}."}
-      - {kai: {pabaiga: [nepristatyta]}, tekstas: "Duodu papildomą laiką pristatyti prekę. Jei iki nurodytos dienos jos negausiu, sutartį nutrauksiu ir prašysiu grąžinti visą sumą."}
-      - "Mano prašymas: {{noras}}."
-      - "Prašau tai padaryti iki {{iki}} ir atsakyti man raštu."
+      - {kai: {pabaiga: [nepristatyta]}, tekstas: "Prašau prekę pristatyti iki {{iki}}. Tai papildomas laikas. Jei ir tada jos negausiu, sutartį nutrauksiu, o jūs turėsite grąžinti {{suma}}."}
+      - {kai: {ne: {pabaiga: [nepristatyta]}}, tekstas: "Mano prašymas: {{noras}}."}
+      - {kai: {ne: {pabaiga: [nepristatyta]}}, tekstas: "Prašau tai padaryti iki {{iki}} ir atsakyti man raštu."}
+      - {kai: {pabaiga: [brokas]}, tekstas: "Jei manote, kad prekę sugadinau aš, prašau tai pagrįsti raštu: kas tikrino, kada ir ką nustatė."}
+      - {kai: {pabaiga: [privatus]}, tekstas: "Apie šį trūkumą prieš parduodant man nepasakėte."}
       - {kai: {kur: [es]}, tekstas: "Jei nesusitarsime, kreipsiuosi į Europos vartotojų centrą."}
       - {kai: {kur: [toli]}, tekstas: "Jei nesusitarsime, kreipsiuosi į platformą ir savo banką dėl mokėjimo grąžinimo."}
       - {kai: {kur: [internetu, parduotuveje]}, tekstas: "Jei nesusitarsime, kreipsiuosi į Valstybinę vartotojų teisių apsaugos tarnybą."}
@@ -612,6 +618,7 @@ dokumentai:
     pastraipos:
       - "Pranešu, kad atsisakau sutarties dėl šios paslaugos: {{paslauga}} {{str:pardavejas-paslauga-internetu-14d}}."
       - "Paslaugą užsisakiau {{uzsakiau}}."
+      - {kai: {bukle: [yra, skubu]}, tekstas: "Šį pranešimą siunčiu, kol 14 dienų terminas dar nepasibaigė."}
       - "Prašau grąžinti mano sumokėtą sumą: {{suma}} {{str:pardavejas-internetu-pinigai-14d}}."
       - {jei: saskaita, tekstas: "Pinigus prašau pervesti į sąskaitą {{saskaita}}."}
       - "Prašau raštu patvirtinti, kad šį pranešimą gavote."
@@ -634,6 +641,7 @@ dokumentai:
     pastraipos:
       - "{{pirkau}} iš jūsų pirkau paslaugą: {{paslauga}}. Sumokėjau {{suma}}."
       - "Kas negerai: {{problema}}"
+      - "Jei manote, kad paslaugą suteikėte tinkamai, prašau atsiųsti tai įrodančius dokumentus."
       - "Mano prašymas: {{noras}}."
       - "Prašau tai padaryti iki {{iki}} ir atsakyti man raštu {{str:pardavejas-atsakymas-14d}}."
       - "Jei nesusitarsime, kreipsiuosi į Valstybinę vartotojų teisių apsaugos tarnybą."
@@ -659,7 +667,7 @@ dokumentai:
       - "Kas nutiko: {{problema}}"
       - "Įmonė man skolinga {{suma}}. Prašau šią sumą įtraukti į kreditorių reikalavimų sąrašą."
       - "Pinigus prašau pervesti į sąskaitą {{saskaita}}."
-      - "Prašau raštu patvirtinti, kad pranešimą gavote, ir parašyti, ar reikia kitų dokumentų."
+      - "Prašau raštu patvirtinti, kad pranešimą gavote, ir parašyti, ar reikia kitų dokumentų. Jei sumos netvirtinsite, prašau nurodyti priežastį."
     priedai: [Pirkimo dokumentas, Mokėjimo įrodymas, Laiškai pardavėjui]
     kaip_pateikti: ["Siųsk el. paštu ir registruotu laišku administratoriui.", "Paklausk, iki kurios dienos priimami kreditorių reikalavimai."]
   - id: prasymas-vvtat
@@ -696,7 +704,7 @@ dokumentai:
       - "Mano prašymas: {{noras}}. Reikalavimo suma: {{reikalauju}}."
       - {kai: {kitur: [ne]}, tekstas: "Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje."}
       - {kai: {kitur: [taip]}, tekstas: "Šį ginčą jau nagrinėja teismas arba kita institucija."}
-    priedai: [Laiško pardavėjui kopija, Pirkimo dokumentas, Nuotraukos ir susirašinėjimas]
+    priedai: [Laiško pardavėjui kopija ir išsiuntimo įrodymas, Pirkimo dokumentas, Nuotraukos ir susirašinėjimas]
     kaip_pateikti: ["Jei pardavėjas Lietuvoje, pateik per vtis.lt. Vilniuje atneštų dokumentų nepriima.", "Jei pardavėjas kitoje ES šalyje, siųsk Europos vartotojų centrui (ecc.lt).", "Būtinai pridėk įrodymą, kad pirma rašei pardavėjui."]
 telefonai:
   - id: pardavejui

@@ -65,7 +65,7 @@ sablonai:
     lauko_id: skolininkas
     laukas: {id: skolininkas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
     dalykas: dėl skolos
-    kodel_pvz: "Paskolinau 800 eurų pavedimu, tą patvirtina banko išrašas."
+    kodel_pvz: "Siūlote grąžinti tik pusę, nors paskolinau 800 eurų. Tą rodo banko išrašas."
     toliau: prašysiu teismo įsakymo
     toliau_tau: "prašyk teismo įsakymo"
     toliau_kur: teismas
@@ -136,7 +136,7 @@ dokumentai:
     antraste: REIKALAVIMAS
     paantraste: DĖL PASKOLOS GRĄŽINIMO
     pastraipos:
-      - "Paskolinau jums pinigų. Paskolos diena: {{kada}}. Pinigus {{kaip}}. Iki šiol negrąžinta {{suma}}."
+      - "Paskolinau jums pinigų. Tai buvo paskola, o ne dovana. Paskolos diena: {{kada}}. Pinigus {{kaip}}. Iki šiol negrąžinta {{suma}}."
       - "Mūsų susitarimas: {{susitarimas}}"
       - {kai: {diena: [praejo]}, tekstas: "Sutarta grąžinimo diena jau praėjo."}
       - {kai: {diena: [nesutarta]}, tekstas: "Grąžinimo dienos nebuvome sutarę, todėl šiuo raštu reikalauju paskolą grąžinti."}
@@ -153,6 +153,8 @@ dokumentai:
       - {id: skolininkas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
       - {id: adresas_skol, etikete: Skolininko adresas, pvz: "Gatvės g. 5, Miestas"}
       - {id: suma, etikete: Skolos suma, tipas: suma, pvz: "800"}
+      - {id: suma_zodziais, etikete: Suma žodžiais, pvz: aštuoni šimtai eurų}
+      - {id: gimimo_data, etikete: Skolininko gimimo data, tipas: data}
       - {id: kada, etikete: Kada paskolinai, tipas: data}
       - {id: iki, etikete: Iki kada grąžins, tipas: data}
     gavejas: ["Skolininkas: {{skolininkas}}", "{{adresas_skol}}"]
@@ -160,6 +162,8 @@ dokumentai:
     paantraste: DĖL GAUTOS PASKOLOS
     pastraipos:
       - "Skolininkas patvirtina, kad gavo iš skolintojo pinigų. Paskolos diena: {{kada}}. Dar negrąžinta suma: {{suma}}."
+      - "Suma žodžiais: {{suma_zodziais}}."
+      - "Skolininko gimimo data: {{gimimo_data}}."
       - "Šie pinigai yra paskola, o ne dovana ar atlygis."
       - "Skolininkas įsipareigoja visą sumą grąžinti iki {{iki}}."
       - "Raštelis surašytas dviem egzemplioriais, po vieną kiekvienai pusei."
@@ -167,7 +171,7 @@ dokumentai:
     kaip_pateikti: ["Atsispausdink du egzempliorius ir pasirašykite abu.", "Skolininkas tegul ranka parašo savo vardą, pavardę, sumą žodžiais ir datą."]
   - id: duomenys-teismui
     kai: {pabaiga: [toliau]}
-    pavadinimas: Paruoštukas teismo įsakymui
+    pavadinimas: Pareiškimo dėl teismo įsakymo juodraštis
     paaiskinimas: "Trumpas skolos aprašymas. Jį perrašysi į teismo formą, kurią rasi e.teismas.lt."
     laukai:
       - {id: teismas, etikete: Apylinkės teismas, pvz: Kauno apylinkės teismas}
@@ -181,14 +185,14 @@ dokumentai:
     antraste: PAREIŠKIMAS
     paantraste: DĖL TEISMO ĮSAKYMO IŠDAVIMO
     pastraipos:
-      - "Skolininkui paskolinau pinigų. Paskolos diena: {{kada}}. Negrąžinta suma: {{suma}}."
+      - "Skolininkui paskolinau pinigų. Tai buvo paskola, o ne dovana. Paskolos diena: {{kada}}. Negrąžinta suma: {{suma}}."
       - "Skolą patvirtina: {{pagrindas}}"
       - {kai: {diena: [praejo]}, tekstas: "Sutarta grąžinimo diena praėjo."}
       - {kai: {diena: [nesutarta]}, tekstas: "Grąžinimo diena nebuvo sutarta, todėl skolos pareikalavau raštu."}
       - "Raštu grąžinti pinigus pareikalavau {{reikalavimas}}. Skola nesumokėta."
       - "Prašau išduoti teismo įsakymą ir priteisti iš skolininko:"
       - {sarasas: ["Negrąžintą paskolą: {{suma}}.", "Palūkanas nuo bylos iškėlimo iki sprendimo įvykdymo (Civilinio kodekso 6.37 straipsnio 2 dalis).", "Sumokėtą žyminį mokestį."]}
-    kaip_pateikti: ["Pildyk formą e.teismas.lt arba nunešk į apylinkės teismą.", "Teismui reikės ir skolininko gimimo datos ar asmens kodo, jei juos žinai."]
+    kaip_pateikti: ["Jei grąžinimo dienos nesutarėte, teik tik praėjus 30 dienų nuo pareikalavimo. Kitaip skolininkas sakys, kad dar per anksti.", "Pildyk formą e.teismas.lt arba nunešk į apylinkės teismą.", "Teismui reikės ir skolininko gimimo datos ar asmens kodo, jei juos žinai."]
 telefonai:
   - {id: skolininkui, kai: {pabaiga: [pareikalauk, palauk]}, kam: skolininkas, tikslas: Pokalbis su skolininku, sakyk: ["Labas. Noriu ramiai pasikalbėti apie pinigus, kuriuos paskolinau.", "Man svarbu žinoti tikslią dieną. Po pokalbio parašysiu žinutę, ką sutarėme."], klausk: ["Kada grąžinsi visą sumą?", "Jei ne visą, kiek ir kurią dieną?"], uzsirasyk: [Pokalbio diena, Pažadėta suma ir diena]}
   - {id: teismui, kai: {pabaiga: [toliau]}, kam: teismas, tikslas: Skambutis teismo raštinei, sakyk: ["Laba diena. Noriu prašyti teismo įsakymo dėl negrąžintos paskolos."], klausk: ["Kokį mokestį turiu sumokėti ir kur?", "Kokių skolininko duomenų reikia?", "Ar galiu pateikti be interneto?"], uzsirasyk: [Mokesčio suma, Sąskaitos numeris]}

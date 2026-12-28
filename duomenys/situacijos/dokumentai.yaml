@@ -85,6 +85,7 @@ dokumentai:
       - "Mano gimimo data: {{gimimo_data}}."
       - "Dokumento pasigedau {{data}}. Aplinkybės: {{aplinkybes}}"
       - {kai: {kaip: [pavoge]}, tekstas: "Manau, kad dokumentą pavogė."}
+      - "Nuo tos dienos šiuo dokumentu nesinaudojau. Jokių sutarčių ar paskolų su juo nesudariau."
       - "Prašau:"
       - sarasas:
           - "Paskelbti dokumentą negaliojančiu."
@@ -113,7 +114,7 @@ dokumentai:
       - "Dingo: {{kas_dingo}}."
       - {jei: kortele, tekstas: "Pasinaudota banko kortele: {{kortele}}."}
       - {jei: liudytojai, tekstas: "Galėjo matyti: {{liudytojai}}."}
-      - "Prašau pradėti tyrimą, išsaugoti vaizdo kamerų įrašus ir raštu pranešti, kokį sprendimą priėmėte."
+      - "Prašau pradėti tyrimą, išsaugoti vaizdo kamerų įrašus ir raštu pranešti pareiškimo numerį bei sprendimą. Vaizdo įrašus prašau paimti skubiai, nes jie greitai ištrinami."
     kaip_pateikti: ["Pateik per epolicija.lt arba komisariate.", "Išsaugok pranešimo numerį."]
 telefonai:
   - {id: bankui, kai: {ka: [pinigine], pabaiga: [lietuvoje, uzsienyje]}, kam: bankas, tikslas: Skambutis bankui, sakyk: ["Laba diena. Dingo mano piniginė su banko kortelėmis. Prašau jas užblokuoti dabar."], klausk: ["Ar po dingimo buvo mokėjimų?", "Kaip juos ginčyti?", "Kada gausiu naują kortelę?"], uzsirasyk: [Pokalbio laikas, Darbuotojo vardas]}

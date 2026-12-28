@@ -208,6 +208,7 @@ dokumentai:
       - {id: uz_ka, etikete: Už kurį laiką nesumokėjo, pvz: 2026 m. spalį ir lapkritį}
       - {id: suma, etikete: Kiek skolingas (eurais), tipas: suma, pvz: "850"}
       - {id: turejo, etikete: Kada turėjo sumokėti, tipas: data, is: diena}
+      - {id: darba_rodo, kai: {padetis: [be_sutarties]}, etikete: "Kas rodo, kad tikrai dirbai", tipas: ilgas, pvz: "Žinutės su vadovu, nuotraukos iš statybų, kolega Vardenis.", pagalba: "Be sutarties darbdavys gali sakyti, kad pas jį nedirbai. Todėl tai svarbiausia vieta."}
       - {id: iki, etikete: Iki kada lauksi, tipas: data, pagalba: "Dažnai duodama viena savaitė. Tai tavo pasirinkta diena, ne įstatymo terminas."}
       - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000, neprivalomas: true}
     gavejas: ["{{darbdavys}} vadovui"]
@@ -218,6 +219,7 @@ dokumentai:
       - {kai: {padetis: [isejau, be_sutarties]}, tekstas: "Dirbau pas jus. Už {{uz_ka}} man nesumokėjote {{suma}}."}
       - "Šiuos pinigus turėjau gauti {{turejo}}."
       - {kai: {padetis: [be_sutarties]}, tekstas: "Nors darbo sutarties raštu nesudarėte, už atliktą darbą privalote sumokėti {{str:nesumokejo-nelegalus-teise}}."}
+      - {kai: {padetis: [be_sutarties]}, tekstas: "Kad pas jus dirbau, rodo: {{darba_rodo}}"}
       - "Prašau iki {{iki}}:"
       - {kai: {padetis: [dirbu]}, sarasas: ["Sumokėti {{suma}}.", "Sumokėti delspinigius už pavėluotas dienas {{str:nesumokejo-147-delspinigiai}}.", "Atsiųsti skaičiavimą, kaip apskaičiavote sumas."]}
       - {kai: {padetis: [isejau, be_sutarties]}, sarasas: ["Sumokėti {{suma}}.", "Sumokėti netesybas už uždelstą atsiskaitymą {{str:nesumokejo-147-netesybos}}.", "Atsiųsti skaičiavimą, kaip apskaičiavote sumas."]}
@@ -239,6 +241,7 @@ dokumentai:
       - {id: uz_ka, etikete: Už kurį laiką nesumokėjo, pvz: 2026 m. spalį ir lapkritį}
       - {id: suma, etikete: Kiek skolingas (eurais), tipas: suma, pvz: "850"}
       - {id: turejo, etikete: Kada turėjo sumokėti, tipas: data, is: diena}
+      - {id: darba_rodo, kai: {padetis: [be_sutarties]}, etikete: "Kas rodo, kad tikrai dirbai", tipas: ilgas, pvz: "Žinutės su vadovu, nuotraukos iš statybų, kolega Vardenis.", pagalba: "Be sutarties darbdavys gali sakyti, kad pas jį nedirbai. Todėl tai svarbiausia vieta."}
       - {id: netesybos, kai: {padetis: [isejau]}, etikete: Kiek netesybų susidarė (eurais), tipas: suma, neprivalomas: true, pvz: "1500", pagalba: "Sumą parodys plano skaičiuoklė „Kiek dar priklauso už vėlavimą“."}
       - {id: aplinkybes, etikete: "Kas nutiko, savais žodžiais", tipas: ilgas, pvz: "Vadovas kelis kartus žadėjo sumokėti, bet nesumokėjo."}
       - {id: ka_atsake, kai: {atsakas: [atsisake]}, neprivalomas: true, etikete: Ką atsakė darbdavys, tipas: ilgas, pvz: "Parašė, kad pinigų nėra ir nebus."}
@@ -252,6 +255,7 @@ dokumentai:
       - {skyrius: Aplinkybės}
       - "Pas darbdavį {{darbdavys}} pradėjau dirbti {{pradzia}}. Mano darbas: {{pareigos}}."
       - {kai: {padetis: [be_sutarties]}, tekstas: "Darbo sutarties raštu su manimi nesudarė."}
+      - {kai: {padetis: [be_sutarties]}, tekstas: "Kad ten dirbau, rodo: {{darba_rodo}}"}
       - "Už {{uz_ka}} darbdavys man nesumokėjo {{suma}}. Pinigus turėjau gauti {{turejo}}."
       - "Kas nutiko: {{aplinkybes}}"
       - {kai: {prasei: [laukiu, atsisake], ne: {atsakas: [atsisake, tyli]}}, tekstas: "Prašiau darbdavio sumokėti raštu, bet pinigų negavau."}
@@ -291,7 +295,7 @@ dokumentai:
     paantraste: DĖL DARBO SUTARTIES NUTRAUKIMO DĖL SVARBIOS PRIEŽASTIES
     pastraipos:
       - "Mano pareigos: {{pareigos}}. Du mėnesius iš eilės ar ilgiau man nemokate viso darbo užmokesčio. Nesumokėta už {{uz_ka}}."
-      - "Dėl šios priežasties nutraukiu darbo sutartį {{str:nesumokejo-56-svarbi-priezastis}}. Paskutinė darbo diena: {{paskutine}}."
+      - "Dėl šios priežasties nutraukiu darbo sutartį {{str:nesumokejo-56-svarbi-priezastis}}. Paskutinė darbo diena: {{paskutine}}. Iki jos dirbu kaip įprasta."
       - "Prašau tą dieną sumokėti:"
       - {sarasas: ["Visą nesumokėtą darbo užmokestį su delspinigiais.", "Pinigus už nepanaudotas atostogas.", "Išeitinę išmoką {{str:nesumokejo-56-iseitine}}."]}
     kaip_pateikti: ["Pirma paskambink darbo inspekcijai ir pasitikrink, ar ši priežastis tau tinka.", "Įteik taip, kad liktų įrodymas: el. paštu, registruotu laišku arba su parašu ant kopijos."]
@@ -302,6 +306,7 @@ dokumentai:
     laukai:
       - {id: administratorius, etikete: Administratoriaus vardas ar pavadinimas, pvz: Vardenis Pavardenis}
       - {id: darbdavys, etikete: Bankrutuojančios įmonės pavadinimas, pvz: "UAB „Pavyzdys“"}
+      - {id: laikotarpis, etikete: Nuo kada iki kada dirbai, pvz: "nuo 2023 m. kovo 1 d. iki 2026 m. spalio 31 d."}
       - {id: pareigos, etikete: Tavo pareigos, pvz: vairuotojas}
       - {id: uz_ka, etikete: Už ką skolinga įmonė, pvz: "Alga už spalį, pinigai už atostogas"}
       - {id: suma, etikete: Bendra suma (eurais), tipas: suma, pvz: "2300"}
@@ -310,10 +315,10 @@ dokumentai:
     antraste: REIKALAVIMAS
     paantraste: DĖL SU DARBO SANTYKIAIS SUSIJUSIŲ SUMŲ
     pastraipos:
-      - "Dirbau įmonėje {{darbdavys}}. Mano pareigos: {{pareigos}}."
+      - "Dirbau įmonėje {{darbdavys}} {{laikotarpis}}. Mano pareigos: {{pareigos}}."
       - "Įmonė man skolinga {{suma}}. Už ką: {{uz_ka}}."
       - "Prašau:"
-      - {sarasas: ["Įtraukti mano reikalavimą į kreditorių sąrašą.", "Pateikti dokumentus dėl išmokos iš Garantinio fondo.", "Raštu pranešti, ar mano reikalavimą tvirtinate."]}
+      - {sarasas: ["Įtraukti mano reikalavimą į kreditorių sąrašą.", "Pateikti dokumentus dėl išmokos iš Garantinio fondo.", "Raštu pranešti, ar mano reikalavimą tvirtinate. Jei ne visą, nurodyti priežastį ir skaičiavimą."]}
       - "Mano sąskaita: {{saskaita}}."
     priedai: [Darbo sutarties kopija, Banko sąskaitos išrašas]
     kaip_pateikti: ["Siųsk el. paštu ir registruotu laišku.", "Paklausk, iki kurios dienos priimami reikalavimai. Ši diena nurodyta teismo nutartyje."]

@@ -297,6 +297,7 @@ dokumentai:
       - {id: data, etikete: Mokėjimo diena, tipas: data, is: kada_ne_as}
       - {id: gavejas, etikete: Kam nuėjo pinigai, pvz: "Pavadinimas iš sąskaitos išrašo", neprivalomas: true}
       - {id: aplinkybes, etikete: Kaip tai nutiko, tipas: ilgas, pvz: "Gavau žinutę apie siuntą, atidariau nuorodą...", pagalba: "Rašyk tik tai, kas tikrai buvo."}
+      - {id: pranesiau, neprivalomas: true, etikete: Kada apie tai pranešei bankui, pvz: "gruodžio 20 d. 14.30 val. telefonu", pagalba: "Bankas gali sakyti, kad pranešei per vėlai. Todėl nurodyk ir valandą."}
     gavejas: ["{{bankas}}"]
     antraste: PRETENZIJA
     paantraste: DĖL PINIGŲ GRĄŽINIMO
@@ -306,6 +307,7 @@ dokumentai:
       - {jei: gavejas, tekstas: "Pinigų gavėjas: {{gavejas}}."}
       - {kai: {kas: [ne_as]}, tekstas: "Šio mokėjimo aš nepatvirtinau ir sutikimo jam nedaviau."}
       - "Kaip tai įvyko: {{aplinkybes}}"
+      - {jei: pranesiau, tekstas: "Bankui apie tai pranešiau: {{pranesiau}}."}
       - "Prašau:"
       - {kai: {kas: [ne_as]}, sarasas: ["Grąžinti {{suma}} į mano sąskaitą {{str:sukciai-bankas-grazina}}.", "Užblokuoti kortelę ir prieigą prie sąskaitos, jei tai dar nepadaryta.", "Atsakyti man raštu ir paaiškinti sprendimą."]}
       - {kai: {kas: [pats]}, sarasas: ["Dar kartą įvertinti, ar galite grąžinti {{suma}}.", "Paaiškinti, ką ir kada padarėte, kad sustabdytumėte pavedimą.", "Atsakyti man raštu."]}
@@ -334,7 +336,7 @@ dokumentai:
       - "Prašau:"
       - {sarasas: ["Nedelsiant sustabdyti mokėjimą, jei jis dar neįvykdytas.", "Kreiptis į gavėjo banką ir prašyti grąžinti {{suma}}."]}
       - {kai: {kaip_mokejai: [kortele]}, tekstas: "Mokėjau kortele, todėl prašau pradėti ginčą pagal kortelių sistemos taisykles. Prekės negavau."}
-      - "Prašau atsakyti raštu, ką padarėte ir koks rezultatas."
+      - "Prašau raštu nurodyti, kurią valandą gavote šį prašymą, ką ir kada padarėte ir ką atsakė gavėjo bankas."
     priedai: [Sąskaitos išrašas, Susirašinėjimo ar skelbimo nuotraukos]
     kaip_pateikti: ["Pirma paskambink, tik tada siųsk raštą.", "Siųsk per interneto banko žinutes arba atnešk į skyrių.", "Kai pateiksi pareiškimą policijai, nusiųsk bankui jo numerį."]
   - id: pareiskimas-policijai
@@ -353,7 +355,8 @@ dokumentai:
       - "Kas nutiko: {{aplinkybes}}"
       - {jei: sukcius, tekstas: "Ką žinau apie šį asmenį: {{sukcius}}"}
       - {jei: suma, tekstas: "Man padaryta žala: {{suma}}."}
-      - Prašau pradėti tyrimą, nustatyti kaltą asmenį ir pranešti man, koks sprendimas priimtas.
+      - "Prašau pradėti tyrimą, nustatyti kaltą asmenį ir kuo greičiau apriboti pinigus gavėjo sąskaitoje."
+      - "Prašau duoti pareiškimo registracijos numerį ir pranešti man, koks sprendimas priimtas."
     priedai: [Žinučių ir pokalbių nuotraukos, Sąskaitos išrašas]
     kaip_pateikti: ["Atidaryk epolicija.lt, prisijunk ir įklijuok šį tekstą.", "Jei internetu nepavyksta, nueik į artimiausią komisariatą.", "Užsirašyk pareiškimo numerį. Jo prašys bankas."]
   - id: kreipimasis-lb
@@ -375,6 +378,7 @@ dokumentai:
       - "Skundą bankui pateikiau {{skundas}}."
       - "Banko atsakymas: {{atsakymas}}"
       - {kai: {kas: [ne_as]}, tekstas: "Mokėjimo aš nepatvirtinau. Remiuosi Europos Sąjungos Teisingumo Teismo 2026 m. spalio 15 d. sprendimu byloje C-70/25. Pagal jį bankas negali atsisakyti grąžinti pinigų vien teigdamas, kad mokėtojas buvo labai neatsargus."}
+      - "Prašau paprašyti banko įrodymų: kaip, kada ir kokiu įrenginiu buvo patvirtintas mokėjimas ir ką bankas darė gavęs mano pranešimą."
       - "Su atsakymu nesutinku. Prašau rekomenduoti bankui grąžinti man {{suma}}."
     priedai: [Mano skundas bankui, Banko atsakymas, Sąskaitos išrašas]
     kaip_pateikti: ["Lietuvos banko puslapyje pasirink ginčų sprendimą ir užpildyk formą. Šį tekstą gali įklijuoti.", "Pridėk skundą bankui ir jo atsakymą."]
