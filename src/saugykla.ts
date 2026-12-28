@@ -27,7 +27,15 @@ function skaityk(): Busena {
   try {
     const x = JSON.parse(localStorage.getItem(RAKTAS) ?? 'null') as Partial<Busena> | null;
     const t = TUSCIA();
-    return x && typeof x === 'object' ? { ...t, ...x, nustatymai: { ...t.nustatymai, ...x.nustatymai } } : t;
+    if (!x || typeof x !== 'object') return t;
+    const objektas = <T,>(v: T | undefined, kitaip: T) => (v && typeof v === 'object' && !Array.isArray(v) ? v : kitaip);
+    // Sugadintas įrašas neturi užblokuoti visos programos: netinkamą dalį praleidžiame, kitas paliekame.
+    return {
+      bylos: (Array.isArray(x.bylos) ? x.bylos : []).filter((b) => b && typeof b.id === 'string' && typeof b.situacija === 'string' && b.atsakymai && typeof b.sukurta === 'string')
+        .map((b) => ({ ...b, atlikta: Array.isArray(b.atlikta) ? b.atlikta : [], dokumentai: objektas(b.dokumentai, {}), priminimai: Array.isArray(b.priminimai) ? b.priminimai : [] })),
+      siuntejas: objektas(x.siuntejas, {}), juodrasciai: objektas(x.juodrasciai, {}),
+      nustatymai: { ...t.nustatymai, ...objektas(x.nustatymai, t.nustatymai) },
+    };
   } catch { return TUSCIA(); }
 }
 

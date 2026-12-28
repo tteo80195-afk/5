@@ -80,6 +80,7 @@ export function Bylos() {
           );
         })}
       </ul>
+      {bylos.length > 0 && <p class="smulku">Planai yra tik šioje naršyklėje. Jei ilgai jos neatidarai arba išvalai jos duomenis, jie gali dingti. Svarbų planą atsispausdink.</p>}
     </div>
   );
 }

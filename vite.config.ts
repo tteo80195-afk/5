@@ -23,7 +23,10 @@ function duomenys(): Plugin {
   };
 }
 
-/** Service worker su visų surinktų failų sąrašu: po pirmo atidarymo programėlė veikia be interneto. */
+/**
+ * Service worker su visų surinktų failų sąrašu: po pirmo atidarymo programėlė veikia be interneto.
+ * Nauja versija laukia, kol uždaromi seni langai (be skipWaiting), kad atidarytam planui nedingtų jo PDF ir Word dalys.
+ */
 function darbasBeInterneto(): Plugin {
   return {
     name: 'sw',
@@ -34,7 +37,7 @@ function darbasBeInterneto(): Plugin {
       const turinys = Object.values(ryšulys).map((x) => (x.type === 'chunk' ? x.code : x.source)).join('');
       const versija = createHash('sha256').update(turinys).digest('hex').slice(0, 12);
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: `const V='kdk-${versija}';const F=${JSON.stringify([...viesi, ...failai])};
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('kdk-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
 if(r.mode==='navigate'){e.respondWith(fetch(r).catch(()=>caches.match('./',{ignoreVary:true})));return}

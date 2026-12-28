@@ -1,5 +1,6 @@
+import { Component, type ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import { useBusena } from '../saugykla.ts';
+import { arSaugo, useBusena } from '../saugykla.ts';
 import { Pradzia } from './pradzia.tsx';
 import { Vedlys } from './vedlys.tsx';
 import { PlanoEkranas } from './planas.tsx';
@@ -11,7 +12,26 @@ import { Bylos } from './bylos.tsx';
 import { Antraste } from './bendra.tsx';
 import { Ikona } from './ikonos.tsx';
 
-const kelias = () => decodeURI(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean);
+const kelias = () => {
+  const h = location.hash.replace(/^#\/?/, '');
+  try { return decodeURI(h).split('/').filter(Boolean); } catch { return ['nera']; }
+};
+
+/** Netikėta klaida viename ekrane neturi palikti tuščio lango: 112 ir meniu lieka, žmogus gali eiti toliau. */
+class Apsauga extends Component<{ children: ComponentChildren }, { klaida: boolean }> {
+  override state = { klaida: false };
+  override componentDidCatch() { this.setState({ klaida: true }); }
+  override render() {
+    if (!this.state.klaida) return this.props.children;
+    return (
+      <div class="siauras">
+        <h1>Šio puslapio parodyti nepavyko</h1>
+        <p>Tavo duomenys neištrinti. Grįžk į pradžią ir bandyk dar kartą.</p>
+        <a class="mygtukas" href="#/">Grįžti į pradžią</a>
+      </div>
+    );
+  }
+}
 
 function Ekranas({ k }: { k: string[] }) {
   const [a, b, c, d] = k;
@@ -68,7 +88,10 @@ export function Programa() {
         </nav>
         <a class="sos" href="tel:112"><span>Gresia pavojus gyvybei?</span> <strong>Skambink 112</strong></a>
       </header>
-      <main id="turinys" tabIndex={-1}><Ekranas k={k} /></main>
+      <main id="turinys" tabIndex={-1}>
+        {!arSaugo && <p class="klaida" role="alert">Naršyklė neleidžia saugoti duomenų. Uždarius langą planai dings, todėl atsispausdink arba atsisiųsk, ko reikia.</p>}
+        <Apsauga key={k.join('/')}><Ekranas k={k} /></Apsauga>
+      </main>
       <footer class="apacia">
         <p>Tai pagalbininkas, o ne teisininkas. Prieš rimtą sprendimą pasitikrink šaltinį arba kreipkis dėl nemokamos teisinės pagalbos.</p>
         <p>Viskas, ką įrašai, lieka tik šiame įrenginyje. <a href="#/saltiniai">Šaltiniai ir kas patikrinta</a></p>

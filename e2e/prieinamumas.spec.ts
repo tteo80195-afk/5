@@ -6,13 +6,14 @@ test.use({ serviceWorkers: 'block' });
 const EKRANAI = ['#/', '#/s/sukciai', '#/s/atleido', '#/byla/t0', '#/byla/t1', '#/byla/t2', '#/byla/t3', '#/byla/t0/dok/dgk-prasymas', '#/bylos', '#/pagalba', '#/saltiniai', '#/nustatymai', '#/nera'];
 const BYLOS = [ATLEIDO, MIRTIS, ANTSTOLIS, AVARIJA];
 
-for (const tema of ['sviesi', 'tamsi']) {
-  test(`WCAG AA (axe), ${tema} tema`, async ({ page }) => {
+// Ekranai dalimis, kad lėtoji patikra suktųsi lygiagrečiai; patikrinami visi.
+for (const tema of ['sviesi', 'tamsi']) for (const dalis of [0, 1, 2]) {
+  test(`WCAG AA (axe), ${tema} tema, ${dalis + 1} dalis`, async ({ page }) => {
     test.setTimeout(90_000);
     await page.clock.setFixedTime(new Date('2026-12-28T10:00:00+02:00'));
     await suBusena(page, { bylos: BYLOS, nustatymai: { tema } });
     const rasta: string[] = [];
-    for (const e of EKRANAI) {
+    for (const e of EKRANAI.filter((_, i) => i % 3 === dalis)) {
       await page.goto('/' + e);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
