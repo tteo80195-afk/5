@@ -17,6 +17,8 @@ export interface Teiginys {
   busena: Busena;
   /** Kada paskutinį kartą tikrinta (YYYY-MM-DD). */
   data: string;
+  /** Neoficiali svetainė, kurioje perskaitytas įstatymo tekstas, kai oficialaus registro atidaryti nepavyko. */
+  skaityta?: string;
   /** Paskutinė diena, kurią galioja perskaityta redakcija ar suma. Vėliau teiginys virsta „pasitikrink“. */
   galioja_iki?: string;
   citata?: string | null;
@@ -123,7 +125,7 @@ export interface Veiksmas {
   /** Kitas tekstas, kai terminas jau praėjo. */
   praejus?: string;
   /** Atsakymą jau suskaičiavome: rodoma nuoroda į skaičiuoklę tame pačiame plane. */
-  skaiciuokle?: 'atleidimas' | 'netesybos';
+  skaiciuokle?: 'atleidimas' | 'netesybos' | 'islaikymas';
   /** Kol plano būsena „laukia“, veiksmas atidedamas. */
   palauk?: boolean;
   kur?: string;

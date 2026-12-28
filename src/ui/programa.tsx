@@ -95,7 +95,8 @@ export function Programa() {
         <Apsauga key={k.join('/')}><Ekranas k={k} /></Apsauga>
       </main>
       <footer class="apacia">
-        <p>Tai pagalbininkas, o ne teisininkas. Prieš rimtą sprendimą pasitikrink šaltinį arba kreipkis dėl nemokamos teisinės pagalbos.</p>
+        {/* Plane tą patį, tik su patikros data, pasako pats planas. */}
+        {!(k[0] === 'byla' && k.length === 2) && <p>Tai pagalbininkas, o ne teisininkas. Prieš rimtą sprendimą pasitikrink šaltinį arba kreipkis dėl nemokamos teisinės pagalbos.</p>}
         <p>Viskas, ką įrašai, lieka tik šiame įrenginyje. <a href="#/saltiniai">Šaltiniai ir kas patikrinta</a></p>
       </footer>
     </>

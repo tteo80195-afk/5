@@ -13,6 +13,7 @@ import { bylosPlanas } from './bylos.tsx';
 import { atleidimoDuomenys } from '../variklis/atleidimas.ts';
 import { AtleidimoSkaiciuokle } from './atleidimas.tsx';
 import { NetesybuSkaiciuokle } from './netesybos.tsx';
+import { IslaikymoSkaiciuokle } from './islaikymas.tsx';
 import { Ikona } from './ikonos.tsx';
 import { KitaPuse } from './atsakas.tsx';
 import { UzKita } from './uz.tsx';
@@ -59,10 +60,11 @@ const netesybuDiena = (b: Byla): string | undefined => {
   // Kol darbas nesibaigė, vėluoti dar nėra ko.
   return arData(diena) && diena >= siandien() ? undefined : diena;
 };
-const skaiciuokles = (b: Byla) => ({ atleidimas: b.situacija === 'atleido' && !!atleidimoDuomenys(b.atsakymai), netesybos: netesybuDiena(b) !== undefined });
+const skaiciuokles = (b: Byla) => ({ atleidimas: b.situacija === 'atleido' && !!atleidimoDuomenys(b.atsakymai), netesybos: netesybuDiena(b) !== undefined, islaikymas: b.situacija === 'islaikymas' && b.atsakymai.antstolis === 'taip' });
 const SKAICIUOKLES = {
   atleidimas: { id: 'skaiciuokle', skyrius: 'Įspėjimas ir išeitinė', nuoroda: 'Mes jau suskaičiavome: žiūrėk rezultatą' },
   netesybos: { id: 'netesybos', skyrius: 'Kiek priklauso už vėlavimą', nuoroda: 'Suskaičiuok, kiek priklauso' },
+  islaikymas: { id: 'islaikymas-sk', skyrius: 'Kiek gali mokėti „Sodra“', nuoroda: 'Suskaičiuok, kiek gali mokėti „Sodra“' },
 };
 
 /** Suskleista plano dalis: išsigandęs žmogus pirma mato tik tai, ką daryti dabar. Spausdinant atsiveria. */
@@ -107,6 +109,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
   const visi = ivykiai(b, p);
   const artimiausias = artimiausiasTerminas(p, b);
   const seniausias = p.teiginiai.filter((t) => arSenas(t, siandien())).map((t) => t.data).sort()[0];
+  const tikrinta = p.teiginiai.map((t) => t.data).sort()[0];
   const yra = skaiciuokles(b);
   const platus = matchMedia('(min-width: 62rem)').matches;
   const pradek = pirmi.flatMap((id) => visiDarbai.find((v) => v.id === id) ?? []);
@@ -178,6 +181,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
 
       <div class="kiti-skyriai">
         {yra.atleidimas && <Skyrius id="skaiciuokle" pavadinimas={SKAICIUOKLES.atleidimas.skyrius}><AtleidimoSkaiciuokle atsakymai={b.atsakymai} /></Skyrius>}
+        {yra.islaikymas && <Skyrius id="islaikymas-sk" pavadinimas={SKAICIUOKLES.islaikymas.skyrius}><IslaikymoSkaiciuokle /></Skyrius>}
         {yra.netesybos && <Skyrius id="netesybos" pavadinimas={SKAICIUOKLES.netesybos.skyrius}><NetesybuSkaiciuokle diena={netesybuDiena(b)} {...(dgk ? { dokumentas: `#/byla/${b.id}/dok/dgk-prasymas` } : {})}
           irasyk={(r) => keiskByla(b.id, (x) => ({ dokumentai: { ...x.dokumentai, 'dgk-prasymas': { ...x.dokumentai['dgk-prasymas'], ...r } } }))} /></Skyrius>}
 
@@ -224,6 +228,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
       </div>
 
       <div class="plano-galas">
+        <p class="smulku tikrinta">{tikrinta && `Šio plano taisykles tikrinome ${dataZodziais(tikrinta)} `}Tai ne teisininko konsultacija.</p>
         <div class="mygtukai">
           <button type="button" class="mygtukas antrinis" onClick={() => print()}><Ikona v="spausdinti" />Spausdinti visą planą</button>
           <a class="mygtukas antrinis" href={`#/byla/${b.id}/lapas`}><Ikona v="spausdinti" />Vienas lapas didelėmis raidėmis</a>

@@ -10,7 +10,7 @@ const url = z.string().url().startsWith('http');
 
 export const teiginiaiSchema = z.array(z.strictObject({
   id, teiginys: tekstas, aktas: tekstas.nullable(), straipsnis: z.preprocess((v) => (typeof v === 'number' ? String(v) : v), tekstas.nullable()),
-  nuoroda: url.nullable(), busena, data, galioja_iki: data.optional(), citata: tekstas.nullish(),
+  nuoroda: url.nullable(), busena, skaityta: z.string().regex(/^[a-z0-9.-]+\.lt$/).optional(), data, galioja_iki: data.optional(), citata: tekstas.nullish(),
   terminas: z.strictObject({ kiek: z.number().int().positive(), vienetas: z.enum(['valandos', 'dienos', 'darbo_dienos', 'menesiai', 'metai']) }).nullish(),
   pastaba: tekstas.nullish(),
 }).refine((t) => t.busena === 'nepatikrinta' || t.nuoroda, 'patikrintas teiginys privalo turėti nuorodą'));
@@ -47,7 +47,7 @@ export const situacijaSchema = z.strictObject({
   irodymai: z.array(z.strictObject({ id, kai: salyga.optional(), tekstas, kodel: tekstas.optional() })).min(3),
   veiksmai: z.array(z.strictObject({
     id, kai: salyga.optional(), kada: z.enum(['dabar', 'siandien', 'savaite', 'veliau']), tekstas,
-    kaip: z.array(tekstas).optional(), iki: z.array(id).min(1).optional(), praejus: tekstas.optional(), palauk: z.boolean().optional(), skaiciuokle: z.enum(['atleidimas', 'netesybos']).optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
+    kaip: z.array(tekstas).optional(), iki: z.array(id).min(1).optional(), praejus: tekstas.optional(), palauk: z.boolean().optional(), skaiciuokle: z.enum(['atleidimas', 'netesybos', 'islaikymas']).optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
   })),
   terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: z.union([id, z.array(id).min(2)]), velesne: id.optional(), paaiskinimas: tekstas.optional(), teiginys: id, praleidus: tekstas, lieka: z.array(id).min(1).optional(), neperkelti: z.boolean().optional(), istaigoje: z.boolean().optional(), kito: z.boolean().optional() })),
   dokumentai: z.array(z.strictObject({

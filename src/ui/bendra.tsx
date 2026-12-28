@@ -46,7 +46,7 @@ export const TeiginioTekstas = ({ t }: { t: Teiginys }) => (
     <p class="smulku">
       {t.nuoroda ? <Isorine href={t.nuoroda}>{[t.aktas, t.straipsnis].filter(Boolean).join(', ') || 'Oficialus puslapis'}</Isorine> : [t.aktas, t.straipsnis].filter(Boolean).join(', ')}
       {' '}<Zyma b={busenaDabar(t, siandien())} /><span class="tik-ekranui"><br />
-      {BUSENOS[t.busena].ilgai} ({dataZodziais(t.data)}).{nebegalioja(t, siandien()) ? ` Tikrinome taisykles, kurios galiojo iki ${dataZodziais(t.galioja_iki!)} Ar jos nepasikeitė, pasitikrink.` : arSenas(t, siandien()) && ' Tai buvo seniai, todėl pasitikrink iš naujo.'}</span>
+      {t.skaityta ? `Perskaityta įstatymo tekste neoficialioje svetainėje ${t.skaityta}. ${t.nuoroda?.includes(t.skaityta) ? 'Ten veda ir nuoroda' : 'Nuoroda veda į oficialų šaltinį, bet jo patys neatidarėme'}` : BUSENOS[t.busena].ilgai} ({dataZodziais(t.data)}).{nebegalioja(t, siandien()) ? ` Tikrinome taisykles, kurios galiojo iki ${dataZodziais(t.galioja_iki!)} Ar jos nepasikeitė, pasitikrink.` : arSenas(t, siandien()) && ' Tai buvo seniai, todėl pasitikrink iš naujo.'}</span>
     </p>
   </>
 );

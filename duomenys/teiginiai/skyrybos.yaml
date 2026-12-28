@@ -95,6 +95,22 @@
   busena: is_istraukos
   data: 2026-12-28
   citata: Valstybė išlaiko nepilnamečius vaikus, ilgiau kaip mėnesį negaunančius išlaikymo
+- id: skyrybos-notaras-privaloma
+  teiginys: Jei tinka visos notaro sąlygos, teismas prašymo skirtis bendru sutikimu nenagrinėja ir nukreipia pas notarą.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://kizne.legal/2026/01/28/skyrybos-2026-nuo-ko-pradeti-ir-kaip-greitai-nutraukti-santuoka/
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Matyta advokatų svetainės ištrauka (DUOMENYS/06), paties kodekso straipsnio nemačiau.
+- id: skyrybos-teismas-nemokamai
+  teiginys: Už prašymą teismui skirtis bendru sutikimu žyminio mokesčio nėra.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://baigta.lt/skyrybos-pas-notara-ar-teisme/
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Taip rašo dvi teisininkų svetainės (DUOMENYS/06), oficialaus šaltinio nemačiau. Advokatas, jei jo reikia, kainuoja atskirai.
 - id: skyrybos-mokestis
   teiginys: Kiek 2026 m. kainuoja skyrybų byla teisme ir pas notarą, patikimo šaltinio neradome.
   aktas: null

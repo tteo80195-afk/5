@@ -4,10 +4,10 @@ Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
 
 ## Teisinių teiginių patikra
 
-- **Trys būsenos.** `patikrinta`: puslapį atidariau ir perskaičiau. `is_istraukos`: mačiau tik oficialaus šaltinio ištrauką paieškos rezultatuose. `nepatikrinta`: patvirtinti nepavyko. Vartotojas mato žymas „patikrinta“, „pasitikrink“ ir „nepatikrinta“.
+- **Trys būsenos.** `patikrinta`: visą tekstą perskaičiau aš arba projekto vadovas. Jei skaityta ne oficialiame registre, o neoficialioje svetainėje (infolex.lt, temidy.lt, kodeksai.lt, rekvi.lt), teiginys turi lauką `skaityta`, ir žmogus tai mato: „Perskaityta įstatymo tekste neoficialioje svetainėje …, nuoroda veda į oficialų šaltinį, bet jo patys neatidarėme“. `is_istraukos`: mačiau tik oficialaus šaltinio ištrauką paieškos rezultatuose. `nepatikrinta`: patvirtinti nepavyko. Vartotojas mato žymas „patikrinta“, „pasitikrink“ ir „nepatikrinta“.
 - **Kodėl tiek daug „pasitikrink“.** e-seimas.lrs.lt, e-tar.lt, *.lrv.lt, sodra.lt, lb.lt, vert.lt ir uzt.lt automatinėms užklausoms grąžina 403. Apsaugos neapeidinėjau. infolex.lt ir lrvalstybe.lt robotams skaityti draudžia, todėl jų neskaičiau ir necituoju.
 - **temidy.lt.** Gruodžio 28 d. atidariau penkis Darbo kodekso straipsnius (57, 59, 61, 220, 223), prieš tai tinkamai neperskaitęs `robots.txt`. Jame `ClaudeBot` prašoma kodeksų neskaityti. Daugiau šios svetainės nenaudoju ir ja nesiremiu. Tie patys straipsniai yra DUOMENYS/01, juos perskaitė projekto vadovas, todėl teiginiai remiasi juo.
-- **Vadovo perskaityti straipsniai** kol kas pažymėti „pasitikrink“, nes skaityti ne oficialiame registre. Ar kelti į „patikrinta“, sprendžiama užduotyje U12.
+- **Vadovo perskaityti straipsniai** pažymėti „patikrinta“ su lauku `skaityta` (U12, U32).
 - **Kada rodoma data.** Tik kai teiginys `patikrinta` arba kai `is_istraukos` turi tikslią citatą. Antruoju atveju rašoma „Preliminari data“. Kitaip vietoj datos rašoma, kad termino nepatikrinome, ir siūloma veikti kuo greičiau.
 - **Terminų skaičiai tekstuose neįrašyti ranka.** Jie ateina iš teiginio per `{t:id}`. Testas neleidžia rašyti termino be šaltinio.
 - **Nepatikrintas straipsnis nepatenka į dokumentą**, kurį žmogus siunčia.

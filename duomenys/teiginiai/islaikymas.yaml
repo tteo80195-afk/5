@@ -30,21 +30,32 @@
   busena: is_istraukos
   data: 2026-12-28
 - id: islaikymas-sodra-dydis
-  teiginys: Kokią didžiausią išmoką 2026 m. moka „Sodra“, kai išlaikymo negauni, šaltiniai nesutaria. Tikslios sumos paklausk telefonu.
-  aktas: Vaikų išlaikymo išmokų įstatymas
-  straipsnis: null
-  nuoroda: null
-  busena: nepatikrinta
-  data: 2026-12-28
-  pastaba: "Vienuose dokumentuose 1,8 bazinės socialinės išmokos, kituose 2,5."
-- id: islaikymas-sodra-pazyma
-  teiginys: Prašant „Sodros“ išmokos paprastai reikia pridėti teismo sprendimą ir antstolio pažymą, kad išlaikymo negauni.
+  teiginys: „Sodra“ moka tiek, kiek priteisė teismas, bet ne daugiau kaip 185 eurus per mėnesį vienam vaikui. Jei skolininkas moka dalį, „Sodra“ primoka skirtumą, irgi ne daugiau kaip 185 eurus.
   aktas: null
   straipsnis: null
-  nuoroda: https://lrv.lt/media/viesa/saugykla/2023/8/wDZiXCyfwTE.pdf
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/vaiko-islaikymo-ismoka?lang=lt
   busena: is_istraukos
   data: 2026-12-28
-  pastaba: 2023 m. taisyklių projektas. Dabartinį dokumentų sąrašą pasakys „Sodra“.
+  galioja_iki: 2026-12-31
+  citata: Jeigu iš teismo sprendimu nustatyto vaiko išlaikymo lėšų dydžio atėmus skolininko mokamą išlaikymo sumą, šis skirtumas viršija 185 Eur, mokama 185 eurai
+  pastaba: Riba yra 2,5 bazinės socialinės išmokos nuo 2026-07-01, anksčiau buvo 133,20 Eur. 2027 m. ji turėtų didėti, bet oficialios sumos nemačiau.
+- id: islaikymas-sodra-kada
+  teiginys: Į „Sodrą“ kreipkis praėjus 1 mėnesiui nuo kreipimosi į antstolį. Gali ir tada, kai antstolis atsisakė pradėti bylą, nes skolininkas gyvena užsienyje.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/naujienos/vaiko-islaikymo-ismoka-dideja-taciau-didesniu-sumu-gavejai-sulauks-nuo-rugpjucio?lang=en
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: praėjus mėnesiui galima kreiptis į „Sodrą“ dėl vaiko išlaikymo išmokos
+  terminas: {kiek: 1, vienetas: menesiai}
+- id: islaikymas-sodra-pazyma
+  teiginys: „Sodros“ išmokai reikia teismo sprendimo ir antstolio pažymos. Pažyma turi būti išduota ne anksčiau kaip prieš 10 darbo dienų iki prašymo.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/vaiko-islaikymo-ismoka?lang=lt
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Matyta „Sodros“ puslapio ištrauka. Pilną dokumentų sąrašą pasakys „Sodra“.
 - id: islaikymas-atgal
   teiginys: Už kiek praėjusio laiko teismas gali priteisti nesumokėtą išlaikymą, patikimo šaltinio neradome.
   aktas: Civilinis kodeksas

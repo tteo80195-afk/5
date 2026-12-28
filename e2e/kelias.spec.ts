@@ -281,3 +281,32 @@ for (const [laikas, tekstas] of [['2026-12-28T14:30', 'Dabar dirba iki 15.00.'],
     if (laikas.startsWith('2026-12-28')) await expect(page.locator('.artimiausias')).toContainText('Internetu iki 24.00');
   });
 }
+
+test('šaltiniuose matyti, kur teiginys perskaitytas, o plane – kada tikrinta (U32)', async ({ page }) => {
+  await suBusena(page, { bylos: [ATLEIDO] });
+  await page.goto('/#/saltiniai');
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+  for (const [teiginys, kur] of [['Už triukšmavimą vakare ar naktį žmogui gresia', 'infolex.lt'], ['Prašyme komisijai turi būti', 'temidy.lt']] as const) {
+    await expect(page.locator('.visi-saltiniai li').filter({ hasText: teiginys }).first()).toContainText(`neoficialioje svetainėje ${kur}. Nuoroda veda į oficialų šaltinį, bet jo patys neatidarėme`);
+  }
+  await page.goto('/#/byla/t0');
+  await expect(page.locator('.tikrinta')).toContainText('Šio plano taisykles tikrinome 2026 m. gruodžio 28 d. Tai ne teisininko konsultacija.');
+});
+
+test('bijant kito tėvo vedama į pagalbos centrą ir teismą (U40)', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-28T10:00:00+02:00'));
+  await page.goto('/#/s/islaikymas');
+  for (const x of [/pinigų negaunu/, /^Ne$/, /bijau arba jau buvo smurto/, /^Taip$/]) await page.getByRole('button', { name: x }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Nesiderėk');
+  await expect(page.locator('main')).toContainText('skambink 112');
+});
+
+test('„Sodros“ išlaikymo išmoka suskaičiuojama iki 185 eurų (U40)', async ({ page }) => {
+  await suBusena(page, { bylos: [{ situacija: 'islaikymas', atsakymai: { kas: 'negaunu', priteista: 'taip', antstolis: 'taip', antstolio_data: '2026-11-01' } }] });
+  await page.goto('/#/byla/t0');
+  await atverk(page);
+  await page.locator('#isl-p').fill('300');
+  await expect(page.locator('#islaikymas-sk [role=status]')).toContainText('185');
+  await page.locator('#isl-m').fill('200');
+  await expect(page.locator('#islaikymas-sk [role=status]')).toContainText('100');
+});

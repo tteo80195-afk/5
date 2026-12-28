@@ -208,19 +208,21 @@
   straipsnis: 14 str. 1 d.
   nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.215352/
   busena: patikrinta
+  skaityta: infolex.lt
   data: 2026-12-28
   citata: null
   pastaba: Projekto vadovas perskaitė įstatymo tekstą neoficialioje svetainėje (DUOMENYS/03).
 - id: saskaita-karstas-ispejimas
   teiginys: Prieš sustabdydama karštą vandenį ar šilumą dėl skolos, įmonė turi tave raštu įspėti prieš 10 dienų.
   aktas: Šilumos ūkio įstatymas
-  straipsnis: 14 str. 2 d.
+  straipsnis: 14 str. 1–2 d.
   nuoroda: https://lrs.lt/tais-portal/dokpaieska.showdoc_l?p_id=211524
-  busena: is_istraukos
+  busena: patikrinta
+  skaityta: infolex.lt
   data: 2026-12-28
   citata: ne vėliau kaip prieš 10 kalendorinių dienų iki numatomos šilumos ir(ar) karšto vandens pristatymo sustabdymo datos įspėti įsiskolinusį vartotoją
   terminas: {kiek: 10, vienetas: dienos}
-  pastaba: Matyta įstatymo teksto ištrauka paieškoje. Tą patį 10 dienų terminą nurodo projekto vadovas (U29).
+  pastaba: Projekto vadovas perskaitė 14 str. 1–2 d. (DUOMENYS/03). Mes matėme įstatymo ištrauką su tuo pačiu terminu. Stabdyti galima tik tada, kai sąskaita neapmokėta daugiau kaip 30 dienų po mokėjimo dienos.
 - id: saskaita-skaitiklis-patikra
   teiginys: Jei įtari, kad elektros skaitiklis rodo neteisingai, pranešk ESO ir prašyk patikrinti. Jei skaitiklis pasirodys tvarkingas, patikros išlaidas gali tekti sumokėti tau.
   aktas: null

@@ -377,14 +377,15 @@
   citata: null
   pastaba: Mokama per paskutinius 2 mėnesius iki pasirinkto laikotarpio pabaigos ir tik esant įstatymo sąlygoms (pvz., tėvystė nenustatyta). Tikslaus sąlygų sąrašo nemačiau.
 - id: gime-vaiko-islaikymo-ismoka
-  teiginys: Jei kitas iš tėvų ilgiau kaip mėnesį nemoka teismo priteisto išlaikymo, „Sodra“ gali mokėti vaiko išlaikymo išmoką (iki 1,8 BSI per mėnesį).
+  teiginys: Jei kitas iš tėvų ilgiau kaip mėnesį nemoka teismo priteisto išlaikymo, „Sodra“ gali mokėti vaiko išlaikymo išmoką (iki 185 eurų per mėnesį).
   aktas: null
   straipsnis: null
-  nuoroda: https://sodra.lt/naujienos/sodra-moka-ismokas-kai-tevai-nevykdo-pareigos-islaikyti-vaika-per-metus-skiriama-20-milijonu-euru
+  nuoroda: https://sodra.lt/ismokos/seimos-ismokos/vaiko-islaikymo-ismoka?lang=lt
   busena: is_istraukos
   data: *id001
+  galioja_iki: 2026-12-31
   citata: null
-  pastaba: 'Reikia teismo sprendimo ar teismo patvirtintos sutarties. Eurais dydį rodyti tik kaip skaičiavimą: 1,8 × 74 = 133,20 Eur 2026 m.; 1,8 × 78 = 140,40 Eur nuo 2027-01-01.'
+  pastaba: 'Reikia teismo sprendimo ar teismo patvirtintos sutarties. Riba nuo 2026-07-01, 2027 m. gali keistis.'
 - id: gime-inst-sodra
   teiginys: „Sodra“ – motinystės, tėvystės ir vaiko priežiūros išmokos. tel. +370 5 250 0883, prašymai per asmeninę paskyrą sodra.lt.
   aktas: null

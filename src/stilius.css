@@ -158,6 +158,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .skydas .tema { color: inherit; }
 .artimiausias { display: grid; gap: .1rem; width: fit-content; max-width: 100%; margin-top: 1.1rem; padding: .8rem 1.1rem; background: var(--geltona); color: var(--ant-geltonos); border-radius: var(--kampas); text-decoration: none; }
 .artimiausias strong { font-size: 1.3rem; line-height: 1.2; }
+.plano-galas .tikrinta { margin: 0 0 .75rem; }
 .artimiausias .suspek { font-size: 1rem; line-height: 1.35; }
 .darbo-laikas { margin-top: .5rem; }
 .artimiausias:hover strong { text-decoration: underline; }

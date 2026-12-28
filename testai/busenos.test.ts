@@ -1,4 +1,5 @@
 import { busenaDabar } from '../src/variklis/terminai.ts';
+import { sodrosIsmoka } from '../src/variklis/islaikymas.ts';
 import { arDirba, vilniausMinutes } from '../src/variklis/darbolaikas.ts';
 import { describe, expect, it } from 'vitest';
 import { ikelkDuomenis } from '../irankiai/duomenys.ts';
@@ -542,5 +543,37 @@ describe('U27: metų sandūra', () => {
   it('gruodžio redakcija po Naujųjų virsta „pasitikrink“', () => {
     const t = duomenys.teiginiai['atleido-dgk-terminas-1m'] ?? Object.values(duomenys.teiginiai).find((x) => x.aktas === 'Darbo kodeksas' && x.busena === 'patikrinta')!;
     expect([busenaDabar(t, '2026-12-31'), busenaDabar(t, '2027-01-01')]).toEqual(['patikrinta', 'is_istraukos']);
+  });
+});
+
+describe('U32: kur iš tikrųjų skaityta', () => {
+  it('neoficialiai skaitytas teiginys turi svetainę, kitoks – ne', () => {
+    expect(duomenys.teiginiai['kaimynas-bauda-pirma']!.skaityta).toBe('infolex.lt');
+    expect(duomenys.teiginiai['atleido-dgk-rekvizitai']!.skaityta).toBe('temidy.lt');
+    // Į neoficialią svetainę veda tik tos nuorodos, prie kurių tai parašyta.
+    for (const t of Object.values(duomenys.teiginiai)) if (t.busena === 'patikrinta' && t.nuoroda?.includes('kodeksai.lt')) expect(t.skaityta, t.id).toBe('kodeksai.lt');
+  });
+});
+
+describe('U40: naujų situacijų pataisos', () => {
+  it('„Sodros“ išmoka: kiek priteista, bet ne daugiau kaip 185', () => {
+    expect([[150], [300], [300, 200], [300, 50], [150, 150], [150, 200]].map(([p, m]) => sodrosIsmoka(p!, m))).toEqual([150, 185, 100, 185, 0, 0]);
+    expect(duomenys.teiginiai['islaikymas-sodra-dydis']!.teiginys).toContain('185');
+    expect(Object.values(duomenys.teiginiai).filter((t) => t.teiginys.includes('1,8 BSI')).map((t) => t.id)).toEqual([]);
+  });
+  it('„Sodros“ prašyti galima praėjus mėnesiui nuo antstolio', () => {
+    const a = (d: string) => ({ kas: 'negaunu', priteista: 'taip', antstolis: 'taip', antstolio_data: d });
+    expect(plan('islaikymas', a('2026-12-10')).antraste).toContain('nuo 2027 m. sausio 10 d.');
+    expect(plan('islaikymas', a('2026-11-01')).antraste).toBe('Prašyk „Sodros“ išmokos vaikui');
+  });
+  it('bijančiam niekur nesiūlome tartis su kitu tėvu ar mama', () => {
+    for (const x of visiKeliai(duomenys.situacijos.find((s) => s.id === 'islaikymas')!, DABAR).filter((k) => k.saugu === 'ne')) {
+      const p = plan('islaikymas', x);
+      expect(p.veiksmai.dabar[0]!.id).toBe('b-centras');
+      expect(p.dokumentai.map((d) => d.id)).not.toContain('prasymas-moketi');
+      expect(p.dokumentai.map((d) => d.id)).not.toContain('prasymas-tevystei');
+      for (const v of visi(p)) { expect(v.kur, v.id).not.toBe('kitas-tevas'); expect(v.tekstas).not.toMatch(/geruoju|susitarsite|Raštu paprašyk/); }
+      if (p.dokumentai.some((d) => d.id === 'ieskinys-islaikymui')) expect(dok(p, 'ieskinys-islaikymui').tekstas).toContain('nesitariau, nes bijau');
+    }
   });
 });
