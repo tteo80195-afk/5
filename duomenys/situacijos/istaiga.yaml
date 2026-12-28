@@ -71,9 +71,9 @@ eiga:
   - kai: {pabaiga: [tyli], kas: [sodra]}
     klausimas: Kas nutiko po skundo dėl tylėjimo?
     atsakymai:
-      - {id: laimejau, tekstas: Įstaigai liepė atsakyti, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: laimejau, tekstas: Įstaigai liepė atsakyti, diena: "Kurią dieną gavai sprendimą?", i: sodra_vykdo, dokumentas: paklausimas-del-vykdymo}
       - {id: atsisake, tekstas: Įstaiga atsakė ir atsisakė, diena: "Kurią dieną gavai atsisakymą?", dienai: gauta_sodra, i: skundas_sodra, dokumentas: skundas-istaigai}
-      - {id: atmete, tekstas: Skundą dėl tylėjimo atmetė, diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: atmete, tekstas: Skundą dėl tylėjimo atmetė, diena: "Kurią dieną gavai sprendimą?", i: teismas_sodra, dokumentas: santrauka-teisininkui}
       - {id: tyli, tekstas: Į skundą niekas neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba iki {data} dar turi laiko. Paruošk santrauką", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
   - kai: {pabaiga: [tyli], ne: {kas: [sodra]}}
     klausimas: Kas nutiko po skundo dėl tylėjimo?
@@ -82,45 +82,89 @@ eiga:
       - {id: atsisake, tekstas: Įstaiga atsakė ir atsisakė, diena: "Kurią dieną gavai atsisakymą?", dienai: gauta, i: skundas_lagk, dokumentas: skundas-istaigai}
       - {id: atmete, tekstas: Skundą dėl tylėjimo atmetė, diena: "Kurią dieną gavai sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: tyli, tekstas: Į skundą niekas neatsako, diena: "Kurią dieną pateikei skundą?", i: lagk_tyli, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [migracija]}
+    klausimas: Ką atsakė Migracijos departamentas?
+    atsakymai:
+      - {id: atsisake, tekstas: Atsisakė, diena: "Kurią dieną gavai sprendimą?", i: teismas_m, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Vis dar tyli, diena: "Kurią dieną pateikei prašymą?", i: teismas_m, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [skundas_sodra], ratas: [antras]}
+    klausimas: Kuo baigėsi naujas skundas?
+    atsakymai:
+      - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: sodra_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas_sodra, dokumentas: santrauka-teisininkui}
   - kai: {pabaiga: [skundas_sodra]}
     klausimas: Kuo baigėsi skundas?
     atsakymai:
+      - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: sodra_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas_sodra, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba iki {data} dar turi laiko. Paruošk santrauką", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta.", pirmas: valdyba_tyli-santrauka}}
+  - kai: {pabaiga: [valdyba_tyli]}
+    klausimas: Kuo baigėsi skundas?
+    atsakymai:
+      - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: sodra_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas_sodra, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [sodra_vykdo]}
+    klausimas: Ar įstaiga sprendimą įvykdė?
+    atsakymai:
+      - {id: tyli, tekstas: "Ne, vis delsia", diena: "Kurią dieną paklausei raštu?", i: nevykdo_sodra, dokumentas: santrauka-teisininkui}
+      - {id: atsisake, tekstas: "Ne, vėl atsisakė", diena: "Kurią dieną gavai naują atsisakymą?", dienai: gauta_sodra, i: skundas_sodra, irasyk: {ratas: antras}, dokumentas: skundas-istaigai}
+  - kai: {pabaiga: [teismas_sodra, nevykdo_sodra], ratas: [antras]}
+    klausimas: Kuo baigėsi teismas dėl naujo atsisakymo?
+    atsakymai:
+      - {id: laimejau, tekstas: Laimėjau, diena: "Kurią dieną gavai sprendimą?", i: sodra_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
+  - kai: {pabaiga: [teismas_sodra, nevykdo_sodra]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: laimejau, tekstas: Laimėjau, diena: "Kurią dieną gavai sprendimą?", i: sodra_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
+  - kai: {pabaiga: [skundas_lagk], ratas: [antras]}
+    klausimas: Kuo baigėsi naujas skundas?
+    atsakymai:
       - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
       - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba iki {data} dar turi laiko. Paruošk santrauką", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
   - kai: {pabaiga: [skundas_lagk]}
     klausimas: Kuo baigėsi skundas?
     atsakymai:
       - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
       - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: lagk_tyli, dokumentas: santrauka-teisininkui}
-  - kai: {pabaiga: [valdyba_tyli, lagk_tyli]}
+  - kai: {pabaiga: [lagk_tyli]}
     klausimas: Kuo baigėsi skundas?
     atsakymai:
-      - {id: laimejau, tekstas: Nusprendė mano naudai, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
       - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
   - kai: {pabaiga: [istaiga_vykdo]}
     klausimas: Ar įstaiga sprendimą įvykdė?
     atsakymai:
       - {id: tyli, tekstas: "Ne, vis delsia", diena: "Kurią dieną paklausei raštu?", i: nevykdo, dokumentas: santrauka-teisininkui}
-      - {id: atsisake, tekstas: "Ne, vėl atsisakė", diena: "Kurią dieną gavai naują atsisakymą?", i: nevykdo, dokumentas: santrauka-teisininkui}
-  - kai: {pabaiga: [teismas, nevykdo, teismas_m]}
+      - {id: atsisake, tekstas: "Ne, vėl atsisakė", diena: "Kurią dieną gavai naują atsisakymą?", dienai: gauta, i: skundas_lagk, irasyk: {ratas: antras}, dokumentas: skundas-istaigai}
+  - kai: {pabaiga: [teismas, nevykdo], ratas: [antras]}
+    klausimas: Kuo baigėsi teismas dėl naujo atsisakymo?
+    atsakymai:
+      - {id: laimejau, tekstas: Laimėjau, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
+  - kai: {pabaiga: [teismas, nevykdo]}
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: Laimėjau, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
-      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
-  - kai: {pabaiga: [migracija]}
-    klausimas: Ką atsakė Migracijos departamentas?
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
+  - kai: {pabaiga: [teismas_m]}
+    klausimas: Kuo baigėsi skundas?
     atsakymai:
-      - {id: atsisake, tekstas: Atsisakė, diena: "Kurią dieną gavai sprendimą?", i: teismas_m, dokumentas: santrauka-teisininkui}
-      - {id: tyli, tekstas: Vis dar tyli, diena: "Kurią dieną pateikei prašymą?", i: teismas_m, dokumentas: santrauka-teisininkui}
+      - {id: laimejau, tekstas: Laimėjau, diena: "Kurią dieną gavai sprendimą?", i: migracija_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
+  - kai: {pabaiga: [migracija_vykdo]}
+    klausimas: Ar migracija sprendimą įvykdė?
+    atsakymai:
+      - {id: tyli, tekstas: "Ne, vis delsia", diena: "Kurią dieną paklausei raštu?", i: teismas_m, dokumentas: santrauka-teisininkui}
+      - {id: atsisake, tekstas: "Ne, vėl atsisakė", diena: "Kurią dieną gavai naują sprendimą?", i: teismas_m, dokumentas: santrauka-teisininkui}
 sablonai:
   valdyba_tyli:
     sablonas: teismas
     laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Savivaldybės administracija"}
     lauko_id: istaiga
     paantraste: DĖL ĮSTAIGOS SPRENDIMO
-    antraste: "Valdyba neatsako? Paruošk santrauką teisininkui ir paskambink jai"
     santrauka: "Valdyba gali laiką pratęsti, todėl pirma paklausk, kada bus sprendimas. Kartu pasiruošk kitam žingsniui."
     padaryta: "Prašiau „Sodros“ skyriaus, o paskui pateikiau skundą „Sodros“ valdybai."
     termino_veiksmas: "Paskambink „Sodrai“. Pasakyk skundo registracijos numerį ir paklausk, kurią dieną bus sprendimas."
@@ -129,12 +173,14 @@ sablonai:
     kodel_pvz: "Prašiau kompensacijos, bet įskaitė ne mano pajamas."
     atsake_pvz: "Viršytos pajamos."
     prasau_pvz: "Gauti kompensaciją nuo prašymo dienos."
+    termino_kur: sodros-valdyba
+    pirmas_veiksmas: terminas
+    antraste: "Valdyba neatsako? Paskambink ir sužinok, kada bus sprendimas"
   lagk_tyli:
     sablonas: teismas
     laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Savivaldybės administracija"}
     lauko_id: istaiga
     paantraste: DĖL ĮSTAIGOS SPRENDIMO
-    antraste: "Komisija neatsako? Paruošk santrauką teisininkui ir paskambink jai"
     santrauka: "Pirma sužinok, ar skundą užregistravo ir kada jį nagrinės. Gal komisijai tik trūksta dokumento."
     padaryta: "Prašiau įstaigos, o paskui pateikiau skundą administracinių ginčų komisijai."
     termino_veiksmas: "Paskambink administracinių ginčų komisijai. Paklausk skundo numerio, nagrinėjimo dienos ir ar nieko netrūksta."
@@ -143,8 +189,10 @@ sablonai:
     kodel_pvz: "Prašiau kompensacijos, bet įskaitė ne mano pajamas."
     atsake_pvz: "Viršytos pajamos."
     prasau_pvz: "Gauti kompensaciją nuo prašymo dienos."
+    termino_kur: lagk
+    pirmas_veiksmas: terminas
+    antraste: "Komisija neatsako? Paskambink ir sužinok, kada nagrinės"
   istaiga_vykdo:
-    inst: istaiga
     laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Savivaldybės administracija"}
     lauko_id: istaiga
     sprende_pvz: "administracinių ginčų komisija"
@@ -152,6 +200,27 @@ sablonai:
     antraste: "Laimėjai. Dabar raštu paklausk, kada įvykdys sprendimą"
     santrauka: "Laimėtas skundas dar nėra pinigai ar leidimas. Įstaiga turi sprendimą įvykdyti, todėl gauk iš jos tikslią dieną."
     ka_gausi: "tai, ko prašei"
+    inst: istaiga
+  migracija_vykdo:
+    sablonas: istaiga_vykdo
+    laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Savivaldybės administracija"}
+    lauko_id: istaiga
+    antraste: "Laimėjai. Dabar raštu paklausk, kada įvykdys sprendimą"
+    santrauka: "Laimėtas skundas dar nėra pinigai ar leidimas. Įstaiga turi sprendimą įvykdyti, todėl gauk iš jos tikslią dieną."
+    ka_gausi: "tai, ko prašei"
+    inst: migracija
+    sprende_pvz: teismas
+    ko_pvz: "pratęsti leidimą gyventi"
+  sodra_vykdo:
+    sablonas: istaiga_vykdo
+    laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Savivaldybės administracija"}
+    lauko_id: istaiga
+    ko_pvz: "skirti būsto šildymo kompensaciją"
+    antraste: "Laimėjai. Dabar raštu paklausk, kada įvykdys sprendimą"
+    santrauka: "Laimėtas skundas dar nėra pinigai ar leidimas. Įstaiga turi sprendimą įvykdyti, todėl gauk iš jos tikslią dieną."
+    ka_gausi: "tai, ko prašei"
+    inst: sodra
+    sprende_pvz: "„Sodros“ valdyba"
   nevykdo:
     sablonas: teismas
     laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Savivaldybės administracija"}
@@ -166,6 +235,22 @@ sablonai:
     kodel_pvz: "Prašiau kompensacijos, bet įskaitė ne mano pajamas."
     atsake_pvz: "Viršytos pajamos."
     prasau_pvz: "Gauti kompensaciją nuo prašymo dienos."
+    termino_kur: istaiga
+  nevykdo_sodra:
+    sablonas: teismas
+    laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Savivaldybės administracija"}
+    lauko_id: istaiga
+    paantraste: DĖL NEĮVYKDYTO SPRENDIMO
+    antraste: "Įstaiga sprendimo nevykdo? Klausk teisininko, kaip ją priversti"
+    santrauka: "Sprendimas tavo naudai galioja ne tik popieriuje. Jei gavai naują atsisakymą, jo skundo laikas jau bėga."
+    sprendimo_etikete: Kada gavai naują atsisakymą
+    padaryta: "Sprendimas priimtas mano naudai, bet įstaiga jo dar neįvykdė."
+    termino_veiksmas: "Jei gavai naują atsisakymą, surask jame, kam ir iki kada jį skųsti. Pažymėk tą dieną kalendoriuje."
+    klausimai: ["Kaip priversti įstaigą įvykdyti sprendimą ir iki kada to prašyti?", "Ar naują atsisakymą reikia skųsti atskirai ir iki kurios dienos?", "Ar galiu prašyti atlyginti nuostolius dėl delsimo?", "Ar man priklauso valstybės apmokamas advokatas?"]
+    kodel_pvz: "Prašiau kompensacijos, bet įskaitė ne mano pajamas."
+    atsake_pvz: "Viršytos pajamos."
+    prasau_pvz: "Gauti kompensaciją nuo prašymo dienos."
+    termino_kur: sodra
   pralaimejau:
     laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Savivaldybės administracija"}
     lauko_id: istaiga
@@ -173,6 +258,10 @@ sablonai:
     atsake_pvz: "Viršytos pajamos."
     prasau_pvz: "Gauti kompensaciją nuo prašymo dienos."
     kiti_keliai: "Jei skųsti neverta, paklausk įstaigos, kas turėtų pasikeisti, kad gautum teigiamą atsakymą. Tada gali prašyti iš naujo."
+    skundo_terminas: []
+    skusti_sakinys: "Terminas ir tvarka parašyti sprendimo gale. Paskambink teismui šiandien ir pasitikslink."
+    kainos: ["Paklausk teismo, koks mokestis ir ar tau reikia mokėti.", "Paklausk, ar gali tekti atlyginti kitos pusės išlaidas.", "Palygink su suma, dėl kurios ginčijiesi."]
+    kainos_teiginiai: []
   teismas_m:
     sablonas: teismas
     laukas: {id: istaiga, etikete: Kokia tai įstaiga, pvz: Migracijos departamentas}
@@ -187,6 +276,7 @@ sablonai:
     kodel_pvz: "Prašiau pratęsti leidimą gyventi, dirbu toje pačioje įmonėje."
     atsake_pvz: "Trūksta darbdavio pažymos."
     prasau_pvz: "Gauti leidimą gyventi Lietuvoje."
+    termino_kur: migracija
   skundas_sodra:
     nuo: gauta_sodra
     inst: sodra
@@ -209,10 +299,26 @@ sablonai:
     sprendimo_etikete: Kada gavai paskutinį sprendimą
     padaryta: "Prašiau įstaigos. Dėl jos atsakymo arba tylėjimo pateikiau skundą, bet viso jo nepatenkino."
     termino_veiksmas: "Surask sprendime sakinį, kaip ir iki kada jį skųsti. Jei jo nėra, paskambink ir paklausk."
-    termino_teiginiai: [sodra-valdyba-teismas]
     kodel_pvz: "Prašiau kompensacijos, bet įskaitė ne mano pajamas."
     atsake_pvz: "Viršytos pajamos."
     prasau_pvz: "Gauti kompensaciją nuo prašymo dienos."
+    termino_kur: lagk
+    termino_teiginiai: []
+  teismas_sodra:
+    sablonas: teismas
+    laukas: {id: istaiga, etikete: Kas priėmė sprendimą, pvz: Savivaldybės administracija}
+    lauko_id: istaiga
+    paantraste: DĖL ĮSTAIGOS SPRENDIMO
+    antraste: "Skundą atmetė? Paklausk teisininko apie teismą"
+    santrauka: "Laikas kreiptis į teismą trumpas. Jis turi būti parašytas pačiame sprendime."
+    sprendimo_etikete: Kada gavai paskutinį sprendimą
+    padaryta: "Prašiau įstaigos. Dėl jos atsakymo arba tylėjimo pateikiau skundą, bet viso jo nepatenkino."
+    termino_veiksmas: "Surask sprendime sakinį, kaip ir iki kada jį skųsti. Jei jo nėra, paskambink ir paklausk."
+    kodel_pvz: "Prašiau kompensacijos, bet įskaitė ne mano pajamas."
+    atsake_pvz: "Viršytos pajamos."
+    prasau_pvz: "Gauti kompensaciją nuo prašymo dienos."
+    termino_kur: sodros-valdyba
+    termino_teiginiai: [sodra-valdyba-teismas]
 irodymai:
   - {id: sprendimas, tekstas: "Nufotografuok visą sprendimą ir voką. Išsaugok el. laišką ar pranešimą su data.", kodel: "Nuo gavimo dienos skaičiuojamas skundo laikas."}
   - {id: prasymas, tekstas: "Susirask savo prašymą ir jo registracijos numerį.", kodel: "Jis parodo, ko ir kada prašei."}
@@ -235,6 +341,7 @@ veiksmai:
   - {id: m-teisininkas, kai: {pabaiga: [migracija]}, kada: siandien, tekstas: "Paskambink dėl nemokamos teisininko pagalbos. Pasakyk, kad sprendimas yra migracijos ir laikas gali baigtis.", kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]}
   - {id: m-rasyk, kai: {pabaiga: [migracija]}, kada: siandien, tekstas: "Jei atsisakė tik žodžiu arba tyli, paprašyk sprendimo raštu.", kaip: ["Šis prašymas skundo laiko gali nestabdyti."], dokumentas: priminimas, kur: migracija, teiginiai: [bendra-institucija-atsakymas]}
   - {id: m-neisvyk, kai: {pabaiga: [migracija]}, kada: savaite, tekstas: "Jei leidimas gyventi baigiasi, paklausk, ar gali likti Lietuvoje, kol skundas nagrinėjamas.", kur: migracija}
+  - {id: naujas-prasymas, kai: {pabaiga: [tyli, skundas_sodra, skundas_lagk]}, kada: savaite, tekstas: "Jei skundo laikas praėjo, o svarbios priežasties neturi, paklausk įstaigos, ar gali pateikti naują prašymą naujam laikotarpiui.", kur: istaiga}
 terminai:
   - {id: valdyba-iki, kito: true, kai: {pabaiga: [valdyba_tyli]}, pavadinimas: „Sodros“ valdyba turi atsakyti į skundą, nuo: atsakas_data, teiginys: sodra-valdyba-atsako, praleidus: "Paskambink ir paklausk, ar laiką pratęsė."}
   - {id: atsako-iki, kito: true, kai: {pabaiga: [tyli]}, pavadinimas: Įstaiga turi atsakyti, nuo: atsakas_data, teiginys: bendra-institucija-atsakymas, praleidus: "Įstaiga vėluoja. Dabar gali skųstis dėl tylėjimo."}
