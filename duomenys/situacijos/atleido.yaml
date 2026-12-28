@@ -83,6 +83,7 @@ pabaigos:
     antraste: "Atleidimą gali ginčyti. Paruošk prašymą dabar"
     pirmas: dgk
     skubu_pirmas: dgk
+    praejo_pirmas: dgk
     terminas: [dgk]
     skubu: "Ginčyti atleidimą dar gali, bet laiko mažai"
     praejo: "Laikas ginčyti praėjo, bet paprašyk jį atnaujinti"
@@ -202,10 +203,14 @@ eiga:
 sablonai:
   teismas_ginu:
     sablonas: teismas
+    termino_kur: teismas
+    pirmas_veiksmas: terminas
+    termino_sakinys: "Teismui turiu atsakyti raštu iki dienos, kuri nurodyta jo laiške. Prašau ją patikrinti pirmiausia."
+    atsakymo_sakinys: "Teismo laišką gavau {{atsakas_data}}. Darbdavys teismui rašo: {{ka_atsake}}"
     laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
     lauko_id: darbdavys
     paantraste: DĖL GINČO SU DARBDAVIU
-    antraste: "Darbdavys kreipėsi į teismą? Paruošk atsakymą su teisininku"
+    antraste: "Darbdavys kreipėsi į teismą? Surask laiške, iki kada atsakyti"
     santrauka: "Komisija buvo tavo pusėje. Dabar svarbiausia laiku atsakyti teismui: iki kurios dienos, parašyta teismo laiške."
     sprendimo_etikete: Kada gavai teismo laišką
     padaryta: "Darbo ginčų komisija nusprendė mano naudai. Darbdavys dėl to paties ginčo kreipėsi į teismą."
@@ -216,6 +221,7 @@ sablonai:
     prasau_pvz: "Kad liktų galioti komisijos sprendimas."
   neranda:
     sablonas: teismas
+    termino_kur: antstolis
     laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
     lauko_id: darbdavys
     paantraste: DĖL NEĮVYKDYTO KOMISIJOS SPRENDIMO

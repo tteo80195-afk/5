@@ -28,7 +28,9 @@ describe.each(['nesumokejo', 'atleido', 'nedarbas', 'istaiga', 'gime'])('%s: kel
       const zada = p.padetis.zingsniai.at(-1)!.atsakas.dokumentas;
       expect(p.dokumentai.map((x) => x.id), p.pabaigosId).toContain(zada);
       const pirmas = Object.values(p.veiksmai).flat().find((v) => v.id === pirmiDarbai(p, [])[0]);
-      expect(pirmas?.dokumentas, p.pabaigosId).toBe(zada);
+      // Kai pirmas darbas nurodytas duomenyse (jį tikrina antraste.test.ts), raštas turi likti tarp plano darbų.
+      if (p.pirmas) expect(Object.values(p.veiksmai).flat().map((v) => v.dokumentas), p.pabaigosId).toContain(zada);
+      else expect(pirmas?.dokumentas, p.pabaigosId).toBe(zada);
     }
   });
 });
@@ -61,4 +63,51 @@ describe('įstaiga tyli: raštas neteigia to, ko nėra', () => {
 it('be sutarties: 3 minimalios algos prašomos vietoj sumos, ne greta jos', () => {
   const p = plan('nesumokejo', { padetis: 'be_sutarties', diena: '2026-12-01', prasei: 'atsisake' });
   expect(tekstas(p, 'dgk-prasymas')).toContain('vietoj jos priteisti 3 minimalias');
+});
+
+describe('bandytojų radiniai: atleidimas ir nesumokėta alga', () => {
+  const visi = (p: Planas) => Object.values(p.veiksmai).flat().map((v) => v.id);
+  it('nėščia per bandomąjį: darbas ir eilutė prašyme yra', () => {
+    const p = plan('atleido', { kaip: 'isbandymas', kada: '2026-12-20', pradzia_darbo: '2026-11-03', apsauga: 'nestumas', paskutine: '2026-12-23', tikslas: 'gincyti' });
+    expect(visi(p)).toContain('apsauga-nestumas-bandomasis');
+    expect(tekstas(p, 'dgk-prasymas')).toContain('laukiausi arba auginau kūdikį');
+  });
+  it('privertė pasirašyti: vieno mėnesio terminas ir prašymas komisijai pirmas', () => {
+    const a = { kaip: 'pats', pasirasei: 'priverte', paskutine_s: '2026-12-15' }, p = plan('atleido', a);
+    expect(p.terminai[0]).toMatchObject({ aprasas: { id: 'dgk-spaudimas' }, rezultatas: { data: '2027-01-15' } });
+    expect(p.pirmas).toBe('dgk-priverte');
+    expect(tekstas(p, 'dgk-prasymas')).toContain('pasirašiau ne savo valia');
+    expect(plan('atleido', { ...a, paskutine_s: '2026-10-01' }).antraste).toContain('atnaujinti');
+    expect(plan('atleido', { ...a, pasirasei: 'susitarima' }).terminai.map((t) => t.aprasas.id)).not.toContain('dgk-spaudimas');
+  });
+  it('atleido po spaudimo: prašyme nėra netiesos apie raštą ir atsisakymą', () => {
+    const p = plan('atleido', { kaip: 'pats', pasirasei: 'ne', atsakas: 'atsisake', atsakas_data: '2026-12-10', atsakas2: 'atsisake', atsakas2_data: '2026-12-20' });
+    expect(p.pabaigosId).toBe('gincyk');
+    expect(tekstas(p, 'dgk-prasymas')).not.toContain('Raštu kreipiausi');
+  });
+  it('bankroto bylos nėra: lieka komisija ir jos terminas nuo mokėjimo dienos', () => {
+    const b = { padetis: 'bankrotas', diena_b: '2026-12-01', atsakas: 'tyli', atsakas_data: '2026-12-15' };
+    expect(plan('nesumokejo', b).terminai.map((t) => t.aprasas.id)).toContain('dgk-b');
+    const p = plan('nesumokejo', { ...b, atsakas: 'atmete' });
+    expect(p.pabaigosId).toBe('komisija');
+    expect(p.terminai.find((t) => t.aprasas.id === 'dgk')!.rezultatas!.data).toBe('2027-03-01');
+    expect(visi(p)).not.toContain('administratorius');
+  });
+  it('derybos, kai laikas baigiasi ar praėjo: prašymas komisijai pasiekiamas', () => {
+    const a = { padetis: 'isejau', diena: '2026-09-29', prasei: 'ne', atsakas: 'puse', atsakas_data: '2026-12-20' }, p = plan('nesumokejo', a);
+    expect(p.veiksmai.dabar.map((v) => v.id)).toContain('derybos-dgk');
+    expect(p.ankstesni.map((x) => x.id)).toContain('dgk-prasymas');
+    const v = Object.values(plan('nesumokejo', { ...a, diena: '2026-08-01' }).veiksmai).flat().find((x) => x.id === 'derybos-dgk')!;
+    expect(v.tekstas).toContain('terminą atnaujinti');
+  });
+  it.each([['nesumokejo', { padetis: 'isejau', diena: '2026-12-01', prasei: 'ne', atsakas: 'laimejau' }], ['atleido', { kaip: 'pats', pasirasei: 'susitarima', paskutine_s: '2026-12-01', atsakas: 'puse', atsakas2: 'laimejau' }]])('%s: sumokėjo viską', (id, a) => {
+    expect(plan(id, a as Record<string, string>).pabaigosId).toBe('sumokejo');
+  });
+  it.each([['nesumokejo', { padetis: 'isejau', diena: '2026-10-01', prasei: 'atsisake' }], ['atleido', { kaip: 'pats', pasirasei: 'susitarima', paskutine_s: '2026-10-01', atsakas: 'atsisake', atsakas_data: '2026-10-10' }]])('%s: kai atsakovas esu aš, pirma ieškoma datos teismo laiške', (id, a) => {
+    const n = 'atsakas' in a ? 2 : 1;
+    const p = plan(id, { ...a, [n === 1 ? 'atsakas' : `atsakas${n}`]: 'sodra', [`atsakas${n + 1}`]: 'atsisake' } as Record<string, string>);
+    expect(p.pabaigosId).toBe('teismas_ginu');
+    expect(pirmiDarbai(p, [])[0]).toBe('teismas_ginu-terminas');
+    expect(tekstas(p, 'santrauka-teisininkui')).not.toContain('kreiptis į teismą');
+  });
 });
