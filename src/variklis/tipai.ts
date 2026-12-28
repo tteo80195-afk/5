@@ -91,7 +91,7 @@ export interface Veiksmas {
   praejus?: string;
   /** Kol plano būsena „laukia“, veiksmas atidedamas. */
   /** Atsakymą jau suskaičiavome: rodoma nuoroda į skaičiuoklę tame pačiame plane. */
-  skaiciuokle?: boolean;
+  skaiciuokle?: 'atleidimas' | 'netesybos';
   palauk?: boolean;
   kur?: string;
   dokumentas?: string;
@@ -152,7 +152,7 @@ export interface Dokumentas {
   antraste: string;
   paantraste: string;
   pastraipos: Pastraipa[];
-  priedai?: string[];
+  priedai?: (string | { kai: Salyga; tekstas: string })[];
   kaip_pateikti: string[];
 }
 

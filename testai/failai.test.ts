@@ -5,8 +5,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Dokumentas, Teiginys } from '../src/variklis/tipai.ts';
 import { icsKalendorius } from '../src/variklis/ics.ts';
-import { kaipTekstas, suma, trukstami, uzpildyk } from '../src/variklis/dokumentas.ts';
+import { aktoNuoroda, kaipTekstas, suma, trukstami, uzpildyk } from '../src/variklis/dokumentas.ts';
 import { kaipPdf } from '../src/variklis/pdf.ts';
+import { ikelkDuomenis } from '../irankiai/duomenys.ts';
 import { kaipDocx } from '../src/variklis/docx.ts';
 
 const teig = (id: string, busena: Teiginys['busena']): Teiginys =>
@@ -46,6 +47,23 @@ describe('dokumento šablonas', () => {
   it('sumos', () => {
     expect(['850', '850 Eur', '1 200,40 €', '0'].map(suma)).toEqual(['850,00\u00a0Eur', '850,00\u00a0Eur', '1\u00a0200,40\u00a0Eur', '0,00\u00a0Eur']);
     expect(suma('apie šimtą')).toBe('apie šimtą');
+  });
+});
+
+describe('straipsnio nuoroda žodžiais', () => {
+  it.each([
+    ['Civilinis kodeksas', '6.364(1) str.', 'Civilinio kodekso 6.364(1) straipsnis'],
+    ['Civilinis kodeksas', '6.263 str.; 6.246–6.249 str.', 'Civilinio kodekso 6.263 straipsnis ir 6.246–6.249 straipsniai'],
+    ['Civilinio proceso kodeksas', '512 str.', 'Civilinio proceso kodekso 512 straipsnis'],
+    ['Administracinių nusižengimų kodeksas (ANK)', '488 str. 1 d.', 'Administracinių nusižengimų kodekso 488 straipsnio 1 dalis'],
+    ['Darbo kodeksas', '218 str. 2 ir 4 d.', 'Darbo kodekso 218 straipsnio 2 ir 4 dalys'],
+    ['Mokėjimų įstatymas', null, 'Mokėjimų įstatymas'],
+  ])('%s, %s', (a, s, t) => expect(aktoNuoroda(a!, s)).toBe(t));
+  it('visuose raštuose nuorodos išrašytos žodžiais', () => {
+    const d = ikelkDuomenis();
+    const ids = new Set([...JSON.stringify(d.situacijos).matchAll(/\{\{str:([a-z0-9-]+)\}\}/g)].map((m) => m[1]!));
+    expect(ids.size).toBeGreaterThan(30);
+    for (const id of ids) { const x = d.teiginiai[id]!; expect([id, aktoNuoroda(x.aktas!, x.straipsnis)]).toEqual([id, expect.not.stringMatching(/ str\.|\(ANK\)|Civilinis/)]); }
   });
 });
 

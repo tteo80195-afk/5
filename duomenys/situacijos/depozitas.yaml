@@ -265,7 +265,7 @@ dokumentai:
       - "Kas nutiko: {{aplinkybes}}"
       - "Raštu kreipiausi {{reikalavau}}. Atsakymas: {{atsakymas}}"
       - "Prašau įpareigoti nuomotoją grąžinti {{suma}}."
-    priedai: [Nuomos sutartis, Mano reikalavimas ir atsakymas, Sumokėjimo įrodymas, Būsto nuotraukos]
+    priedai: [Nuomos sutartis, Mano reikalavimas, {kai: {ne: {priezastis: [tyli]}}, tekstas: Nuomotojo atsakymas}, Sumokėjimo įrodymas, Būsto nuotraukos]
     kaip_pateikti: ["Pateik internetu per vtis.lt.", "Pridėk įrodymą, kad pirma rašei nuomotojui."]
 telefonai:
   - id: nuomotojui

@@ -89,7 +89,7 @@ veiksmai:
     kai: {padetis: [isejau]}
     kada: savaite
     tekstas: "Paprašyk ir netesybų. Jei išėjai, o su tavimi neatsiskaitė, priklauso papildomi pinigai už uždelstą laiką."
-    skaiciuokle: true
+    skaiciuokle: netesybos
     teiginiai: [nesumokejo-147-netesybos, nesumokejo-147-netesybos-maza-suma]
   - id: sustabdyk
     kai: {kiek: [nuo2]}

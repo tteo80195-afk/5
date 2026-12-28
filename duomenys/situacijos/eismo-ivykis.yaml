@@ -181,7 +181,7 @@ dokumentai:
       - "Mano transporto priemonė: {{mano_auto}}."
       - {jei: kitas_auto, tekstas: "Kaltininko transporto priemonė: {{kitas_auto}}."}
       - {kai: {kaltas: [neapdraustas]}, tekstas: "Mano žiniomis, kaltininko transporto priemonė buvo neapdrausta {{str:eismo-ivykis-neapdraustas}}."}
-      - {kai: {kaltas: [pabego]}, tekstas: "Kaltininkas pasišalino iš įvykio vietos. Apie tai pranešiau arba pranešiu policijai."}
+      - {kai: {kaltas: [pabego]}, tekstas: "Kaltininkas pasišalino iš įvykio vietos."}
       - "Kaip įvyko: {{eiga}}"
       - "Žala: {{zala}}"
       - "Prašau:"

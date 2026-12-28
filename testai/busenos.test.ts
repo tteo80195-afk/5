@@ -262,3 +262,14 @@ describe('laukimas ir kitose situacijose', () => {
     expect(dep('imone', 'zala').bukle).not.toBe('laukia');
   });
 });
+
+describe('raštai, kai kita pusė tyli', () => {
+  it.each([
+    ['bauda', 'prasymas-vvtat', 'rasei_aikstelei', { kas: 'privati', aiksteles_data: '2026-12-01' }, 'Įmonės atsakymas'],
+    ['saskaita', 'vert', 'ar_rasei', { beda: 'klaida', uz_ka: 'elektra', rasei_data: '2026-11-10' }, 'Įmonės atsakymas'],
+  ])('%s: atsakymo prie priedų nėra', (s, dokId, kl, a, priedas) => {
+    const priedai = (x: string) => { const p = plan(s, { ...a, [kl]: x }); return uzpildyk(p.dokumentai.find((d) => d.id === dokId)!, {}, p.atsakymai, p.pabaigosId, duomenys.teiginiai, DABAR).priedai; };
+    expect(priedai('atsisake')).toContain(priedas);
+    expect(priedai('tyli')).not.toContain(priedas);
+  });
+});

@@ -210,18 +210,18 @@ dokumentai:
       - {id: byla, etikete: Bylos numeris (iš laiško), pvz: "0000/26/00000"}
       - {id: alga, etikete: Mėnesio alga į rankas (eurais), tipas: suma, pvz: "950"}
       - {id: iskaito, etikete: Kiek išskaito per mėnesį (eurais), tipas: suma, pvz: "250"}
-      - {id: islaikau, etikete: Ką išlaikai, pvz: "Du vaikai, 5 ir 9 metų", neprivalomas: true}
+      - {id: islaikau, kai: {vaikai: [taip]}, etikete: Ką išlaikai, pvz: "Du vaikai, 5 ir 9 metų"}
     gavejas: ["Antstolis (-ė) {{antstolis}}"]
     antraste: PRAŠYMAS
     paantraste: DĖL IŠSKAITŲ IŠ DARBO UŽMOKESČIO
     pastraipos:
       - "Vykdomosios bylos numeris: {{byla}}."
       - "Mano mėnesio alga į rankas yra {{alga}}. Iš jos išskaitoma {{iskaito}}."
-      - {jei: islaikau, tekstas: "Išlaikau: {{islaikau}}."}
+      - {kai: {vaikai: [taip]}, tekstas: "Išlaikau: {{islaikau}}."}
       - {kai: {vaikai: [taip]}, tekstas: "Prašau sumažinti išskaitas, nes turiu išlaikytinių {{str:antstolis-iskaitos-islaikytiniai}}."}
       - "Prašau patikrinti, ar išskaitų dydis teisingas {{str:antstolis-iskaitos-iki-mma}}, ir raštu pateikti skaičiavimą."
       - "Jei išskaityta per daug, prašau permoką grąžinti."
-    priedai: [Algos lapelis, Vaikų gimimo ar išlaikymo dokumentai]
+    priedai: [Algos lapelis, {kai: {vaikai: [taip]}, tekstas: Vaikų gimimo ar išlaikymo dokumentai}]
     kaip_pateikti: ["Siųsk antstolio el. paštu, kuris nurodytas laiške.", "Kopiją duok savo buhalterijai."]
   - id: priestaravimai
     kai: {pabaiga: [isakymas]}

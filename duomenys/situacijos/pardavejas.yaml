@@ -463,7 +463,7 @@ dokumentai:
       - {id: pirkau, etikete: Kada pirkai, tipas: data, is: uzsakymo_data}
       - {id: suma, etikete: Kiek sumokėjai (eurais), tipas: suma, pvz: "349"}
       - {id: pastebejau, kai: {pabaiga: [brokas]}, etikete: Kada pastebėjai gedimą, tipas: data, is: pastebejo_data}
-      - {id: problema, etikete: Kas negerai, tipas: ilgas, pvz: "Prekės negavau iki šiol. Arba: po mėnesio ji sugedo."}
+      - {id: problema, kai: {ne: {pabaiga: [parduotuvei]}}, etikete: Kas negerai, tipas: ilgas, pvz: "Prekės negavau iki šiol. Arba: po mėnesio ji sugedo."}
       - {id: iki, etikete: Iki kurios dienos lauki, tipas: data, pagalba: "Tai tavo pasirinkta diena. Dažnai duodama viena arba dvi savaitės."}
       - id: noras
         etikete: Ko prašai
@@ -478,7 +478,8 @@ dokumentai:
     paantraste: DĖL PIRKINIO
     pastraipos:
       - "{{pirkau}} iš jūsų pirkau prekę: {{preke}}. Sumokėjau {{suma}}."
-      - "Kas negerai: {{problema}}"
+      - {kai: {ne: {pabaiga: [parduotuvei]}}, tekstas: "Kas negerai: {{problema}}"}
+      - {kai: {pabaiga: [parduotuvei]}, tekstas: "Prekė man netiko, noriu ją grąžinti {{str:pardavejas-parduotuveje-14d}}. Ji nenaudota ir nesugadinta."}
       - {kai: {pabaiga: [brokas]}, tekstas: "Gedimą pastebėjau {{pastebejau}}. Apie jį jums pranešu šiuo raštu {{str:pardavejas-trukumas-pranesti-2m}}."}
       - {kai: {pabaiga: [brokas]}, tekstas: "Pardavėjas atsako už prekės trūkumus {{str:pardavejas-garantija-2m}}."}
       - {kai: {pabaiga: [nepristatyta]}, tekstas: "Duodu papildomą laiką pristatyti prekę. Jei iki nurodytos dienos jos negausiu, sutartį nutrauksiu ir prašysiu grąžinti visą sumą."}

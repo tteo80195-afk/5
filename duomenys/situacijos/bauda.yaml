@@ -420,7 +420,7 @@ dokumentai:
       - "Prašau pripažinti, kad šio mokesčio mokėti neprivalau. Reikalavimo suma: {{suma}}."
       - {kai: {kitur: [ne]}, tekstas: "Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje."}
       - {kai: {kitur: [taip]}, tekstas: "Šį ginčą jau nagrinėja teismas arba kita institucija."}
-    priedai: [Mano pretenzija įmonei, Įmonės atsakymas, Pranešimo ir ženklų nuotraukos]
+    priedai: [Mano pretenzija įmonei, {kai: {rasei_aikstelei: [atsisake]}, tekstas: Įmonės atsakymas}, Pranešimo ir ženklų nuotraukos]
     kaip_pateikti: ["Pateik internetu per vtis.lt. Vilniuje atneštų dokumentų nepriima.", "Pridėk įrodymą, kad pirma rašei įmonei."]
 telefonai:
   - id: istaigai

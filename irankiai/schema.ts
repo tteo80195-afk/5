@@ -37,7 +37,7 @@ export const situacijaSchema = z.strictObject({
   }).refine((p) => !p.terminas || (p.skubu && p.praejo), 'pabaigai su terminu reikia antraščių skubu ir praejo')),
   veiksmai: z.array(z.strictObject({
     id, kai: salyga.optional(), kada: z.enum(['dabar', 'siandien', 'savaite', 'veliau']), tekstas,
-    kaip: z.array(tekstas).optional(), iki: z.array(id).min(1).optional(), praejus: tekstas.optional(), palauk: z.boolean().optional(), skaiciuokle: z.boolean().optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
+    kaip: z.array(tekstas).optional(), iki: z.array(id).min(1).optional(), praejus: tekstas.optional(), palauk: z.boolean().optional(), skaiciuokle: z.enum(['atleidimas', 'netesybos']).optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
   })),
   terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: id, teiginys: id, praleidus: tekstas, atsarga: z.strictObject({ nuo: id, tekstas }).optional(), neperkelti: z.boolean().optional(), istaigoje: z.boolean().optional(), kito: z.boolean().optional() })),
   dokumentai: z.array(z.strictObject({
@@ -50,7 +50,7 @@ export const situacijaSchema = z.strictObject({
     gavejas: z.array(tekstas).min(1), antraste: tekstas, paantraste: tekstas,
     pastraipos: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), skyrius: tekstas.optional(), tekstas: tekstas.optional(),
       sarasas: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), tekstas })])).optional() })])).min(2),
-    priedai: z.array(tekstas).optional(), kaip_pateikti: z.array(tekstas).min(1),
+    priedai: z.array(z.union([tekstas, z.strictObject({ kai: salyga, tekstas })])).optional(), kaip_pateikti: z.array(tekstas).min(1),
   })),
   telefonai: z.array(z.strictObject({ id, kai: salyga.optional(), kam: id, tikslas: tekstas, sakyk: z.array(tekstas).min(1), klausk: z.array(tekstas).min(1), uzsirasyk: z.array(tekstas).min(1) })),
   klaidos: z.array(salyginis).min(3), teisininkas: z.array(salyginis).min(1),

@@ -35,12 +35,14 @@ export function suformatuok(laukas: Laukas, reiksme: string | undefined): string
 /** „Darbo kodeksas“, „220 str. 2 d.“ → „Darbo kodekso 220 straipsnio 2 dalis“; neįprastą įrašą palieka sutrumpintą. */
 export function aktoNuoroda(aktas: string, straipsnis?: string | null): string {
   if (!straipsnis) return aktas;
-  const m = /^([\d.()]+) str\.(?: (\d+) d\.)?(?: (\d+) p\.)?$/.exec(straipsnis);
-  const kilm = aktas.replace(/kodeksas$/, 'kodekso').replace(/įstatymas$/, 'įstatymo').replace(/aprašas$/, 'aprašo').replace(/taisyklės$/, 'taisyklių');
-  if (!m || kilm === aktas) return `${aktas}, ${straipsnis}`;
-  const [, str, d, p] = m;
-  const zodziai = p && d ? `${str} straipsnio ${d} dalies ${p} punktas` : d ? `${str} straipsnio ${d} dalis` : p ? `${str} straipsnio ${p} punktas` : `${str} straipsnis`;
-  return `${kilm} ${zodziai}`;
+  const kilm = aktas.replace(/ \([A-ZĄČĘĖĮŠŲŪŽ]+\)$/, '').replace(/kodeksas$/, 'kodekso').replace(/^Civilinis /, 'Civilinio ').replace(/įstatymas$/, 'įstatymo').replace(/aprašas$/, 'aprašo').replace(/taisyklės$/, 'taisyklių');
+  const dalys = straipsnis.split('; ').map((x) => {
+    const m = /^([\d.()–]+) str\.(?: (\d+(?:(?:–| ir )\d+)?) d\.)?(?: (\d+) p\.)?$/.exec(x);
+    if (!m) return undefined;
+    const [, str, d, p] = m;
+    return p && d ? `${str} straipsnio ${d} dalies ${p} punktas` : d ? `${str} straipsnio ${d} ${/\D/.test(d) ? 'dalys' : 'dalis'}` : p ? `${str} straipsnio ${p} punktas` : `${str} ${str!.includes('–') ? 'straipsniai' : 'straipsnis'}`;
+  });
+  return kilm === aktas || dalys.includes(undefined) ? `${aktas}, ${straipsnis}` : `${kilm} ${dalys.join(' ir ')}`;
 }
 
 /** „1234.5“ → „1 234,50 Eur“; netikėtą įrašą palieka tokį, kokį parašė žmogus. */
@@ -92,7 +94,7 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
       `${d.siuntejo_vaidmuo ? 'Adresas: ' : ''}${yra('adresas') ?? TUSCIA}`,
       ...[yra('telefonas') && `Tel. ${yra('telefonas')}`, yra('pastas') && `El. paštas ${yra('pastas')}`].filter((x): x is string => !!x)],
     gavejas: d.gavejas.map(t), antraste: d.antraste, paantraste: t(d.paantraste), data: dataZodziais(siandiena),
-    turinys, priedai: (d.priedai ?? []).map(t), parasas: yra('vardas') ?? TUSCIA,
+    turinys, priedai: (d.priedai ?? []).filter((e) => typeof e === 'string' || rodyti(e)).map((e) => t(typeof e === 'string' ? e : e.tekstas)), parasas: yra('vardas') ?? TUSCIA,
   };
 }
 

@@ -16,8 +16,8 @@ export function NetesybuSkaiciuokle({ diena }: { diena: string | undefined }) {
   const klaida = [vdu, skola].some((x) => x.trim() && !(skaicius(x) > 0)) ? 'Sumą rašyk skaičiais, pavyzdžiui, 1500.' : turejo > iki ? 'Ši diena dar neatėjo. Rašyk dieną, kurią jau turėjo sumokėti.' : '';
   const r = !klaida && v > 0 && s > 0 && arData(turejo) && turejo < iki ? skaiciuokNetesybas({ vdu: v, skola: s, turejo, iki }) : undefined;
   return (
-    <section id="skaiciuokle" tabIndex={-1} class="skaiciuokle" aria-labelledby="sk-h">
-      <h2 id="sk-h">Kiek dar priklauso už vėlavimą</h2>
+    <section id="netesybos" tabIndex={-1} class="skaiciuokle" aria-labelledby="nt-h">
+      <h2 id="nt-h">Kiek dar priklauso už vėlavimą</h2>
       <p>Jei darbas baigėsi, o su tavimi neatsiskaitė, be skolos priklauso ir netesybos. Tai papildomi pinigai už uždelstą laiką.</p>
       <div class="skaiciai">
         <div>

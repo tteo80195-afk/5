@@ -156,7 +156,7 @@ dokumentai:
       - {id: imone, etikete: Elektros ar šilumos įmonė, pvz: UAB „Pavyzdys“}
       - {id: kodas, etikete: Mokėtojo kodas (iš sąskaitos), pvz: "1234567"}
       - {id: data, etikete: Kada pirmą kartą rašei įmonei, tipas: data, is: rasei_data}
-      - {id: atsakymas, etikete: Ką atsakė įmonė, tipas: ilgas, pvz: "Atsakė, kad viskas teisinga, bet nepaaiškino rodmenų."}
+      - {id: atsakymas, kai: {ne: {ar_rasei: [tyli]}}, etikete: Ką atsakė įmonė, tipas: ilgas, pvz: "Atsakė, kad viskas teisinga, bet nepaaiškino rodmenų."}
       - {id: esme, etikete: Kas neteisinga sąskaitoje, tipas: ilgas, pvz: "Sąskaitoje nurodyti rodmenys didesni, nei rodo skaitiklis."}
       - {id: suma, etikete: Dėl kokios sumos ginčijiesi (eurais), tipas: suma, pvz: "120"}
     gavejas: [Valstybinei energetikos reguliavimo tarybai, "vartotojams@vert.lt"]
@@ -165,11 +165,12 @@ dokumentai:
     pastraipos:
       - "Ginčijuosi su įmone {{imone}}. Mano mokėtojo kodas: {{kodas}}."
       - "Į įmonę raštu kreipiausi {{data}}."
-      - "Įmonės atsakymas: {{atsakymas}}"
+      - {kai: {ne: {ar_rasei: [tyli]}}, tekstas: "Įmonės atsakymas: {{atsakymas}}"}
+      - {kai: {ar_rasei: [tyli]}, tekstas: "Atsakymo negavau."}
       - "Kas neteisinga: {{esme}}"
       - "Ginčo suma: {{suma}}."
       - "Prašau įpareigoti įmonę perskaičiuoti sąskaitą ir grąžinti permoką, jei ji susidarė."
-    priedai: [Sąskaitų kopijos, Mano raštas įmonei, Įmonės atsakymas, Skaitiklio nuotraukos]
+    priedai: [Sąskaitų kopijos, Mano raštas įmonei, {kai: {ne: {ar_rasei: [tyli]}}, tekstas: Įmonės atsakymas}, Skaitiklio nuotraukos]
     kaip_pateikti: ["Paskambink į VERT ir paklausk, kurią formą pildyti.", "Internetu reikia el. parašo arba prisijungimo per valdžios vartus."]
   - id: savivaldybei
     kai: {pabaiga: [sunku], uz_ka_p: [sildymas, abu]}

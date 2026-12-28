@@ -50,4 +50,4 @@
 - [x] Plane matyti, ką žmogus atsakė (taip lengviau pastebėti klaidą)
 - [x] Seniai tikrintas teiginys pats pasako, kad jį reikia pasitikrinti iš naujo
 - [ ] Terminai, kurie dabar „pasitikrink“, dar kartą ieškoti atidaromuose šaltiniuose
-- [ ] Visi dokumentai perskaityti užpildyti, kiekvienai pabaigai
+- [x] Visi dokumentai perskaityti užpildyti, kiekvienai pabaigai

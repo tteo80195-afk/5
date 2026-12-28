@@ -58,6 +58,9 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 - Nuo „šiandien“ skaičiuojamas terminas išsaugotame plane kasdien slinko pirmyn. Dabar skaičiuojama nuo dienos, kai atsakyta.
 - Avarijos vietoje ir ką tik mirus artimajam nebuvo rodoma suskaičiuota data. Dabar yra.
 - Skundas dėl antstolio visada teigė „paduodu laiku“. Dabar prašo atnaujinti terminą, jei jis praleistas.
+- Raštuose buvo „Civilinis kodekso straipsnis“. Dabar visos nuorodos linksniuojamos teisingai, tai tikrina testas.
+- Kai kita pusė neatsakė, prie priedų vis tiek buvo įrašomas jos atsakymas.
+- Prašyme komisijai ta pati skola buvo prašoma dviem punktais.
 - Tekstai kreipėsi tik į vyrus („prieš siųsdamas“). Perrašyta neutraliai, tai tikrina testas.
 
 ## Turinio auditas (gruodžio 28 d.)

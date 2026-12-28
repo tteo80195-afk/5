@@ -46,8 +46,20 @@ const iKalendoriu = (i: IcsIvykis[], vardas: string) =>
   atsisiusk(new Blob([icsKalendorius(i)], { type: 'text/calendar;charset=utf-8' }), `${vardas}.ics`);
 
 /** Kuri skaičiuoklė tinka šiai bylai. */
-const kuriSkaiciuokle = (b: Byla): 'atleidimas' | 'netesybos' | undefined =>
-  b.situacija === 'atleido' ? (atleidimoDuomenys(b.atsakymai) && 'atleidimas') : b.situacija === 'nesumokejo' && b.atsakymai.padetis === 'isejau' ? 'netesybos' : undefined;
+/** Diena, kurią turėjo atsiskaityti, jei netesybos šiam žmogui gali priklausyti. */
+const netesybuDiena = (b: Byla): string | undefined => {
+  const a = b.atsakymai;
+  if (b.situacija === 'nesumokejo') return a.padetis === 'isejau' ? a.diena ?? '' : undefined;
+  if (b.situacija !== 'atleido' || !(a.kaip === 'pats' ? a.pasirasei === 'susitarima' : a.tikslas === 'sutinku')) return undefined;
+  const diena = (a.kaip === 'pats' ? a.paskutine_s : a.paskutine) ?? '';
+  // Kol darbas nesibaigė, vėluoti dar nėra ko.
+  return arData(diena) && diena >= siandien() ? undefined : diena;
+};
+const skaiciuokles = (b: Byla) => ({ atleidimas: b.situacija === 'atleido' && !!atleidimoDuomenys(b.atsakymai), netesybos: netesybuDiena(b) !== undefined });
+const SKAICIUOKLES = {
+  atleidimas: { id: 'skaiciuokle', skyrius: 'Įspėjimas ir išeitinė', nuoroda: 'Mes jau suskaičiavome: žiūrėk rezultatą' },
+  netesybos: { id: 'netesybos', skyrius: 'Kiek priklauso už vėlavimą', nuoroda: 'Suskaičiuok, kiek priklauso' },
+};
 
 export function PlanoEkranas({ bylosId }: { bylosId: string }) {
   const b = useBusena().bylos.find((x) => x.id === bylosId);
@@ -65,8 +77,8 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
   /** Tolimas terminas (metai banko klaidai ginčyti) prie „skambink dabar“ tik klaidintų, kad laiko yra. */
   const artimiausias = p.terminai.find((t) => t.tipas === 'data' && !t.aprasas.kito && !b.atlikta.includes(`t:${t.aprasas.id}`) && terminoBukle(t.rezultatas!.data, siandien()).liko <= 100);
   const seniausias = p.teiginiai.filter((t) => arSenas(t, siandien())).map((t) => t.data).sort()[0];
-  const skaiciuokle = kuriSkaiciuokle(b);
-  const skyriai: [string, string][] = [['terminai', 'Terminai'], ...(skaiciuokle ? [['skaiciuokle', skaiciuokle === 'atleidimas' ? 'Įspėjimas ir išeitinė' : 'Kiek priklauso už vėlavimą'] as [string, string]] : []), ['dokumentai', 'Dokumentai'], ['telefonu', 'Ką sakyti telefonu'], ['klaidos', 'Dažnos klaidos'], ['teisininkas', 'Ar reikia teisininko'], ['saltiniai', 'Šaltiniai']];
+  const yra = skaiciuokles(b);
+  const skyriai: [string, string][] = [['terminai', 'Terminai'], ...(['atleidimas', 'netesybos'] as const).filter((x) => yra[x]).map((x): [string, string] => [SKAICIUOKLES[x].id, SKAICIUOKLES[x].skyrius]), ['dokumentai', 'Dokumentai'], ['telefonu', 'Ką sakyti telefonu'], ['klaidos', 'Dažnos klaidos'], ['teisininkas', 'Ar reikia teisininko'], ['saltiniai', 'Šaltiniai']];
   return (
     <article class="planas">
       <p class="kelrodis">
@@ -126,8 +138,8 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
         </section>
       </div>
 
-      {skaiciuokle === 'atleidimas' && <AtleidimoSkaiciuokle atsakymai={b.atsakymai} />}
-      {skaiciuokle === 'netesybos' && <NetesybuSkaiciuokle diena={b.atsakymai.diena} />}
+      {yra.atleidimas && <AtleidimoSkaiciuokle atsakymai={b.atsakymai} />}
+      {yra.netesybos && <NetesybuSkaiciuokle diena={netesybuDiena(b)} />}
 
       <section id="dokumentai" tabIndex={-1} aria-labelledby="d-h">
         <h2 id="d-h">Dokumentai</h2>
@@ -193,7 +205,7 @@ function VeiksmoEilute({ v, b, p }: { v: PlanoVeiksmas; b: Byla; p: Planas }) {
         {v.pastaba && <p class="veiksmo-terminas">{v.pastaba}</p>}
         {i && <KontaktasSpaudai i={i} vardas />}
         {v.kaip && (v.kaip.length > 1 ? <ol>{v.kaip.map((x) => <li key={x}>{x}</li>)}</ol> : <p class="kaip">{v.kaip[0]}</p>)}
-        {v.skaiciuokle && kuriSkaiciuokle(b) && <p class="kaip"><a href={`#/byla/${b.id}`} onClick={slink('skaiciuokle')}>{kuriSkaiciuokle(b) === 'atleidimas' ? 'Mes jau suskaičiavome: žiūrėk rezultatą' : 'Suskaičiuok, kiek priklauso'}</a></p>}
+        {v.skaiciuokle && skaiciuokles(b)[v.skaiciuokle] && <p class="kaip"><a href={`#/byla/${b.id}`} onClick={slink(SKAICIUOKLES[v.skaiciuokle].id)}>{SKAICIUOKLES[v.skaiciuokle].nuoroda}</a></p>}
         {(dok || v.telefonas) && (
           <div class="mygtukai">
             {dok && <a class="mygtukas" href={`#/byla/${b.id}/dok/${dok.id}`}><Ikona v="dokumentas" />Paruošti: {dok.pavadinimas}</a>}

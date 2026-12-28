@@ -220,7 +220,7 @@ test('netesybų skaičiuoklė: suma iškart, klaidos paaiškinamos, sumos neišs
   await page.clock.setFixedTime(new Date('2026-12-28T10:00:00+02:00'));
   await suBusena(page, { bylos: [{ situacija: 'nesumokejo', atsakymai: { padetis: 'isejau', diena: '2026-10-28', prasei: 'atsisake' } }] });
   await page.goto('/#/byla/t0');
-  const sk = page.locator('#skaiciuokle');
+  const sk = page.locator('#netesybos');
   await sk.getByLabel(/Vidutinis mėnesio atlyginimas/).fill('2000');
   await sk.getByLabel('Kiek liko skolingi').fill('500');
   await expect(sk).toContainText('Apie 1\u00a0000,00\u00a0Eur');

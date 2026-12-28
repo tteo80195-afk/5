@@ -209,14 +209,14 @@ veiksmai:
     dokumentas: dgk-prasymas
     teiginiai: [atleido-59-kam-negalima]
   - id: apsauga-ilgesnis
-    skaiciuokle: true
+    skaiciuokle: atleidimas
     kai: {apsauga: [nestumas, vaikas3, tevystes, vaikas14, negalia, sunki, pensija2], kaip: [nera_darbo]}
     kada: siandien
     tekstas: "Patikrink, ar įspėjo laiku. Tau įspėjimo laikas trigubas: 3 mėnesiai."
     kaip: ["Jei dirbai trumpiau nei metus: 6 savaitės."]
     teiginiai: [atleido-57-ispejimas-trigubas, atleido-57-trigubas-placiau]
   - id: apsauga-dvigubas
-    skaiciuokle: true
+    skaiciuokle: atleidimas
     kai: {apsauga: [pensija5], kaip: [nera_darbo], ne: {apsauga: [nestumas, vaikas3, tevystes, vaikas14, negalia, sunki, pensija2]}}
     kada: siandien
     tekstas: "Patikrink, ar įspėjo laiku. Tau įspėjimo laikas dvigubas: 2 mėnesiai."
@@ -229,7 +229,7 @@ veiksmai:
     kaip: ["Ji nusikelia į pirmą darbo dieną po ligos ar atostogų."]
     teiginiai: [atleido-65-liga]
   - id: ispejimas
-    skaiciuokle: true
+    skaiciuokle: atleidimas
     kai: {kaip: [nera_darbo], apsauga: [sergu, ne], ne: {apsauga: [nestumas, vaikas3, tevystes, vaikas14, negalia, sunki, pensija2, pensija5]}}
     kada: siandien
     tekstas: "Patikrink, ar įspėjo laiku: prieš 1 mėnesį. Jei dirbai trumpiau nei metus, prieš 2 savaites."
@@ -259,13 +259,13 @@ veiksmai:
     tekstas: "Paskutinę darbo dieną patikrink, ar gavai visus pinigus: algą, pinigus už atostogas ir išeitinę, jei priklauso."
     teiginiai: [atleido-146-atsiskaitymas, atleido-atostogos-kompensacija]
   - id: iseitine-57
-    skaiciuokle: true
+    skaiciuokle: atleidimas
     kai: {kaip: [nera_darbo]}
     kada: savaite
     tekstas: "Patikrink išeitinę: 2 vidutiniai atlyginimai. Jei dirbai trumpiau nei metus, pusė atlyginimo."
     teiginiai: [atleido-57-iseitine]
   - id: iseitine-59
-    skaiciuokle: true
+    skaiciuokle: atleidimas
     kai: {kaip: [valia]}
     kada: savaite
     tekstas: "Patikrink išeitinę: ne mažiau kaip 6 vidutiniai atlyginimai."
@@ -275,6 +275,12 @@ veiksmai:
     kada: savaite
     tekstas: "Išeitinė šiuo atveju nepriklauso. Alga ir pinigai už atostogas vis tiek priklauso."
     teiginiai: [atleido-58-kalte-iseitine, atleido-36-isbandymas]
+  - id: netesybos
+    skaiciuokle: netesybos
+    kai: {pabaiga: [atsiskaitymas, susitarimas]}
+    kada: savaite
+    tekstas: "Jei paskutinę dieną sumokėjo ne viską, reikalauk ir netesybų. Tai papildomi pinigai už uždelstą laiką."
+    teiginiai: [nesumokejo-147-netesybos, nesumokejo-147-netesybos-maza-suma]
   - id: dgk-pinigai
     iki: [dgk-pinigai, dgk-susitarimas]
     kai: {pabaiga: [atsiskaitymas, susitarimas]}
@@ -335,13 +341,14 @@ dokumentai:
       - {id: atleidimas, etikete: Paskutinė darbo diena, tipas: data, is: paskutine}
       - {id: suzinojau, etikete: Kada sužinojai apie atleidimą, tipas: data, is: kada, neprivalomas: true}
       - {id: aplinkybes, etikete: "Kas nutiko, savais žodžiais", tipas: ilgas, pvz: "Vadovas pasakė, kad nuo rytojaus nedirbu. Priežasties raštu nedavė."}
-      - {id: suma, etikete: Kiek pinigų tau liko skolingi (eurais), tipas: suma, pvz: "850", neprivalomas: true, pagalba: "Jei nežinai, palik tuščią."}
+      - {id: suma, etikete: Kiek pinigų tau liko skolingi (eurais), tipas: suma, pvz: "850", neprivalomas: {pabaiga: [gincyk]}, pagalba: "Jei tikslios sumos nežinai, rašyk apytikslę. Skaičiavimą paprašysime pateikti darbdavį."}
       - {id: velavimas, kai: {bukle: [praejo, abejotina, nezinoma]}, etikete: Kodėl nespėjai kreiptis laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą, pavyzdžiui, gydytojo pažymą.", neprivalomas: {bukle: [nezinoma]}}
       - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000, pagalba: "Komisija prašo ją nurodyti."}
       - {id: posedis, etikete: Kaip nori dalyvauti, tipas: pasirinkimas, neprivalomas: true, variantai: [{id: nuotoliu, tekstas: Noriu prisijungti vaizdo skambučiu}, {id: atvyksiu, tekstas: Atvyksiu į posėdį}, {id: rastu, tekstas: "Nedalyvausiu, spręskite pagal dokumentus"}]}
       - {id: valstybes, kai: {kaip: [valia]}, etikete: Ar darbdavys yra valstybės ar savivaldybės įstaiga, tipas: pasirinkimas, neprivalomas: true, pagalba: "Pavyzdžiui, mokykla, poliklinika, savivaldybės įmonė.", variantai: [{id: taip, tekstas: Taip}, {id: ne, tekstas: Ne arba nežinau}]}
       - {id: grizti, kai: {pabaiga: [gincyk]}, etikete: Ar nori grįžti į šį darbą, tipas: pasirinkimas, variantai: [{id: taip, tekstas: Noriu grįžti}, {id: ne, tekstas: "Nenoriu, prašau kompensacijos"}]}
       - {id: uz_ka, kai: {pabaiga: [atsiskaitymas, susitarimas]}, etikete: Už ką nesumokėjo, tipas: ilgas, pvz: "alga už gruodį, 12 nepanaudotų atostogų dienų"}
+      - {id: netesybos, kai: {pabaiga: [atsiskaitymas, susitarimas]}, etikete: Kiek netesybų susidarė (eurais), tipas: suma, neprivalomas: true, pvz: "1500", pagalba: "Sumą parodys plano skaičiuoklė „Kiek dar priklauso už vėlavimą“."}
     gavejas: [Darbo ginčų komisijai, "prie Valstybinės darbo inspekcijos", "Atsakovas: {{darbdavys}}, juridinio asmens kodas {{darbdavio_kodas}}, {{darbdavio_adresas}}"]
     antraste: PRAŠYMAS
     paantraste: DĖL DARBO GINČO IŠNAGRINĖJIMO
@@ -356,8 +363,10 @@ dokumentai:
       - {kai: {pabaiga: [gincyk], kaip: [valia]}, tekstas: "Prašau patikrinti, ar darbdavys turėjo pagrįstą priežastį mane atleisti {{str:atleido-59-darbdavio-valia}}."}
       - {kai: {pabaiga: [gincyk], kaip: [valia], valstybes: [taip]}, tekstas: "Darbdavys yra valstybės ar savivaldybės įstaiga arba įmonė, todėl darbdavio valia manęs atleisti negalėjo {{str:atleido-59-kam-negalima}}."}
       - {kai: {pabaiga: [gincyk], apsauga: [nestumas], ne: {kaip: [isbandymas]}}, tekstas: "Atleidimo metu man galiojo apsauga dėl nėštumo ar kūdikio {{str:atleido-61-nestumas}}."}
-      - {kai: {pabaiga: [gincyk], apsauga: [vaikas3, tevystes], kaip: [nera_darbo]}, tekstas: "Atleidimo metu auginau vaiką iki 3 metų, todėl šiuo pagrindu manęs atleisti negalėjo {{str:atleido-61-vaikas-iki-3}}."}
-      - {kai: {pabaiga: [gincyk], apsauga: [vaikas3, tevystes], kaip: [neaisku]}, tekstas: "Atleidimo metu auginau vaiką iki 3 metų. Prašau patikrinti, ar dėl to manęs nebuvo draudžiama atleisti {{str:atleido-61-vaikas-iki-3}}."}
+      - {kai: {pabaiga: [gincyk], apsauga: [vaikas3], kaip: [nera_darbo]}, tekstas: "Atleidimo metu auginau vaiką iki 3 metų, todėl šiuo pagrindu manęs atleisti negalėjo {{str:atleido-61-vaikas-iki-3}}."}
+      - {kai: {pabaiga: [gincyk], apsauga: [tevystes], kaip: [nera_darbo], ne: {apsauga: [vaikas3, nestumas]}}, tekstas: "Atleidimo metu auginau vaiką iki 3 metų, todėl šiuo pagrindu manęs atleisti negalėjo {{str:atleido-61-vaikas-iki-3}}."}
+      - {kai: {pabaiga: [gincyk], apsauga: [vaikas3], kaip: [neaisku]}, tekstas: "Atleidimo metu auginau vaiką iki 3 metų. Prašau patikrinti, ar dėl to manęs nebuvo draudžiama atleisti {{str:atleido-61-vaikas-iki-3}}."}
+      - {kai: {pabaiga: [gincyk], apsauga: [tevystes], kaip: [neaisku], ne: {apsauga: [vaikas3, nestumas]}}, tekstas: "Atleidimo metu auginau vaiką iki 3 metų. Prašau patikrinti, ar dėl to manęs nebuvo draudžiama atleisti {{str:atleido-61-vaikas-iki-3}}."}
       - {kai: {pabaiga: [gincyk], apsauga: [tevystes], kaip: [valia]}, tekstas: "Atleidimo metu man buvo suteiktos nėštumo, tėvystės ar vaiko priežiūros atostogos, todėl darbdavio valia manęs atleisti negalėjo {{str:atleido-61-atostogos-valia}}."}
       - {kai: {pabaiga: [gincyk], apsauga: [nestumas, vaikas3, tevystes, vaikas14, negalia, sunki, pensija2], kaip: [nera_darbo]}, tekstas: "Apie atleidimą mane turėjo įspėti prieš tris kartus ilgesnį laiką {{str:atleido-57-trigubas-placiau}}. Prašau patikrinti, ar tai padarė."}
       - {kai: {pabaiga: [gincyk], apsauga: [pensija5], kaip: [nera_darbo], ne: {apsauga: [nestumas, vaikas3, tevystes, vaikas14, negalia, sunki, pensija2]}}, tekstas: "Apie atleidimą mane turėjo įspėti prieš du kartus ilgesnį laiką {{str:atleido-57-ispejimas-dvigubas}}. Prašau patikrinti, ar tai padarė."}
@@ -371,9 +380,10 @@ dokumentai:
           - {kai: {pabaiga: [gincyk], grizti: [ne]}, tekstas: "Negrąžinti manęs į darbą ir priteisti kompensaciją, kurią nustato Darbo kodeksas."}
           - {kai: {pabaiga: [gincyk], ne: {grizti: [taip, ne]}}, tekstas: "Grąžinti mane į darbą, o jei negrąžinate, priteisti kompensaciją, kurią nustato Darbo kodeksas."}
           - {kai: {pabaiga: [gincyk]}, tekstas: "Priteisti vidutinį darbo užmokestį už laiką, kurį dėl neteisėto atleidimo negaliu dirbti."}
-          - {jei: suma, tekstas: "Priteisti nesumokėtą sumą: {{suma}}."}
-          - {kai: {pabaiga: [atsiskaitymas, susitarimas]}, tekstas: "Priteisti pinigus, kuriuos turėjau gauti paskutinę darbo dieną {{str:atleido-146-atsiskaitymas}}. Darbdavys nesumokėjo už: {{uz_ka}}"}
+          - {kai: {pabaiga: [gincyk]}, jei: suma, tekstas: "Priteisti nesumokėtą sumą: {{suma}}."}
+          - {kai: {pabaiga: [atsiskaitymas, susitarimas]}, tekstas: "Priteisti {{suma}}. Tai pinigai, kuriuos turėjau gauti paskutinę darbo dieną {{str:atleido-146-atsiskaitymas}}. Darbdavys nesumokėjo už: {{uz_ka}}"}
           - {kai: {pabaiga: [atsiskaitymas, susitarimas]}, tekstas: "Priteisti netesybas už tai, kad vėluoja atsiskaityti {{str:nesumokejo-147-netesybos}}."}
+          - {kai: {pabaiga: [atsiskaitymas, susitarimas]}, jei: netesybos, tekstas: "Netesybas skaičiuoti iki visiško atsiskaitymo. Šio prašymo dieną jos sudaro {{netesybos}}."}
           - "Įpareigoti darbdavį pateikti komisijai mano darbo sutartį, įsakymą dėl atleidimo ir sumų skaičiavimą."
       - "Pinigus prašau pervesti į sąskaitą {{saskaita}}."
       - {skyrius: Kiti prašymai}
