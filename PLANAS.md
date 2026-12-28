@@ -43,5 +43,11 @@
 - [x] Nuotraukos 390x844 ir 1440x900, peržiūrėtos akimis
 
 ## 6. Turinio tikslumas
-- [ ] Kiekvienas plano sakinys sulygintas su teiginiu, kuriuo remiasi
-- [ ] Rasti neatitikimai pataisyti, spragos užrašytos
+- [x] Kiekvienas plano sakinys sulygintas su teiginiu, kuriuo remiasi
+- [x] Rasti neatitikimai pataisyti, spragos užrašytos
+
+## 7. Pasitikėjimas ir patogumas
+- [ ] Plane matyti, ką žmogus atsakė (taip lengviau pastebėti klaidą)
+- [ ] Seniai tikrintas teiginys pats pasako, kad jį reikia pasitikrinti iš naujo
+- [ ] Terminai, kurie dabar „pasitikrink“, dar kartą ieškoti atidaromuose šaltiniuose
+- [ ] Visi dokumentai perskaityti užpildyti, kiekvienai pabaigai

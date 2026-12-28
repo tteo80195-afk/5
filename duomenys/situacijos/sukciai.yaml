@@ -44,7 +44,7 @@ klausimai:
     tipas: data
     riba: praeitis
     i: "pabaiga:gincas"
-    nezinau: "pabaiga:gincas"
+    nezinau: "pabaiga:gincas_pirma"
   dokumentas:
     klausimas: Ar atidavei ir asmens dokumento nuotrauką ar asmens kodą?
     atsakymai:
@@ -65,6 +65,9 @@ pabaigos:
   gincas:
     antraste: Kreipkis į Lietuvos banką, tai nemokama
     santrauka: Banko „ne“ dar ne pabaiga. Lietuvos bankas gali patikrinti, ar atsisakyta teisingai.
+  gincas_pirma:
+    antraste: "Pirma parašyk skundą bankui, tada Lietuvos bankui"
+    santrauka: "Skambučio neužtenka, reikia rašto. Kai bankas atsisakys arba neatsakys, Lietuvos bankas ginčą nagrinės nemokamai."
   duomenys:
     antraste: Blokuok viską dabar, kol pinigai vietoje
     santrauka: Jei suspėsi užblokuoti kortelę ir prisijungimą, pinigų gali ir neprarasti.
@@ -80,7 +83,7 @@ veiksmai:
     kur: bankas
     teiginiai: [sukciai-pirmas-zingsnis]
   - id: nutrauk
-    kai: {ne: {pabaiga: [gincas]}}
+    kai: {ne: {pabaiga: [gincas, gincas_pirma]}}
     kada: dabar
     tekstas: Nutrauk bet kokį ryšį su sukčiumi. Nieko nebespausk ir nieko nebetvirtink.
     teiginiai: [sukciai-pirmas-zingsnis]
@@ -137,21 +140,21 @@ veiksmai:
     kur: bankas
     teiginiai: [sukciai-pats-pervede]
   - id: skundas-pries-lb
-    kai: {pabaiga: [gincas], skundo_data: [nezinau]}
+    kai: {pabaiga: [gincas_pirma]}
     kada: siandien
     tekstas: Pirma nusiųsk bankui rašytinį skundą. Be jo Lietuvos bankas ginčo gali nepriimti.
     dokumentas: pretenzija-bankui
     kur: bankas
     teiginiai: [sukciai-bankas-atsako]
   - id: lb-veliau
-    kai: {pabaiga: [gincas], skundo_data: [nezinau]}
+    kai: {pabaiga: [gincas_pirma]}
     kada: veliau
     tekstas: "Į Lietuvos banką kreipkis, kai bankas atsakys arba kai per 15 darbo dienų neatsakys."
     dokumentas: kreipimasis-lb
     kur: lietuvos-bankas
     teiginiai: [sukciai-bankas-atsako, sukciai-lb-gincas-terminas, sukciai-lb-gincas-nemokamai]
   - id: lb
-    kai: {pabaiga: [gincas], ne: {skundo_data: [nezinau]}}
+    kai: {pabaiga: [gincas]}
     kada: savaite
     tekstas: "Pateik prašymą Lietuvos bankui {t:sukciai-lb-gincas-terminas} nuo tada, kai parašei skundą bankui."
     kaip: ["Pridėk savo skundą, banko atsakymą ir sąskaitos išrašą.", "Parašyk paprastai: kas nutiko, kada ir kiek prašai grąžinti."]
@@ -159,12 +162,12 @@ veiksmai:
     kur: lietuvos-bankas
     teiginiai: [sukciai-lb-gincas-nemokamai]
   - id: neatsargumas
-    kai: {kas: [ne_as], pabaiga: [gincas, neautorizuota]}
+    kai: {kas: [ne_as], pabaiga: [gincas, gincas_pirma, neautorizuota]}
     kada: savaite
     tekstas: "Aprašyk, kaip tave apgavo. Jei bankas sako, kad elgeisi labai neatsargiai, tą turi įrodyti jis."
     teiginiai: [sukciai-didelis-neatsargumas]
   - id: pats-gincas
-    kai: {kas: [pats], pabaiga: [gincas]}
+    kai: {kas: [pats], pabaiga: [gincas, gincas_pirma]}
     kada: siandien
     tekstas: "Surašyk, kada pranešei bankui ir ką jis padarė, kad sustabdytų pavedimą."
     kaip: ["Kai pinigus pervedi savo ranka, bankas paprastai neprivalo jų grąžinti.", "Todėl svarbiausia parodyti, kad bankas delsė arba nesureagavo į tavo skambutį."]
@@ -206,7 +209,7 @@ terminai:
   - {id: lb-gincas, kai: {pabaiga: [gincas]}, pavadinimas: Kreiptis į Lietuvos banką, nuo: skundo_data, teiginys: sukciai-lb-gincas-terminas, praleidus: "Lietuvos bankas gali ginčo nebepriimti. Pasitark su teisininku dėl teismo."}
 dokumentai:
   - id: pretenzija-bankui
-    kai: {pabaiga: [neautorizuota, gincas]}
+    kai: {pabaiga: [neautorizuota, gincas, gincas_pirma]}
     pavadinimas: Prašymas bankui grąžinti pinigus
     paaiskinimas: Raštas bankui dėl mokėjimo, kurio nepatvirtinai arba dėl kurio nesutari.
     laukai:
@@ -275,7 +278,7 @@ dokumentai:
     priedai: [Žinučių ir pokalbių nuotraukos, Sąskaitos išrašas]
     kaip_pateikti: ["Atidaryk epolicija.lt, prisijunk ir įklijuok šį tekstą.", "Jei internetu nepavyksta, nueik į artimiausią komisariatą.", "Užsirašyk pareiškimo numerį. Jo prašys bankas."]
   - id: kreipimasis-lb
-    kai: {pabaiga: [gincas]}
+    kai: {pabaiga: [gincas, gincas_pirma]}
     pavadinimas: Kreipimasis į Lietuvos banką
     paaiskinimas: Prašymas išspręsti tavo ginčą su banku.
     laukai:
@@ -297,7 +300,7 @@ dokumentai:
     kaip_pateikti: ["Lietuvos banko puslapyje pasirink ginčų sprendimą ir užpildyk formą. Šį tekstą gali įklijuoti.", "Pridėk skundą bankui ir jo atsakymą."]
 telefonai:
   - id: bankui
-    kai: {ne: {pabaiga: [gincas, duomenys]}}
+    kai: {ne: {pabaiga: [gincas, gincas_pirma, duomenys]}}
     kam: bankas
     tikslas: Skambutis bankui
     sakyk: ["Laba diena. Mane apgavo sukčiai. Prašau tuoj pat užblokuoti mano kortelę ir interneto banką.", "Prašau sustabdyti mokėjimą. Pasakysiu datą, sumą ir gavėją."]
@@ -311,7 +314,7 @@ telefonai:
     klausk: ["Ar viskas jau užblokuota?", "Kada ir kaip gausiu naują kortelę?", "Koks mano kreipimosi numeris?"]
     uzsirasyk: [Skambučio laikas, Darbuotojo vardas, Kreipimosi numeris]
   - id: lb
-    kai: {pabaiga: [gincas]}
+    kai: {pabaiga: [gincas, gincas_pirma]}
     kam: lietuvos-bankas
     tikslas: Klausimas Lietuvos bankui
     sakyk: ["Laba diena. Bankas atsisakė grąžinti pinigus, kuriuos paėmė sukčiai. Noriu pateikti prašymą dėl ginčo."]
@@ -322,7 +325,7 @@ klaidos:
   - {tekstas: "Laukti iki ryto. Kuo greičiau praneši, tuo didesnė galimybė sustabdyti pinigus.", teiginiai: [sukciai-pirmas-zingsnis]}
   - {tekstas: "Mokėti tam, kas žada atgauti prarastus pinigus.", teiginiai: [sukciai-nemoketi-dar]}
   - {tekstas: "Ištrinti susirašinėjimą iš gėdos. Tai svarbiausias įrodymas."}
-  - {kai: {kas: [ne_as], pabaiga: [neautorizuota, gincas]}, tekstas: "Patikėti, kad patvirtinus kodu jau nieko nebepadarysi. Kartais mokėjimas vis tiek pripažįstamas nepatvirtintu.", teiginiai: [sukciai-pin-nereiskia-sutikimo]}
+  - {kai: {kas: [ne_as], pabaiga: [neautorizuota, gincas, gincas_pirma]}, tekstas: "Patikėti, kad patvirtinus kodu jau nieko nebepadarysi. Kartais mokėjimas vis tiek pripažįstamas nepatvirtintu.", teiginiai: [sukciai-pin-nereiskia-sutikimo]}
 teisininkas:
   - {tekstas: "Praradai didelę sumą ir bankas atsisakė ją grąžinti."}
   - {tekstas: "Tavo vardu paimtas kreditas arba atidaryta sąskaita."}

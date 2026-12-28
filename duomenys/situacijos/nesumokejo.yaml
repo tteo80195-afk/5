@@ -133,8 +133,8 @@ veiksmai:
     kur: antstolis
     teiginiai: [nesumokejo-dgk-isiteisejimas, nesumokejo-antstolis]
 terminai:
-  - {id: dgk-b, pavadinimas: "Prašymas darbo ginčų komisijai (jei bankroto bylos dar nėra)", nuo: diena_b, teiginys: nesumokejo-dgk-terminas, praleidus: "Paklausk administratoriaus ir darbo inspekcijos, ką dar gali padaryti. Garantinio fondo išmokos prašyk vis tiek."}
-  - {id: dgk, pavadinimas: Prašymas darbo ginčų komisijai, nuo: diena, teiginys: nesumokejo-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Dėl vėlesnių mėnesių gal dar nevėlu. Dėl senesnių paprašyk atnaujinti terminą ir paaiškink priežastį."}
+  - {id: dgk-b, kai: {pabaiga: [bankrotas]}, pavadinimas: "Prašymas darbo ginčų komisijai (jei bankroto bylos dar nėra)", nuo: diena_b, teiginys: nesumokejo-dgk-terminas, praleidus: "Paklausk administratoriaus ir darbo inspekcijos, ką dar gali padaryti. Garantinio fondo išmokos prašyk vis tiek."}
+  - {id: dgk, kai: {ne: {pabaiga: [bankrotas]}}, pavadinimas: Prašymas darbo ginčų komisijai, nuo: diena, teiginys: nesumokejo-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Dėl vėlesnių mėnesių gal dar nevėlu. Dėl senesnių paprašyk atnaujinti terminą ir paaiškink priežastį."}
 dokumentai:
   - id: reikalavimas
     kai: {pabaiga: [prasyk]}

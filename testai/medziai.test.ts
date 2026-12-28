@@ -107,6 +107,13 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
     for (const t of tekstai(s).filter((x) => teiginiaiTekste(x).length)) expect(irasykTerminus(t, nepatikrinti.teiginiai)).toContain('nepatikrinome');
   });
 
+  it('terminas skaičiuojamas tik nuo klausimo, kurį žmogus matė', () => {
+    planai.forEach((p, i) => p.terminai.forEach((t) => {
+      const { id, nuo } = t.aprasas;
+      if (nuo !== 'siandien') expect(keliai[i], `${p.pabaigosId}: ${id}`).toHaveProperty([nuo]);
+    }));
+  });
+
   it('dokumentai užsipildo iki galo', () => {
     const bandyk = (dok: Dokumentas, a: Record<string, string>, pab: string) => {
       const r = Object.fromEntries([...SIUNTEJAS, ...dok.laukai].map((l) => [l.id, l.tipas === 'data' ? '2026-12-01' : l.tipas === 'suma' ? '850' : l.tipas === 'pasirinkimas' ? l.variantai![0]!.id : `Reikšmė ${l.id}`]));

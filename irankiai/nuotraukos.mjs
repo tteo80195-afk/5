@@ -13,14 +13,21 @@ const BYLOS = {
   avarija: byla({ situacija: 'eismo-ivykis', atsakymai: { kada: 'vietoje', suzeisti: 'taip' } }),
   mirtis: byla({ situacija: 'mirtis', atsakymai: { kada: 'anksciau', mirties_data: '2026-12-22', rupestis: 'palikimas', skolos: 'nezinau' } }),
   gime: byla({ situacija: 'gime', atsakymai: { ar_gime: 'taip', gimimo_data: '2026-12-20', santuoka: 'ne', kas_tu: 'tetis', darbas: 'taip' } }),
-  saskaita: byla({ situacija: 'saskaita', atsakymai: { beda: 'atjungs', ispejimo_data: '2026-12-23' } }),
+  saskaita: byla({ situacija: 'saskaita', atsakymai: { beda: 'atjunge' } }),
+  bauda: byla({ situacija: 'bauda', atsakymai: { kas: 'valstybe', ka_gavai: 'protokolas', kaip_gavai: 'iteike', protokolo_data: '2026-12-20', kodel_protokolas: 'per_didele' } }),
+  laukiu: byla({ situacija: 'eismo-ivykis', atsakymai: { kada: 'veliau', kaltas: 'kitas', ivykio_data: '2026-12-15', draudikas: 'laukiu' } }),
+  gincas: byla({ situacija: 'sukciai', atsakymai: { kas: 'pats', kada_pats: '2026-12-01', bankas_pats: 'atsisake', skundo_data: 'nezinau' } }),
+  susitarimas: byla({ situacija: 'atleido', atsakymai: { kaip: 'pats', pasirasei: 'susitarima', paskutine_s: '2026-12-22' } }),
+  bankrotas: byla({ situacija: 'nesumokejo', atsakymai: { padetis: 'bankrotas', diena_b: '2026-11-10' } }),
+  toli: byla({ situacija: 'pardavejas', atsakymai: { kur: 'toli' } }),
+  depozitas: byla({ situacija: 'depozitas', atsakymai: { issikraustei: 'taip', nuomotojas: 'imone', priezastis: 'zala', rasei: 'taip', reikalavimo_data: '2026-12-15' } }),
   antstolis: byla({ situacija: 'antstolis', atsakymai: { kas: 'saskaita', ar_data: 'nezinau' } }),
 };
 const ekranai = {
   pradzia: [''], paieska: ['', [], async (p) => { await p.getByRole('searchbox').fill('ismete is darbo'); }],
   'pradzia-terminai': ['', ['atleido']], klausimas: ['#/s/atleido'], data: ['#/s/atleido/1', [], null, { atleido: { atsakymai: { kaip: 'kalte' } } }],
   pavojus: ['#/s/sukciai'], planas: ['#/byla/x1', ['atleido']], 'planas-sukciai': ['#/byla/x2', ['sukciai']],
-  ...Object.fromEntries(['kaimynas', 'avarija', 'mirtis', 'gime', 'saskaita', 'antstolis'].map((k) => [`planas-${k}`, ['#/byla/x1', [k]]])),
+  ...Object.fromEntries(['kaimynas', 'avarija', 'mirtis', 'gime', 'saskaita', 'antstolis', 'bauda', 'laukiu', 'gincas', 'susitarimas', 'bankrotas', 'toli', 'depozitas'].map((k) => [`planas-${k}`, ['#/byla/x1', [k]]])),
   'dokumentas-antstolis': ['#/byla/x1/dok/skundas', ['antstolis']],
   dokumentas: ['#/byla/x1/dok/dgk-prasymas', ['atleido']], bylos: ['#/bylos', ['atleido', 'sukciai']], pagalba: ['#/pagalba'], saltiniai: ['#/saltiniai'], nustatymai: ['#/nustatymai'],
 };

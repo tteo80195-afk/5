@@ -152,7 +152,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .stotele label { min-height: 2.75rem; }
 .veiksmo-kunas { padding-left: 2.4rem; }
 .atlikta label span { text-decoration: line-through; color: var(--svelnus); }
-.atlikta .veiksmo-kunas > ol, .atlikta .veiksmo-kunas > .mygtukai { display: none; }
+.atlikta .veiksmo-kunas > ol, .atlikta .veiksmo-kunas > .kaip, .atlikta .veiksmo-kunas > .mygtukai { display: none; }
 summary { cursor: pointer; min-height: 2.75rem; padding: .55rem 0; color: var(--nuoroda); text-decoration: underline; text-underline-offset: .18em; }
 .saltinis summary { font-size: .9rem; }
 .saltinis summary .zyma { margin-left: .5rem; }

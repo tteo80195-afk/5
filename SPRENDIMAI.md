@@ -19,6 +19,8 @@ Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
 - Fizinių asmenų bankroto taisyklės keičiasi nuo 2027-01-01. Todėl bankroto dokumento nėra, tik nuoroda į teisininką.
 - Gegužės 1 d. ir visas švenčių sąrašas sudėti iš kelių šaltinių, viename oficialiame puslapyje viso sąrašo nemačiau.
 - Ar taisyklė „terminas nukeliamas į kitą darbo dieną“ vienodai taikoma visoms procedūroms, nepatvirtinta. Kai ji taikoma, programa parodo ir pradinę datą.
+- Baudos mokėjimo ir palikimo terminų į kitą darbo dieną nenukeliame. Jei klystume, žmogus tik padarytų anksčiau, nei būtina.
+- Ar vieno mėnesio terminas darbo ginčų komisijai galioja ir tada, kai prašymą išeiti pasirašyti privertė: tai mūsų atsargus spėjimas, ne citata.
 - Ką daryti, kai žmogus miršta namuose po ligos: patikimo šaltinio neradau, todėl siūlome skambinti 112.
 - Ar VERT ginčas nemokamas, ar uždrausta atjungti elektrą žiemą, nuo kokios skolos galima išieškoti iš vienintelio būsto: nepatvirtinta, vartotojui kaip taisyklė nerodoma.
 

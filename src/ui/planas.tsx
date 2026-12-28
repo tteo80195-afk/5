@@ -168,7 +168,7 @@ function VeiksmoEilute({ v, b, p }: { v: Veiksmas; b: Byla; p: Planas }) {
       <label><input type="checkbox" checked={atlikta} onChange={() => perjunk(b, v.id)} /><span>{v.tekstas}</span></label>
       <div class="veiksmo-kunas">
         {i && <KontaktasSpaudai i={i} vardas />}
-        {v.kaip && <ol>{v.kaip.map((x) => <li key={x}>{x}</li>)}</ol>}
+        {v.kaip && (v.kaip.length > 1 ? <ol>{v.kaip.map((x) => <li key={x}>{x}</li>)}</ol> : <p class="kaip">{v.kaip[0]}</p>)}
         {(dok || v.telefonas) && (
           <div class="mygtukai">
             {dok && <a class="mygtukas" href={`#/byla/${b.id}/dok/${dok.id}`}><Ikona v="dokumentas" />Paruošti: {dok.pavadinimas}</a>}

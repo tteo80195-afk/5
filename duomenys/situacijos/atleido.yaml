@@ -20,7 +20,14 @@ klausimai:
     atsakymai:
       - {id: ne, tekstas: "Ne, dar nepasirašiau", i: "pabaiga:nepasirasyk"}
       - {id: prasyma, tekstas: Pasirašiau prašymą išeiti savo noru, i: prasymo_data}
-      - {id: susitarima, tekstas: Pasirašiau šalių susitarimą, i: "pabaiga:susitarimas"}
+      - {id: susitarima, tekstas: Pasirašiau šalių susitarimą, i: paskutine_s}
+  paskutine_s:
+    klausimas: Kuri diena susitarime nurodyta kaip paskutinė?
+    pagalba: Tą dieną darbdavys turi su tavimi atsiskaityti.
+    tipas: data
+    riba: bet_kokia
+    i: "pabaiga:susitarimas"
+    nezinau: "pabaiga:susitarimas"
   prasymo_data:
     klausimas: Kurią dieną atidavei prašymą išeiti?
     tipas: data
@@ -250,6 +257,7 @@ veiksmai:
 terminai:
   - {id: dgk, kai: {pabaiga: [gincyk]}, pavadinimas: Prašymas darbo ginčų komisijai, nuo: kada, teiginys: atleido-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Paprašyk atnaujinti terminą ir paaiškink svarbią priežastį, pavyzdžiui, ligą."}
   - {id: dgk-pinigai, kai: {pabaiga: [atsiskaitymas, gincyk]}, pavadinimas: Prašymas komisijai dėl nesumokėtų pinigų, nuo: paskutine, teiginys: atleido-dgk-terminas-kiti, praleidus: "Vis tiek rašyk komisijai ir paprašyk atnaujinti terminą. Paaiškink, kodėl pavėlavai."}
+  - {id: dgk-susitarimas, kai: {pabaiga: [susitarimas]}, pavadinimas: Prašymas komisijai dėl nesumokėtų pinigų, nuo: paskutine_s, teiginys: atleido-dgk-terminas-kiti, praleidus: "Vis tiek rašyk komisijai ir paprašyk atnaujinti terminą. Paaiškink, kodėl pavėlavai."}
   - {id: atsiimti, kai: {pabaiga: [atsiimk]}, pavadinimas: Atsiimti prašymą išeiti savo noru, nuo: prasymo_data, teiginys: atleido-55-atsaukimas, praleidus: "Vėliau atsiimti gali tik darbdaviui sutikus. Vis tiek paprašyk raštu ir pasitark su teisininku."}
 dokumentai:
   - id: dgk-prasymas

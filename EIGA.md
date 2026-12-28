@@ -33,3 +33,16 @@ Būsena 2026-12-28. Šakos `uzduotys` su UZDUOTYS.md ir DUOMENYS dar nėra, tod�
 - Avarijos vietoje ir ką tik mirus artimajam nebuvo rodoma suskaičiuota data. Dabar yra.
 - Skundas dėl antstolio visada teigė „paduodu laiku“. Dabar prašo atnaujinti terminą, jei jis praleistas.
 - Tekstai kreipėsi tik į vyrus („prieš siųsdamas“). Perrašyta neutraliai, tai tikrina testas.
+
+## Turinio auditas (gruodžio 28 d.)
+
+Kiekvienas plano sakinys sulygintas su teiginiu, kuriuo remiasi. Tai tikrina, ar programa sako tą patį, ką jos šaltinių sąrašas. Pačių įstatymų tai iš naujo nepatikrina. Svarbiausia, kas pataisyta:
+
+- Auginantiems vaiką iki 14 metų buvo rodomas per trumpas įspėjimo apie atleidimą laikas.
+- Kas pinigus sukčiams pervedė savo ranka, gaudavo raštą su teise, kuri galioja tik nepatvirtintam mokėjimui.
+- Kas pažeidimą pripažino, gaudavo paaiškinimą „su pažeidimu nesutinku“.
+- Priimant palikimą nebuvo įspėjimo, kad be apyrašo už skolas atsakoma visu savo turtu.
+- Skundžiant antstolį nebuvo pasakyta apie galutinę 90 dienų ribą.
+- Bankrutuojančios įmonės darbuotojai buvo siunčiami ne ten.
+- Pirkėjai iš tolimų šalių buvo siunčiami į ES centrą, kuris jiems nepadeda.
+- Atsirado naujos pabaigos: jau atjungta elektra, elektros skola, bankrotas, pirkinys ne iš ES, laukiama draudiko išmoka, per didelė bauda, bankui dar nerašyta.
