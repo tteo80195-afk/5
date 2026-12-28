@@ -282,7 +282,27 @@ export interface KitaTema { id: string; tema: string; institucija: string; rakta
 /** Pradžios ekrano grupė, pavyzdžiui, „Darbas“. */
 export interface Grupe { id: string; pavadinimas: string; situacijos: string[] }
 
+/** Ką daryti prie langelio: bendri patarimai, o raštai ir klausimai imami iš plano. */
+export interface Langelis {
+  /** `dar` – kiti įstaigų id, kurių darbai atliekami toje pačioje vietoje. */
+  istaigos: { id: string; dar?: string[]; einu: string; prasyk: 'sprendimas' | 'priemimas' | 'atsakymas' }[];
+  /** Raštai, kurie skirti ne tai įstaigai, prie kurios darbo stovi. */
+  nenesk: string[];
+  nerodyti: { situacija: string; kai?: Salyga; istaigos?: string[] }[];
+  pasiimk: { dokumentas: string; dingo: string; egzemplioriai: string; be_rasto: string; uz_kita: string };
+  uz_kita: string;
+  prasyk: Record<'sprendimas' | 'priemimas' | 'atsakymas', string[]>;
+}
+
+/** Situacija, kuri dažnai nutinka kartu, ir kas į ją persikelia. */
+export interface Susijusi {
+  is: string; i: string; kai?: Salyga; tekstas: string; pastaba?: string; laukai: string[];
+  irasyk: Record<string, string | { is: string; reiksmes: Record<string, string> }>;
+}
+
 export interface Duomenys {
+  langelis: Langelis;
+  susije: Susijusi[];
   grupes: Grupe[];
   kitosTemos: KitaTema[];
   kalbos: Kalba[];

@@ -1,3 +1,4 @@
+import type { Byla } from './kopija.ts';
 import type { Atsakymai, Dokumentas, Laukas, Salyga, Teiginys } from './tipai.ts';
 import { arSiuntimoDiena, NEZINAU, tinka, type Padetis } from './medis.ts';
 import { arData, dataZodziais, pridekMenesiu } from './datos.ts';
@@ -159,6 +160,12 @@ export function perkelti(d: Dokumentas, visi: Dokumentas[], irasyta: Record<stri
     return a ? [[l.id, a]] : [];
   }));
 }
+
+/** Visos rašto reikšmės: perkeltos iš kitos bylos, iš kitų šios bylos raštų, įrašytos čia ir paties žmogaus duomenys. */
+export const rastoReiksmes = (d: Dokumentas, visi: Dokumentas[], b: Pick<Byla, 'dokumentai' | 'perkelta'>, p: Padetis, zmogus: Record<string, string>): Record<string, string> => ({
+  ...Object.fromEntries(Object.entries(b.perkelta?.laukai ?? {}).filter(([id]) => d.laukai.some((l) => l.id === id && !l.nesaugoti))),
+  ...perkelti(d, visi, b.dokumentai, p), ...b.dokumentai[d.id], ...zmogus,
+});
 
 /** Skrydžio prašyme suma surašyta dalimis, o vėlesni raštai prašo visos. */
 function dalimis(kiti: Dokumentas[], irasyta: Record<string, Record<string, string>>): string | undefined {

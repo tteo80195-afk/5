@@ -29,3 +29,34 @@
   .planas blockquote { margin: .2rem 0; }
   .planas .darbai > li, .planas .klaidos li, .planas .korteles li a { padding-top: .2rem; padding-bottom: .2rem; }
 }
+
+/* „Einu į įstaigą“, „Gal nutiko ir tai?“ ir kas perkelta iš kito plano. */
+.langelis h3 { margin-top: .5rem; }
+.langelis h4 { margin: 1.3rem 0 .5rem; }
+.langelis blockquote { margin: .4rem 0; }
+.langelis .pasiimk > li { margin-bottom: .4rem; }
+.langelis .pasiimk > li > a { display: inline-block; padding: .6rem 0; }
+.langelis .radijai label { min-height: 2.75rem; }
+.susije { margin: 1.5rem 0 1rem; }
+.susije h2 { margin: 0 0 .2rem; font-size: 1.2rem; }
+.susije ul { display: flex; flex-wrap: wrap; column-gap: 2rem; list-style: none; margin: 0; padding: 0; }
+.susije li { margin: 0; }
+.susije .tekstinis { text-align: left; }
+/* Telefone planas turi likti trumpas (U24), todėl eilutės tankesnės, bet ne žemesnės nei 44 px. */
+@media (max-width: 61.99rem) {
+  .skyrius:not(.irodymai) > details > summary { min-height: 2.75rem; padding-block: .45rem; }
+  .susije { margin: 0; padding: .4rem 0 .1rem; border-top: 1px solid var(--linija); }
+  .susije h2 { margin: 0; }
+  .susije .tekstinis { min-height: max(44px, 2.45rem); }
+}
+.perkelta { margin: 0 0 1.25rem; padding: .2rem 1rem; background: var(--plotas); border-radius: var(--kampas); }
+.perkelta summary { font-weight: 700; }
+.perkelta li a { display: inline-block; padding: .55rem .3rem; }
+
+@media print {
+  :root:not([data-spausdinti='langelis']) #langelis { display: none; }
+  :root[data-spausdinti='langelis'] :is(.planas > :not(.kiti-skyriai), .kiti-skyriai > :not(#langelis), #langelis .smulku) { display: none !important; }
+  .langelis h3 { font-size: 13pt; }
+  .langelis .laukas { margin: .2rem 0; break-inside: avoid; }
+  .langelis :is(input, textarea) { min-height: 0; height: 1.9rem; padding: 0; border: 0; border-bottom: 1px solid #000; border-radius: 0; resize: none; }
+}

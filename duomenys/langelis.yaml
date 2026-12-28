@@ -1,0 +1,54 @@
+# Kortelė „Einu į įstaigą“. Kas konkrečiai nešama ir ko klausiama, paimama iš žmogaus plano (veiksmai, raštai, pokalbiai).
+# Čia tik bendri patarimai prie langelio, be teisinių teiginių. Terminų ir straipsnių čia nerašyk.
+istaigos:
+  - {id: dgk, einu: Į darbo ginčų komisiją, prasyk: sprendimas}
+  - {id: uzt, einu: Į Užimtumo tarnybą, prasyk: sprendimas}
+  - {id: sodra, einu: "Į „Sodrą“", prasyk: sprendimas}
+  - {id: savivaldybe, einu: Į savivaldybę, prasyk: sprendimas}
+  - {id: metrikacija, einu: Į metrikacijos skyrių, prasyk: sprendimas}
+  - {id: migracija, einu: Į Migracijos departamentą, prasyk: sprendimas}
+  - {id: regitra, einu: "Į „Regitrą“", prasyk: sprendimas}
+  - {id: konsulatas, einu: Į konsulatą ar ambasadą, prasyk: sprendimas}
+  - {id: policija, dar: [epolicija], einu: Į policijos komisariatą, prasyk: sprendimas}
+  - {id: istaiga, einu: Į įstaigą, prasyk: sprendimas}
+  - {id: teismas, einu: Į teismo raštinę, prasyk: priemimas}
+  - {id: antstolis, einu: Pas antstolį, prasyk: atsakymas}
+  - {id: notaras, einu: Pas notarą, prasyk: atsakymas}
+  - {id: bankas, einu: Į banko skyrių, prasyk: atsakymas}
+  - {id: administratorius, einu: Pas namo administratorių, prasyk: atsakymas}
+  - {id: tiekejas, einu: Į elektros ar šilumos įmonę, prasyk: atsakymas}
+# Raštai, kurie skirti ne tai įstaigai, prie kurios darbo plane jie stovi.
+# Teismui skirti juodraščiai pildomi portale arba su teisininku, prie langelio jų neatiduosi.
+nenesk: [prasymas-tevystei, administratoriui, duomenys-teismui, ieskinys-islaikymui]
+# Kur eiti pavojinga, beprasmiška arba svarbiau tuoj pat paskambinti.
+nerodyti:
+  - {situacija: kaimynas, kai: {kas: [grasina]}}
+  - {situacija: kaimynas, kai: {kada_triuksmas: [dabar]}}
+  - {situacija: skyrybos, kai: {saugu: [ne]}}
+  - {situacija: islaikymas, kai: {saugu: [ne]}}
+  - {situacija: sukciai, kai: {kas: [kodai]}, istaigos: [bankas]}
+  - {situacija: sukciai, kai: {bankas_ne_as: [nesikreipiau]}, istaigos: [bankas]}
+  - {situacija: sukciai, kai: {bankas_pats: [nesikreipiau]}, istaigos: [bankas]}
+  - {situacija: dokumentai, istaigos: [bankas]}
+  - {situacija: dokumentai, kai: {kur: [uzsienyje]}, istaigos: [policija, migracija, regitra]}
+pasiimk:
+  dokumentas: Asmens dokumentą.
+  dingo: "Bet kokį kitą dokumentą su nuotrauka, jei turi. Iškart pasakyk, kad asmens dokumentas dingo."
+  egzemplioriai: "Kiekvieno rašto turėk du egzempliorius. Vieną atiduosi, kitas su žyma liks tau."
+  be_rasto: "Raštus, laiškus ir nuotraukas apie tai, kas nutiko."
+  uz_kita: "Įgaliojimą, jei eini be to žmogaus, kuriam padedi. Pasiimk ir savo asmens dokumentą."
+uz_kita: "Jei gali, eikite kartu. Tada žmogus pasirašys vietoje."
+prasyk:
+  sprendimas:
+    - "Ant tavo rašto kopijos uždėti gavimo žymą: dieną, registracijos numerį ir parašą."
+    - "Sprendimą duoti raštu, ne tik pasakyti."
+    - "Raštu nurodyti, kam ir iki kada gali skųsti sprendimą."
+    - "Jei rašto nepriima, raštu parašyti kodėl."
+  priemimas:
+    - "Ant tavo rašto kopijos uždėti gavimo žymą: dieną ir registracijos numerį."
+    - "Pasakyti, kaip ir kada gausi teismo atsakymą."
+    - "Jei rašto nepriima, raštu nurodyti, ko trūksta."
+  atsakymas:
+    - "Ant tavo rašto kopijos uždėti gavimo žymą: dieną, numerį ir parašą."
+    - "Atsakyti raštu ir nurodyti dieną, iki kurios atsakys."
+    - "Raštu nurodyti, kur kreiptis, jei atsakymas tau netiks."

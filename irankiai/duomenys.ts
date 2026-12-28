@@ -2,8 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { load } from 'js-yaml';
 import type { ZodType } from 'zod';
-import type { Duomenys, Grupe, Institucija, Kalba, KitaTema, Krize, Situacija, Teiginys } from '../src/variklis/tipai.ts';
-import { grupesSchema, institucijosSchema, kalbosSchema, kitosTemosSchema, krizesSchema, situacijaSchema, teiginiaiSchema } from './schema.ts';
+import type { Duomenys, Grupe, Institucija, Kalba, KitaTema, Krize, Langelis, Situacija, Susijusi, Teiginys } from '../src/variklis/tipai.ts';
+import { grupesSchema, institucijosSchema, kalbosSchema, kitosTemosSchema, krizesSchema, langelioSchema, situacijaSchema, susijeSchema, teiginiaiSchema } from './schema.ts';
 
 export const APLANKAS = join(import.meta.dirname, '..', 'duomenys');
 const KODAS = join(import.meta.dirname, '..', 'src');
@@ -72,7 +72,9 @@ export function ikelkDuomenis(): Duomenys {
   const grupes = skaityk<Grupe[]>(join(APLANKAS, 'pradzia.yaml'), grupesSchema);
   const sugrupuotos = grupes.flatMap((g) => g.situacijos).sort().join();
   if (sugrupuotos !== situacijos.map((s) => s.id).sort().join()) throw new Error(`pradzia.yaml: kiekviena situacija turi būti lygiai vienoje grupėje (dabar: ${sugrupuotos})`);
-  return { grupes, kitosTemos, kalbos, krizes, situacijos, teiginiai, institucijos: Object.fromEntries(inst.map((i) => [i.id, i])) };
+  const langelis = skaityk<Langelis>(join(APLANKAS, 'langelis.yaml'), langelioSchema);
+  const susije = skaityk<Susijusi[]>(join(APLANKAS, 'susije.yaml'), susijeSchema);
+  return { langelis, susije, grupes, kitosTemos, kalbos, krizes, situacijos, teiginiai, institucijos: Object.fromEntries(inst.map((i) => [i.id, i])) };
 }
 
 /** Situacijos dalis: visas jos aprašas ir teiginiai, kuriais ji remiasi. */

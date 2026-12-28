@@ -94,3 +94,16 @@ export const brangiosSchema = z.array(z.strictObject({
   id, kas_blogiausia: tekstas, situacijos: z.array(id).min(1), teiginiai: z.array(id).min(1), saltinis1: saltinis, saltinis2: saltinis,
   isvada: z.enum(['patvirtinta', 'nepatvirtinta']), pastaba: tekstas.optional(),
 }).refine((x) => x.isvada === 'nepatvirtinta' || ([x.saltinis1, x.saltinis2].every((y) => y.kaip !== 'istrauka') && (x.saltinis1.oficialus || x.saltinis2.oficialus)), 'patvirtinta tik tada, kai abu šaltiniai perskaityti ir bent vienas oficialus')).length(10);
+/** Kortelė „Einu į įstaigą“. */
+export const langelioSchema = z.strictObject({
+  istaigos: z.array(z.strictObject({ id, dar: z.array(id).optional(), einu: tekstas, prasyk: z.enum(['sprendimas', 'priemimas', 'atsakymas']) })).min(1),
+  nenesk: z.array(id), nerodyti: z.array(z.strictObject({ situacija: id, kai: salyga.optional(), istaigos: z.array(id).min(1).optional() })),
+  pasiimk: z.strictObject({ dokumentas: tekstas, dingo: tekstas, egzemplioriai: tekstas, be_rasto: tekstas, uz_kita: tekstas }), uz_kita: tekstas,
+  prasyk: z.strictObject({ sprendimas: z.array(tekstas).min(1), priemimas: z.array(tekstas).min(1), atsakymas: z.array(tekstas).min(1) }),
+});
+
+/** „Gal nutiko ir tai?“ */
+export const susijeSchema = z.array(z.strictObject({
+  is: id, i: id, kai: salyga.optional(), tekstas, pastaba: tekstas.optional(), laukai: z.array(id).default([]),
+  irasyk: z.record(id, z.union([z.string().regex(/^=?[a-z0-9_-]+$/), z.strictObject({ is: id, reiksmes: z.record(id, id) })])).default({}),
+}));

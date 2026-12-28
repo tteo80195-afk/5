@@ -1,0 +1,27 @@
+# „Gal nutiko ir tai?“: kokia dar bėda dažnai ateina kartu ir ką iš jau atsakyto galima perkelti.
+# irasyk: kito medžio klausimas → atsakymo id, „=klausimas“ (tas pats atsakymas) arba {is, reiksmes} (atsakymų atitikmenys).
+# laukai: raštų laukai, kurie abiejose situacijose reiškia tą patį. Vardas, adresas ir telefonas persikelia visada.
+- {is: atleido, i: nesumokejo, kai: {tikslas: [gincyti], paskutine_jau: [taip]}, tekstas: Darbdavys nesumokėjo visų pinigų, irasyk: {padetis: isejau, diena: =paskutine}, laukai: [darbdavys, darbdavio_kodas, darbdavio_adresas, pareigos, pradzia, saskaita]}
+- {is: atleido, i: nedarbas, kai: {ne: {pabaiga: [nepasirasyk]}}, tekstas: "Liksi be darbo, reikės išmokos", irasyk: {kaip: {is: kaip, reiksmes: {nera_darbo: darbdavys, valia: darbdavys, kalte: kalte, pats: pats}}}, laukai: [darbdavys, saskaita]}
+- {is: nesumokejo, i: atleido, kai: {padetis: [isejau]}, tekstas: Atleido neteisingai, laukai: [darbdavys, darbdavio_kodas, darbdavio_adresas, pareigos, pradzia, saskaita]}
+- {is: nesumokejo, i: nedarbas, kai: {padetis: [isejau, bankrotas]}, tekstas: "Neturi darbo, reikia išmokos", laukai: [darbdavys, saskaita]}
+- {is: nedarbas, i: atleido, kai: {kaip: [darbdavys, kalte]}, tekstas: Atleido neteisingai, irasyk: {kaip: {is: kaip, reiksmes: {kalte: kalte}}}, laukai: [darbdavys, saskaita]}
+- {is: nedarbas, i: nesumokejo, kai: {kaip: [darbdavys, pats, baigesi, kalte]}, tekstas: Darbdavys liko skolingas pinigų, irasyk: {padetis: isejau}, laukai: [darbdavys, saskaita]}
+- {is: gime, i: atleido, kai: {ar_gime: [ne], kas_tu_l: [mama]}, tekstas: Atleidžia iš darbo, laukai: [darbdavys, saskaita]}
+- {is: gime, i: islaikymas, kai: {santuoka: [ne], kas_tu: [mama]}, tekstas: Vaiko tėvas neprisideda pinigais, irasyk: {kas: negaunu}, laukai: [saskaita]}
+- {is: eismo-ivykis, i: bauda, kai: {kada: [veliau], kaltas: [as]}, tekstas: Dėl to paties įvykio gavai baudą, irasyk: {kas: valstybe}}
+- {is: eismo-ivykis, i: dokumentai, kai: {kada: [veliau]}, tekstas: Per įvykį dingo dokumentai}
+- {is: bauda, i: eismo-ivykis, kai: {kas: [valstybe]}, tekstas: Baudą gavai po eismo įvykio, irasyk: {kada: veliau}}
+- {is: bauda, i: antstolis, kai: {ka_gavai: [nutarimas]}, tekstas: Dėl baudos jau rašo antstolis}
+- {is: skyrybos, i: islaikymas, kai: {vaikai: [taip], saugu: [taip]}, tekstas: Kitas tėvas ar mama neduoda pinigų vaikui, irasyk: {kas: negaunu, saugu: =saugu}, laukai: [adresas_kito]}
+- {is: islaikymas, i: skyrybos, kai: {saugu: [taip]}, tekstas: Esate susituokę ir norite skirtis, irasyk: {saugu: =saugu, vaikai: taip}, laukai: [adresas_kito]}
+- {is: mirtis, i: antstolis, kai: {skolos: [taip, nezinau]}, tekstas: Antstolis rašo dėl mirusio žmogaus skolos, pastaba: "Dėl palikimo pirma pasitark su notaru. Iki tol nežadėk mokėti ir nesutik su skola. Į teismo raštą vis tiek atsakyk laiku."}
+- {is: antstolis, i: mirtis, kai: {sutinki: [ne, nezinau]}, tekstas: Tai mirusio artimojo skola, irasyk: {kada: anksciau, rupestis: palikimas, skolos: taip}}
+- {is: sukciai, i: dokumentai, kai: {ne: {kas: [parduotuve]}}, tekstas: Dingo ir dokumentai ar piniginė, irasyk: {kaip: pavoge}}
+- {is: dokumentai, i: sukciai, kai: {ka: [pinigine]}, tekstas: Dingo ir pinigai iš sąskaitos, irasyk: {kas: ne_as}}
+- {is: pardavejas, i: sukciai, kai: {pabaiga: [dingo, toli]}, tekstas: Parduotuvė buvo netikra, irasyk: {kas: parduotuve}, laukai: [bankas]}
+- {is: depozitas, i: kaimynas, kai: {priezastis: [zala]}, tekstas: Žala atsirado kaimynui užliejus butą, irasyk: {kas: uzliejo}, laukai: [butas]}
+- {is: depozitas, i: saskaita, kai: {priezastis: [mokesciai]}, tekstas: Sąskaita už šildymą ar elektrą atrodo neteisinga, irasyk: {beda: klaida}}
+- {is: kaimynas, i: depozitas, kai: {kas: [uzliejo]}, tekstas: Butą nuomojiesi ir dėl žalos negrąžina depozito, irasyk: {priezastis: zala}, laukai: [butas, saskaita]}
+- {is: saskaita, i: antstolis, kai: {beda: [pinigai, atjungs, vanduo, atjunge]}, tekstas: Dėl skolos jau rašo antstolis}
+- {is: antstolis, i: saskaita, kai: {sutinki: [taip]}, tekstas: Neturi iš ko mokėti už šildymą ar elektrą, irasyk: {beda: pinigai}}

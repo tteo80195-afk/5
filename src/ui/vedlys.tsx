@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'preact/hooks';
 import { eik, likoDaugiausia, NEZINAU, pasirinkti, tikKelio } from '../variklis/medis.ts';
 import { arData, dataZodziais, pridekDienu, siandien } from '../variklis/datos.ts';
-import type { Atsakymai, Klausimas } from '../variklis/tipai.ts';
-import { gauk, keisk, type Byla } from '../saugykla.ts';
+import type { Klausimas } from '../variklis/tipai.ts';
+import { gauk, keisk, type Byla, type Juodrastis } from '../saugykla.ts';
 import { Antraste, situacija } from './bendra.tsx';
 import { Ikona } from './ikonos.tsx';
+import { KasPerkelta } from './susije.tsx';
 import { UzKita } from './uz.tsx';
 import { NeraEkrano } from './programa.tsx';
 
-const naujasId = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('');
-
-type Juodrastis = { atsakymai: Atsakymai; byla?: string | undefined; uz?: Record<string, string> | undefined };
+export const naujasId = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('');
 
 export function Vedlys({ id }: { id: string; zingsnis: number | undefined }) {
   const s = situacija(id);
@@ -55,7 +54,7 @@ export function Vedlys({ id }: { id: string; zingsnis: number | undefined }) {
     const tas = !!sena && JSON.stringify(tikKelio(s, sena.atsakymai)) === JSON.stringify(tik);
     const atsakymai = tas ? sena.atsakymai : tik;
     const bylosId = rasyk({ atsakymai });
-    const byla: Byla = sena ? { ...sena, atsakymai, uz: juodrastis.uz, sukurta: tas ? sena.sukurta : siandien() } : { id: bylosId, situacija: id, atsakymai, sukurta: siandien(), atlikta: [], dokumentai: {}, priminimai: [], uz: juodrastis.uz };
+    const byla: Byla = sena ? { ...sena, atsakymai, uz: juodrastis.uz, sukurta: tas ? sena.sukurta : siandien() } : { id: bylosId, situacija: id, atsakymai, sukurta: siandien(), atlikta: [], dokumentai: {}, priminimai: [], uz: juodrastis.uz, ...(juodrastis.perkelta ? { perkelta: juodrastis.perkelta } : {}) };
     keisk((b) => ({ bylos: sena ? b.bylos.map((x) => (x.id === byla.id ? byla : x)) : [byla, ...b.bylos] }));
     location.hash = `#/byla/${byla.id}`;
   };
@@ -67,6 +66,7 @@ export function Vedlys({ id }: { id: string; zingsnis: number | undefined }) {
         <a href={n ? `#/s/${id}/${n - 1}${juodrastis.byla ? `/${juodrastis.byla}` : ''}` : '#/'}><Ikona v="atgal" />{n ? 'Ankstesnis klausimas' : 'Visos situacijos'}</a>
       </p>
       {n === 0 && s.pavojus && <p class="pavojus"><Ikona v="ispejimas" /><span>{s.pavojus} <a href="tel:112"><strong>Skambinti 112</strong></a></span></p>}
+      {juodrastis.perkelta && <KasPerkelta s={s} j={juodrastis} atverta={kelias.every((x) => juodrastis.perkelta!.klausimai.includes(x))} />}
       <p class="tema">{s.pavadinimas}</p>
       <Antraste key={klId} pavadinimas={k.klausimas}>{k.klausimas}</Antraste>
       {juodrastis.uz && n > 0 && <p class="uz-zyma">Pildai už: <strong>{juodrastis.uz.vardas?.trim() || 'kitą žmogų'}</strong>. Atsakyk taip, kaip atsakytų tas žmogus.</p>}

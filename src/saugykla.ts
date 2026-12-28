@@ -1,14 +1,15 @@
 /** Viskas saugoma tik šiame įrenginyje (localStorage). Į tinklą nesiunčiama nieko. */
 import { useEffect, useState } from 'preact/hooks';
-import { sujunk, tikTekstai, tvarkykBylas, type Byla, type Kopija, type SavasPriminimas } from './variklis/kopija.ts';
+import { sujunk, tikTekstai, tvarkykBylas, type Byla, type Kopija, type Perkelta, type SavasPriminimas } from './variklis/kopija.ts';
 import type { Atsakymai } from './variklis/tipai.ts';
 
-export type { Byla, SavasPriminimas };
+export type { Byla, Perkelta, SavasPriminimas };
 export interface Nustatymai { tekstas: 'iprastas' | 'didelis' | 'labai_didelis'; tema: 'sistemos' | 'sviesi' | 'tamsi' }
+export interface Juodrastis { atsakymai: Atsakymai; byla?: string | undefined; uz?: Record<string, string> | undefined; perkelta?: Perkelta | undefined }
 interface Busena {
   bylos: Byla[];
   siuntejas: Record<string, string>;
-  juodrasciai: Record<string, { atsakymai: Atsakymai; byla?: string | undefined; uz?: Record<string, string> | undefined }>;
+  juodrasciai: Record<string, Juodrastis>;
   nustatymai: Nustatymai;
 }
 
