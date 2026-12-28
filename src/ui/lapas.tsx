@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
 import { dataZodziais, dienosPavadinimas, siandien } from '../variklis/datos.ts';
 import { terminoBukle } from '../variklis/terminai.ts';
@@ -17,7 +17,8 @@ export function PlanoLapas({ bylosId }: { bylosId: string }) {
   const p = b && bylosPlanas(b);
   const lapas = useRef<HTMLDivElement>(null), remas = useRef<HTMLDivElement>(null);
   const [mastelis, setMastelis] = useState(1);
-  useEffect(() => {
+  // Prieš parodant: antraip tikro dydžio lapas akimirkai išstumtų turinį už siauro ekrano.
+  useLayoutEffect(() => {
     const l = lapas.current, r = remas.current;
     if (!l || !r) return;
     const darbai = [...l.querySelectorAll<HTMLElement>('ol > li')], dar = l.querySelector<HTMLElement>('.dar')!;

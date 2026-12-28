@@ -340,8 +340,6 @@ istaiga:
     kartu: true
     antraste: "Įstaiga atsisakė ar tyli? Prašyk sprendimo raštu"
     santrauka: "Žodinis „nepriklauso“ dar nėra sprendimas. Kai turėsi jį raštu, žinosi priežastį ir galėsi skųsti."
-    skubu: "Rašyk įstaigai dabar: tavo laikas baigiasi"
-    praejo: "Laikas galėjo praeiti, bet sprendimo vis tiek prašyk raštu"
   veiksmai:
     - id: "[[id]]-priezastis"
       kai: {atsakas: [atsisake]}

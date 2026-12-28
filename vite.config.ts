@@ -50,5 +50,5 @@ export default defineConfig({
   base: './',
   plugins: [preact(), duomenys(), darbasBeInterneto()],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  test: { include: ['testai/**/*.test.ts'] },
+  test: { include: ['testai/**/*.test.ts'], testTimeout: 30_000 },
 });

@@ -2,7 +2,7 @@ id: nesumokejo
 pavadinimas: Darbdavys nesumokėjo
 trumpai: "Vėluoja alga, liko skolingas arba dirbai be sutarties"
 ikona: pinigai
-paieska: [darbdavys nesumokėjo, nesumokėjo algos, nemoka algos, vėluoja atlyginimas, vėluoja alga, negavau atlyginimo, darbo užmokestis, skolingas už darbą, išėjau ir nesumokėjo, nemoka už viršvalandžius, nesumokėjo už atostogas, dirbau nelegaliai, dirbau be sutarties, įmonė bankrutavo, šefas nemoka pinigų, alga vokelyje, neišmokėjo išeitinės, delspinigiai už algą, minimali alga, vokelis, nemoka už darbą, viršvalandžiai, viršininkas nemoka algos, žada sumokėti algą, šefas nemoka]
+paieska: [darbdavys nesumokėjo, nesumokėjo algos, nemoka algos, vėluoja atlyginimas, vėluoja alga, negavau atlyginimo, darbo užmokestis, skolingas už darbą, išėjau ir nesumokėjo, nemoka už viršvalandžius, nesumokėjo už atostogas, dirbau nelegaliai, dirbau be sutarties, įmonė bankrutavo, šefas nemoka pinigų, alga vokelyje, neišmokėjo išeitinės, delspinigiai už algą, minimali alga, vokelis, nemoka už darbą, viršvalandžiai, viršininkas nemoka algos, žada sumokėti algą, šefas nemoka, šefas neišmoka pinigų, vadovas neišmoka algos, bosas skolingas pinigų, direktorius nemoka, firma nemoka pinigų, firma skolinga algą, viršininkas neišmoka]
 raktai: [alga, algos, atlyginimas, viršvalandžiai, darbdavys, delspinigiai, atostoginiai, nesumokėjo atostogas, nemoka darbą]
 pradzia: padetis
 klausimai:
@@ -197,7 +197,7 @@ veiksmai:
 terminai:
   - {id: teismas-po, kai: {pabaiga: [teismas]}, pavadinimas: Kreiptis į teismą dėl komisijos sprendimo, nuo: atsakas_data, teiginys: atleido-teismas-terminas, praleidus: "Skambink teisininkui šiandien. Jei vėlavai dėl svarbios priežasties, teismas gali terminą atnaujinti."}
   - {id: dgk-b, kai: {pabaiga: [bankrotas]}, pavadinimas: "Prašymas darbo ginčų komisijai (jei bankroto bylos dar nėra)", nuo: diena_b, teiginys: nesumokejo-dgk-terminas, praleidus: "Paklausk administratoriaus ir darbo inspekcijos, ką dar gali padaryti. Garantinio fondo išmokos prašyk vis tiek."}
-  - {id: dgk, kai: {ne: {pabaiga: [bankrotas]}}, pavadinimas: Prašymas darbo ginčų komisijai, nuo: diena, teiginys: nesumokejo-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Dėl vėlesnių mėnesių gal dar nevėlu. Dėl senesnių paprašyk atnaujinti terminą ir paaiškink priežastį."}
+  - {id: dgk, lieka: [prasyk], kai: {ne: {pabaiga: [bankrotas]}}, pavadinimas: Prašymas darbo ginčų komisijai, nuo: diena, teiginys: nesumokejo-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Dėl vėlesnių mėnesių gal dar nevėlu. Dėl senesnių paprašyk atnaujinti terminą ir paaiškink priežastį."}
 dokumentai:
   - id: reikalavimas
     kai: {pabaiga: [prasyk]}

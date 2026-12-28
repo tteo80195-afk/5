@@ -46,7 +46,7 @@ export const situacijaSchema = z.strictObject({
     id, kai: salyga.optional(), kada: z.enum(['dabar', 'siandien', 'savaite', 'veliau']), tekstas,
     kaip: z.array(tekstas).optional(), iki: z.array(id).min(1).optional(), praejus: tekstas.optional(), palauk: z.boolean().optional(), skaiciuokle: z.enum(['atleidimas', 'netesybos']).optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
   })),
-  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: z.union([id, z.array(id).min(2)]), velesne: id.optional(), paaiskinimas: tekstas.optional(), teiginys: id, praleidus: tekstas, neperkelti: z.boolean().optional(), istaigoje: z.boolean().optional(), kito: z.boolean().optional() })),
+  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: z.union([id, z.array(id).min(2)]), velesne: id.optional(), paaiskinimas: tekstas.optional(), teiginys: id, praleidus: tekstas, lieka: z.array(id).min(1).optional(), neperkelti: z.boolean().optional(), istaigoje: z.boolean().optional(), kito: z.boolean().optional() })),
   dokumentai: z.array(z.strictObject({
     id, kai: salyga.optional(), pavadinimas: tekstas, paaiskinimas: tekstas,
     siuntejo_vaidmuo: tekstas.optional(), butini: z.array(id).optional(),
@@ -64,9 +64,9 @@ export const situacijaSchema = z.strictObject({
 });
 
 export const krizesSchema = z.array(z.strictObject({
-  id: z.enum(['gyvybe', 'smurtas', 'netektis']), antraste: tekstas, tekstas, dabar: tekstas, sms: z.boolean().optional(), situacija: id.optional(),
+  id: z.enum(['gyvybe', 'smurtas', 'netektis', 'pokalbis']), antraste: tekstas, tekstas, dabar: tekstas, svelni: z.boolean().optional(), tevams: z.strictObject({ antraste: tekstas, tekstas }).optional(), sms: z.boolean().optional(), situacija: id.optional(),
   kontaktai: z.array(z.strictObject({ vardas: tekstas, tel: z.string().regex(/^\+?\d+$/), rodyti: tekstas, kada: tekstas, teiginys: id })).min(2),
-})).length(3);
+})).length(4);
 
 export const kalbosSchema = z.array(z.strictObject({
   id: z.enum(['ru', 'uk', 'pl', 'en']), rasta: tekstas.includes('{n}'), eilute: tekstas, krize: tekstas,

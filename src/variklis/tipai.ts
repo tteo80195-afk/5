@@ -139,6 +139,8 @@ export interface TerminoAprasas {
   teiginys: string;
   /** Ką daryti, jei terminas jau praėjo. */
   praleidus: string;
+  /** Pabaigos, po kurių terminas dar galioja, nors raštas išsiųstas ir kita pusė jau atsakė. Kiti laikomi įvykdytais. */
+  lieka?: string[];
   /** Teisės normos terminas, kuriam netaikomas perkėlimas į darbo dieną. */
   neperkelti?: boolean;
   /** Darbas atliekamas įstaigoje: jei nenukeliama diena nedarbo, rodoma ankstesnė darbo diena. */
@@ -230,10 +232,14 @@ export type Atsakymai = Record<string, string>;
 
 /** Žmogui gali grėsti pavojus: vietoj situacijų rodome, kam paskambinti. */
 export interface Krize {
-  id: 'gyvybe' | 'smurtas' | 'netektis';
+  id: 'gyvybe' | 'smurtas' | 'netektis' | 'pokalbis';
   antraste: string;
   tekstas: string;
   dabar: string;
+  /** Ne pavojus, o kvietimas pasikalbėti: be 112 mygtuko, paieškos rezultatai lieka. */
+  svelni?: boolean;
+  /** Kai rašo tėvai apie savo vaiką. */
+  tevams?: { antraste: string; tekstas: string };
   sms?: boolean;
   /** Situacija, kurią vis tiek verta parodyti po kortele. */
   situacija?: string;

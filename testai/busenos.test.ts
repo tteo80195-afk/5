@@ -339,3 +339,41 @@ describe('U22, U23, U28: suskaičiuota įrašoma, praėję žingsniai slepiami',
     expect(JSON.stringify(n.veiksmai) + n.terminai.length).not.toContain('po 3 mėnesių nuo registracijos');
   });
 });
+
+describe('U33: atsakius kitai pusei pirmo žingsnio terminas nebegąsdina', () => {
+  it('visi antro žingsnio planai: tik savi arba tebegaliojantys terminai', () => {
+    let kiek = 0;
+    for (const s of duomenys.situacijos) for (const data of ['2025-06-01', '2026-10-05', '2026-12-10']) for (const a of visiKeliai(s, data)) {
+      const p = plan(s.id, a);
+      if (!p.situacija.pabaigos[p.pabaigosId]!.etapas) continue;
+      kiek++;
+      const kur = `${s.id} ${p.padetis.pagrindas} → ${p.pabaigosId} ${JSON.stringify(a)}`;
+      for (const t of p.terminai) {
+        const savas = (t.aprasas.kai?.pabaiga as string[] | undefined)?.includes(p.pabaigosId);
+        expect(savas || t.aprasas.lieka?.includes(p.padetis.pagrindas), `${kur}: ${t.aprasas.id}`).toBeTruthy();
+      }
+      if (/praėj|praeiti|baigiasi/.test(p.antraste)) expect(p.terminai.some((t) => p.padetis.pabaiga.terminas?.includes(t.aprasas.id)), `${kur}: ${p.antraste}`).toBe(true);
+    }
+    expect(kiek).toBeGreaterThan(300);
+  });
+  it('draudikas tyli: rodomas tik metų terminas', () => {
+    const a = visiKeliai(duomenys.situacijos.find((s) => s.id === 'eismo-ivykis')!, '2026-12-01').find((x) => plan('eismo-ivykis', x).pabaigosId === 'pranesk')!;
+    const p = plan('eismo-ivykis', { ...a, atsakas: 'tyli', atsakas_data: '2026-12-10' });
+    expect(p.antraste).not.toMatch(/praėjo/);
+    expect(p.terminai.map((t) => [t.aprasas.id, t.rezultatas?.data])).toEqual([['pretenzija', '2027-12-01']]);
+  });
+  it('po kreipimosi į komisiją nebeprašoma kreiptis į komisiją', () => {
+    const p = plan('atleido', { ...ATL, atsakas: 'atsisake', atsakas_data: '2026-12-20' });
+    expect(p.pabaigosId).toBe('komisijoje');
+    expect(p.terminai).toEqual([]);
+    expect(visi(p).some((v) => v.id === 'dgk')).toBe(false);
+  });
+  it('mirties kelyje pašalpos prašymas antrą kartą nesiūlomas, o palikimo laikas lieka', () => {
+    const s = duomenys.situacijos.find((x) => x.id === 'mirtis')!;
+    const a = visiKeliai(s, '2026-12-14').find((x) => plan('mirtis', x).pabaigosId === 'laidotuves')!;
+    const p = plan('mirtis', { ...a, atsakas: 'atsisake', atsakas_data: '2026-12-20' });
+    expect(p.terminai.map((t) => t.aprasas.id)).toEqual(['palikimas']);
+    expect(p.dokumentai[0]!.id).toBe('prasymas-perziureti');
+    expect(visi(p).filter((v) => v.dokumentas === 'pasalpa')).toEqual([]);
+  });
+});

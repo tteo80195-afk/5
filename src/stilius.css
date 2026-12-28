@@ -201,8 +201,8 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .uz-zyma { padding: .7rem 1rem; background: var(--plotas); border-radius: var(--kampas); }
 
 /* Vienas lapas ant šaldytuvo */
-.lapo-remas { width: 100%; max-width: 180mm; margin-top: 1.5rem; }
-.a4 { width: 180mm; height: 264mm; overflow: hidden; transform-origin: 0 0; background: #fff; color: #000; outline: 1px solid var(--linija); padding: 1mm 2mm; line-height: 1.22; }
+.lapo-remas { width: 100%; max-width: 180mm; margin-top: 1.5rem; overflow: hidden; }
+.a4 { width: 180mm; height: 264mm; overflow: hidden; transform-origin: 0 0; background: #fff; color: #000; outline: 1px solid var(--linija); outline-offset: -1px; padding: 1mm 2mm; line-height: 1.22; }
 .a4 p { max-width: none; margin: .3em 0; }
 .a4 h2 { font-size: 1.15em; margin: 0 0 .3em; }
 .a4 .kam { font-size: .8em; margin: 0; }

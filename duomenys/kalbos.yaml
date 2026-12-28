@@ -74,7 +74,7 @@
   krize: "If someone's life is in danger, call 112. Below are numbers you can call to talk."
   situacijos:
     atleido: [I was fired from my job, fired, dismissed from work, laid off, lost my job, redundancy, unfair dismissal, my boss fired me]
-    nesumokejo: [My employer has not paid me, boss did not pay me, unpaid wages, salary not paid, late salary, employer owes me money, worked without contract, unpaid work, did not pay salary]
+    nesumokejo: [My employer has not paid me, boss did not pay me, unpaid wages, salary not paid, late salary, company owes me wages, employer owes me money, worked without contract, did not pay salary]
     pardavejas: [The seller will not refund me, refund, return an item, shop refuses refund, broken product, parcel not delivered, bought online, faulty product]
     bauda: [I got a fine and disagree, fine, speeding ticket, parking ticket, parking fine, appeal a fine, police fine]
     depozitas: [The landlord will not return my deposit, rental deposit, landlord keeps deposit, moved out of flat, rent apartment, security deposit]

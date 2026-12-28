@@ -123,7 +123,7 @@ veiksmai:
 terminai:
   - {id: registracija, kai: {pabaiga: [gime_dirba, gime_nedirba]}, pavadinimas: Užregistruoti vaiko gimimą, nuo: gimimo_data, teiginys: gime-registravimo-terminas, praleidus: "Vis tiek registruok kuo greičiau. Paskambink į metrikacijos skyrių ir paaiškink."}
   - {id: vienkartine, kai: {pabaiga: [gime_dirba, gime_nedirba]}, pavadinimas: Prašyti vienkartinės išmokos, nuo: gimimo_data, teiginys: gime-vienkartine-terminas, praleidus: "Paskambink savivaldybei ir paklausk, ar yra išimčių. Vaiko pinigų prašyk vis tiek."}
-  - {id: tevystes, kai: {pabaiga: [gime_dirba, gime_nedirba], kas_tu: [tetis]}, pavadinimas: Pabaigti tėvystės atostogas, nuo: gimimo_data, teiginys: gime-tevystes-atostogos-iki, praleidus: "Pasidomėk vaiko priežiūros atostogomis. Jas gali imti ir tėtis.", neperkelti: true}
+  - {id: tevystes, lieka: [gime_dirba, gime_nedirba], kai: {pabaiga: [gime_dirba, gime_nedirba], kas_tu: [tetis]}, pavadinimas: Pabaigti tėvystės atostogas, nuo: gimimo_data, teiginys: gime-tevystes-atostogos-iki, praleidus: "Pasidomėk vaiko priežiūros atostogomis. Jas gali imti ir tėtis.", neperkelti: true}
 dokumentai:
   - id: savivaldybei
     kai: {pabaiga: [gime_dirba, gime_nedirba]}

@@ -221,7 +221,7 @@ terminai:
   - {id: ieskinys, kai: {pabaiga: [teismas]}, pavadinimas: Pateikti teismui ieškinį, nuo: atsakas_data, teiginys: depozitas-isakymas-priestarauja-14d, praleidus: "Teismo įsakymas greičiausiai nustojo galioti. Ieškinį dar gali pateikti atskirai. Pasitark su teisininku."}
   - {id: sumoketi, kito: true, kai: {pabaiga: [toliau]}, pavadinimas: Nuomotojas turi sumokėti, nuo: reikalavimo_data, teiginys: depozitas-7d, praleidus: "Jei sutartyje kito termino nėra, nuomotojas jau vėluoja. Gali kreiptis toliau."}
   - {id: atsakyti, kito: true, kai: {pabaiga: [toliau], nuomotojas: [imone], priezastis: [tyli]}, pavadinimas: Įmonė turi atsakyti, nuo: reikalavimo_data, teiginys: pardavejas-atsakymas-14d, praleidus: "Jei neatsakė, jau gali kreiptis į tarnybą."}
-  - {id: vvtat, kai: {pabaiga: [toliau], nuomotojas: [imone]}, pavadinimas: Kreiptis į vartotojų teisių tarnybą, nuo: reikalavimo_data, teiginys: pardavejas-vvtat-1m, praleidus: "Tarnyba gali prašymo nebepriimti. Pasitark su teisininku dėl teismo."}
+  - {id: vvtat, lieka: [toliau], kai: {pabaiga: [toliau], nuomotojas: [imone]}, pavadinimas: Kreiptis į vartotojų teisių tarnybą, nuo: reikalavimo_data, teiginys: pardavejas-vvtat-1m, praleidus: "Tarnyba gali prašymo nebepriimti. Pasitark su teisininku dėl teismo."}
 dokumentai:
   - id: pranesimas-apie-buta
     kai: {pabaiga: [pasiruosk], atsakas: [atsisake]}

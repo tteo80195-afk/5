@@ -188,7 +188,7 @@ terminai:
   - {id: pranesti-siandien, kai: {pabaiga: [suzeisti, kviesk, deklaracija]}, pavadinimas: Raštu pranešti draudikui, nuo: siandien, teiginys: eismo-ivykis-pranesti-nukentejes, praleidus: "Pranešk šiandien ir paaiškink, kodėl pavėlavai."}
   - {id: pranesti, kai: {pabaiga: [pranesk]}, pavadinimas: Raštu pranešti draudikui ar biurui, nuo: ivykio_data, teiginys: eismo-ivykis-pranesti-nukentejes, praleidus: "Pranešk šiandien ir paaiškink, dėl kokios svarbios priežasties pavėlavai."}
   - {id: pranesti-kalt, kai: {pabaiga: [kaltininkas]}, pavadinimas: Raštu pranešti savo draudikui, nuo: ivykio_data_as, teiginys: eismo-ivykis-pranesti-kaltininkas, praleidus: "Pranešk šiandien ir paaiškink, kodėl pavėlavai."}
-  - {id: pretenzija, kai: {pabaiga: [pranesk, laukiu, gincas]}, pavadinimas: Pateikti pretenziją dėl žalos, nuo: ivykio_data, teiginys: eismo-ivykis-pretenzija-metai, praleidus: "Pasitark su teisininku. Kartais terminas skaičiuojamas nuo dienos, kai sužinojai apie žalą."}
+  - {id: pretenzija, lieka: [pranesk, laukiu, gincas], kai: {pabaiga: [pranesk, laukiu, gincas]}, pavadinimas: Pateikti pretenziją dėl žalos, nuo: ivykio_data, teiginys: eismo-ivykis-pretenzija-metai, praleidus: "Pasitark su teisininku. Kartais terminas skaičiuojamas nuo dienos, kai sužinojai apie žalą."}
 dokumentai:
   - id: aprasymas
     kai: {pabaiga: [suzeisti, kviesk, deklaracija]}

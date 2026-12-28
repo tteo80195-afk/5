@@ -13,11 +13,17 @@ const SVETIMAS = /\b(kaimyn|antstol|darbdav|darb[aou]|sef|virsinink|bos(as|o)\b|
 /** „Nebenoriu gyventi šiame bute“ – apie būstą, ne apie gyvybę. */
 const APIE_BUSTA = /gyv\w* (cia|kartu|(su )?(siuo |tokiu |tokiais )?(kaimyn|vyr|zmon|tevais|anyt|uosv|nuomotoj|seiminink)|((siame|sitame|tame|tokiame|nuomojamame) )?(bute|name|kambar)|bute|bendrabut|name\b|kaime|mieste|lietuvoj|vilniuj|kaun|klaiped)/;
 
+/** „Noriu viską baigti“ – apie gyvybę; „noriu viską baigti su darbdaviu“ ar „baigti mokyklą“ – ne. */
+const VISKO_PABAIGA = /\b(viska|visa tai) (tiesiog )?(greiciau )?(uz|pa)?(baigti|baigciau|baigsiu|nutraukti|nutraukciau)\b|\b(uz|pa)?(baigti|baigciau|baigsiu|nutraukti|nutraukciau) (viska|visa tai)\b|\bkad (jau )?(greiciau )?viskas (jau |greiciau )?(baigtusi|pasibaigtu)\b/;
+const APIE_GINCA = /\b(su|del) (?!save|savim)\w+|\b(skyryb|sutart|santuok|darb|mokykl|studij|teism|byl|remont|ginc|santyk|vyr|zmon|kursu|projekt)/;
+
 function gyvybe(t: string, zodziai: string[]): boolean {
+  if (VISKO_PABAIGA.test(t) && !APIE_GINCA.test(t)) return true;
+  if (/\b(noriu|norisi|noreciau|geriau) (tiesiog )?(nebuti|nebebuti|dingti|isnykti|pradingti)( cia| gyv\w*| visai| amziams| visam laikui| is (sio )?(gyvenimo|pasaulio)| (del )?viskam)*$|\b(dingti|iseiti|pasitraukti) is (sio )?(gyvenimo|pasaulio)\b/.test(t)) return true;
   if (zodziai.some((z) => ['nusizud', 'savizud', 'zudytis', 'zudysi'].some((s) => panasu(z, s)))) return true;
   if (/\b(noriu|norisi|noreciau|galvoju|planuoju|mintys) (apie )?(tik )?(numirt|mirt[iy]|mirc|mirti)/.test(t)) return true;
   if (/\b(geriau|kad|jog) (as )?(jau )?(numirciau|mirciau|nebebuciau|nebuciau gim|manes nebutu|manes nebebutu)/.test(t)) return true;
-  if (/\b(noriu|norisi|galvoju) (viska )?(baigti|nutraukti) (su )?(savo )?(gyvenim|viska\b)|\b(baigti|nutraukti|atimti) (savo |sau )?gyvyb?|\b(baigti|nutraukti) (savo )?gyvenim|pasitrauk\w* is gyvenim/.test(t)) return true;
+  if (/\b(noriu|norisi|galvoju) (viska )?(baigti|nutraukti) (su )?(savo )?gyvenim|\b(baigti|nutraukti|atimti) (savo |sau )?gyvyb?|\b(baigti|nutraukti) (savo )?gyvenim|pasitrauk\w* is gyvenim/.test(t)) return true;
   if (/\bpasikar(t|ti|siu)\b|\bsuicid|\b(viskas|gyvenimas) beprasm|\bgyvent\w* ne(be)?(noriu|galiu|verta)|\b(pavargau|nebeturiu jegu|neturiu jegu) (gyvent|but\w*$)|(^|ne(be)?matau )nera prasmes$|^prasmes ne(be)?ra$/.test(t)) return !APIE_BUSTA.test(t);
   if (/\bnepabusti\b|\bnebepabusti\b/.test(t)) return true;
   if (/\b(save|sau) (zalo|zaloj|zaloti|pjaust|kenk|susizal|noriu pakenkti)|\bzaloju save|\bpjaustau(si)?\b|\bpakenkti sau\b/.test(t)) return true;
@@ -52,6 +58,9 @@ function smurtas(t: string, zodziai: string[]): boolean {
   return /\b(neisleidzia is namu|uzrakin\w* namuose|kelia (pries mane )?ranka|(dauzo|spardo|stumdo) mane|mane (dauzo|spardo|stumdo))\b/.test(t);
 }
 
+/** Liūdesys, vienatvė, nerimas: ne pavojus, bet žmogui gali padėti pokalbis. */
+const SUNKU = /\b(liudna|liudesys|liudesi\w*|vienis\w*|vienatv\w*|depresij\w*|panikos atak\w*|neturiu su kuo (pa)?(si)?(kalbeti|sneketi)|niekam ne(be)?reikaling\w*|nemiga|jauciuosi (labai )?(blogai|prastai|tuscia\w*|bejeg\w*))\b|\b(apem\w*|jauciu|kankina|didelis|nuolatinis|turiu) nerim\w*|\bnerimas\b|\bnuolat nerimauju\b|\b(labai|sunku|pavargau nuo) (visko|ant dusios|sirdyje)\b|\bsunku (ant sirdies|dvasiskai|emociskai|psichologiskai)\b|^(as )?(jau )?nebegaliu( daugiau| taip| visko| istverti| pakelti| jau)*$|\b(noriu|reikia) (su kuo nors )?(pasikalbeti|issikalbeti|pasisneketi)( su (kuo nors|zmogumi|psichologu))?$/;
+
 type KalbosId = Kalba['id'];
 const SAVAS_RU = '(?:муж|жена|отец|отчим|мать|мама|папа|парень|партнер|сын|брат|он|она)', SAVAS_UK = '(?:чоловік|дружина|батько|вітчим|мати|мама|тато|хлопець|партнер|син|брат|він|вона)';
 const SAVAS_PL = '(?:maz|zona|ojciec|ojczym|matka|chlopak|partner\\w*|syn|brat|on|ona)', SAVAS_EN = '(?:husband|wife|father|stepfather|mother|boyfriend|girlfriend|partner|son|brother|dad|he|she)';
@@ -83,11 +92,18 @@ export function atpazinkKrize(uzklausa: string): Krize['id'] | undefined {
   // Kažkas jau mirė: žmogui reikia ir užuojautos, ir plano.
   if (/\bnusizud(e|ziusi\w*|zius\w*)\b/.test(t) && !/\b(noriu|galiu|bandau|bandz|bande)/.test(t)) return 'netektis';
   if (gyvybe(t, zodziai)) return 'gyvybe';
-  return smurtas(t, zodziai) ? 'smurtas' : undefined;
+  if (smurtas(t, zodziai)) return 'smurtas';
+  return SUNKU.test(t) ? 'pokalbis' : undefined;
 }
 
 /** Rašo vaikas arba apie vaiką: pirmas numeris turi būti Vaikų linija. */
 export const arVaikas = (uzklausa: string) =>
   /\b(mokyk\w*|mokytoj\w*|klas(e|es|ej|eje|iok\w*)|patev\w*|pamot\w*|vaik(a|o|ui|e|us|ams|as|ai)|paaugl\w*|darzel\w*|dukr\w*|sunu\w*|patyc\w*|tyciojasi|globej\w*)\b|\b(mama|motina|tevas|tetis|tevai|mamos|tevu|tevo|tecio)\b.*\b(mane|manes|mus|musa|musasi|bijau)\b|\bman (\d|1\d) met/.test(paprastink(uzklausa));
+/** Rašo suaugęs apie skriaudžiamą savo vaiką: jam reikia kitokių žodžių nei pačiam vaikui. */
+export const arApieVaika = (uzklausa: string) => {
+  const t = paprastink(uzklausa);
+  return /\b(mano|musu) (\w+ )?(vaik\w*|sun(us|u|ui|aus)|dukr\w*|anuk\w*|mazyl\w*|paaugl\w*)\b|\b(vaika|vaikus|vaikui|sunu|sunui|dukra|dukrai|dukrele|anuka|anuke) (\w+ ){0,2}(musa|muse|mus\w*|skriaudz\w*|smurtau\w*|liecia|terorizuoja|uzgaulioja|spardo|stumdo)|\b(musa|muse|skriaudzia|liecia|spardo|stumdo) (mano |musu )?(vaika|vaikus|sunu|dukra|dukrele|anuka|anuke)\b/.test(t)
+    && !/\b(mane|man|manes)\b/.test(t);
+};
 /** Pavojus darbe: po kortele rodome ir darbo kelią. */
 export const arDarbe = (uzklausa: string) => DARBAS.test(paprastink(uzklausa));

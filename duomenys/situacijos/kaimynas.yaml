@@ -171,7 +171,7 @@ veiksmai:
   - {id: draudiko-gincas, kai: {pabaiga: [uzliejo], draustas: [taip, nezinau]}, kada: veliau, tekstas: "Jei tavo draudikas moka per mažai, rašyk jam skundą. Po to gali kreiptis į Lietuvos banką {t:kaimynas-lb-terminas} nuo tavo skundo draudikui.", kur: lietuvos-bankas, teiginiai: [kaimynas-draudiko-atsakymas]}
   - {id: teismas, iki: [senatis], praejus: "Laikas kreiptis į teismą galėjo praeiti. Pasitark su teisininku, ar jį dar galima atnaujinti.", kai: {pabaiga: [uzliejo]}, kada: veliau, tekstas: "Jei kaltininkas nemoka, kreipkis į teismą {t:kaimynas-zala-senatis} nuo dienos, kai sužinojai apie žalą. Pirma pasitark su teisininku.", kur: teisine-pagalba}
 terminai:
-  - {id: senatis, kai: {pabaiga: [uzliejo]}, pavadinimas: Vėliausia diena kreiptis į teismą dėl žalos, nuo: uzliejimo_data, teiginys: kaimynas-zala-senatis, praleidus: "Pasitark su teisininku, ar terminą dar galima atnaujinti."}
+  - {id: senatis, lieka: [uzliejo], kai: {pabaiga: [uzliejo]}, pavadinimas: Vėliausia diena kreiptis į teismą dėl žalos, nuo: uzliejimo_data, teiginys: kaimynas-zala-senatis, praleidus: "Pasitark su teisininku, ar terminą dar galima atnaujinti."}
 dokumentai:
   - id: pranesimas-policijai
     kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat, pavojus]}

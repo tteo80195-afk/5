@@ -12,6 +12,9 @@
   tekstas: "Niekas neturi teisės tavęs mušti, žeminti, versti ar liesti be tavo sutikimo. Yra žmonių, kurie padės ramiai nuspręsti, ką daryti toliau."
   dabar: "Jei pavojus dabar, skambink 112. Jei kalbėti pavojinga, parašyk 112 SMS žinutę: kur esi ir kas vyksta."
   sms: true
+  tevams:
+    antraste: Gerai, kad saugai savo vaiką
+    tekstas: "Pasakyk vaikui, kad jis nekaltas ir kad gerai padarė papasakojęs. Užrašyk, kas, kada ir kur nutiko, nufotografuok sužalojimus. Jei tai vyksta mokykloje, šiandien pat raštu pranešk jos vadovui. Dėl smurto gali kreiptis į policiją ir Vaiko teisių tarnybą."
   kontaktai:
     - {vardas: Specializuotos pagalbos centras, tel: "+37070055516", rodyti: "0 700 55516", kada: "Visiems, patyrusiems smurtą artimoje aplinkoje. Darbo dienomis 8–17 val.", teiginys: bendra-krize-skpc}
     - {vardas: Pagalbos moterims linija, tel: "+37080066366", rodyti: "0 800 66366", kada: Visą parą, teiginys: bendra-krize-moterims}
@@ -24,3 +27,12 @@
   kontaktai:
     - {vardas: Vilties linija, tel: "116123", rodyti: "116 123", kada: "Suaugusiems. Visą parą, nemokamai", teiginys: bendra-krize-vilties}
     - {vardas: Jaunimo linija, tel: "+37080028888", rodyti: "0 800 28888", kada: "Visą parą, nemokamai", teiginys: bendra-krize-jaunimo}
+- id: pokalbis
+  antraste: Nori su kuo nors pasikalbėti?
+  tekstas: "Liūdesys, vienatvė ar nerimas gali užklupti kiekvieną. Paskambinti gali ir tada, kai nežinai, nuo ko pradėti. Tave išklausys."
+  dabar: "Jei kyla minčių pakenkti sau, nelauk ir skambink 112."
+  svelni: true
+  kontaktai:
+    - {vardas: Vilties linija, tel: "116123", rodyti: "116 123", kada: "Suaugusiems. Visą parą, nemokamai", teiginys: bendra-krize-vilties}
+    - {vardas: Jaunimo linija, tel: "+37080028888", rodyti: "0 800 28888", kada: "Visą parą, nemokamai", teiginys: bendra-krize-jaunimo}
+    - {vardas: Vaikų linija, tel: "116111", rodyti: "116 111", kada: "Vaikams ir paaugliams. Kasdien 11–23 val.", teiginys: bendra-krize-vaiku}

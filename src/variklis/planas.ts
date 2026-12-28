@@ -89,7 +89,8 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   };
 
   const liko = (data: string) => terminoBukle(data, dabar).liko;
-  const terminai = s.terminai.filter((t) => savas(t) || (p.kartu && tinka(t.kai, atsakymai, pad.pagrindas))).map((aprasas): PlanoTerminas => {
+  // Kita pusė jau atsakė, vadinasi, raštas išsiųstas: ankstesnio žingsnio terminas įvykdytas ir nebegąsdina, nebent pažymėta kitaip.
+  const terminai = s.terminai.filter((t) => savas(t) || (p.kartu && t.lieka?.includes(pad.pagrindas) && tinka(t.kai, atsakymai, pad.pagrindas))).map((aprasas): PlanoTerminas => {
     const teiginys = d.teiginiai[aprasas.teiginys];
     if (!teiginys) throw new Error(`${s.id}: nėra teiginio „${aprasas.teiginys}“`);
     panaudoti.add(teiginys.id);
