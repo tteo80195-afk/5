@@ -7,6 +7,7 @@ Patikros data: 2026-12-28. Lyginta su `duomenys/teiginiai` (171c40d). Čia tik t
 | Kas | Patikra | Šaltinis |
 |---|---|---|
 | **NAUJA, 2026-10-15.** ES Teisingumo Teismas, byla C-70/25 (*Tukowiecka*): bankas negali atsisakyti iškart (iki kitos darbo dienos pabaigos) grąžinti neautorizuoto mokėjimo vien dėl to, kad klientas esą labai neatsargus. Pirma grąžina, o dėl neatsargumo gali reikalauti vėliau. Sprendimo rezoliucinė esmė – 52 p. | perskaityta teisės firmos santrauka, paties sprendimo tekstas neskaitytas | https://www.dlapiper.com/en/insights/publications/2026/10/the-duty-to-immediately-refund-unauthorised-payment-transactions ; https://www.lexology.com/library/detail.aspx?g=0455a3b3-49a4-42a7-b5b7-212fcb30b161 |
+| Išimtis: bankas gali sulaikyti grąžinimą, jei pagrįstai įtaria **paties kliento** sukčiavimą ir raštu apie tai pranešė priežiūros institucijai | perskaityta | https://www.dlapiper.com/en/insights/publications/2026/10/the-duty-to-immediately-refund-unauthorised-payment-transactions |
 | Netaikoma, kai žmogus pats patvirtino pavedimą (jei operacija laikoma autorizuota) | ištrauka | https://www.iustoria.cz/en/blog/bank-must-refund-unauthorised-payment-immediately/ |
 | Lietuvos pataisos, kad bankai atlygintų nuostolius, kai sukčius apsimeta banku: 2026 m. gruodžio viduryje dar tik svarstytos | ištrauka | https://www.15min.lt/verslas/naujiena/finansai/verslo-banku-atstovai-siulo-pristabdyti-pataisas-kovai-su-finansiniais-sukciais-662-2828666 |
 

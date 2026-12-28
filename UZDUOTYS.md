@@ -9,11 +9,19 @@ Būsenos: `nauja`, `tikrinama`, `atlikta (patikrinta)`, `grąžinta`.
 
 Pats paleidau: surinkimas gerai, 236 vieneto testai ir 46 naršyklės testai praeina, konsolės klaidų nėra. Pagrindas stiprus. Žemiau tai, ko testai nemato.
 
+### U0. Paieška pavojuje: smurtas ir mintys apie savižudybę
+- **Kodėl:** įrašius „smurtas namuose“ pirmas pasiūlymas yra „Mirė artimas žmogus“. Įrašius „nebenoriu gyventi“ rašoma „Tokios situacijos dar neturime“ ir siūlomas teisininkas. Tokiu momentu tai gali pakenkti žmogui.
+- **Ką padaryti:** prieš įprastą paiešką atpažinti šias temas (be nosinių, su klaidomis: smurtas, muša, grasina, bijau vyro / žmonos; nebenoriu gyventi, nusižudyti, savižudybė, nebematau prasmės). Rodyti ramią kortelę viršuje, be situacijų sąrašo po ja: vienas šiltas sakinys, 112, jei pavojus dabar, ir numeriai iš DUOMENYS/04 kaip paspaudžiami mygtukai. Jokių klausimynų ir jokių žodžių apie būdus.
+- **Atsargiai:** „kaimynas grasina“ ir toliau veda pas kaimyną, „mirė mama“ – į mirties situaciją.
+- **Kaip tikrinsiu:** 20 frazių sąrašas be nosinių ir 10 frazių, kurioms kortelės rodyti negalima. Veikia be interneto.
+- **Svarba:** kritinė, daryti pirmą. **Būsena:** nauja
+
 ### U1. Kai terminas šiandien, darbas negali stovėti „Šią savaitę“
 - **Kodėl:** žmogus, kurio paskutinė diena šiandien, mato veiksmą prie „Šią savaitę“ ir pavėluoja. Tai pavojingiausia rasta klaida.
 - **Kaip pakartoti:** atleido → darbdavio valia → sužinojo 2026-11-24 → vaikas iki 3 m. → paskutinė diena 2026-12-31 → neteisingai. Šiandien 2026-12-28. Viršuje „Paskutinė diena – šiandien“, o „Pateik prašymą darbo ginčų komisijai“ yra „Šią savaitę“.
 - **Ką padaryti:** veiksmą susieti su terminu. Jei liko 0–1 d. arba terminas praėjo, jis pirmas „Dabar pat“; 2–3 d. – „Šiandien“; kitaip kaip dabar. Galioja visoms 12 situacijų. Perskaičiuoti kas kartą atidarius išsaugotą planą, ne tik jį sukūrus.
 - **Kaip tikrinsiu:** su laikrodžiu 2026-12-28 aprašytas kelias rodo DGK veiksmą pirmą. Testas eina per visų situacijų terminus su liko = −1, 0, 1, 3, 10.
+- **Mastas:** perėjau visus kelius su 8 datomis (3 624 planai). 60 planų turi šį defektą: atleido (DGK), pardavėjas (14 d. atsisakymas), bauda (skundas ir pusė baudos), antstolis (skundas ir teismo įsakymas). „Nesusietas“ reiškia, kad veiksmas neturi to paties teiginio, kaip terminas.
 - **Svarba:** kritinė. **Būsena:** nauja
 
 ### U2. Praėjęs ar abejotinas DGK terminas neturi atbaidyti
@@ -117,3 +125,15 @@ Pats paleidau: surinkimas gerai, 236 vieneto testai ir 46 naršyklės testai pra
 - **Ką padaryti:** pataisyti straipsnius (621/622/623/624); pridėti terminą ir dokumentą „Vairavo kitas asmuo“; skunde privalomas ROIK; patarti nuotraukos prašyti pirmą dieną, nes ją duoda iki 15 darbo dienų.
 - **Kaip tikrinsiu:** protokolas išsiųstas 2026-12-01 → 2026-12-31; skundas turi visus DUOMENYS/03 rekvizitus.
 - **Svarba:** aukšta. **Būsena:** nauja
+
+### U18. Kai terminas nenukeliamas, bet įstaiga nedirba
+- **Kodėl:** mirė 2026-12-14, 3 mėnesiai baigiasi 2027-03-14, sekmadienį. Programa teisingai nepažada nukėlimo, bet „nueiti pas notarą“ sekmadienį neįmanoma.
+- **Ką padaryti:** terminams, kurių veiksmą atlieka įstaigoje ir kurie nenukeliami, rodyti „Spėk iki penktadienio, kovo 12 d.“ ir smulkiai tikrą datą. `.ics` priminimas nuo ankstesnės datos.
+- **Kaip tikrinsiu:** mirties data 2026-12-14 → 03-12; 2026-12-24 → 03-24 (trečiadienis, be pakeitimo).
+- **Svarba:** vidutinė. **Būsena:** nauja
+
+### U19. Paieška kitomis kalbomis
+- **Kodėl:** „меня уволили“ ar „fired from job“ duoda „tokios situacijos neturime“, nors turime. Dokumentai turi likti lietuviški, tačiau rasti situaciją turi ir rusiškai, ukrainietiškai, lenkiškai ar angliškai rašantis žmogus.
+- **Ką padaryti:** po 5–8 raktinius žodžius kiekvienai situacijai šiomis kalbomis ir viena eilutė ta kalba: planas lietuviškas, VDI ir teisinės pagalbos konsultacijų kalbas pasitikslinti telefonu.
+- **Kaip tikrinsiu:** 24 frazės (po 2 kiekvienai situacijai).
+- **Svarba:** žema. **Būsena:** nauja
