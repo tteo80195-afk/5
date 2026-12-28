@@ -197,7 +197,7 @@ export interface Dokumentas {
   antraste: string;
   paantraste: string;
   pastraipos: Pastraipa[];
-  priedai?: (string | { kai: Salyga; tekstas: string })[];
+  priedai?: (string | { kai?: Salyga; jei?: string; tekstas: string })[];
   kaip_pateikti: string[];
 }
 

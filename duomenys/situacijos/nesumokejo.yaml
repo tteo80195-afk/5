@@ -87,7 +87,107 @@ eiga:
     atsakymai:
       - {id: atsisake, tekstas: "Nesusitarėme, daugiau nemokės", diena: "Kurią dieną jis atsisakė?", i: komisija, irasyk: {prasei: atsisake}, dokumentas: dgk-prasymas}
       - {id: tyli, tekstas: Žadėjo sumokėti arba nutilo, diena: "Kurią dieną išsiuntei savo atsakymą?", i: komisija, irasyk: {prasei: laukiu}, dokumentas: dgk-prasymas}
+  - kai: {pabaiga: [vykdyti]}
+    klausimas: Kas nutiko toliau?
+    atsakymai:
+      - {id: atsisake, tekstas: Darbdavys kreipėsi į teismą, diena: "Kurią dieną gavai teismo laišką?", i: teismas_ginu, dokumentas: santrauka-teisininkui}
+      - {id: atmete, tekstas: Antstolis pinigų neranda, diena: "Kurią dieną antstolis tai pranešė?", i: neranda, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [teismas, teismas_ginu]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: laimejau, tekstas: "Laimėjau, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau, dokumentas: prasymas-vykdyti}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+  - kai: {pabaiga: [bankrotas]}
+    klausimas: Ką atsakė administratorius ar „Sodra“?
+    atsakymai:
+      - {id: laimejau, tekstas: "Mano sumą pripažino, bet pinigų dar nėra", diena: "Kurią dieną tai sužinojai?", i: fondas, dokumentas: paklausimas-del-vykdymo}
+      - {id: atsisake, tekstas: Mano sumos nepripažįsta, diena: "Kurią dieną gavai atsakymą?", i: teismas_b, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Neatsako, diena: "Kurią dieną išsiuntei raštą?", i: teismas_b, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [teismas_b]}
+    klausimas: Kuo tai baigėsi?
+    atsakymai:
+      - {id: laimejau, tekstas: "Mano sumą pripažino, bet pinigų dar nėra", diena: "Kurią dieną tai sužinojai?", i: fondas, dokumentas: paklausimas-del-vykdymo}
+      - {id: pralaimejau, tekstas: Teismas mano sumos nepripažino, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
 sablonai:
+  teismas_ginu:
+    sablonas: teismas
+    laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+    lauko_id: darbdavys
+    paantraste: DĖL NESUMOKĖTO DARBO UŽMOKESČIO
+    antraste: "Darbdavys kreipėsi į teismą? Paruošk atsakymą su teisininku"
+    santrauka: "Komisija buvo tavo pusėje. Dabar svarbiausia laiku atsakyti teismui: iki kurios dienos, parašyta teismo laiške."
+    sprendimo_etikete: Kada gavai teismo laišką
+    padaryta: "Darbo ginčų komisija nusprendė mano naudai. Darbdavys dėl to paties ginčo kreipėsi į teismą."
+    termino_veiksmas: "Surask teismo laiške, iki kurios dienos turi atsakyti raštu. Jei nesupranti, paskambink teismo raštinei tuo numeriu, kuris yra laiške."
+    klausimai: ["Iki kurios dienos turiu atsakyti teismui? Prašau padėti parašyti atsakymą.", "Ar komisijos sprendimą galima vykdyti, kol byla teisme?", "Kiek man kainuos byla ir kas mokės, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?"]
+    kodel_pvz: "Dirbau spalį ir lapkritį, pinigų negavau."
+    atsake_pvz: "Darbdavys teismui rašo, kad komisija suklydo."
+    prasau_pvz: "Kad liktų galioti komisijos sprendimas."
+  neranda:
+    sablonas: teismas
+    laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+    lauko_id: darbdavys
+    paantraste: DĖL NEĮVYKDYTO KOMISIJOS SPRENDIMO
+    antraste: "Antstolis neranda pinigų? Pasitark, ar įmonei nereikia bankroto"
+    santrauka: "Jei įmonė nemoki, algą gali padėti atgauti Garantinis fondas. Tam reikia bankroto bylos, todėl klausk teisininko."
+    padaryta: "Darbo ginčų komisija nusprendė mano naudai. Kreipiausi į antstolį, bet pinigų jis dar neišieškojo."
+    termino_veiksmas: "Raštu paklausk antstolio, ką jis patikrino: sąskaitas, automobilius, patalpas. Pranešk viską, ką žinai apie įmonę."
+    termino_teiginiai: [nesumokejo-bankrotas-garantinis-fondas]
+    klausimai: ["Ar įmonei jau iškelta bankroto byla ir kaip tai patikrinti?", "Ar galiu pats ar pati prašyti ją iškelti ir kiek tai kainuotų?", "Kaip gauti išmoką iš Garantinio fondo?", "Ar dar kas nors, be įmonės, atsako už šią skolą?", "Ar man priklauso valstybės apmokamas advokatas?"]
+    kodel_pvz: "Komisija priteisė 850 eurų. Įmonė dirba toliau, bet sąskaitos tuščios."
+    atsake_pvz: "Antstolis pinigų nerado."
+    prasau_pvz: "Gauti komisijos priteistus 850 eurų."
+  laimejau:
+    inst: darbdavys
+    laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+    lauko_id: darbdavys
+    paantraste: DĖL PINIGŲ IŠ DARBDAVIO IŠIEŠKOJIMO
+    kaip_gauti: ["Teismo raštinėje ar svetainėje e.teismas.lt paprašyk vykdomojo rašto. Jo reikia antstoliui.", "Paklausk, kurią dieną sprendimas įsigalioja ir ar dalį sumos darbdavys turi sumokėti iškart."]
+  pralaimejau:
+    laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+    lauko_id: darbdavys
+    prasau_pvz: "Priteisti 850 eurų ir netesybas."
+    atsake_pvz: "Teismas nusprendė, kad darbo laikas neįrodytas."
+    kodel_pvz: "Teismas neatsižvelgė į grafikus ir žinutes su vadovu."
+    kiti_keliai: "Jei skųsti neverta, pasitikrink, ar darbdavys sumokėjo bent tai, dėl ko nesiginčija. Tų pinigų paprašyk raštu."
+  teismas_b:
+    sablonas: teismas
+    laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+    lauko_id: darbdavys
+    paantraste: DĖL REIKALAVIMO BANKRUTUOJANČIAI ĮMONEI
+    antraste: "Administratorius nepripažįsta ar tyli? Klausk teisininko, kaip ginčyti"
+    santrauka: "Be patvirtinto reikalavimo pinigų iš Garantinio fondo gali negauti. Laikas ginčytis gali būti trumpas."
+    sprendimo_etikete: Kada gavai atsakymą
+    padaryta: "Įmonė bankrutuoja. Savo reikalavimą dėl algos raštu pateikiau nemokumo administratoriui."
+    termino_veiksmas: "Paklausk administratoriaus, ar tavo suma yra teismo patvirtintame sąraše ir iki kada gali ginčyti."
+    termino_teiginiai: [nesumokejo-bankrotas-administratorius, nesumokejo-bankrotas-garantinis-fondas]
+    klausimai: ["Iki kurios dienos ir kam galiu skųsti administratoriaus atsakymą?", "Kaip pasiekti, kad mano suma būtų kreditorių sąraše?", "Kaip gauti išmoką iš Garantinio fondo?", "Ar man priklauso valstybės apmokamas advokatas?"]
+    kodel_pvz: "Įmonė nesumokėjo už spalį ir už nepanaudotas atostogas."
+    atsake_pvz: "Administratorius rašo, kad dokumentų apie skolą nėra."
+    prasau_pvz: "Kad mano 2300 eurų būtų pripažinti ir išmokėti."
+  fondas:
+    sablonas: istaiga_vykdo
+    inst: sodra
+    lauko_id: istaiga
+    laukas: {id: istaiga, etikete: Kam rašai, pvz: "„Sodra“ arba nemokumo administratorius"}
+    antraste: "Tavo sumą pripažino. Raštu paklausk, kada gausi pinigus"
+    santrauka: "Pinigų laukiantiems darbuotojams moka Garantinis fondas arba pati įmonė. Sužinok, ar administratorius jau pateikė dokumentus."
+    praleisk: [skaityk]
+    skambink: "Paskambink „Sodrai“ ir paklausk, ar administratorius jau pateikė dokumentus dėl tavo išmokos."
+    vykdyk: "Išsiųsk trumpą raštą. Paklausk, ar pateikti visi dokumentai Garantiniam fondui ir kada gausi pinigus."
+    delsia: "Jei pažadėta diena praėjo, o pinigų nėra, eik su raštais į nemokamą teisininko konsultaciją savivaldybėje."
+    vykdymo_paantraste: DĖL PRIPAŽINTOS SUMOS IŠMOKĖJIMO
+    gavau: ["{{atsakas_data}} sužinojau, kad mano reikalavimą dėl su darbu susijusių pinigų pripažino. Jį pripažino {{kas_sprende}}."]
+    vykdymo_prasymai:
+      - "Ar jau pateikti visi dokumentai dėl išmokos iš Garantinio fondo. Jei ne, kada jie bus pateikti."
+      - "Kokią sumą ir kurią dieną gausiu."
+      - "Jei iš Garantinio fondo gausiu ne viską, kaip bus sumokėta likusi dalis."
+      - "Ar iš manęs dar reikia kokio nors dokumento."
+    vykdymo_priedai: ["Mano reikalavimo kopija"]
+    vykdymo_sakyk: ["Laba diena. Mano darbovietė bankrutavo, o mano sumą administratorius pripažino. Noriu sužinoti, kada gausiu pinigus."]
+    vykdymo_klausk: ["Ar administratorius jau pateikė dokumentus dėl mano išmokos?", "Kokią sumą ir kada gausiu?", "Ar iš manęs dar ko nors reikia?"]
+    sprende_pvz: "įmonės nemokumo administratorius"
+    ko_pvz: "išmokėti nesumokėtą algą už spalį"
   derybos:
     inst: darbdavys
     lauko_id: darbdavys
@@ -306,7 +406,7 @@ dokumentai:
           - {kai: {padetis: [dirbu, bankrotas]}, tekstas: "Priteisti nesumokėtą darbo užmokestį: {{suma}}."}
           - {kai: {padetis: [dirbu, bankrotas]}, tekstas: "Priteisti delspinigius už pavėluotą mokėjimą {{str:nesumokejo-147-delspinigiai}}."}
           - {kai: {padetis: [isejau, be_sutarties]}, tekstas: "Priteisti nesumokėtas sumas: {{suma}}."}
-          - {kai: {padetis: [be_sutarties]}, tekstas: "Jei nustatys, kad dirbau nelegaliai, priteisti ne mažiau kaip 3 minimalias mėnesines algas {{str:nesumokejo-nelegalus-teise}}."}
+          - {kai: {padetis: [be_sutarties]}, tekstas: "Jei nustatysite, kad dirbau nelegaliai, o ši suma mažesnė už 3 minimalias mėnesines algas, vietoj jos priteisti 3 minimalias mėnesines algas {{str:nesumokejo-nelegalus-teise}}."}
           - {kai: {padetis: [isejau, be_sutarties]}, tekstas: "Priteisti netesybas už uždelstą atsiskaitymą {{str:nesumokejo-147-netesybos}}."}
           - {kai: {padetis: [isejau]}, jei: netesybos, tekstas: "Netesybas skaičiuoti iki visiško atsiskaitymo. Šio prašymo dieną jos sudaro {{netesybos}}."}
           - "Įpareigoti darbdavį pateikti darbo laiko ir darbo užmokesčio dokumentus."

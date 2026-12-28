@@ -279,6 +279,7 @@ komisijoje:
 teismas:
   numatyta:
     antraste: "Toliau sprendžia teismas. Pirma pasitark su teisininku"
+    sprendimo_etikete: Kada gavai atsakymą ar sprendimą
     terminas: []
     termino_teiginiai: []
     termino_veiksmas: "Paklausk teisininko, iki kurios dienos gali kreiptis į teismą. Tai pirmas klausimas, nes praleidus laiką viskas sunkėja."
@@ -729,6 +730,88 @@ vykdyti:
   teisininkas:
     - {tekstas: "Darbdavys kreipėsi į teismą dėl komisijos sprendimo."}
     - {tekstas: "Antstolis pinigų neranda, o įmonė toliau dirba."}
+
+# Laimėjai prieš įstaigą: atsisakymas panaikintas, bet reikia sulaukti pinigų ar kito rezultato.
+istaiga_vykdo:
+  numatyta:
+    antraste: "Laimėjai. Dabar raštu paklausk, kada gausi pinigus"
+    santrauka: "Panaikintas atsisakymas dar nėra pinigai. Įstaiga turi sprendimą įvykdyti, todėl neleisk jam pasimiršti."
+    ka_gausi: "išmoką"
+    skambink: "Paskambink ir pasitikrink, ar įstaiga sprendimą gavo ir jo neskundžia. Pasitikrink ir savo sąskaitos numerį."
+    vykdyk: "Išsiųsk įstaigai trumpą raštą. Paklausk, kurią dieną ji įvykdys sprendimą."
+    delsia: "Jei pažadėta diena praėjo ir nieko nėra, paskambink ten, kur laimėjai. Paklausk, kaip priversti įstaigą vykdyti."
+    vykdymo_paantraste: DĖL SPRENDIMO ĮVYKDYMO
+    gavau: ["{{atsakas_data}} gavau sprendimą, kuris priimtas mano naudai. Jį priėmė {{kas_sprende}}."]
+    vykdymo_prasymai:
+      - "Kurią dieną sprendimą įvykdysite."
+      - "Jei skyrėte pinigus, kokia suma, už kurį laiką ir kada ją pervesite."
+      - "Jei prašymą nagrinėjate iš naujo, kada bus naujas sprendimas ir ar netrūksta dokumentų."
+      - "Jei sprendimą apskundėte, kada ir kam."
+    vykdymo_priedai: ["Sprendimo kopija"]
+    vykdymo_sakyk: ["Laba diena. Mano skundą patenkino. Noriu sužinoti, kada sprendimą įvykdysite."]
+    vykdymo_klausk: ["Ar sprendimą jau gavote? Ar jį skundžiate?", "Kurią dieną gausiu pinigus arba naują sprendimą?", "Ar trūksta kokio dokumento ar sąskaitos numerio?"]
+  pabaiga:
+    antraste: "[[antraste]]"
+    santrauka: "[[santrauka]]"
+  veiksmai:
+    - id: "[[id]]-rasyk"
+      kada: siandien
+      tekstas: "[[vykdyk]]"
+      dokumentas: paklausimas-del-vykdymo
+      kur: "[[inst]]"
+    - id: "[[id]]-skaityk"
+      kada: siandien
+      tekstas: "Perskaityk sprendimo pabaigą. Ar tau jau paskyrė [[ka_gausi]], ar tik liepė prašymą nagrinėti iš naujo?"
+      kaip: ["Jei paskyrė, klausk, kurią dieną tai gausi.", "Jei liepė nagrinėti iš naujo, klausk, kada bus naujas sprendimas ir ar netrūksta dokumento."]
+    - id: "[[id]]-skambink"
+      kada: siandien
+      tekstas: "[[skambink]]"
+      kur: "[[inst]]"
+    - id: "[[id]]-palygink"
+      kada: veliau
+      tekstas: "Kai gausi atsakymą, palygink jį su sprendimu: ar visi mėnesiai ir visa suma. Jei ko nors trūksta, iš karto klausk raštu."
+    - id: "[[id]]-delsia"
+      kada: veliau
+      tekstas: "[[delsia]]"
+      kur: teisine-pagalba
+      teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]
+  dokumentai:
+    - id: paklausimas-del-vykdymo
+      pavadinimas: Paklausimas, kada įvykdys sprendimą
+      paaiskinimas: "Trumpas raštas įstaigai, kad laimėjimas virstų pinigais ar kitu rezultatu."
+      laukai:
+        - "[[laukas]]"
+        - {id: kas_sprende, etikete: Kas nusprendė tavo naudai, pvz: "[[sprende_pvz]]"}
+        - {id: atsakas_data, etikete: Kada gavai sprendimą, tipas: data, is: atsakas_data}
+        - {id: sprendimo_nr, etikete: Sprendimo numeris, neprivalomas: true, pvz: "Nr. 000"}
+        - {id: ko_prasei, etikete: Ko prašei, pvz: "[[ko_pvz]]"}
+        - {id: saskaita, etikete: Sąskaita pinigams, neprivalomas: true, pvz: LT00 0000 0000 0000 0000}
+      gavejas: ["{{[[lauko_id]]}}"]
+      antraste: PRAŠYMAS
+      paantraste: "[[vykdymo_paantraste]]"
+      pastraipos:
+        - "Kreipiausi į jus. Mano prašymo esmė: {{ko_prasei}}."
+        - "[[gavau]]"
+        - {jei: sprendimo_nr, tekstas: "Sprendimo numeris: {{sprendimo_nr}}."}
+        - "Prašau raštu pranešti:"
+        - sarasas: "[[vykdymo_prasymai]]"
+        - {jei: saskaita, tekstas: "Pinigus prašau pervesti į sąskaitą {{saskaita}}."}
+      priedai: "[[vykdymo_priedai]]"
+      kaip_pateikti: ["Siųsk per e. pristatymą, el. paštu arba atnešk.", "Paprašyk registracijos numerio."]
+  telefonai:
+    - id: "[[id]]"
+      kam: "[[inst]]"
+      tikslas: Klausimas, kada įvykdys sprendimą
+      sakyk: "[[vykdymo_sakyk]]"
+      klausk: "[[vykdymo_klausk]]"
+      uzsirasyk: [Pažadėta diena, Darbuotojo vardas, Registracijos numeris]
+  klaidos:
+    - {tekstas: "Laimėti ir tyliai laukti. Paklausk raštu, kad turėtum pažadėtą dieną."}
+    - {tekstas: "Nepastebėti, kad paskyrė mažiau. Patikrink sumą ir nuo kurios dienos ji skaičiuojama."}
+    - {tekstas: "Numoti ranka į naują atsisakymą. Jį vėl gali skųsti, bet laikas skaičiuojamas iš naujo."}
+  teisininkas:
+    - {tekstas: "Įstaiga sprendimo nevykdo arba priėmė naują atsisakymą."}
+    - {tekstas: "Įstaiga apskundė tau palankų sprendimą."}
 
 # Laimėjai: teismas ar kita institucija tavo pusėje, reikia realiai gauti pinigus.
 laimejau:

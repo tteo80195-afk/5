@@ -74,7 +74,137 @@ eiga:
     atsakymai:
       - {id: atsisake, tekstas: "Atsisakė savivaldybė ar kita įstaiga", diena: "Kurią dieną gavai atsisakymą?", i: skundas_lagk, dokumentas: skundas-istaigai}
       - {id: sodra, tekstas: "Atsisakė „Sodra“", diena: "Kurią dieną gavai atsisakymą?", i: skundas_sodra, dokumentas: skundas-istaigai}
+      - {id: tyli, tekstas: Vis dar tyli, diena: "Kurią dieną pateikei pakartotinį prašymą?", i: tyli_toliau, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [skundas_sodra]}
+    klausimas: Kuo baigėsi skundas?
+    atsakymai:
+      - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: valdyba_tyli, dokumentas: santrauka-teisininkui, laukia: {terminas: valdyba-iki, antraste: "Valdyba dar turi laiko iki {data}. Pasiruošk iš anksto", santrauka: "Jei iki tos dienos neatsakys, paskambink ir paklausk, ar laiką pratęsė. Santrauka teisininkui jau bus paruošta."}}
+  - kai: {pabaiga: [skundas_lagk]}
+    klausimas: Kuo baigėsi skundas?
+    atsakymai:
+      - {id: laimejau, tekstas: Atsisakymą panaikino, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Į skundą neatsako, diena: "Kurią dieną pateikei skundą?", i: lagk_tyli, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [valdyba_tyli, lagk_tyli]}
+    klausimas: Kuo baigėsi skundas?
+    atsakymai:
+      - {id: laimejau, tekstas: Nusprendė mano naudai, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: atsisake, tekstas: Skundą ar jo dalį atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [istaiga_vykdo]}
+    klausimas: Ar įstaiga sprendimą įvykdė?
+    atsakymai:
+      - {id: tyli, tekstas: "Ne, vis delsia", diena: "Kurią dieną paklausei raštu?", i: nevykdo, dokumentas: santrauka-teisininkui}
+      - {id: atsisake, tekstas: "Ne, vėl atsisakė", diena: "Kurią dieną gavai naują atsisakymą?", i: nevykdo, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [teismas, nevykdo, tyli_toliau]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: laimejau, tekstas: Laimėjau, diena: "Kurią dieną gavai sprendimą?", i: istaiga_vykdo, dokumentas: paklausimas-del-vykdymo}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+  - kai: {pabaiga: [paskutinis]}
+    klausimas: Ką darbdavys atsakė į antrą raštą?
+    atsakymai:
+      - {id: atsisake, tekstas: Vėl atsisakė, diena: "Kurią dieną atsisakė?", i: atostogu_gincas, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei antrą raštą?", i: atostogu_gincas, dokumentas: santrauka-teisininkui}
 sablonai:
+  valdyba_tyli:
+    sablonas: teismas
+    laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Šiaulių miesto savivaldybė"}
+    lauko_id: istaiga
+    paantraste: DĖL IŠMOKOS GIMUS VAIKUI
+    antraste: "Valdyba neatsako? Paruošk santrauką teisininkui ir paskambink jai"
+    santrauka: "Valdyba gali laiką pratęsti, todėl pirma paklausk, kada bus sprendimas. Kartu pasiruošk kitam žingsniui."
+    padaryta: "Prašiau „Sodros“ skyriaus, o paskui pateikiau skundą „Sodros“ valdybai."
+    termino_veiksmas: "Paskambink „Sodrai“. Pasakyk skundo registracijos numerį ir paklausk, kurią dieną bus sprendimas."
+    termino_teiginiai: [sodra-valdyba-atsako, sodra-valdyba-teismas]
+    klausimai: ["Ar valdybos laikas atsakyti jau baigėsi?", "Ar jau galiu kreiptis į teismą ir iki kurios dienos?", "Kiek tai kainuotų?", "Ar man priklauso valstybės apmokamas advokatas?"]
+    kodel_pvz: "Prašiau išmokos gimus vaikui, visus dokumentus pridėjau."
+    atsake_pvz: "Trūksta pažymos."
+    prasau_pvz: "Gauti išmoką gimus vaikui."
+  lagk_tyli:
+    sablonas: teismas
+    laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Šiaulių miesto savivaldybė"}
+    lauko_id: istaiga
+    paantraste: DĖL IŠMOKOS GIMUS VAIKUI
+    antraste: "Komisija neatsako? Paruošk santrauką teisininkui ir paskambink jai"
+    santrauka: "Pirma sužinok, ar skundą užregistravo ir kada jį nagrinės. Gal komisijai tik trūksta dokumento."
+    padaryta: "Prašiau įstaigos, o paskui pateikiau skundą administracinių ginčų komisijai."
+    termino_veiksmas: "Paskambink administracinių ginčų komisijai. Paklausk skundo numerio, nagrinėjimo dienos ir ar nieko netrūksta."
+    termino_teiginiai: [lagk-kaip]
+    klausimai: ["Ar komisijos laikas nuspręsti jau baigėsi?", "Ar jau galiu kreiptis į teismą ir iki kurios dienos?", "Kiek tai kainuotų?", "Ar man priklauso valstybės apmokamas advokatas?"]
+    kodel_pvz: "Prašiau išmokos gimus vaikui, visus dokumentus pridėjau."
+    atsake_pvz: "Trūksta pažymos."
+    prasau_pvz: "Gauti išmoką gimus vaikui."
+  istaiga_vykdo:
+    inst: savivaldybe
+    laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Šiaulių miesto savivaldybė"}
+    lauko_id: istaiga
+    sprende_pvz: "administracinių ginčų komisija"
+    ko_pvz: "skirti išmoką gimus vaikui"
+  nevykdo:
+    sablonas: teismas
+    laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Šiaulių miesto savivaldybė"}
+    lauko_id: istaiga
+    paantraste: DĖL NEĮVYKDYTO SPRENDIMO
+    antraste: "Įstaiga sprendimo nevykdo? Klausk teisininko, kaip ją priversti"
+    santrauka: "Sprendimas tavo naudai galioja ne tik popieriuje. Jei gavai naują atsisakymą, jo skundo laikas jau bėga."
+    sprendimo_etikete: Kada gavai naują atsisakymą
+    padaryta: "Sprendimas priimtas mano naudai, bet įstaiga jo dar neįvykdė."
+    termino_veiksmas: "Jei gavai naują atsisakymą, surask jame, kam ir iki kada jį skųsti. Pažymėk tą dieną kalendoriuje."
+    klausimai: ["Kaip priversti įstaigą įvykdyti sprendimą ir iki kada to prašyti?", "Ar naują atsisakymą reikia skųsti atskirai ir iki kurios dienos?", "Ar galiu prašyti atlyginti nuostolius dėl delsimo?", "Ar man priklauso valstybės apmokamas advokatas?"]
+    kodel_pvz: "Prašiau išmokos gimus vaikui, visus dokumentus pridėjau."
+    atsake_pvz: "Trūksta pažymos."
+    prasau_pvz: "Gauti išmoką gimus vaikui."
+  pralaimejau:
+    laukas: {id: istaiga, etikete: "Kokia tai įstaiga", pvz: "Šiaulių miesto savivaldybė"}
+    lauko_id: istaiga
+    kodel_pvz: "Prašiau išmokos gimus vaikui, visus dokumentus pridėjau."
+    atsake_pvz: "Trūksta pažymos."
+    prasau_pvz: "Gauti išmoką gimus vaikui."
+    kiti_keliai: "Jei skųsti neverta, paklausk įstaigos, kas turėtų pasikeisti, kad gautum teigiamą atsakymą. Tada gali prašyti iš naujo."
+  tyli_toliau:
+    sablonas: teismas
+    laukas: {id: istaiga, etikete: Kokia įstaiga tyli, pvz: "Šiaulių miesto savivaldybė"}
+    lauko_id: istaiga
+    paantraste: DĖL IŠMOKOS GIMUS VAIKUI
+    antraste: "Vis dar tyli? Su teisininku paruošk skundą dėl tylėjimo"
+    santrauka: "Dėl tylėjimo gali skųstis, bet laikas ribotas. Dėl „Sodros“ skundas eina jos valdybai, dėl kitų įstaigų administracinių ginčų komisijai."
+    padaryta: "Pateikiau prašymą, o negavus atsakymo kreipiausi dar kartą raštu."
+    termino_veiksmas: "Susirask pirmo prašymo dieną. Nuo jos priklauso, kada baigėsi laikas atsakyti ir iki kada gali skųstis."
+    termino_teiginiai: [bendra-institucija-atsakymas, lagk-tyli, sodra-skundas-tyli]
+    klausimai: ["Ar įstaigos laikas atsakyti jau baigėsi?", "Kam ir iki kurios dienos skųstis dėl tylėjimo?", "Ar padėsite parašyti skundą?", "Ar man priklauso valstybės apmokamas advokatas?"]
+    kodel_pvz: "Prašiau išmokos gimus vaikui, visus dokumentus pridėjau."
+    atsake_pvz: "Trūksta pažymos."
+    prasau_pvz: "Gauti išmoką gimus vaikui."
+  teismas:
+    laukas: {id: istaiga, etikete: Kas priėmė sprendimą, pvz: Šiaulių miesto savivaldybė}
+    lauko_id: istaiga
+    paantraste: DĖL IŠMOKOS GIMUS VAIKUI
+    antraste: "Skundą atmetė? Paklausk teisininko apie teismą"
+    santrauka: "Laikas kreiptis į teismą trumpas. Jis turi būti parašytas pačiame sprendime."
+    sprendimo_etikete: Kada gavai paskutinį sprendimą
+    padaryta: "Prašiau išmokos, gavau neigiamą atsakymą ir jį apskundžiau."
+    termino_veiksmas: "Surask sprendime sakinį, kaip ir iki kada jį skųsti. Jei jo nėra, paskambink ir paklausk."
+    termino_teiginiai: [sodra-valdyba-teismas]
+    kodel_pvz: "Prašiau išmokos gimus vaikui, visus dokumentus pridėjau."
+    atsake_pvz: "Trūksta pažymos."
+    prasau_pvz: "Gauti išmoką gimus vaikui."
+  atostogu_gincas:
+    sablonas: teismas
+    laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+    lauko_id: darbdavys
+    paantraste: DĖL ATOSTOGŲ GIMUS VAIKUI
+    antraste: "Vis tiek neleidžia? Ginčą sprendžia darbo ginčų komisija"
+    santrauka: "Pirma pasitark, tada kreipkis į komisiją. Tai nemokama, o advokatas joje nebūtinas."
+    sprendimo_etikete: Kada darbdavys atsisakė
+    padaryta: "Du kartus raštu prašiau darbdavio išleisti atostogų."
+    termino_veiksmas: "Paklausk, iki kurios dienos turi kreiptis į darbo ginčų komisiją ir ar gali išeiti atostogų tau reikalingą dieną."
+    termino_teiginiai: [nesumokejo-dgk-kaina]
+    klausimai: ["Ar darbdavys gali neišleisti manęs šių atostogų?", "Kaip ir iki kurios dienos kreiptis į darbo ginčų komisiją?", "Ką daryti, jei komisija nespės nuspręsti iki atostogų pradžios?", "Ko prašyti, jei dėl atsisakymo negausiu „Sodros“ išmokos?"]
+    kodel_pvz: "Prašiau tėvystės atostogų nuo kovo 1 d., darbdavys neleido."
+    atsake_pvz: "Tuo metu daug darbo."
+    prasau_pvz: "Gauti atostogas nuo kovo 1 d."
   skundas_lagk:
     inst: savivaldybe
     istaiga_pvz: Šiaulių miesto savivaldybė
@@ -140,6 +270,7 @@ veiksmai:
   - {id: l-tevyste, kai: {pabaiga: [laukia_mama, laukia_tetis]}, kada: savaite, tekstas: "Jei nesate susituokę, paklauskite metrikacijos skyriaus, ar tėvystę galima pripažinti iki gimimo.", kur: metrikacija, teiginiai: [gime-tevyste-nesusituoke]}
   - {id: l-planas, kai: {pabaiga: [laukia_mama, laukia_tetis]}, kada: veliau, tekstas: "Kai vaikas gims, užregistruok jį {t:gime-registravimo-terminas}. Tada čia atsakyk iš naujo.", kur: metrikacija}
 terminai:
+  - {id: valdyba-iki, kito: true, kai: {pabaiga: [valdyba_tyli]}, pavadinimas: „Sodros“ valdyba turi atsakyti į skundą, nuo: atsakas_data, teiginys: sodra-valdyba-atsako, praleidus: "Paskambink ir paklausk, ar laiką pratęsė."}
   - {id: registracija, kai: {pabaiga: [gime_dirba, gime_nedirba]}, pavadinimas: Užregistruoti vaiko gimimą, nuo: gimimo_data, teiginys: gime-registravimo-terminas, praleidus: "Vis tiek registruok kuo greičiau. Paskambink į metrikacijos skyrių ir paaiškink."}
   - {id: vienkartine, kai: {pabaiga: [gime_dirba, gime_nedirba]}, pavadinimas: Prašyti vienkartinės išmokos, nuo: gimimo_data, teiginys: gime-vienkartine-terminas, praleidus: "Paskambink savivaldybei ir paklausk, ar yra išimčių. Vaiko pinigų prašyk vis tiek."}
   - {id: tevystes, lieka: [gime_dirba, gime_nedirba], kai: {pabaiga: [gime_dirba, gime_nedirba], kas_tu: [tetis]}, pavadinimas: Pabaigti tėvystės atostogas, nuo: gimimo_data, teiginys: gime-tevystes-atostogos-iki, praleidus: "Pasidomėk vaiko priežiūros atostogomis. Jas gali imti ir tėtis.", neperkelti: true}

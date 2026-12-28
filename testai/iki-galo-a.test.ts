@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { ikelkDuomenis } from '../irankiai/duomenys.ts';
+import { visiKeliai } from '../src/variklis/medis.ts';
+import { pirmiDarbai, sudarykPlana, type Planas } from '../src/variklis/planas.ts';
+import { kaipTekstas, uzpildyk } from '../src/variklis/dokumentas.ts';
+
+const D = ikelkDuomenis(), N = '2026-12-28';
+const sit = (id: string) => D.situacijos.find((s) => s.id === id)!;
+const plan = (id: string, a: Record<string, string>) => sudarykPlana(sit(id), a, D, N)!;
+const tekstas = (p: Planas, id: string, r: Record<string, string> = {}) => kaipTekstas(uzpildyk(p.dokumentai.find((x) => x.id === id)!, r, p.atsakymai, p.pabaigosId, D.teiginiai, N)).replace(/\u00a0/g, ' ');
+
+/** Etapai, po kurių klausti nebėra ko: toliau antstolis, teisininkas arba pinigai. */
+const GALAS = ['laimejau', 'pralaimejau', 'istaiga_vykdo', 'fondas', 'neranda', 'nevykdo', 'atostogu_gincas'];
+
+describe.each(['nesumokejo', 'atleido', 'nedarbas', 'istaiga', 'gime'])('%s: kelias iki galo', (id) => {
+  const planai = visiKeliai(sit(id), '2026-12-15').map((a) => sudarykPlana(sit(id), a, D, N)!);
+  it('nė vienas kelias nesibaigia raštu be klausimo, kas nutiko', () => {
+    const aklavietes = new Set(planai.filter((p) => !p.padetis.eiga && !GALAS.includes(p.pabaigosId)).map((p) => `${p.pabaigosId} po ${p.padetis.zingsniai.at(-1)?.atsakas.tekstas}`));
+    expect([...aklavietes]).toEqual([]);
+  });
+  it('pasiekiami ir „laimėjau“, ir „pralaimėjau“', () => {
+    const pasiekta = planai.map((p) => p.pabaigosId);
+    expect(pasiekta).toContain('pralaimejau');
+    expect(pasiekta).toContain(['nesumokejo', 'atleido'].includes(id) ? 'laimejau' : 'istaiga_vykdo');
+  });
+  it('raštas, kurį žada atsakymas, yra ir tampa pirmu darbu', () => {
+    for (const p of planai.filter((x) => x.padetis.zingsniai.length)) {
+      const zada = p.padetis.zingsniai.at(-1)!.atsakas.dokumentas;
+      expect(p.dokumentai.map((x) => x.id), p.pabaigosId).toContain(zada);
+      const pirmas = Object.values(p.veiksmai).flat().find((v) => v.id === pirmiDarbai(p, [])[0]);
+      expect(pirmas?.dokumentas, p.pabaigosId).toBe(zada);
+    }
+  });
+});
+
+describe('įstaiga tyli: raštas neteigia to, ko nėra', () => {
+  const tyli = (kas: string, d: string) => plan('istaiga', { kas, ka: 'tyli', ka_sodra: 'tyli', atsakas: 'tyli', atsakas_data: d });
+  it.each(['sodra', 'savivaldybe'])('%s: prašymas pateiktas vakar, todėl skųsti dar anksti', (kas) => {
+    const p = tyli(kas, '2026-12-27');
+    expect(p.bukle).toBe('laukia');
+    expect(p.antraste).toContain('dar nesiųsk');
+    expect(p.veiksmai.siandien.map((v) => v.dokumentas)).not.toContain('skundas-del-tylejimo');
+    expect(tekstas(p, 'skundas-del-tylejimo')).not.toContain('Šis laikas baigėsi');
+  });
+  it('laikas baigėsi: skundas šiandien, terminas skaičiuojamas nuo atsakymo laiko pabaigos', () => {
+    const p = tyli('savivaldybe', '2026-11-02');
+    expect(p.antraste).toContain('Skųskis dėl tylėjimo');
+    expect(tekstas(p, 'skundas-del-tylejimo')).toContain('Šis laikas baigėsi');
+    // 20 darbo dienų nuo lapkričio 2 d. baigiasi lapkričio 30 d., tada dar 2 mėnesiai (sausio 30 d. – šeštadienis).
+    expect(p.terminai.find((t) => t.aprasas.id === 'tyli-lagk')!.rezultatas).toMatchObject({ pradine: '2027-01-30', data: '2027-01-29' });
+  });
+  it('priminimo kopija pridedama tik priminus', () => {
+    const p = tyli('savivaldybe', '2026-11-02');
+    expect(tekstas(p, 'skundas-del-tylejimo')).not.toContain('Priminimo kopija');
+    expect(tekstas(p, 'skundas-del-tylejimo', { priminiau: '2026-12-10' })).toContain('Priminimo kopija');
+  });
+});
+
+it('be sutarties: 3 minimalios algos prašomos vietoj sumos, ne greta jos', () => {
+  const p = plan('nesumokejo', { padetis: 'be_sutarties', diena: '2026-12-01', prasei: 'atsisake' });
+  expect(tekstas(p, 'dgk-prasymas')).toContain('vietoj jos priteisti 3 minimalias');
+});

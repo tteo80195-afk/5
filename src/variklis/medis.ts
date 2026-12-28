@@ -153,9 +153,12 @@ export function iseigos(k: Klausimas, pavyzdineData = '2026-12-01'): [string, st
   return (k.atsakymai ?? []).map((a) => [a.id, a.i!]);
 }
 
-/** Visi medžio keliai – testams ir duomenų patikrai. */
+/**
+ * Visi medžio keliai – testams ir duomenų patikrai. Nuo trečio kitos pusės atsakymo ta pati etapų seka
+ * imama vieną kartą, o ne su kiekvienu pradinių atsakymų deriniu: kitaip kelių būtų dešimtys tūkstančių.
+ */
 export function visiKeliai(s: Situacija, pavyzdineData?: string): Atsakymai[] {
-  const rezultatas: Atsakymai[] = [];
+  const rezultatas: Atsakymai[] = [], sekos = new Set<string>();
   const eiti = (nuoroda: string, sukaupta: Atsakymai) => {
     const z = zingsnis(nuoroda);
     if (z.tipas === 'pabaiga') {
@@ -164,6 +167,8 @@ export function visiKeliai(s: Situacija, pavyzdineData?: string): Atsakymai[] {
       const grizo = (sukaupta: Atsakymai) => {
         const p = padetis(s, sukaupta)!, raktas = atsakoRaktas(p.zingsniai.length + 1);
         for (const a of p.eiga?.atsakymai ?? []) {
+          const seka = [z.id, ...p.zingsniai.map((x) => x.atsakas), a].map((x) => (typeof x === 'string' ? x : `${x.id}>${x.i ?? ''}`)).join('|');
+          if (p.zingsniai.length > 1 && sekos.size === sekos.add(seka).size) continue;
           const naujas = { ...sukaupta, [raktas]: a.id, [`${raktas}_data`]: pavyzdineData ?? '2026-12-01' };
           rezultatas.push(naujas, ...(p.zingsniai.length ? [] : [{ ...naujas, [`${raktas}_data`]: NEZINAU }]));
           grizo(naujas);
