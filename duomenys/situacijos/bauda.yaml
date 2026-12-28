@@ -73,7 +73,7 @@ pabaigos:
     antraste: "Jei nesutinki, nemokėk pusės baudos ir parašyk paaiškinimą"
     santrauka: "Sumokėjus pusę baudos byla baigiama ir ginčytis nebegalėsi. Jei nemokėsi, lauksi nutarimo, o tada bauda gali būti didesnė. Įvertink, ar verta."
   protokolas_kitas:
-    antraste: "Pranešk, kas vairavo automobilį"
+    antraste: "Pusės baudos nemokėk. Pranešk, kas vairavo"
     terminas: [vairavo-kitas]
     skubu: "Pranešk dabar, kas vairavo: laikas baigiasi"
     praejo: "Pranešti vis tiek reikia, nors laikas praėjo"
