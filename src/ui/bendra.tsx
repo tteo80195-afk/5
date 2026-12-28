@@ -60,13 +60,20 @@ export function Saltiniai({ ids, i, tekstas }: { ids: string[] | undefined; i?: 
   const t = (ids ?? []).map((id) => duomenys.teiginiai[id]!).filter(Boolean);
   if (!t.length && !i) return null;
   const blogiausia = RIMTUMAS[Math.max(...t.map((x) => RIMTUMAS.indexOf(busenaDabar(x, siandien()))))];
+  const zyma = blogiausia && blogiausia !== 'patikrinta' && (tekstas === undefined || verta(tekstas)) ? <Zyma b={blogiausia} /> : null;
+  const kuo = t.length > 0 && <ul>{t.map((x) => <li key={x.id}><TeiginioTekstas t={x} /></li>)}</ul>;
+  // Prie „Kur kreiptis: Skolininkas“ tikrinti nėra ko: žyma stovi prie teiginio, o prie įstaigos – tik jei nepatikrinti jos kontaktai.
+  const atskirai = !!i && i.busena === 'patikrinta' && !!zyma;
   return (
-    <details class="saltinis">
-      <summary>{i ? `Kur kreiptis: ${i.pavadinimas}` : 'Kuo remiamės'}{blogiausia && blogiausia !== 'patikrinta' && (tekstas === undefined || verta(tekstas)) && <Zyma b={blogiausia} />}</summary>
-      {i && <InstitucijaKortele i={i} />}
-      {i && t.length > 0 && <p><strong>Kuo remiamės</strong></p>}
-      {t.length > 0 && <ul>{t.map((x) => <li key={x.id}><TeiginioTekstas t={x} /></li>)}</ul>}
-    </details>
+    <>
+      <details class="saltinis">
+        <summary>{i ? `Kur kreiptis: ${i.pavadinimas}` : 'Kuo remiamės'}{!atskirai && zyma}</summary>
+        {i && <InstitucijaKortele i={i} />}
+        {i && !atskirai && t.length > 0 && <p><strong>Kuo remiamės</strong></p>}
+        {!atskirai && kuo}
+      </details>
+      {atskirai && <details class="saltinis"><summary>Kuo remiamės{zyma}</summary>{kuo}</details>}
+    </>
   );
 }
 

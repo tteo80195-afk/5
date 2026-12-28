@@ -118,3 +118,10 @@ test('atliktas terminas nebekeliauja į kalendorių, o praėjusi priminimo diena
   await page.getByRole('button', { name: 'Pridėti', exact: true }).click();
   await expect(page.locator('.savi .klaida')).toContainText('jau praėjo');
 });
+
+test('U44: prie kitos pusės „pasitikrink“ nerodoma, o prie teiginio lieka', async ({ page }) => {
+  await suBusena(page, { bylos: [{ situacija: 'skola', atsakymai: { irodymas: 'pavedimas', diena: 'praejo', rasei: 'ne' } }] });
+  await page.goto('/#/byla/t0');
+  await expect(page.locator('summary', { hasText: 'Kur kreiptis: Skolininkas' }).first()).not.toContainText('pasitikrink');
+  await expect(page.locator('.pradek summary .zyma')).toHaveCount(1);
+});
