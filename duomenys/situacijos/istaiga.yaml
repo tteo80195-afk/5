@@ -341,7 +341,7 @@ veiksmai:
   - {id: m-teisininkas, kai: {pabaiga: [migracija]}, kada: siandien, tekstas: "Paskambink dėl nemokamos teisininko pagalbos. Pasakyk, kad sprendimas yra migracijos ir laikas gali baigtis.", kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]}
   - {id: m-rasyk, kai: {pabaiga: [migracija]}, kada: siandien, tekstas: "Jei atsisakė tik žodžiu arba tyli, paprašyk sprendimo raštu.", kaip: ["Šis prašymas skundo laiko gali nestabdyti."], dokumentas: priminimas, kur: migracija, teiginiai: [bendra-institucija-atsakymas]}
   - {id: m-neisvyk, kai: {pabaiga: [migracija]}, kada: savaite, tekstas: "Jei leidimas gyventi baigiasi, paklausk, ar gali likti Lietuvoje, kol skundas nagrinėjamas.", kur: migracija}
-  - {id: naujas-prasymas, kai: {pabaiga: [tyli, skundas_sodra, skundas_lagk], bukle: [praejo]}, kada: siandien, tekstas: "Jei svarbios priežasties vėluoti neturėjai, paklausk įstaigos, ar gali pateikti naują prašymą naujam laikotarpiui.", kur: istaiga}
+  - {id: naujas-prasymas, kai: {pabaiga: [tyli, skundas_sodra, skundas_lagk]}, kada: savaite, tekstas: "Jei skundo laikas praėjo, o svarbios priežasties neturi, paklausk įstaigos, ar gali pateikti naują prašymą naujam laikotarpiui.", kur: istaiga}
 terminai:
   - {id: valdyba-iki, kito: true, kai: {pabaiga: [valdyba_tyli]}, pavadinimas: „Sodros“ valdyba turi atsakyti į skundą, nuo: atsakas_data, teiginys: sodra-valdyba-atsako, praleidus: "Paskambink ir paklausk, ar laiką pratęsė."}
   - {id: atsako-iki, kito: true, kai: {pabaiga: [tyli]}, pavadinimas: Įstaiga turi atsakyti, nuo: atsakas_data, teiginys: bendra-institucija-atsakymas, praleidus: "Įstaiga vėluoja. Dabar gali skųstis dėl tylėjimo."}
