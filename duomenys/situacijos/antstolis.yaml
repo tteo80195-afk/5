@@ -102,7 +102,7 @@ veiksmai:
   - {id: skola-ne-ta, kai: {pabaiga: [nesutinku]}, kada: savaite, tekstas: "Jei neteisingas pats teismo sprendimas ar bauda, antstolis jo nepakeis. Kreipkis į nemokamą teisininką.", kur: teisine-pagalba, teiginiai: [antstolis-pirmine-pagalba]}
   - {id: israsas, kai: {pabaiga: [saskaita]}, kada: siandien, tekstas: "Nusiųsk antstoliui 2 mėnesių sąskaitos išrašą. Paprašyk palikti neliečiamą sumą.", kaip: ["2026 metais neliečiama suma yra bent 468 eurai per mėnesį, 2027 metais bent 488 eurai.", "Jei gauni algą, vaiko pinigus ar pašalpas, suma gali būti didesnė."], dokumentas: neliesti, kur: antstolis, teiginiai: [antstolis-suma-saskaitoje-2026, antstolis-suma-saskaitoje-2027, antstolis-suma-didesne]}
   - {id: neliestinos, kai: {pabaiga: [saskaita]}, kada: siandien, tekstas: "Patikrink, ar nenuskaitė vaiko pinigų, pašalpų ar vaiko priežiūros išmokų. Jų skolai imti negalima.", teiginiai: [antstolis-negalima-isieskoti-ismoku]}
-  - {id: skundas-s, iki: [skundas-s], kai: {pabaiga: [saskaita]}, kada: savaite, tekstas: "Nelauk antstolio atsakymo per ilgai. Skundą paduok {t:antstolis-skundas-terminas} nuo dienos, kai sužinojai apie areštą ar nuskaitymą.", dokumentas: skundas, kur: antstolis, teiginiai: [antstolis-skundas-riba, antstolis-skundas-kam, antstolis-skundas-nestabdo]}
+  - {id: skundas-s, iki: [skundas-s], praejus: "Skundą antstoliui paduok vis tiek. Terminas praėjo, todėl paprašyk jį atnaujinti ir paaiškink, kodėl nespėjai.", kai: {pabaiga: [saskaita]}, kada: savaite, tekstas: "Nelauk antstolio atsakymo per ilgai. Skundą paduok {t:antstolis-skundas-terminas} nuo dienos, kai sužinojai apie areštą ar nuskaitymą.", dokumentas: skundas, kur: antstolis, teiginiai: [antstolis-skundas-riba, antstolis-skundas-kam, antstolis-skundas-nestabdo]}
   - {id: skundas-a, kai: {pabaiga: [alga]}, kada: savaite, tekstas: "Jei antstolis suklydo ir netaiso, paduok jam skundą {t:antstolis-skundas-terminas} nuo dienos, kai sužinojai.", dokumentas: skundas, kur: antstolis, teiginiai: [antstolis-skundas-kam, antstolis-skundas-riba]}
   - {id: susitark-a, kai: {pabaiga: [alga]}, kada: savaite, tekstas: "Jei gali mokėti daugiau, pasiūlyk antstoliui susitarimą. Greičiau grąžinus skolą, mažiau sumokėsi palūkanų.", kur: antstolis, teiginiai: [antstolis-dalimis-susitarimas]}
   - {id: susitark-s, kai: {pabaiga: [saskaita]}, kada: savaite, tekstas: "Pasiūlyk antstoliui mokėti dalimis. Taip gali greičiau atlaisvinti sąskaitą.", kur: antstolis, teiginiai: [antstolis-dalimis-susitarimas]}
@@ -166,9 +166,10 @@ dokumentai:
     laukai:
       - {id: antstolis, etikete: Antstolio vardas ir pavardė, pvz: Vardenis Pavardenis}
       - {id: byla, etikete: Bylos numeris (iš laiško), pvz: "0000/26/00000"}
-      - {id: suzinojau_r, etikete: Kada sužinojai apie antstolio veiksmą, tipas: data}
+      - {id: suzinojau_r, etikete: Kada sužinojai apie antstolio veiksmą, tipas: data, is: [rag_data, ar_data]}
       - {id: veiksmas, etikete: Ką padarė antstolis, tipas: ilgas, pvz: "Nuskaitė 300 eurų vaiko pinigų."}
       - {id: kodel, etikete: Kodėl tai neteisinga, tipas: ilgas, pvz: "Šių pinigų skolai imti negalima. Pridedu išrašą."}
+      - {id: velavimas, kai: {bukle: [praejo, nezinoma]}, etikete: Kodėl nespėjai skųsti laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą, pavyzdžiui, gydytojo pažymą.", neprivalomas: {bukle: [nezinoma]}}
       - {id: prasymas, etikete: Ko prašai, tipas: ilgas, pvz: "Grąžinti 300 eurų ir panaikinti areštą."}
     gavejas: ["Antstolis (-ė) {{antstolis}}"]
     antraste: SKUNDAS
@@ -176,9 +177,11 @@ dokumentai:
     pastraipos:
       - "Vykdomosios bylos numeris: {{byla}}."
       - "Skundžiu šį veiksmą: {{veiksmas}}"
-      - "Apie jį sužinojau {{suzinojau_r}}. Jei terminą skųsti praleidau {{str:antstolis-skundas-terminas}}, prašau jį atnaujinti."
+      - "Apie jį sužinojau {{suzinojau_r}}."
       - "Kodėl tai neteisinga: {{kodel}}"
       - "Prašau: {{prasymas}}"
+      - {kai: {bukle: [praejo]}, tekstas: "Taip pat prašau atnaujinti terminą skųsti {{str:antstolis-skundas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
+      - {kai: {bukle: [nezinoma]}, jei: velavimas, tekstas: "Taip pat prašau atnaujinti terminą skųsti {{str:antstolis-skundas-terminas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
       - "Taip pat prašau sustabdyti vykdomąją bylą, kol skundas bus išnagrinėtas."
       - "Jei su skundu nesutinkate, prašau jį persiųsti teismui {{str:antstolis-skundas-kam}}."
     priedai: [Antstolio laiško kopija, Sąskaitos išrašas ar kiti įrodymai]
@@ -235,6 +238,7 @@ dokumentai:
       - {id: data, etikete: Kada gavai įsakymą, tipas: data, is: is_data}
       - {id: dalis, etikete: Su kuo nesutinki, tipas: pasirinkimas, variantai: [{id: visa, tekstas: "visas reikalavimas"}, {id: dalis, tekstas: "dalis reikalavimo"}]}
       - {id: kodel, etikete: Kodėl nesutinki, tipas: ilgas, pvz: "Skolą sumokėjau, pridedu kvitą.", neprivalomas: true}
+      - {id: velavimas, kai: {bukle: [praejo, nezinoma]}, etikete: Kodėl nespėjai atsakyti laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą, pavyzdžiui, gydytojo pažymą.", neprivalomas: {bukle: [nezinoma]}}
     gavejas: ["{{teismas}}"]
     antraste: PRIEŠTARAVIMAI
     paantraste: DĖL TEISMO ĮSAKYMO
@@ -243,6 +247,8 @@ dokumentai:
       - "Teismo įsakymą gavau {{data}}."
       - "Nesutinku su reikalavimu ir pateikiu prieštaravimus {{str:antstolis-teismo-isakymas-terminas}}. Nesutikimo apimtis: {{dalis}}."
       - {jei: kodel, tekstas: "Kodėl: {{kodel}}"}
+      - {kai: {bukle: [praejo]}, tekstas: "Prašau atnaujinti terminą prieštaravimams pareikšti, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
+      - {kai: {bukle: [nezinoma]}, jei: velavimas, tekstas: "Prašau atnaujinti terminą prieštaravimams pareikšti, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
       - "Prašau teismo įsakymą panaikinti."
     kaip_pateikti: ["Pateik per e.teismas.lt arba siųsk registruotu laišku.", "Išsaugok įrodymą, kurią dieną išsiuntei."]
   - id: planas

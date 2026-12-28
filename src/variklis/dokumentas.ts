@@ -69,6 +69,11 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
       if (teig.busena === 'nepatikrinta' || !teig.aktas) return '';
       return `${tarpas}(${aktoNuoroda(teig.aktas, teig.straipsnis)})`;
     }
+    if (raktas.startsWith('f:')) {
+      const f = atsakymai[raktas];
+      if (!f) throw new Error(`${d.id}: nesuskaičiuota „${raktas}“`);
+      return tarpas + f;
+    }
     const laukas = laukai.get(raktas);
     if (!laukas) throw new Error(`${d.id}: nėra lauko „${raktas}“`);
     const r = suformatuok(laukas, reiksmes[raktas]);
@@ -94,7 +99,8 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
       `${d.siuntejo_vaidmuo ? 'Adresas: ' : ''}${yra('adresas') ?? TUSCIA}`,
       ...[yra('telefonas') && `Tel. ${yra('telefonas')}`, yra('pastas') && `El. paštas ${yra('pastas')}`].filter((x): x is string => !!x)],
     gavejas: d.gavejas.map(t), antraste: d.antraste, paantraste: t(d.paantraste), data: dataZodziais(siandiena),
-    turinys, priedai: (d.priedai ?? []).filter((e) => typeof e === 'string' || rodyti(e)).map((e) => t(typeof e === 'string' ? e : e.tekstas)), parasas: yra('vardas') ?? TUSCIA,
+    // Skyrius be nė vienos eilutės (niekas nepažymėta) dokumente atrodytų kaip klaida.
+    turinys: turinys.filter((b, i) => b.tipas !== 'skyrius' || (turinys[i + 1] && turinys[i + 1]!.tipas !== 'skyrius')), priedai: (d.priedai ?? []).filter((e) => typeof e === 'string' || rodyti(e)).map((e) => t(typeof e === 'string' ? e : e.tekstas)), parasas: yra('vardas') ?? TUSCIA,
   };
 }
 

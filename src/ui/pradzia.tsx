@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
-import { atpazinkKrize, krizesKalba } from '../variklis/krize.ts';
+import { arDarbe, arVaikas, atpazinkKrize, krizesKalba } from '../variklis/krize.ts';
 import { sukurkKalbuPaieska, sukurkPaieska } from '../variklis/paieska.ts';
 import { useBusena } from '../saugykla.ts';
 import { Antraste, InstitucijaKortele } from './bendra.tsx';
@@ -23,7 +23,8 @@ export function Pradzia() {
   const [atmesta, setAtmesta] = useState<string>();
   const rasta0 = useMemo(() => atpazinkKrize(q), [q]);
   const krize = rasta0 && rasta0 !== atmesta ? duomenys.krizes.find((k) => k.id === rasta0) : undefined;
-  const rodomos = krize ? duomenys.situacijos.filter((s) => s.id === krize.situacija) : ieskoma && rasta.length ? rasta.map((r) => r.situacija) : duomenys.situacijos;
+  const darbe = krize?.id === 'smurtas' && arDarbe(q);
+  const rodomos = krize ? duomenys.situacijos.filter((s) => s.id === (krize.situacija ?? (darbe ? 'atleido' : undefined))) : ieskoma && rasta.length ? rasta.map((r) => r.situacija) : duomenys.situacijos;
   const neturime = ieskoma && !krize && !rasta.length;
   const skubus = artimiausi(bylos).filter((t) => t.liko >= -7 && t.liko <= 14).slice(0, 3);
   return (
@@ -41,7 +42,15 @@ export function Pradzia() {
           {!krize && kalba && ieskoma ? <span lang={kalba.id}>{kalba.rasta.replace('{n}', String(rasta.length))} {kalba.eilute}</span> : krize ? 'Žemiau yra numeriai, kuriais gali paskambinti.' : ieskoma && (rasta.length ? `Tinka: ${rasta.length}. Pasirink, kas arčiausiai.` : 'Tokios situacijos dar neturime. Žemiau parašyta, kur kreiptis.')}
         </p>
       </section>
-      {krize && <KrizesKortele k={krize} kalba={duomenys.kalbos.find((x) => x.id === krizesKalba(q))} kitka={() => setAtmesta(krize.id)} />}
+      {krize && <KrizesKortele k={krize} vaikas={arVaikas(q)} kalba={duomenys.kalbos.find((x) => x.id === krizesKalba(q))} kitka={() => setAtmesta(krize.id)} />}
+      {darbe && (
+        <section class="neturime" aria-labelledby="darbe-h">
+          <h2 id="darbe-h">Jei tai vyksta darbe</h2>
+          <p>Užsirašyk, kada ir kas įvyko, kas matė. Išsaugok žinutes. Patarti gali darbo inspekcija.</p>
+          <InstitucijaKortele i={duomenys.institucijos.vdi!} />
+          <p>Jei dėl to verčia išeiti iš darbo ar atleido, atsidaryk šį planą:</p>
+        </section>
+      )}
       {neturime && (
         <section class="neturime" aria-labelledby="neturime-h">
           <h2 id="neturime-h">{kitaTema ? kitaTema.tema : 'Kur kreiptis'}</h2>

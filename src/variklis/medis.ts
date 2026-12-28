@@ -62,7 +62,7 @@ export function tinka(kai: Salyga | undefined, atsakymai: Atsakymai, pabaigosId:
   if (!kai) return true;
   return Object.entries(kai).every(([raktas, reiksme]) => {
     if (reiksme === undefined) return true;
-    if (raktas === 'ne') return !tinka(reiksme as Salyga, atsakymai, pabaigosId);
+    if (raktas === 'ne') return ![reiksme as Salyga | Salyga[]].flat().some((x) => tinka(x, atsakymai, pabaigosId));
     const tikra = raktas === 'pabaiga' ? pabaigosId : atsakymai[raktas];
     return tikra !== undefined && pasirinkti(tikra).some((x) => (reiksme as string[]).includes(x));
   });

@@ -251,8 +251,11 @@ dokumentai:
     kai: {pabaiga: [toliau], nuomotojas: [imone]}
     pavadinimas: Prašymas vartotojų teisių tarnybai
     paaiskinimas: "Tinka, kai būstą nuomojo įmonė ar verslininkas."
+    butini: [telefonas]
     laukai:
       - {id: nuomotojas, etikete: Nuomotojo pavadinimas, pvz: "UAB „Nuoma“"}
+      - {id: nuomotojo_adresas, etikete: Nuomotojo buveinės adresas, pvz: "Gatvės g. 5, Miestas", pagalba: "Rasi sutartyje arba Registrų centro puslapyje."}
+      - {id: nuomotojo_telefonas, etikete: Nuomotojo telefonas arba el. paštas, pvz: "+370 600 00000"}
       - {id: butas, etikete: Nuomoto būsto adresas, pvz: "Gatvės g. 1-2, Miestas"}
       - {id: suma, etikete: Negrąžinta suma (eurais), tipas: suma, pvz: "500"}
       - {id: aplinkybes, etikete: Kas nutiko, tipas: ilgas, pvz: "Trumpai ir iš eilės"}
@@ -262,10 +265,12 @@ dokumentai:
     antraste: PRAŠYMAS
     paantraste: DĖL VARTOTOJO GINČO SU NUOMOTOJU
     pastraipos:
+      - "Nuomotojas: {{nuomotojas}}, buveinės adresas {{nuomotojo_adresas}}, kontaktai {{nuomotojo_telefonas}}."
       - "Iš {{nuomotojas}} nuomojausi būstą adresu {{butas}}. Nuomotojas negrąžina depozito: {{suma}}."
       - "Kas nutiko: {{aplinkybes}}"
       - "Raštu kreipiausi {{reikalavau}}. Atsakymas: {{atsakymas}}"
       - "Prašau įpareigoti nuomotoją grąžinti {{suma}}."
+      - "Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje."
     priedai: [Nuomos sutartis, Mano reikalavimas, {kai: {ne: {priezastis: [tyli]}}, tekstas: Nuomotojo atsakymas}, Sumokėjimo įrodymas, Būsto nuotraukos]
     kaip_pateikti: ["Pateik internetu per vtis.lt.", "Pridėk įrodymą, kad pirma rašei nuomotojui."]
 telefonai:

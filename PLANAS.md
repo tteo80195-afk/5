@@ -52,7 +52,17 @@
 - [x] Terminai, kurie dabar „pasitikrink“, dar kartą ieškoti atidaromuose šaltiniuose
 - [x] Visi dokumentai perskaityti užpildyti, kiekvienai pabaigai
 
-## 8. Kad planas nedingtų ir liktų teisingas
+## 8. Vadovo antras ratas (2026-12-28, 14:50)
+- [x] Paieška: ne mūsų temai „dar neturime“ ir arčiausia įstaiga
+- [ ] U20 pavojaus frazės, U21 terminas dokumentuose
+- [ ] U22 skaičiuoklė prašyme, U23 „jau nedirba“, U28 nedarbo išmoka po 3 mėn.
+- [ ] U26 gavimo data, U29 šildymas, U30 vienintelis būstas, U31 smulkios spragos
+- [ ] U25 kaip suspėti šiandien, U27 metų sandūra, U32 ką reiškia „patikrinta“
+- [ ] U24 trumpas planas: trys pirmi darbai
+
+## 9. Naujos dalys
+- [ ] B. Bylos eiga: ką atsakė kita pusė, planas ir dokumentas pasikeičia
+- [ ] C. Įrodymų sąrašas: ką išsaugoti šiandien
+- [ ] D. Pagalbininko režimas ir vieno lapo planas didelėmis raidėmis
+- [ ] A. Pamečiau dokumentus, atšaukė skrydį, skyrybos, nedarbo išmoka
 - [ ] Planų kopija: išsaugoti į failą ir įkelti kitame įrenginyje
-- [ ] Programa po Naujųjų: sumos, datos ir tekstai peržiūrėti su 2027 m. data
-- [ ] Pagalbos numeriai puslapyje „Teisininkas“, ne tik paieškoje

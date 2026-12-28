@@ -1,6 +1,7 @@
 import type { Atsakymai, Dokumentas, Duomenys, Kada, PlanoBukle, SalyginisTekstas, Situacija, Teiginys, Telefonas, TerminoAprasas, Veiksmas } from './tipai.ts';
 import { pabaiga, tinka } from './medis.ts';
 import { arRodytiData, likoZodziais, skaiciuokTermina, terminoBukle, trukmeZodziais, type TerminoRezultatas } from './terminai.ts';
+import { faktai } from './faktai.ts';
 import { ankstesneDarboDiena, arData, dataZodziais } from './datos.ts';
 
 export interface PlanoTerminas {
@@ -14,6 +15,8 @@ export interface PlanoTerminas {
   tipas: 'data' | 'be_datos' | 'nepatikrinta';
   rezultatas?: TerminoRezultatas;
   nuo?: string;
+  /** Skaičiuojant nuo ankstesnės dienos terminas jau būtų praėjęs: kita pusė gali sakyti, kad pavėlavai. */
+  gincytina?: boolean;
 }
 
 export interface PlanoVeiksmas extends Veiksmas {
@@ -61,8 +64,8 @@ const DABAR_IKI = 1, SIANDIEN_IKI = 3;
  * `dabar` – šiandiena: pagal ją kaskart iš naujo parenkama veiksmų eilė, antraštė ir dokumentų tekstas.
  */
 export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, atsakyta: string, dabar: string = atsakyta): Planas | undefined {
-  let atsakymai = isAtsakymu;
-  const p = pabaiga(s, atsakymai);
+  const p = pabaiga(s, isAtsakymu);
+  let atsakymai: Atsakymai = { ...isAtsakymu, ...faktai(isAtsakymu, dabar) };
   if (!p) return undefined;
   const ar = <T extends { kai?: Veiksmas['kai'] }>(x: T) => tinka(x.kai, atsakymai, p.id);
   const panaudoti = new Set<string>();
@@ -78,13 +81,19 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
     panaudoti.add(teiginys.id);
     if (!arRodytiData(teiginys)) return { aprasas, teiginys, tipas: 'nepatikrinta' };
     // Kelios galimos pradžios: imama vėliausia žinoma (pvz., apie atleidimą sužinota anksčiau, nei jis įvyko).
-    const nuo = [aprasas.nuo].flat().map((id) => (id === 'siandien' ? atsakyta : atsakymai[id])).filter((x): x is string => !!x && arData(x)).sort().at(-1);
+    const datos = (ids: string | string[]) => [ids].flat().map((id) => (id === 'siandien' ? atsakyta : atsakymai[id])).filter((x): x is string => !!x && arData(x)).sort();
+    const pradzios = datos(aprasas.nuo), iki = (x: string) => skaiciuokTermina(x, teiginys.terminas!, !aprasas.neperkelti).data;
+    let nuo = pradzios.at(-1);
     if (!nuo) return { aprasas, teiginys, tipas: 'be_datos' };
+    // Atsarga: kol galima, rodoma saugesnė data. Jai praėjus lieka vėlesnė, jei pagal ją dar spėjama.
+    const velesne = aprasas.velesne && datos(aprasas.velesne).at(-1);
+    if (velesne && velesne > nuo && liko(iki(nuo)) < 0 && liko(iki(velesne)) >= 0) { pradzios.unshift(nuo); nuo = velesne; }
+    const gincytina = liko(iki(pradzios[0]!)) < 0 && liko(iki(nuo)) >= 0;
     const tikras = skaiciuokTermina(nuo, teiginys.terminas!, !aprasas.neperkelti);
     // Nenukeliamas terminas sekmadienį, o įstaiga nedirba: kviečiame anksčiau, kol ta diena dar neatėjo.
     const anksciau = aprasas.istaigoje && aprasas.neperkelti ? ankstesneDarboDiena(tikras.data) : tikras.data;
     const rezultatas = anksciau < tikras.data && liko(anksciau) >= 0 ? { ...tikras, data: anksciau, anksciau: true } : tikras;
-    return { aprasas, teiginys, tipas: 'data', nuo, rezultatas };
+    return { aprasas, teiginys, tipas: 'data', nuo, rezultatas, gincytina };
   });
   terminai.sort((a, b) => (a.rezultatas?.data ?? '9999').localeCompare(b.rezultatas?.data ?? '9999'));
 
@@ -100,7 +109,8 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
     const b = terminoBukle(pagrindinis.rezultatas!.data, dabar).bukle;
     return b === 'praejo' ? 'praejo' : b === 'yra_laiko' ? 'yra' : 'skubu';
   })();
-  atsakymai = { ...atsakymai, bukle };
+  atsakymai = { ...atsakymai, bukle, gincytina: pagrindinis?.gincytina ? 'taip' : 'ne' };
+  if (pagrindinis?.nuo) atsakymai['f:nuo'] = dataZodziais(pagrindinis.nuo);
 
   const veiksmai: Planas['veiksmai'] = { dabar: [], siandien: [], savaite: [], veliau: [] };
   const skubus: { v: PlanoVeiksmas; kada: Kada }[] = [];

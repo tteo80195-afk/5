@@ -9,6 +9,9 @@ const d = ikelkDuomenis();
 const SIANDIEN = '2026-12-28';
 const DATA = '2026-12-15';
 
+/** Suskaičiuojami faktai (`src/variklis/faktai.ts`). */
+const FAKTAI: Record<string, string[]> = { ispejo: ['veluota', 'laiku'], gincytina: ['taip', 'ne'] };
+
 /** Visi naudotojui rodomi situacijos tekstai. */
 function tekstai(x: unknown, raktas = ''): string[] {
   if (['id', 'i', 'kai', 'nuo', 'kur', 'ikona', 'tipas', 'paieska', 'teiginiai', 'pradzia', 'is', 'jei', 'kam', 'dokumentas'].includes(raktas)) return [];
@@ -25,6 +28,8 @@ const pastraipos = (p: Pastraipa): string[] => (typeof p === 'string' ? [p] : [p
 describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
   const keliai = visiKeliai(s, DATA);
   const planai = keliai.map((a) => sudarykPlana(s, a, d, SIANDIEN)!);
+  /** Tie patys keliai, kai datos dar tik ateis (pvz., paskutinė darbo diena). */
+  const busimi = visiKeliai(s, '2027-01-15').map((a) => sudarykPlana(s, a, d, SIANDIEN)!);
 
   it('kiekvienas kelias pasiekia pabaigą, be ratų ir aklaviečių', () => {
     expect(keliai.length).toBeGreaterThan(1);
@@ -37,7 +42,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
     expect(Object.keys(s.klausimai).filter((k) => !klausimai.has(k))).toEqual([]);
     const pab = new Set(planai.map((p) => p.pabaigosId));
     expect(Object.keys(s.pabaigos).filter((k) => !pab.has(k))).toEqual([]);
-    const rodoma = new Set(planai.flatMap((p) => [...Object.values(p.veiksmai).flat().map((v) => `v:${v.id}`), ...p.terminai.map((t) => `t:${t.aprasas.id}`), ...p.dokumentai.map((x) => `d:${x.id}`), ...p.telefonai.map((x) => `f:${x.id}`)]));
+    const rodoma = new Set([...planai, ...busimi].flatMap((p) => [...Object.values(p.veiksmai).flat().map((v) => `v:${v.id}`), ...p.terminai.map((t) => `t:${t.aprasas.id}`), ...p.dokumentai.map((x) => `d:${x.id}`), ...p.telefonai.map((x) => `f:${x.id}`)]));
     const visos = [...s.veiksmai.map((v) => `v:${v.id}`), ...s.terminai.map((t) => `t:${t.id}`), ...s.dokumentai.map((x) => `d:${x.id}`), ...s.telefonai.map((x) => `f:${x.id}`)];
     expect(visos.filter((x) => !rodoma.has(x))).toEqual([]);
     expect(new Set(visos).size).toBe(visos.length);
@@ -76,8 +81,8 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
     }
     const tikrink = (k: Salyga) => {
       for (const [raktas, v] of Object.entries(k)) {
-        if (raktas === 'ne') { tikrink(v as Salyga); continue; }
-        const galimi = raktas === 'bukle' ? ['yra', 'skubu', 'abejotina', 'praejo', 'laukia', 'nezinoma'] : raktas === 'pabaiga' ? Object.keys(s.pabaigos)
+        if (raktas === 'ne') { [v as Salyga | Salyga[]].flat().forEach(tikrink); continue; }
+        const galimi = FAKTAI[raktas] ?? (raktas.endsWith('_jau') && s.klausimai[raktas.slice(0, -4)]?.tipas === 'data') ? FAKTAI[raktas] ?? ['taip', 'ne'] : raktas === 'bukle' ? ['yra', 'skubu', 'praejo', 'laukia', 'nezinoma'] : raktas === 'pabaiga' ? Object.keys(s.pabaigos)
           : s.klausimai[raktas]?.tipas === 'data' ? [NEZINAU] : s.klausimai[raktas]?.atsakymai?.map((a) => a.id);
         expect(galimi, `sąlyga ${raktas}`).toBeDefined();
         for (const r of v as string[]) expect(galimi, `sąlyga ${raktas}`).toContain(r);
@@ -129,7 +134,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
       const visas = [...dok.gavejas, dok.paantraste, ...dok.pastraipos.flatMap(pastraipos), ...(dok.priedai ?? []).map((x) => (typeof x === 'string' ? x : x.tekstas + JSON.stringify(x.kai)))].join(' ');
       for (const l of dok.laukai) {
         expect(visas.includes(`{{${l.id}}}`) || l.id === 'asmens_kodas' || visas.includes(`"${l.id}":`), `${dok.id}: laukas „${l.id}“ nenaudojamas`).toBe(true);
-        if (l.is) expect(s.klausimai[l.is]?.tipas, `${dok.id}.${l.id}`).toBe('data');
+        for (const is of [l.is ?? []].flat()) expect(s.klausimai[is]?.tipas, `${dok.id}.${l.id}`).toBe('data');
       }
     }
   });

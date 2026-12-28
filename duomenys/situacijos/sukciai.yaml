@@ -164,6 +164,7 @@ veiksmai:
     teiginiai: [sukciai-bankas-atsako, sukciai-lb-gincas-terminas, sukciai-lb-gincas-nemokamai]
   - id: lb
     iki: [lb-gincas]
+    praejus: "Lietuvos banko laikas jau praėjo. Paskambink ir paklausk, ar prašymą dar priims, arba pasitark su teisininku."
     kai: {pabaiga: [gincas]}
     kada: savaite
     tekstas: "Pateik prašymą Lietuvos bankui {t:sukciai-lb-gincas-terminas} nuo tada, kai parašei skundą bankui."

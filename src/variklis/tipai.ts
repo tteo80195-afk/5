@@ -34,8 +34,9 @@ export interface Institucija {
 
 /** Visi raktai turi tikti (IR); rakto reikšmių sąraše pakanka vienos (ARBA). Raktas `pabaiga` tikrina medžio pabaigą, `bukle` – plano termino būseną. */
 export interface Salyga {
-  [raktas: string]: string[] | Salyga | undefined;
-  ne?: Salyga;
+  [raktas: string]: string[] | Salyga | Salyga[] | undefined;
+  /** Netinka nė viena iš nurodytų sąlygų. */
+  ne?: Salyga | Salyga[];
 }
 
 export interface Atsakymas {
@@ -88,9 +89,9 @@ export interface Veiksmas {
   iki?: string[];
   /** Kitas tekstas, kai terminas jau praėjo. */
   praejus?: string;
-  /** Kol plano būsena „laukia“, veiksmas atidedamas. */
   /** Atsakymą jau suskaičiavome: rodoma nuoroda į skaičiuoklę tame pačiame plane. */
   skaiciuokle?: 'atleidimas' | 'netesybos';
+  /** Kol plano būsena „laukia“, veiksmas atidedamas. */
   palauk?: boolean;
   kur?: string;
   dokumentas?: string;
@@ -104,6 +105,10 @@ export interface TerminoAprasas {
   pavadinimas: string;
   /** Datos klausimo id arba `siandien` – diena, kai žmogus atsakė į klausimus. Jei keli, imama vėliausia data. */
   nuo: string | string[];
+  /** Vėlesnė diena, nuo kurios terminą irgi galima skaičiuoti: naudojama tik saugesnei datai praėjus. */
+  velesne?: string;
+  /** Smulkus paaiškinimas po data (vietoj įprasto „terminas kitai pusei“). */
+  paaiskinimas?: string;
   teiginys: string;
   /** Ką daryti, jei terminas jau praėjo. */
   praleidus: string;
@@ -128,7 +133,7 @@ export interface Laukas {
   /** Lauką rodyti prie žmogaus duomenų, ne prie įvykio. */
   apie_tave?: boolean;
   /** Datos klausimo id, iš kurio paimti pradinę reikšmę. */
-  is?: string;
+  is?: string | string[];
   variantai?: { id: string; tekstas: string }[];
 }
 

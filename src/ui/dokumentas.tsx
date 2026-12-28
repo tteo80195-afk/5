@@ -28,7 +28,7 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
   if (!b || !p || !d) return <NeraEkrano />;
 
   const pradines = Object.fromEntries(d.laukai.flatMap((l) => {
-    const a = l.is && b.atsakymai[l.is];
+    const a = [l.is ?? []].flat().map((id) => b.atsakymai[id]).find((x) => x);
     return a && a !== NEZINAU ? [[l.id, a]] : [];
   }));
   const reiksmes = { ...pradines, ...b.dokumentai[dokId], ...siuntejas, ...jautrus };

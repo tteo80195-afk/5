@@ -1,14 +1,16 @@
 import type { Kalba, Krize } from '../variklis/tipai.ts';
 import { Ikona } from './ikonos.tsx';
 
-export function KrizesKortele({ k, kalba, kitka }: { k: Krize; kalba?: Kalba | undefined; kitka: () => void }) {
+export function KrizesKortele({ k, kalba, vaikas, kitka }: { k: Krize; vaikas?: boolean; kalba?: Kalba | undefined; kitka: () => void }) {
+  // Vaikui pirmas numeris – Vaikų linija.
+  const kontaktai = vaikas ? [...k.kontaktai].sort((a, b) => Number(b.tel === '116111') - Number(a.tel === '116111')) : k.kontaktai;
   return (
     <section class="krize" aria-labelledby="krize-h">
       <h2 id="krize-h">{k.antraste}</h2>
       {kalba && <p class="krize-tekstas" lang={kalba.id}><strong>{kalba.krize}</strong></p>}
       <p class="krize-tekstas">{k.tekstas}</p>
       <ul>
-        {k.kontaktai.map((x) => (
+        {kontaktai.map((x) => (
           <li key={x.tel}>
             <a class="skambutis" href={`tel:${x.tel}`} aria-label={`Skambinti: ${x.vardas}, ${x.rodyti}`}>
               <Ikona v="ragelis" /><span><strong>{x.rodyti}</strong> {x.vardas}</span>

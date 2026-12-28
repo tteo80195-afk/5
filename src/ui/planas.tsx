@@ -139,7 +139,8 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
       </div>
 
       {yra.atleidimas && <AtleidimoSkaiciuokle atsakymai={b.atsakymai} />}
-      {yra.netesybos && <NetesybuSkaiciuokle diena={netesybuDiena(b)} />}
+      {yra.netesybos && <NetesybuSkaiciuokle diena={netesybuDiena(b)} dokumentas={`#/byla/${b.id}/dok/dgk-prasymas`}
+        irasyk={(r) => keiskByla(b.id, (x) => ({ dokumentai: { ...x.dokumentai, 'dgk-prasymas': { ...x.dokumentai['dgk-prasymas'], ...r } } }))} />}
 
       <section id="dokumentai" tabIndex={-1} aria-labelledby="d-h">
         <h2 id="d-h">Dokumentai</h2>
@@ -238,7 +239,8 @@ function TerminoKortele({ t, b }: { t: PlanoTerminas; b: Byla }) {
       <h3>{aprasas.pavadinimas}</h3>
       <p class="data"><time dateTime={r.data}>{dataEkranui(r.data)}</time> <span>{dienosPavadinimas(r.data)}</span></p>
       <p class="liko">{atlikta ? 'Padaryta' : aprasas.kito && liko === 0 ? 'Tai šiandien' : likoZodziais(liko)}</p>
-      {aprasas.kito && <p class="smulku">Tai terminas kitai pusei. Tau reikia tik pasitikrinti.</p>}
+      {(aprasas.paaiskinimas || aprasas.kito) && <p class="smulku">{aprasas.paaiskinimas ?? 'Tai terminas kitai pusei. Tau reikia tik pasitikrinti.'}</p>}
+      {t.gincytina && <p class="smulku">Kita pusė gali skaičiuoti nuo ankstesnės dienos ir sakyti, kad pavėlavai. Dėl to dokumente įrašėme prašymą atnaujinti terminą. Nelauk ir pateik šiandien.</p>}
       {busenaDabar(teiginys, siandien()) === 'is_istraukos' && <p class="smulku"><strong>Preliminari data.</strong> Pasitikrink įstaigoje ir nelauk paskutinės dienos.</p>}
       {r.anksciau && <p class="smulku">Tikroji paskutinė diena yra {dataEkranui(r.pradine)}, {dienosPavadinimas(r.pradine)}. Tada įstaigos nedirba, todėl spėk anksčiau.</p>}
       {r.perkelta && <p class="smulku">Terminas baigtųsi {dataEkranui(r.pradine)} ({r.priezastis}), todėl nukėlėme į kitą darbo dieną.</p>}

@@ -76,6 +76,7 @@ veiksmai:
     kai: {ne: {padetis: [bankrotas]}}
     kada: savaite
     tekstas: "Pateik prašymą darbo ginčų komisijai {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus. Nelauk, kol darbdavys dar kartą pažadės."
+    praejus: "Vis tiek pateik prašymą darbo ginčų komisijai. Terminas praėjo, todėl paprašyk jį atnaujinti ir paaiškink, kodėl nespėjai."
     kaip: ["Paruošk prašymą čia ir pasirašyk.", "Pateik per „Mano VDI“, el. paštu, paštu arba nunešk į inspekcijos skyrių.", "Pridėk įrodymus, kad dirbai: sutartį, jei ją turi, banko išrašą ir susirašinėjimą."]
     dokumentas: dgk-prasymas
     kur: dgk
@@ -130,6 +131,7 @@ veiksmai:
     teiginiai: [nesumokejo-bankrotas-garantinis-fondas, nesumokejo-bankrotas-riba, nesumokejo-bankrotas-sprendimas]
   - id: bankrotas-dgk
     iki: [dgk-b]
+    praejus: "Jei teismas bankroto bylos dar neiškėlė, vis tiek kreipkis į darbo ginčų komisiją. Paprašyk atnaujinti praėjusį terminą ir paaiškink priežastį."
     kai: {padetis: [bankrotas]}
     kada: savaite
     tekstas: "Jei teismas bankroto bylos dar neiškėlė, kreipkis į darbo ginčų komisiją {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus."

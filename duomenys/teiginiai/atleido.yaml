@@ -457,3 +457,12 @@
   data: 2026-12-28
   citata: null
   pastaba: Pastovioji dalis 15 % minimaliosios algos, kintamoji 45 %, 35 % ir 25 % (po 3 mėnesius). Ištrauka iš DUOMENYS/03. Nuo 2027-01-01 ribos gali keistis, nes didėja minimali alga.
+- id: atleido-nedarbo-kalte
+  teiginys: Atleidus dėl tavo kaltės, nedarbo išmoką pradeda mokėti praėjus 3 mėnesiams nuo registracijos Užimtumo tarnyboje.
+  aktas: Nedarbo socialinio draudimo įstatymas
+  straipsnis: 6 str. 2 d.
+  nuoroda: https://www.kodeksai.lt/nedarbo-socialinio-draudimo-istatymas/
+  busena: patikrinta
+  data: 2026-12-28
+  terminas: {kiek: 3, vienetas: menesiai}
+  pastaba: Redakciją nuo 2026-07-01 perskaitė projekto vadovas neoficialioje svetainėje (DUOMENYS/03).

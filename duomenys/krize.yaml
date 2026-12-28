@@ -9,7 +9,7 @@
     - {vardas: Vaikų linija, tel: "116111", rodyti: "116 111", kada: "Vaikams ir paaugliams. Kasdien 11–23 val.", teiginys: bendra-krize-vaiku}
 - id: smurtas
   antraste: Tai ne tavo kaltė
-  tekstas: "Niekas neturi teisės tavęs mušti, gąsdinti ar versti. Yra žmonių, kurie padės ramiai nuspręsti, ką daryti toliau."
+  tekstas: "Niekas neturi teisės tavęs mušti, žeminti, versti ar liesti be tavo sutikimo. Yra žmonių, kurie padės ramiai nuspręsti, ką daryti toliau."
   dabar: "Jei pavojus dabar, skambink 112. Jei kalbėti pavojinga, parašyk 112 SMS žinutę: kur esi ir kas vyksta."
   sms: true
   kontaktai:

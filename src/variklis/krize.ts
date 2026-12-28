@@ -26,14 +26,27 @@ function gyvybe(t: string, zodziai: string[]): boolean {
   return false;
 }
 
+/** Darbe patiriamas priekabiavimas ar patyčios: reikia ir žmogaus, kuris išklausys, ir darbo inspekcijos. */
+const DARBAS = /\b(darb[aeiou]\w*|darbdav\w*|sef\w*|virsinink\w*|bos(as|o|ui|e)|direktor\w*|vadov\w*|koleg\w*|bendradarb\w*|klient\w*)\b/;
+/** „Mane liečia“ apie taisyklę ar mokestį, ne apie žmogų. */
+const APIE_TAISYKLE = /\b(istatym|taisykl|bauda|baudos|mokest|sutart|pakeitim|nauj|tvark|skol|kompensac|isimt)/;
+const LYTINIS = /\b(is|pa|su)?zag[iy]n\w*|\b(is|su)?tvirkin\w*|\bpriekab(iauj|iav|e\b|es\b)\w*|\blytisk\w* (priekab|prievart|isnaud|smurt)\w*|\bseksual\w* (priekab|prievart|isnaud|smurt)\w*|\b(graibo|grabalioja|cupineja|cupinejo|apgraibe|grabinejasi)\b|\bvercia (mane )?(su juo )?(mylet|seks|gulet)\w*/;
+
 function smurtas(t: string, zodziai: string[]): boolean {
+  if (LYTINIS.test(t)) return true;
+  if (/\b(liecia|liete|paliete) (mane|man)\b|\bmane (liecia|liete|paliete)\b/.test(t) && !APIE_TAISYKLE.test(t)) return true;
+  if (/\b(is manes|manes|is musu) (\w+ ){0,2}tyciojasi|tyciojasi is manes|\bpatycios\b|\bpatiriu patycias/.test(t)) return true;
+  if (/\b(trenke|trenkia|suduoda|sudave|smoge|smogia|spyre|spiria|ikando|kumsciuoja) (man|mane|jai|mamai|vaikui|vaikams|seseriai|broliui)\b(?! i (masin|automob|gal|sona|dur|bamper))|\b(kumsci\w*|uz plauku|tampo mane|su peiliu|grasina peiliu)\b/.test(t) && !/\b(masin|automob)/.test(t)) return true;
+  // „Tėvas geria ir mušasi“, „tėvai daužosi“: ne prieš mane, bet namuose nesaugu.
+  if (new RegExp(`\\b(?:${ARTIMAS}|namuose|namie|seimoje)\\b`).test(t) && /\b(mus(asi|esi|tis|davosi|asis)|(ap|su)simus\w*|dauzosi|smaug(iasi|esi)|stumdosi|pes(asi|esi|tynes)|spardosi)\b/.test(t) && !SVETIMAS.test(t)) return true;
+  if (new RegExp(`\\b${ARTIMAS} .*\\b(?:bijau|bijome|bijom)\\b`).test(t) && !/\b(mir[et]|numir|ligon|serg|operac|vez)/.test(t) && !SVETIMAS.test(t)) return true;
   if (/prievart\w* (pasiras|rasy|ises|isei)|prievartin/.test(t)) return false;
   // Matančiam smurtą pas kaimynus tinka kaimyno situacija: joje pirmas žingsnis – 112.
   if (/^kaimyn\w* (musa|muse|smurtau\w*) \w+/.test(t) && !/\b(mane|man|mus)\b/.test(t)) return false;
   if (zodziai.some((z) => panasu(z, 'smurta') || /^(is)?prievart/.test(z) || /^(su|pri|ap)?mus(a|e|es|dav\w*|ti|im\w*|am\w*|sit\w*)$/.test(z) || /^(pa)?smaug/.test(z) || /^uzmus(iu|ti|ia|e|siu|s)?$/.test(z) || /^nuzud/.test(z))) return true;
   if (new RegExp(`\\bbij(au|o|ome|om) (?:\\w+ ){0,2}?(?:${ARTIMAS}|jo|grizti namo|eiti namo|buti namie|buti namuose)\\b`).test(t) && !SVETIMAS.test(t)) return true;
   if (/\b(grasin|grasym|persekioj|skriaudz|terorizuoj)/.test(t)) return !SVETIMAS.test(t);
-  if (new RegExp(`\\b${ARTIMAS} (?:\\w+ ){0,2}?(?:zemina|kontroliuoja|dauzo|uzdaro|uzrakina|neisleidzia|spardo|stumdo|kelia ranka)`).test(t) && !SVETIMAS.test(t)) return true;
+  if (new RegExp(`\\b${ARTIMAS} (?:\\w+ ){0,2}?(?:zemina|kontroliuoja|dauzo|uzdaro|uzrakina|neisleidzia|spardo|stumdo|kelia ranka|persekioja|sekioja|atima pinigus|neduoda pinigu|neleidzia iseiti|terorizuoja)`).test(t) && !SVETIMAS.test(t)) return true;
   return /\b(neisleidzia is namu|uzrakin\w* namuose|kelia (pries mane )?ranka|(dauzo|spardo|stumdo) mane|mane (dauzo|spardo|stumdo))\b/.test(t);
 }
 
@@ -70,3 +83,9 @@ export function atpazinkKrize(uzklausa: string): Krize['id'] | undefined {
   if (gyvybe(t, zodziai)) return 'gyvybe';
   return smurtas(t, zodziai) ? 'smurtas' : undefined;
 }
+
+/** Rašo vaikas arba apie vaiką: pirmas numeris turi būti Vaikų linija. */
+export const arVaikas = (uzklausa: string) =>
+  /\b(mokyk\w*|mokytoj\w*|klas(e|es|ej|eje|iok\w*)|patev\w*|pamot\w*|vaik(a|o|ui|e|us|ams|as|ai)|paaugl\w*|darzel\w*|dukr\w*|sunu\w*|patyc\w*|tyciojasi|globej\w*)\b|\b(mama|motina|tevas|tetis|tevai|mamos|tevu|tevo|tecio)\b.*\b(mane|manes|mus|musa|musasi|bijau)\b|\bman (\d|1\d) met/.test(paprastink(uzklausa));
+/** Pavojus darbe: po kortele rodome ir darbo kelią. */
+export const arDarbe = (uzklausa: string) => DARBAS.test(paprastink(uzklausa));

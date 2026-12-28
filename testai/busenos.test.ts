@@ -70,7 +70,7 @@ describe('U2: praėjęs terminas neatbaido', () => {
   it('mėnuo skaičiuojamas nuo atleidimo, ne nuo įspėjimo (VDI)', () => {
     const iki = (a: Atsakymai) => plan('atleido', { ...ATL, ...a }).terminai.find((t) => t.aprasas.id === 'dgk')!.rezultatas!.data;
     expect(iki({ kada: '2026-10-20', paskutine: '2026-12-31' })).toBe('2027-02-01');
-    expect(iki({ kada: '2026-12-10', paskutine: '2026-12-04' })).toBe('2027-01-11');
+    expect(iki({ kada: '2026-12-10', paskutine: '2026-12-03' })).toBe('2027-01-11');
     expect(iki({ kada: '2026-12-10', paskutine: 'nezinau' })).toBe('2027-01-11');
   });
   it('prašymas atnaujinti terminą atsiranda tik praėjus', () => {
@@ -111,7 +111,7 @@ describe('U5, U8, U9: apsaugos ir pagrindai', () => {
     const p = su('nera_darbo', 'nestumas,vaikas14,sergu');
     expect(ids(p)).toEqual(expect.arrayContaining(['apsauga-nestumas', 'apsauga-ilgesnis', 'apsauga-sergu']));
     expect(ids(p)).not.toContain('apsauga-dvigubas');
-    expect(dok(p, 'dgk-prasymas').tekstas).toContain('tris kartus ilgesnį');
+    expect(dok(p, 'dgk-prasymas').tekstas).toContain('Man priklausė trijų mėnesių įspėjimas (Darbo kodekso 57 straipsnio 7 dalis). Įspėti turėjo iki 2026 m. rugsėjo 30 d., o įspėjo 2026 m. gruodžio 17 d., tai yra 78 dienomis per vėlai.');
   });
   it('vaikas iki 3 metų reiškia ir trigubą įspėjimą, 2–5 metai iki pensijos – dvigubą', () => {
     expect(ids(su('nera_darbo', 'vaikas3'))).toContain('apsauga-ilgesnis');
@@ -234,7 +234,7 @@ describe('U17: bauda', () => {
     expect(p.dokumentai.find((d) => d.id === 'vairavo-kitas')!.laukai.filter((l) => l.nesaugoti).map((l) => l.id)).toEqual(['vairuotojas', 'vairuotojo_kodas', 'vairuotojo_adresas', 'pazymejimas']);
   });
   it('skunde yra visi privalomi dalykai ir nėra klaidingo 621 straipsnio', () => {
-    const p = plan('bauda', { kas: 'valstybe', ka_gavai: 'nutarimas', nutarimo_data: '2026-12-20', kodel_nutarimas: 'klaida' });
+    const p = plan('bauda', { kas: 'valstybe', ka_gavai: 'nutarimas', nutarimo_data: '2026-12-20', nutarimo_gavau: '2026-12-21', kodel_nutarimas: 'klaida' });
     const { d, tekstas } = dok(p, 'skundas', { teismas: 'Vilniaus miesto apylinkės teismas', istaiga: 'Kelių policija', numeris: '12345678901', data: '2026-12-20' });
     for (const x of ['Vilniaus miesto apylinkės teismas', 'Per: Kelių policija', 'ROIK 12345678901', 'Panaikinti nutarimą ir nutraukti bylą.']) expect(tekstas).toContain(x);
     expect(tekstas).not.toMatch(/62[1-4] str/);
@@ -275,5 +275,67 @@ describe('raštai, kai kita pusė tyli', () => {
     const priedai = (x: string) => { const p = plan(s, { ...a, [kl]: x }); return uzpildyk(p.dokumentai.find((d) => d.id === dokId)!, {}, p.atsakymai, p.pabaigosId, duomenys.teiginiai, DABAR).priedai; };
     expect(priedai('atsisake')).toContain(priedas);
     expect(priedai('tyli')).not.toContain(priedas);
+  });
+});
+
+describe('U21: apie terminą dokumentas rašo tik tai, kas tiesa', () => {
+  const TERM = /tnaujinti|praleidau|nepraleistas/;
+  it('atleidimas: laiko yra, ginčytina, praėjo', () => {
+    const t = (kada: string, paskutine: string) => dok(plan('atleido', { ...ATL, kada, paskutine }), 'dgk-prasymas', { velavimas: 'Gulėjau ligoninėje' }).tekstas;
+    expect(t('2026-12-17', '2027-01-15')).not.toMatch(TERM);
+    const g = t('2026-11-20', '2026-12-21');
+    expect(g).toContain('Šį prašymą teikiu nepraėjus mėnesiui nuo darbo santykių pasibaigimo dienos (2026 m. gruodžio 21 d.), todėl laikau, kad terminas nepraleistas.');
+    expect(g).toContain('Jei komisija manytų, kad terminą skaičiuoti reikia nuo įspėjimo dienos, atnaujinti terminą (Darbo kodekso 220 straipsnio 2 dalis).');
+    expect(g).not.toContain('praleidau');
+    expect(t('2026-09-01', '2026-10-01')).toContain('nes jį praleidau dėl svarbios priežasties: Gulėjau ligoninėje.');
+  });
+  it('bauda: laiko yra, ginčytina, praėjo; abi datos', () => {
+    const p = (nutarimo_data: string, nutarimo_gavau: string) => plan('bauda', { kas: 'valstybe', ka_gavai: 'nutarimas', nutarimo_data, nutarimo_gavau, kodel_nutarimas: 'klaida' });
+    const t = (a: string, b: string) => dok(p(a, b), 'skundas', { data: a, gavau: b === 'nezinau' ? '' : b, velavimas: 'Sirgau' }).tekstas;
+    expect(p('2026-12-10', '2026-12-14').terminai.find((x) => x.aprasas.id === 'skundas')!.rezultatas!.data).toBe('2026-12-30');
+    const yra = t('2026-12-10', '2026-12-14');
+    expect(yra).toMatch(/Nutarimą 2026 m\. gruodžio 10 d\. priėmė[\s\S]*Nutarimą gavau 2026 m\. gruodžio 14 d\./);
+    expect(yra).not.toMatch(TERM);
+    expect(t('2026-12-10', 'nezinau')).not.toContain('gavau');
+    const g = t('2026-12-03', '2026-12-12');
+    expect(g).toContain('todėl laikau, kad terminas nepraleistas');
+    expect(g).not.toContain('praleidau');
+    expect(p('2026-12-03', '2026-12-12').bukle).toBe('skubu');
+    expect(t('2026-11-01', '2026-11-10')).toContain('nes jį praleidau dėl svarbios priežasties: Sirgau.');
+  });
+  it('antstolis ir teismo įsakymas: prašymas atnaujinti tik praėjus', () => {
+    const an = duomenys.situacijos.find((s) => s.id === 'antstolis')!;
+    for (const [pab, id] of [['nesutinku', 'skundas'], ['saskaita', 'skundas'], ['isakymas', 'priestaravimai']] as const) {
+      for (const [data, turi] of [['2026-12-20', false], ['2026-11-01', true]] as const) {
+        const a = visiKeliai(an, data).find((x) => sudarykPlana(an, x, duomenys, DABAR)!.pabaigosId === pab && Object.values(x).includes(data))!;
+        const { tekstas } = dok(plan('antstolis', a), id, { velavimas: 'Sirgau' });
+        expect(TERM.test(tekstas), `${pab} ${data}`).toBe(turi);
+      }
+    }
+  });
+});
+
+describe('U22, U23, U28: suskaičiuota įrašoma, praėję žingsniai slepiami', () => {
+  const p = (a: Atsakymai) => plan('atleido', { ...ATL, kaip: 'nera_darbo', apsauga: 'vaikas14', ...a });
+  const t = (a: Atsakymai) => dok(p(a), 'dgk-prasymas').tekstas;
+  it('įspėjimas: per vėlai, laiku, nežinoma', () => {
+    expect(t({ kada: '2026-11-20', paskutine: '2026-12-21' })).toContain('Man priklausė trijų mėnesių įspėjimas (Darbo kodekso 57 straipsnio 7 dalis). Įspėti turėjo iki 2026 m. rugsėjo 21 d., o įspėjo 2026 m. lapkričio 20 d., tai yra 60 dienų per vėlai.');
+    expect(t({ kada: '2026-09-01', paskutine: '2026-12-21' })).not.toMatch(/įspėjimas \(|turėjo įspėti/);
+    expect(t({ kada: 'nezinau', paskutine: '2026-12-21' })).toContain('Prašau patikrinti, ar tai padarė.');
+    expect(t({ kada: '2026-11-20', paskutine: '2026-12-21' })).not.toContain('KITI PRAŠYMAI');
+  });
+  it('jau nedirba ir dar dirba – skirtingi žingsniai', () => {
+    const ids = (paskutine: string) => visi(p({ kada: '2026-11-20', paskutine })).map((v) => v.id);
+    expect(ids('2026-12-21')).toEqual(expect.arrayContaining(['patikrink-pinigus-jau', 'uzt-jau']));
+    for (const x of ['patikrink-pinigus', 'uzt', 'nepasirasyk-ko-nesutinki']) { expect(ids('2026-12-21')).not.toContain(x); expect(ids('2027-01-15')).toContain(x); }
+  });
+  it('praėjusio termino veiksme nebelieka „per 1 mėnesį“', () => {
+    for (const s of duomenys.situacijos) for (const v of s.veiksmai) if (v.iki && s.terminai.some((t) => v.iki!.includes(t.id) && v.tekstas.includes(`{t:${t.teiginys}}`))) expect(v.praejus, `${s.id}/${v.id}`).toBeTruthy();
+  });
+  it('dėl kaltės išmoka po 3 mėnesių, kitur to nėra', () => {
+    const k = p({ kaip: 'kalte', kada: '2026-12-20', paskutine: '2026-12-21' });
+    expect(k.terminai.find((x) => x.aprasas.id === 'ismoka-kalte')!.rezultatas!.data).toBe('2027-03-28');
+    const n = p({ kada: '2026-12-20', paskutine: '2026-12-21' });
+    expect(JSON.stringify(n.veiksmai) + n.terminai.length).not.toContain('po 3 mėnesių nuo registracijos');
   });
 });
