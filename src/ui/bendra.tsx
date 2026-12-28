@@ -37,8 +37,8 @@ export const TeiginioTekstas = ({ t }: { t: Teiginys }) => (
     <p>{t.teiginys}</p>
     <p class="smulku">
       {t.nuoroda ? <Isorine href={t.nuoroda}>{[t.aktas, t.straipsnis].filter(Boolean).join(', ') || 'Oficialus puslapis'}</Isorine> : [t.aktas, t.straipsnis].filter(Boolean).join(', ')}
-      {' '}<Zyma b={t.busena} /><br />
-      {BUSENOS[t.busena].ilgai} ({dataZodziais(t.data)}).
+      {' '}<Zyma b={t.busena} /><span class="tik-ekranui"><br />
+      {BUSENOS[t.busena].ilgai} ({dataZodziais(t.data)}).</span>
     </p>
   </>
 );
@@ -60,10 +60,17 @@ export function Saltiniai({ ids, i }: { ids: string[] | undefined; i?: Instituci
 
 export const telHref = (t: string) => `tel:${t.replace(/[^+\d]/g, '')}`;
 
+/** Popieriuje mygtuko nepaspausi, todėl numeris ir adresas atspausdinami žodžiais. */
+export const KontaktasSpaudai = ({ i, vardas }: { i: Institucija; vardas?: boolean }) => {
+  const k = [vardas && i.pavadinimas, i.telefonas && `tel. ${i.telefonas}`, i.nuoroda?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')].filter(Boolean);
+  return k.length ? <p class="tik-spaudai">{vardas && 'Kur kreiptis: '}{k.join(', ')}</p> : null;
+};
+
 export function InstitucijaKortele({ i }: { i: Institucija }) {
   return (
     <div class="institucija">
       <p><strong>{i.pavadinimas}</strong><br />{i.ka_daro}</p>
+      <KontaktasSpaudai i={i} />
       <div class="mygtukai">
         {i.telefonas && <a class="mygtukas antrinis" href={telHref(i.telefonas)}><Ikona v="ragelis" />{i.telefonas}</a>}
         {i.nuoroda && <Isorine klase="mygtukas antrinis" href={i.nuoroda}>Atidaryti puslapį</Isorine>}

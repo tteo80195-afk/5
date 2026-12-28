@@ -6,7 +6,7 @@ import type { Planas, PlanoTerminas } from '../variklis/planas.ts';
 import { likoZodziais, terminoBukle, trukmeZodziais } from '../variklis/terminai.ts';
 import type { Kada, Veiksmas } from '../variklis/tipai.ts';
 import { keiskByla, useBusena, type Byla } from '../saugykla.ts';
-import { Antraste, atsisiusk, dataEkranui, InstitucijaKortele, Saltiniai, TeiginioTekstas, telHref } from './bendra.tsx';
+import { Antraste, atsisiusk, dataEkranui, InstitucijaKortele, KontaktasSpaudai, Saltiniai, TeiginioTekstas, telHref } from './bendra.tsx';
 import { bylosPlanas } from './bylos.tsx';
 import { Ikona } from './ikonos.tsx';
 import { NeraEkrano } from './programa.tsx';
@@ -100,7 +100,7 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
           {visi.length > 0 && (
             <>
               <button type="button" class="mygtukas" onClick={() => iKalendoriu(visi, `terminai-${s.id}`)}><Ikona v="kalendorius" />Įdėti į kalendorių</button>
-              <p class="smulku">Atsisiųs .ics failą. Atidaryk jį ir telefono ar kompiuterio kalendorius primins prieš savaitę, dieną prieš ir tą pačią dieną.</p>
+              <p class="smulku tik-ekranui">Atsisiųs .ics failą. Atidaryk jį ir telefono ar kompiuterio kalendorius primins prieš savaitę, dieną prieš ir tą pačią dieną.</p>
             </>
           )}
         </section>
@@ -150,7 +150,7 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
 
       <section id="saltiniai" tabIndex={-1} aria-labelledby="s-h">
         <h2 id="s-h">Šaltiniai</h2>
-        <details class="visi-saltiniai">
+        <details class="visi-saltiniai" data-spaudai>
           <summary>Rodyti visus šio plano šaltinius ({p.teiginiai.length})</summary>
           <ul>{p.teiginiai.map((t) => <li key={t.id}><TeiginioTekstas t={t} /></li>)}</ul>
         </details>
@@ -167,6 +167,7 @@ function VeiksmoEilute({ v, b, p }: { v: Veiksmas; b: Byla; p: Planas }) {
     <li class={atlikta ? 'atlikta' : undefined}>
       <label><input type="checkbox" checked={atlikta} onChange={() => perjunk(b, v.id)} /><span>{v.tekstas}</span></label>
       <div class="veiksmo-kunas">
+        {i && <KontaktasSpaudai i={i} vardas />}
         {v.kaip && <ol>{v.kaip.map((x) => <li key={x}>{x}</li>)}</ol>}
         {(dok || v.telefonas) && (
           <div class="mygtukai">

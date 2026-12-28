@@ -111,3 +111,11 @@ test('tolimas terminas nerodomas šalia „skambink dabar“, o išsaugoto plano
   await page.goto('/#/byla/t1');
   await expect(page.locator('#terminai time[datetime="2026-12-30"]')).toBeVisible();
 });
+
+test('atspausdintame plane yra telefono numeriai', async ({ page }) => {
+  await suBusena(page, { bylos: [{ situacija: 'mirtis', atsakymai: { kada: 'anksciau', mirties_data: '2026-12-22', rupestis: 'palikimas', skolos: 'nezinau' } }] });
+  await page.goto('/#/byla/t0');
+  await expect(page.locator('.tik-spaudai').first()).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.tik-spaudai', { hasText: 'tel. +370' }).first()).toBeVisible();
+});

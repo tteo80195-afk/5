@@ -233,7 +233,16 @@ blockquote { margin: .5rem 0; padding: .7rem 1rem; background: var(--plotas); bo
 @media (prefers-reduced-motion: no-preference) { .lenta .ikona:last-child { transition: translate .15s; } }
 @media (forced-colors: active) { .zyma, .mygtukas { border: 2px solid; } }
 
+.tik-spaudai { display: none; }
+@page { margin: 15mm; }
 @media print {
+  .tik-spaudai { display: block; margin: .15rem 0; }
+  .tik-ekranui { display: none; }
+  p, blockquote { max-width: none; }
+  #saltiniai summary { display: none; }
+  #saltiniai li p, #saltiniai li { font-size: 8.5pt; margin: 0 0 .15rem; }
+  .marsrutas { margin-top: 1rem; }
+  .stotele .mygtukai, .terminas { padding-bottom: .5rem; }
   :root, :root[data-tema] { color-scheme: light; font-size: 11pt; --lapas: #fff; --plotas: #fff; --tekstas: #000; --svelnus: #333; --linija: #999; --nuoroda: #000; }
   body { background: #fff; color: #000; }
   main { padding: 0; max-width: none; }
@@ -241,7 +250,14 @@ blockquote { margin: .5rem 0; padding: .7rem 1rem; background: var(--plotas); bo
   .skydas { background: none; color: #000; box-shadow: none; border: 2px solid #000; }
   .plano-tinklelis, .dok-tinklelis { display: block; }
   .lapas { border: 0; padding: 0; max-height: none; overflow: visible; font-size: 12pt; }
-  .stotele > ul > li, .terminas, .scenarijus, .klaidos li, .korteles li, .stotele li { break-inside: avoid; }
+  .stotele > ul > li, .terminas, .klaidos li, .institucija, h4 + *, .korteles li, .stotele li { break-inside: avoid; }
   .terminas { border: 1px solid #000; margin-bottom: .5rem; background: none !important; }
-  h2, h3 { break-after: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  #saltiniai .tik-ekranui { display: none; }
+  #saltiniai li { padding: .2rem 0; }
+  #saltiniai .zyma { padding: 0 .3rem; font-size: 8pt; }
+  .korteles .ikona, .korteles svg { display: none; }
+  .korteles li a { padding: .2rem .6rem; min-height: 0; }
+  .stotele label { min-height: 0; }
+  section { margin-top: 1rem; }
 }

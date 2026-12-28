@@ -41,3 +41,7 @@
 - [x] WCAG AA: kontrastas, klaviatūra, ekrano skaitytuvas (axe testai)
 - [x] Didesnis tekstas, tamsi tema
 - [x] Nuotraukos 390x844 ir 1440x900, peržiūrėtos akimis
+
+## 6. Turinio tikslumas
+- [ ] Kiekvienas plano sakinys sulygintas su teiginiu, kuriuo remiasi
+- [ ] Rasti neatitikimai pataisyti, spragos užrašytos
