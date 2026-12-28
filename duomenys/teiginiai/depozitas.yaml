@@ -1,24 +1,24 @@
 - id: depozitas-grazinimo-terminas
-  teiginys: Kada nuomotojas turi grąžinti depozitą (užstatą), pirmiausia žiūrėk nuomos sutartyje. Atskiro įstatymo termino depozitui neradome.
-  aktas: Civilinis kodeksas
+  teiginys: Įstatymas nenustato, per kiek laiko grąžinti depozitą (užstatą). Tai lemia nuomos sutartis. Jei joje nieko neparašyta, pinigų pareikalauk raštu.
+  aktas: null
   straipsnis: null
-  nuoroda: null
-  busena: nepatikrinta
+  nuoroda: https://brokerisvilniuje.lt/lt/buto-nuomos-sutartis
+  busena: is_istraukos
   data: 2026-12-28
-  citata: null
+  citata: Įstatymas užstato dydžio ir tvarkos nereglamentuoja, todėl viskas priklauso nuo sutarties.
   terminas: null
-  pastaba: Ieškota kelis kartus, CK gyvenamosios nuomos skirsnyje depozito termino nerasta, bet visos dabartinės redakcijos perskaityti nepavyko. Jei sutartyje termino nėra – žr. depozitas-7d.
+  pastaba: Brokerio svetainė, ne įstatymo tekstas. Jei sutartyje termino nėra, žiūrėk depozitas-7d. CK gyvenamosios nuomos skirsnyje depozito termino irgi neradome, bet visos dabartinės redakcijos perskaityti nepavyko.
 
 - id: depozitas-dydzio-riba
-  teiginys: Lietuvos įstatymuose neradome didžiausio leistino depozito dydžio privačiai būsto nuomai.
-  aktas: Civilinis kodeksas
+  teiginys: Įstatymas nenustato, kokio dydžio gali būti depozitas. Dėl jo susitariama sutartyje. Dažniausiai tai vieno mėnesio nuoma.
+  aktas: null
   straipsnis: null
-  nuoroda: null
-  busena: nepatikrinta
+  nuoroda: https://brokerisvilniuje.lt/lt/buto-nuomos-sutartis
+  busena: is_istraukos
   data: 2026-12-28
-  citata: null
+  citata: Koks užstato dydis už buto nuomą? Įstatymas jo nenustato – tai šalių susitarimas.
   terminas: null
-  pastaba: Nei galiojančio ribojimo, nei priimto 2025–2026 m. CK pakeitimo dėl užstato paieška neparodė. Nerodyti kaip tikro.
+  pastaba: Brokerio svetainė, ne įstatymo tekstas.
 
 - id: depozitas-7d
   teiginys: Jei sutartyje nėra termino, raštu pareikalauk grąžinti pinigus. Tada skolininkas turi sumokėti per 7 dienas nuo pareikalavimo.
@@ -48,12 +48,12 @@
   teiginys: 'Jei nuomotojas nori pasilikti depozitą dėl žalos, paprašyk raštu parodyti, kas sugadinta ir kiek kainavo taisyti: nuotraukų, sąskaitų, čekių.'
   aktas: null
   straipsnis: null
-  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=2ce3f435-77a3-45aa-9db4-4557e218a651
-  busena: nepatikrinta
+  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=4c1595aa-4b76-47a2-9a0c-1222acbc6e29
+  busena: is_istraukos
   data: 2026-12-28
-  citata: null
+  citata: žalos dydį turi įrodyti ieškovas, o teismas privalo patikrinti, ar ieškovas tinkamai apskaičiavo žalos dydį
   terminas: null
-  pastaba: Praktinis patarimas. Kad įrodinėti žalą turi nuomotojas, aiškiai patvirtinančio oficialaus teksto neradau.
+  pastaba: Taip teismas aiškino byloje dėl buto nuomos, kur žalos atlyginimo prašė nuomotojas (sprendimas perskaitytas). Prašyti nuotraukų ir sąskaitų yra praktinis patarimas.
 
 - id: depozitas-neaiskios-salygos
   teiginys: Jei nuomotojo parengtos sutarties sąlyga dėl depozito neaiški, teismas gali ją aiškinti nuomininko naudai.

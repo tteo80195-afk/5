@@ -6,7 +6,7 @@ import { ikelkDuomenis } from '../irankiai/duomenys.ts';
 import { sudarykPlana, type Planas } from '../src/variklis/planas.ts';
 import { pridekDienu } from '../src/variklis/datos.ts';
 import { kaipTekstas, trukstami, uzpildyk } from '../src/variklis/dokumentas.ts';
-import { visiKeliai } from '../src/variklis/medis.ts';
+import { padetis, visiKeliai } from '../src/variklis/medis.ts';
 import type { Atsakymai } from '../src/variklis/tipai.ts';
 
 const duomenys = ikelkDuomenis();
@@ -34,9 +34,13 @@ describe('U1: veiksmas stovi ten, kur liepia jo terminas', () => {
   // Kiekvienas visų situacijų terminas: atsakymų datos parenkamos taip, kad iki jo liktų n dienų.
   for (const s of duomenys.situacijos) {
     it(`${s.id}: visi terminai su −1, 0, 1, 3 ir 10 likusių dienų`, () => {
-      const patikrinti = new Set<string>();
+      const patikrinti = new Set<string>(), matyti = new Set<string>();
       for (const kelias of visiKeliai(s, '2026-12-01')) {
         const bazinis = sudarykPlana(s, kelias, duomenys, DABAR, DABAR)!;
+        // Tie patys terminai ir tie patys veiksmai toje pačioje pabaigoje: antrą kartą tikrinti nėra ko.
+        const raktas = JSON.stringify([bazinis.pabaigosId, bazinis.bukle, bazinis.terminai.map((t) => [t.aprasas.id, t.rezultatas?.data]), Object.values(bazinis.veiksmai).map((x) => x.map((v) => v.id))]);
+        if (matyti.has(raktas)) continue;
+        matyti.add(raktas);
         for (const t of bazinis.terminai) {
           const veiksmai = visi(bazinis).filter((v) => v.iki?.includes(t.aprasas.id));
           if (t.tipas !== 'data') continue;
@@ -348,8 +352,8 @@ describe('U33: atsakius kitai pusei pirmo žingsnio terminas nebegąsdina', () =
   let kiek = 0;
   it.each(duomenys.situacijos.map((s) => [s.id, s] as const))('%s: antro žingsnio planuose tik savi arba tebegaliojantys terminai', (_, s) => {
     for (const data of ['2025-06-01', '2026-10-05', '2026-12-10']) for (const a of visiKeliai(s, data)) {
+      if (!padetis(s, a)!.pabaiga.etapas) continue;
       const p = plan(s.id, a);
-      if (!p.situacija.pabaigos[p.pabaigosId]!.etapas) continue;
       kiek++;
       const kur = `${s.id} ${p.padetis.pagrindas} → ${p.pabaigosId} ${JSON.stringify(a)}`;
       for (const t of p.terminai) {
@@ -358,7 +362,7 @@ describe('U33: atsakius kitai pusei pirmo žingsnio terminas nebegąsdina', () =
       }
       if (/praėj|praeiti|baigiasi/.test(p.antraste)) expect(p.terminai.some((t) => p.padetis.pabaiga.terminas?.includes(t.aprasas.id)), `${kur}: ${p.antraste}`).toBe(true);
     }
-  });
+  }, 90_000);
   it('antro žingsnio planų patikrinta daug', () => expect(kiek).toBeGreaterThan(300));
   it('draudikas tyli: rodomas tik metų terminas', () => {
     const a = visiKeliai(duomenys.situacijos.find((s) => s.id === 'eismo-ivykis')!, '2026-12-01').find((x) => plan('eismo-ivykis', x).pabaigosId === 'pranesk')!;

@@ -649,3 +649,81 @@ skundas_sodra:
   teisininkas:
     - {tekstas: "Suma tau didelė arba sprendimo priežasties nesupranti."}
     - {tekstas: "Skundą jau atmetė ir galvoji apie teismą."}
+
+# Darbo ginčų komisija nusprendė žmogaus naudai, bet darbdavys nemoka.
+vykdyti:
+  numatyta: {}
+  pabaiga:
+    antraste: "Komisija tavo pusėje, bet pinigų nėra? Kreipkis į antstolį"
+    santrauka: "Įsigaliojęs komisijos sprendimas tinka antstoliui. Atskiro teismo dokumento nereikia."
+    laukia:
+      terminas: isigalioja
+      antraste: "Sprendimas tavo naudai. Palauk iki {data}"
+      santrauka: "Iki tos dienos darbdavys dar gali kreiptis į teismą. Jei to nepadarys, sprendimas įsigalios ir galėsi eiti pas antstolį."
+  veiksmai:
+    - id: "[[id]]-komisija"
+      kada: siandien
+      tekstas: "Paskambink komisijai. Paklausk, ar sprendimas jau įsigaliojo ir ar darbdavys nesikreipė į teismą."
+      kaip: ["Paprašyk sprendimo su žyma, kad jis įsigaliojo.", "Paklausk, ar dalį sumos darbdavys turi sumokėti iškart."]
+      kur: dgk
+      teiginiai: [nesumokejo-dgk-isiteisejimas]
+    - id: "[[id]]-primink"
+      kada: siandien
+      tekstas: "Suskaičiuok, kiek darbdavys jau sumokėjo ir kiek dar liko. Raštu primink jam likusią sumą ir savo sąskaitą."
+      kur: darbdavys
+    - id: "[[id]]-antstolis"
+      palauk: true
+      kada: siandien
+      tekstas: "Nunešk įsigaliojusį sprendimą antstoliui ir paduok prašymą išieškoti pinigus."
+      dokumentas: prasymas-antstoliui
+      kur: antstolis
+      teiginiai: [nesumokejo-antstolis]
+    - id: "[[id]]-turtas"
+      kada: savaite
+      tekstas: "Užsirašyk, ką žinai apie įmonės pinigus: banką, automobilius, patalpas, didžiausius klientus. Antstoliui tai padės."
+    - id: "[[id]]-bankrotas"
+      kada: veliau
+      tekstas: "Jei įmonė bankrutuoja, antstolis nebepadės. Tada rašyk nemokumo administratoriui ir paklausk „Sodros“ apie Garantinio fondo išmoką."
+      kur: sodra
+      teiginiai: [nesumokejo-bankrotas-garantinis-fondas]
+  dokumentai:
+    - id: prasymas-antstoliui
+      pavadinimas: Prašymas antstoliui išieškoti pinigus
+      paaiskinimas: "Raštas antstoliui kartu su komisijos sprendimu."
+      laukai:
+        - {id: antstolis, etikete: Antstolio vardas ir pavardė, pvz: Vardenis Pavardenis}
+        - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+        - {id: darbdavio_kodas, etikete: Įmonės kodas, pvz: "000000000", pagalba: "Rasi darbo sutartyje, svetainėje rekvizitai.lt arba Registrų centro puslapyje."}
+        - {id: darbdavio_adresas, etikete: Darbdavio adresas, pvz: "Gatvės g. 1, Miestas"}
+        - {id: atsakas_data, etikete: Kada komisija priėmė sprendimą, tipas: data, is: atsakas_data}
+        - {id: sprendimo_nr, etikete: Sprendimo numeris, pvz: "DGKS-0000"}
+        - {id: priteista, etikete: Kiek komisija priteisė (eurais), tipas: suma, pvz: "850"}
+        - {id: liko, etikete: Kiek dar nesumokėta (eurais), tipas: suma, pvz: "850"}
+        - {id: zinai, etikete: Ką žinai apie įmonės turtą ir sąskaitas, tipas: ilgas, neprivalomas: true, pvz: "Turi du mikroautobusus, algas mokėjo iš „Pavyzdžio“ banko."}
+        - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+      gavejas: ["Antstolis (-ė) {{antstolis}}"]
+      antraste: PRAŠYMAS
+      paantraste: DĖL DARBO GINČŲ KOMISIJOS SPRENDIMO VYKDYMO
+      pastraipos:
+        - "Prašau priimti vykdyti darbo ginčų komisijos sprendimą Nr. {{sprendimo_nr}} {{str:nesumokejo-antstolis}}. Jį komisija priėmė {{atsakas_data}}."
+        - "Skolininkas: {{darbdavys}}, įmonės kodas {{darbdavio_kodas}}, adresas: {{darbdavio_adresas}}."
+        - "Komisija man priteisė {{priteista}}. Darbdavys dar nesumokėjo {{liko}}."
+        - {jei: zinai, tekstas: "Man žinoma apie skolininko turtą ir sąskaitas: {{zinai}}"}
+        - "Prašau:"
+        - sarasas: ["Pradėti išieškojimą ir išieškoti {{liko}}.", "Pinigus pervesti į sąskaitą {{saskaita}}.", "Raštu pranešti, kada pradėta byla ir koks jos numeris."]
+      priedai: [Darbo ginčų komisijos sprendimas su žyma apie įsigaliojimą]
+      kaip_pateikti: ["Pirma įsitikink, kad sprendimas jau įsigaliojo.", "Antstolį rasi antstoliurumai.lt. Rinkis tą, kuris dirba darbdavio vietovėje.", "Paklausk, ar reikia ką nors mokėti iš anksto."]
+  telefonai:
+    - id: "[[id]]"
+      kam: dgk
+      tikslas: Klausimas komisijos sekretoriui
+      sakyk: ["Laba diena. Komisija priėmė sprendimą mano naudai, bet darbdavys nemoka."]
+      klausk: ["Ar sprendimas jau įsigaliojo?", "Ar darbdavys kreipėsi į teismą?", "Kaip gauti sprendimą, tinkamą antstoliui?"]
+      uzsirasyk: [Sprendimo numeris, Kada sprendimas įsigalioja]
+  klaidos:
+    - {tekstas: "Laukti, kol darbdavys pats prisimins. Įmonė gali likti be pinigų arba bankrutuoti."}
+    - {tekstas: "Nešti antstoliui dar neįsigaliojusį sprendimą. Jo nepriims."}
+    - {tekstas: "Pasirašyti, kad visus pinigus gavai, kai dar liko skola."}
+  teisininkas:
+    - {tekstas: "Darbdavys kreipėsi į teismą dėl komisijos sprendimo."}
+    - {tekstas: "Antstolis pinigų neranda, o įmonė toliau dirba."}

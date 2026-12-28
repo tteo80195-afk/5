@@ -55,6 +55,7 @@ pabaigos:
     skubu: "Kreipkis į darbo ginčų komisiją dabar, laikas baigiasi"
     praejo: "Komisijos laikas praėjo, bet paprašyk jį atnaujinti"
     santrauka: "Tai nemokama ir advokatas nebūtinas. Kreiptis reikia {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus."
+# Atsakymo id „sodra“ čia reiškia „nusprendė mano naudai, bet nemoka“ (leidžiamų id sąrašas – irankiai/schema.ts).
 eiga:
   - kai: {pabaiga: [prasyk]}
     klausimas: Ką atsakė darbdavys?
@@ -67,8 +68,25 @@ eiga:
     atsakymai:
       - {id: atsisake, tekstas: Darbdavys nesutinka mokėti, diena: "Kurią dieną gavai jo atsakymą?", i: komisijoje, dokumentas: paaiskinimas-komisijai}
       - {id: tyli, tekstas: Darbdavys tyli, diena: "Kurią dieną pateikei prašymą komisijai?", i: komisijoje, dokumentas: paaiskinimas-komisijai}
-      - {id: puse, tekstas: Siūlo tik dalį pinigų, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+      - {id: puse, tekstas: Siūlo tik dalį pinigų, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_dgk, dokumentas: atsakymas-i-pasiulyma}
       - {id: atmete, tekstas: Komisija nusprendė ne mano naudai, diena: "Kurią dieną komisija priėmė sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: sodra, tekstas: "Nusprendė mano naudai, bet darbdavys nemoka", diena: "Kurią dieną komisija priėmė sprendimą?", i: vykdyti, dokumentas: prasymas-antstoliui}
+  - kai: {pabaiga: [komisijoje]}
+    klausimas: Kuo baigėsi ginčas komisijoje?
+    atsakymai:
+      - {id: atmete, tekstas: Komisija nusprendė ne mano naudai, diena: "Kurią dieną komisija priėmė sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: sodra, tekstas: "Nusprendė mano naudai, bet darbdavys nemoka", diena: "Kurią dieną komisija priėmė sprendimą?", i: vykdyti, dokumentas: prasymas-antstoliui}
+      - {id: puse, tekstas: Darbdavys siūlo tik dalį pinigų, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_dgk, dokumentas: atsakymas-i-pasiulyma}
+  - kai: {pabaiga: [derybos_dgk]}
+    klausimas: Kuo baigėsi derybos?
+    atsakymai:
+      - {id: atmete, tekstas: Komisija nusprendė ne mano naudai, diena: "Kurią dieną komisija priėmė sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: sodra, tekstas: "Nusprendė mano naudai, bet darbdavys nemoka", diena: "Kurią dieną komisija priėmė sprendimą?", i: vykdyti, dokumentas: prasymas-antstoliui}
+  - kai: {pabaiga: [derybos]}
+    klausimas: Kuo baigėsi derybos?
+    atsakymai:
+      - {id: atsisake, tekstas: "Nesusitarėme, daugiau nemokės", diena: "Kurią dieną jis atsisakė?", i: komisija, irasyk: {prasei: atsisake}, dokumentas: dgk-prasymas}
+      - {id: tyli, tekstas: Žadėjo sumokėti arba nutilo, diena: "Kurią dieną išsiuntei savo atsakymą?", i: komisija, irasyk: {prasei: laukiu}, dokumentas: dgk-prasymas}
 sablonai:
   derybos:
     inst: darbdavys
@@ -77,10 +95,23 @@ sablonai:
     dalykas: už mano darbą
     kodel_pvz: "Neįskaičiuoti pinigai už 12 nepanaudotų atostogų dienų."
     toliau: ginčą spręs darbo ginčų komisija
-    toliau_tau: "kreipkis į darbo ginčų komisiją, o jei jau kreipeisi, lauk jos sprendimo"
+    toliau_tau: "kreipkis į darbo ginčų komisiją"
     toliau_kur: dgk
     toliau_iki: [dgk]
     toliau_teiginiai: [nesumokejo-dgk-kaina]
+  derybos_dgk:
+    sablonas: derybos
+    inst: darbdavys
+    lauko_id: darbdavys
+    laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+    dalykas: už mano darbą
+    kodel_pvz: "Neįskaičiuoti pinigai už 12 nepanaudotų atostogų dienų."
+    toliau: ginčą spręs darbo ginčų komisija
+    toliau_tau: "spręs darbo ginčų komisija. Prašymo jai neatsiimk, kol pinigų negavai"
+    laikas_bega: ""
+    toliau_kur: dgk
+    toliau_teiginiai: [nesumokejo-dgk-kaina]
+  vykdyti: {}
   komisijoje:
     atsake_pvz: "Visą algą sumokėjo grynaisiais."
     kodel_pvz: "Grynųjų negavau. Paskutinis pavedimas buvo rugsėjo 10 d."
@@ -195,6 +226,7 @@ veiksmai:
     kur: antstolis
     teiginiai: [nesumokejo-dgk-isiteisejimas, nesumokejo-antstolis]
 terminai:
+  - {id: isigalioja, kito: true, kai: {pabaiga: [vykdyti]}, pavadinimas: Komisijos sprendimas turi įsigalioti, nuo: atsakas_data, teiginys: nesumokejo-dgk-isiteisejimas, praleidus: "Jei į teismą niekas nesikreipė, sprendimas jau turėtų galioti. Pasitikrink komisijoje."}
   - {id: teismas-po, kai: {pabaiga: [teismas]}, pavadinimas: Kreiptis į teismą dėl komisijos sprendimo, nuo: atsakas_data, teiginys: atleido-teismas-terminas, praleidus: "Skambink teisininkui šiandien. Jei vėlavai dėl svarbios priežasties, teismas gali terminą atnaujinti."}
   - {id: dgk-b, kai: {pabaiga: [bankrotas]}, pavadinimas: "Prašymas darbo ginčų komisijai (jei bankroto bylos dar nėra)", nuo: diena_b, teiginys: nesumokejo-dgk-terminas, praleidus: "Paklausk administratoriaus ir darbo inspekcijos, ką dar gali padaryti. Garantinio fondo išmokos prašyk vis tiek."}
   - {id: dgk, lieka: [prasyk], kai: {ne: {pabaiga: [bankrotas]}}, pavadinimas: Prašymas darbo ginčų komisijai, nuo: diena, teiginys: nesumokejo-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Dėl vėlesnių mėnesių gal dar nevėlu. Dėl senesnių paprašyk atnaujinti terminą ir paaiškink priežastį."}
@@ -330,7 +362,7 @@ telefonai:
   - id: vdi
     kam: vdi
     tikslas: Nemokama konsultacija dėl nesumokėtos algos
-    sakyk: ["Laba diena. Darbdavys man nesumokėjo algos. Turėjau ją gauti tokią dieną.", "Skolinga suma yra tokia. Raštu prašiau arba dar neprašiau."]
+    sakyk: ["Laba diena. Darbdavys man nesumokėjo algos.", "Pasakysiu, kurią dieną turėjau ją gauti, kiek trūksta ir ar jau prašiau raštu."]
     klausk: ["Iki kurios dienos galiu kreiptis į darbo ginčų komisiją?", "Kokio dydžio delspinigių ar netesybų galiu prašyti?", "Kokius dokumentus pridėti?"]
     uzsirasyk: [Konsultanto vardas, Paskutinė diena prašymui, Delspinigių dydis]
   - id: sodra
