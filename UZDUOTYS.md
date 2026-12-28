@@ -5,6 +5,53 @@ Teisiniai duomenys su šaltiniais: aplankas `DUOMENYS/`. Jei DUOMENYS prieštara
 
 Būsenos: `nauja`, `tikrinama`, `atlikta (patikrinta)`, `grąžinta`.
 
+## 3 ratas, 15:26, šaka 5146218: NAUJOS UŽDUOTYS (imk iš čia, paskui likusias U25–U27, U29, U30, U32)
+
+Didelis žingsnis: planas telefone sutrumpėjo daugiau nei tris kartus, atsirado „ką atsakė kita pusė“ ir vieno lapo planas. 523 vienetų testai praeina. Naršyklės testai: 85 iš 86, vienas nestabilus (U37).
+
+### U33. Antrame žingsnyje programa klaidingai gąsdina „Laikas kreiptis toliau jau praėjo“
+- **Kodėl:** žmogus pasako „draudikui pretenziją pateikiau, jis tyli“, o antraštė rašo, kad laikas praėjo ir kad dabar reikia „pranešti draudikui“. Pasenęs tik **pirmo** žingsnio terminas (pranešti per 3 d. d.), kurį jis jau atliko. Tikrasis terminas – 2027-12-01. Žmogus gali nuleisti rankas be reikalo. Patikrinau visus 4 687 antro žingsnio planus: 47 su klaidinga ar abejotina antrašte. Keliai: atleido `atsiimk`/`gincyk` → tyli (terminas `atsiimti`); eismo-ivykis `pranesk`/`gincas` → tyli (`pranesti`); pardavejas `atsisakymas`, `atsisakymas_p`, `parduotuvei`, `gincas` → puse; antstolis `dalimis` → atsisake/tyli (`raginimas`); saskaita `atjungimas` (`atjungimas`).
+- Ta pati priežastis: atsakius „darbdavys nesutinka“ po kreipimosi į komisiją, kortelėje toliau „Prašymas darbo ginčų komisijai, liko 24 dienos“, nors prašymas jau pateiktas. Mirties kelyje po atsisakymo „dabar“ siūloma vėl pateikti tą patį prašymą.
+- **Ką padaryti:** kai žmogus pasako, kad raštas išsiųstas, ankstesnio žingsnio terminas ir veiksmas laikomi atliktais: dingsta iš antraštės, kortelės, „dabar“, lapo ir kalendoriaus. Kortelėje – tik šio žingsnio terminas; jei jo nėra, kortelės nėra. Tikrai praėjęs šio žingsnio terminas rodomas kaip iki šiol.
+- **Kaip tikrinsiu:** ta pati visų antro žingsnio kelių patikra: 0 antraščių „praėjo“ dėl pirmo žingsnio termino. Pridėk tokį testą.
+- **Svarba:** kritinė. **Būsena:** nauja
+
+### U34. Paieška: viena pavojaus frazė ir per dažnas „tokios situacijos dar neturime“
+- **Kodėl:** „naktimis noriu viską baigti“ siunčia į savivaldybę. „Man liūdna ir vieniša“ yra įrašyta į `testai/svetimi.ts` kaip svetima tema, o žmogui reikia emocinės paramos linijos. „Šefas neišmoka pinigų“ ir „company owes me wages“ yra mūsų tema, bet atmetamos. „Mano vaiką muša mokykloje“ gauna tekstą, skirtą pačiam vaikui.
+- **Ką padaryti:** (a) „viską baigti“, „užbaigti viską“, „nebūti“, „dingti iš gyvenimo“ → krizės kortelė; (b) liūdesys, vienatvė, nerimas → švelnesnė kortelė „Nori su kuo nors pasikalbėti?“ su paramos linijomis, be raudono pavojaus; (c) darbdavio sinonimai: šefas, bosas, vadovas, direktorius, firma + neišmoka, nemoka, skolingas; (d) tėvams: „mano vaiką“ → tekstas tėvams; (e) svetimoms temoms tikslesnis kelias: alimentai, skyrybos, atšauktas skrydis dabar visi veda „į savivaldybę“.
+- **Kaip tikrinsiu:** 20 naujų frazių. „Noriu baigti sutartį“, „noriu baigti mokyklą“ krizės kortelės rodyti neturi.
+- **Svarba:** kritinė (a), kita aukšta. **Būsena:** nauja
+
+### U35. Terminų tikslumas dokumentuose
+- **Kodėl:** (1) Darbas baigėsi lapkričio 27 d., mėnuo baigėsi sekmadienį, gruodžio 27 d. Pirmadienį prašyme rašome „teikiu nepraėjus mėnesiui“. Tai formaliai netiesa, nors terminas nepraleistas. (2) Bauda: ANK 623 str. 20 dienų skaičiuoja nuo nutarimo kopijos **išsiuntimo ar išdavimo**, ne nuo gavimo. Kai saugi data praeina, programa tvirtai rodo datą nuo gavimo dienos ir jokio įspėjimo nėra (nutarimas 12-10, gautas 12-16, šiandien 01-02 → rodo 01-05).
+- **Ką padaryti:** (1) „Mėnesio terminas baigėsi ne darbo dieną, {data}, todėl prašymą teikiu artimiausią darbo dieną.“ (2) Tokia data žymima „abejotina“; skunde atsargos prašymas atnaujinti terminą ir sakinys, kada nutarimas gautas; patarimas portale pažiūrėti išsiuntimo datą.
+- **Kaip tikrinsiu:** abu pavyzdžiai plane, PDF ir `.ics`.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U36. Jau atleistam vis dar rašoma kaip dirbančiam (U23 ir U28 likutis)
+- **Kodėl:** atleista gruodžio 21 d. nėščia moteris sausio 15 d. skaito „Pranešk darbdaviui, kad laukiesi… Tada atleisti paprastai negali“, nors ji jau atleista. „Patikrink, ar įspėjo laiku“ rodoma, nors jau suskaičiuota 60 dienų vėlavimo. Atleistam dėl kaltės nerodoma, nuo kurios dienos bus išmoka.
+- **Ką padaryti:** „Parašyk darbdaviui, kad atleidimo dieną laukeisi, pridėk pažymą ir paprašyk atleidimą atšaukti.“; suskaičiuotą rezultatą rodyti vietoj raginimo skaičiuoti; „Išmoka prasidėtų apie 2027 m. kovo 28 d., jei užsiregistruosi šiandien“.
+- **Kaip tikrinsiu:** tie patys trys atvejai.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U37. Vieno lapo planas kartais išlenda už ekrano, todėl testas nestabilus
+- **Kodėl:** `prieinamumas.spec.ts:27` krito 1 kartą visame rinkinyje ir 4 kartus iš 12 kartojant: `#/byla/t0/lapas` 320 px ekrane kartais 708 px pločio. Tai ne testo, o programos lenktynės: kol mastelis nesuskaičiuotas, A4 lapas rodomas tikro dydžio.
+- **Ką padaryti:** kol mastelis nežinomas, lapą slėpti arba rėmui duoti `overflow: hidden`; mastelį skaičiuoti `useLayoutEffect`. Testų nekartoti „kol praeis“.
+- **Kaip tikrinsiu:** `--repeat-each=20` – 0 kritimų.
+- **Svarba:** vidutinė. **Būsena:** nauja
+
+### U38. Kai atsisako ar tyli įstaiga: skundas LAGK arba „Sodros“ valdybai
+- **Kodėl:** mirties, gimimo ir sąskaitų keliai baigiasi prašymu „peržiūrėti“ tai pačiai įstaigai ir patarimu eiti pas teisininką. Yra greitas kelias be teismo, o terminas trumpas ir programa jo neskaičiuoja. Kartotinis prašymas gali kainuoti praleistą terminą.
+- **Ką padaryti:** pagal `DUOMENYS/05-skundai-del-istaigu.md`: klausimas „Kas atsisakė?“ → „Sodra“ (20 darbo dienų, valdybai) arba kita įstaiga (1 mėnuo, LAGK); terminas plane; du dokumentai pagal šabloną; perspėjimas, kad kartotinis prašymas termino gali nestabdyti; el. paštu reikia elektroninio parašo. Du mėnesius nuo 2027 m. rodyti **draudžiama**: tai tik projektas.
+- **Kaip tikrinsiu:** pavyzdžiai iš DUOMENYS/05 (2027-01-08 ir 2027-01-12); dokumente visi rekvizitai.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U39. Pagalbininko režimas: kas pasirašo
+- **Kodėl:** „Pildau už kitą žmogų“ yra puiki mintis, bet niekur nepasakyta, kad pasirašyti turi pats žmogus arba atstovas, turintis įgaliojimą. Anūkas pasirašys pats ir prašymo gali nepriimti.
+- **Ką padaryti:** prie dokumento ir pateikimo žingsnio: „Pasirašyti turi {vardas}. Jei pasirašai tu, reikia įgaliojimo, jį pridėk.“ Mirties situacijoje šio režimo nesiūlyti mirusiojo vardu.
+- **Kaip tikrinsiu:** 3 situacijos su režimu ir be jo.
+- **Svarba:** vidutinė. **Būsena:** nauja
+
 ## 2 ratas, 14:41, šaka b2c1677: NAUJOS UŽDUOTYS (imk iš čia)
 
 Puikus darbas: 451 + 60 testų praeina, mano nepriklausomas perėjimas per 10 584 planus skubių darbų ne vietoje neberado. Toliau ne kiekis, o tikslumas.
@@ -13,31 +60,31 @@ Puikus darbas: 451 + 60 testų praeina, mano nepriklausomas perėjimas per 10 58
 - **Kodėl:** „tevas geria ir musasi“ veda pas kaimyną, „mane zagina“ rodo „tokios situacijos neturime“.
 - **Ką padaryti:** pridėti sangrąžines formas (mušasi, daužosi, smaugiasi) su artimuoju; žagina, išžagino, tvirkina, lytiškai priekabiauja, liečia mane. Vaikui (žodžiai „mokykloje“, „patėvis“, „mama muša mane“) rodyti ir Vaikų liniją 116 111.
 - **Kaip tikrinsiu:** 15 naujų frazių, kurių čia nerašau. „Darbdavys priekabiauja“ turi rodyti ir pagalbą, ir darbo kelią.
-- **Svarba:** kritinė. **Būsena:** nauja
+- **Svarba:** kritinė. **Būsena:** atlikta (patikrinta 3 rate, 5146218: 15 iš 16 mano naujų frazių; likusi U34)
 
 ### U21. Dokumentas pats pripažįsta, kad žmogus pavėlavo
 - **Kodėl:** kai būsena „abejotina“, plane sakome „gal dar nevėlu“, o prašyme rašome „terminą praleidau dėl svarbios priežasties“. Kitos pusės teisininkas tuo pasinaudos. Antstolio skunde sakinys „Jei terminą skųsti praleidau“ yra net tada, kai liko 7 dienos.
 - **Ką padaryti:** (a) abejotina: „Prašymą teikiu nepraėjus mėnesiui nuo darbo santykių pasibaigimo dienos ({data}), todėl laikau, kad terminas nepraleistas. Jei komisija manytų kitaip, prašau jį atnaujinti (Darbo kodekso 220 straipsnio 2 dalis), nes …“; (b) praėjo: dabartinis tekstas; (c) yra laiko: jokio sakinio apie terminą. Tą pačią trijų būsenų taisyklę taikyti visiems skundams ir prašymams (antstolis, teismo įsakymas, bauda).
 - **Kaip tikrinsiu:** kiekvienam dokumentui su terminu trys būsenos, tekstus skaitau pats.
-- **Svarba:** kritinė. **Būsena:** nauja
+- **Svarba:** kritinė. **Būsena:** atlikta (patikrinta 3 rate, 5146218: atleidimo trys būsenos skiriasi teisingai; savaitgalio sakinys ir baudos skundas U35)
 
 ### U22. Skaičiuoklės rezultatas turi patekti į prašymą kaip argumentas
 - **Kodėl:** programa jau žino „įspėjo 60 dienų per vėlai“, bet prašyme rašo tik „prašau patikrinti, ar tai padarė“. Stipriausias argumentas dingsta.
 - **Ką padaryti:** „Man priklausė trijų mėnesių įspėjimas (Darbo kodekso 57 straipsnio 7 dalis). Įspėti turėjo iki 2026 m. rugsėjo 21 d., o įspėjo 2026 m. lapkričio 20 d., t. y. 60 dienų per vėlai.“ Jei įspėjo laiku, sakinio nėra. Taip pat netesybos: jei suma suskaičiuota, pasiūlyti mygtuką „Įrašyti į prašymą“. Tuščios antraštės „Kiti prašymai“ dokumente neturi likti (dabar lieka ir PDF).
 - **Kaip tikrinsiu:** PDF trims atvejams: per vėlai, laiku, nežinoma data.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 3 rate, 5146218: 60, 85, 83 dienos ir „91 diena“ prašyme teisingos, laiku įspėjus sakinio nėra)
 
 ### U23. Planas nežino, kad paskutinė darbo diena jau praėjo
 - **Kodėl:** atleistas gruodžio 21 d. žmogus gruodžio 28 d. skaito „Paskutinę darbo dieną patikrink…“, „Kitą dieną po paskutinės darbo dienos registruokis…“, „Jei duoda pasirašyti pranešimą…“ ir „Pasitikrink, ar įspėjo“, nors rezultatas jau suskaičiuotas.
 - **Ką padaryti:** būsenos „dar dirba / jau nedirba“ iš datos. Jau nedirbančiam: „Patikrink, ar gavai visus pinigus. Terminas buvo gruodžio 21 d.“, „Registruokis Užimtumo tarnyboje šiandien“, netinkamus žingsnius slėpti. Praėjusio termino veiksme nerašyti „per 1 mėnesį nuo…“. Tą patį principą pritaikyti kitur (depozitas, eismo įvykis, mirtis).
 - **Kaip tikrinsiu:** tas pats atvejis su paskutine diena 2026-12-21 ir 2027-01-15.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta iš dalies (patikrinta 3 rate, 5146218: pinigai ir registracija gerai; likutis U36)
 
 ### U24. Planas per ilgas: telefone 9 700–10 800 px, apie 12 ekranų
 - **Kodėl:** pažadas yra „per 2 min.“. Išsigandęs žmogus tiek neperskaitys, o svarbiausia pasimeta.
 - **Ką padaryti:** po žalios kortelės – „Pradėk nuo šių trijų“: ne daugiau 3 veiksmai su mygtukais. Visa kita (likę darbai, terminų smulkmenos, telefonas, klaidos, teisininkas, šaltiniai) suskleista su aiškiais pavadinimais ir skaičiumi. Nesikartoti: dabar tas pats terminas aiškinamas kortelėje, veiksme ir terminų sąraše. Spausdinant viskas atsiveria.
 - **Kaip tikrinsiu:** atleidimo planas 390 px pločio suskleistas – ne daugiau 3 200 px; pirmas veiksmas su mygtuku matomas be slinkimo toliau nei 1,5 ekrano; ekrano skaitytuvo tvarka logiška.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 3 rate, 5146218: 24 planai, aukščiausias 3 159 px, buvo 10 229)
 
 ### U25. Paskutinę dieną pasakyti, kaip realiai suspėti
 - **Kodėl:** „Paskutinė diena – šiandien“, o keturi pateikimo būdai lygiaverčiai. Vakare skyrius uždarytas, paštas taip pat.
@@ -61,7 +108,7 @@ Puikus darbas: 451 + 60 testų praeina, mano nepriklausomas perėjimas per 10 58
 - **Kodėl:** planas visiems sako „registruokis, kol neužsiregistravai, išmokos negausi“, bet atleistam dėl kaltės ji pradedama mokėti tik praėjus 3 mėnesiams (DUOMENYS/03). Žmogus liks be pinigų nepasiruošęs. Tai ir stiprus motyvas ginčyti atleidimą.
 - **Ką padaryti:** kelyje „mano kaltė“: „Išmoką pradės mokėti po 3 mėnesių nuo registracijos, todėl registruokis iškart“ ir suskaičiuota data. Pasiūlyti savivaldybės socialinę pagalbą. Kitiems keliams – „nuo 8 dienos“; išeitinės kaip kliūties neminėti.
 - **Kaip tikrinsiu:** kaltė, registracija 2026-12-28 → pradžia 2027-03-28; „nebėra darbo“ kelyje šio sakinio nėra.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta iš dalies (patikrinta 3 rate, 5146218: įspėjimas yra, datos nėra; likutis U36)
 
 ### U29. Daugiabutyje šildymo dėl skolos neatjungs
 - **Kodėl:** gruodį tai didžiausia žmogaus baimė, o atsakymas įstatyme aiškus (Šilumos ūkio įst. 14 str.). Dabar programa kalba tik apie elektrą.
@@ -79,7 +126,7 @@ Puikus darbas: 451 + 60 testų praeina, mano nepriklausomas perėjimas per 10 58
 - **Kodėl:** rasta skaitant paruoštus raštus.
 - **Ką padaryti:** (a) skundas dėl baudos: „Nutarimą gavau {data}“ dabar įrašoma ta pati diena, kai nutarimas priimtas. Klausti abiejų datų; terminą skaičiuoti pagal tą, kurią nurodo ANK 623 str., o jei žmogus gavimo dienos nežino, sakinio nerašyti. (b) Depozito prašymas vartotojų tarnybai: pridėti nuomotojo buveinės adresą, telefoną ir „Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje“ (pardavėjo variante tai jau yra). (c) Paieška: „boss did not pay me“, „employer hasn't paid“ → nesumokėjo darbdavys.
 - **Kaip tikrinsiu:** nutarimas 12-10, gautas 12-14: dokumente abi datos; depozito rašte visi DUOMENYS/02 rekvizitai; 5 naujos angliškos frazės.
-- **Svarba:** vidutinė. **Būsena:** nauja
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 3 rate, 5146218: rekvizitai yra; paieškos likutis U34)
 
 ### U32. „Patikrinta“ turi reikšti tai, ką sako
 - **Kodėl:** SPRENDIMAI.md rašo „patikrinta: puslapį atidariau ir perskaičiau“, bet dalį teiginių perskaičiau aš neoficialioje svetainėje, o žmogui rodoma e-tar.lt nuoroda, kurios nė vienas neatidarėme. Pastaba apie tai yra tik duomenų faile.
