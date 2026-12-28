@@ -48,7 +48,7 @@ describe('bauda: po tylos', () => {
     expect(ids(p)).toContain('apsispresk');
     const n = plan('bauda', { ...P, atsakas2: 'atsisake', atsakas2_data: '2026-12-26' });
     expect(n.pabaigosId).toBe('nutarimas');
-    expect(n.terminai.find((t) => t.aprasas.id === 'skundas')!.nuo).toBe('2026-12-26');
+    expect(n.terminai.find((t) => t.aprasas.id === 'skundas-gavus')!.nuo).toBe('2026-12-26');
   });
   it('vairuotojo patvirtinimas minimas tik tada, kai jį turi', () => {
     const p = plan('bauda', { ...P, kodel_protokolas: 'ne_as', atsakas: '', atsakas_data: '' });
