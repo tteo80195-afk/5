@@ -1,6 +1,6 @@
 import type { Atsakymai, Dokumentas, Laukas, Salyga, Teiginys } from './tipai.ts';
 import { tinka } from './medis.ts';
-import { arData, dataZodziais } from './datos.ts';
+import { arData, dataZodziais, pridekMenesiu } from './datos.ts';
 
 /** Siuntėjo laukai bendri visiems dokumentams, todėl įvedami vieną kartą. */
 export const SIUNTEJAS: Laukas[] = [
@@ -59,6 +59,7 @@ export function suma(r: string): string {
 /**
  * Šablono kalba: `{{laukas}}` – įvesta reikšmė; `{{str:teiginio-id}}` – akto ir straipsnio nuoroda.
  * `{{x36:laukas}}` – mėnesio suma, padauginta iš 36 mėnesių.
+ * `{{ne_anksciau:nuo:iki:36}}` – diena `nuo`, bet ne anksčiau kaip 36 mėnesiai iki dienos `iki`.
  * Nepatikrintas straipsnis į dokumentą nepatenka.
  */
 export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsakymai: Atsakymai, pabaigosId: string,
@@ -81,6 +82,12 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
     if (raktas.startsWith('x36:')) {
       const n = Number(suma(reiksmes[raktas.slice(4)]?.trim() ?? '').replace(/[^\d,]/g, '').replace(',', '.'));
       return tarpas + (n ? suma(String(Math.round(n * 3600) / 100)) : TUSCIA);
+    }
+    if (raktas.startsWith('ne_anksciau:')) {
+      const [, nuo, iki, men] = raktas.split(':').map((x, i) => (i === 1 || i === 2 ? reiksmes[x]?.trim() ?? '' : x)) as [string, string, string, string];
+      if (!arData(nuo) || !arData(iki)) return tarpas + TUSCIA;
+      const riba = pridekMenesiu(iki, -Number(men));
+      return tarpas + dataZodziais(nuo > riba ? nuo : riba);
     }
     const laukas = laukai.get(raktas);
     if (!laukas) throw new Error(`${d.id}: nėra lauko „${raktas}“`);

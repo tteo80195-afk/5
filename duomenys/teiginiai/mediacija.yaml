@@ -1,0 +1,78 @@
+# Šeimos ginčas prieš teismą (vadovo DUOMENYS/07, 1 skyrius).
+- id: mediacija-privaloma
+  teiginys: Kai šeimos ginčo nepavyksta išspręsti patiems, prieš ieškinį mediacija privaloma. Tai galioja skyryboms be bendro sutikimo, išlaikymui ir ginčui, su kuo gyvens vaikas. Be jos teismas ieškinio nepriima.
+  aktas: Mediacijos įstatymas
+  straipsnis: 20 str. 1 d.
+  nuoroda: https://vgtpt.lrv.lt/lt/mediacija/privalomoji-mediacija/
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Tarnybos puslapį perskaitė projekto vadovas, mums jis neatsidarė. Straipsnis sutikrintas pagal įstatymo apžvalgą avokata.com.
+- id: mediacija-atsakymas
+  teiginys: Mediatorių paskiria per 3 darbo dienas, per dar 3 darbo dienas apie prašymą praneša kitai pusei. Ji turi sutikti per 14 dienų, o gyvendama užsienyje per 30 dienų. Jei nesutiko ar tylėjo, gali kreiptis į teismą.
+  aktas: Mediacijos įstatymas
+  straipsnis: 21 str. 5 d.
+  nuoroda: https://avokata.com/lt/teise/mediacijos-istatymas
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Per 14 dienų (kitoje valstybėje gyvenančiai šaliai per 30 dienų) turi būti gautas kitos šalies sutikimas. Negavus sutikimo, laikoma, kad ji nesutiko
+  terminas: {kiek: 14, vienetas: dienos}
+  pastaba: Įstatymo apžvalga neoficialioje svetainėje (perskaityta).
+- id: mediacija-smurtas
+  teiginys: Mediacijos nereikia žmogui, kuris patyrė smurtą artimoje aplinkoje ir turi bent vieną iš šių dokumentų. Tai apsaugos orderis, pradėtas tyrimas, byla teisme, nuosprendis arba specializuotos pagalbos centro pažyma.
+  aktas: Mediacijos įstatymas
+  straipsnis: 20 str. 2 d.
+  nuoroda: https://avokata.com/lt/teise/mediacijos-istatymas
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: kitai šaliai skirtas apsaugos orderis, pradėtas ikiteisminis tyrimas, teisme nagrinėjama byla, priimtas apkaltinamasis nuosprendis ar pateikta specializuotos kompleksinės pagalbos pažyma
+  pastaba: Įstatymo apžvalga neoficialioje svetainėje (perskaityta).
+- id: mediacija-kaina
+  teiginys: Kai mediatorių paskiria tarnyba, jo darbą apmoka valstybė, paprastai iki 8 valandų. Jei mediatorių renkiesi pats ar pati, moki susitarta kaina.
+  aktas: Mediacijos įstatymas
+  straipsnis: 22 str.
+  nuoroda: https://vgtpt.lrv.lt/lt/mediacija/privalomoji-mediacija/
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Kauno savivaldybė rašo 6 valandas, todėl pasitikrink tarnyboje.
+- id: mediacija-prasymas
+  teiginys: Prašymą dėl mediacijos gali pateikti viena pusė. Reikia ginčo esmės, savo adreso, asmens dokumento kopijos ir kitos pusės vardo, pavardės bei adreso. Tinka ir el. paštas, paskutinė žinoma gyvenamoji vieta ar darbovietė.
+  aktas: Mediacijos įstatymas
+  straipsnis: 21 str. 1–3 d.
+  nuoroda: https://vgtpt.lrv.lt/lt/mediacija/privalomoji-mediacija/
+  busena: is_istraukos
+  data: 2026-12-28
+  pastaba: Tarnybos puslapį perskaitė projekto vadovas, mums jis neatsidarė.
+- id: mediacija-pazyma
+  teiginys: Prie ieškinio pridedama tarnybos arba mediatoriaus pažyma, kad mediacija pasinaudota arba kita pusė nesutiko.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://klaipedos.teismai.lt/dazniausiai-uzduodami-klausimai/3
+  busena: is_istraukos
+  data: 2026-12-28
+- id: isakymas-islaikymas
+  teiginys: Teismo įsakymo galima prašyti ir dėl išlaikymo. Jis netinka, jei kitas tėvas ar mama gyvena užsienyje arba nežinai nei kur gyvena, nei kur dirba. Įrodymai prie prašymo nepridedami.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 431 str. 1 d.
+  nuoroda: https://linden.lt/tinklarastis/pareiskimas-del-teismo-isakymo-isdavimo-turinys-ir-teismingumas/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: iš sutarties, delikto, darbo santykių, išlaikymo priteisimo ir kitų pagrindų (CPK 431 str. 1 d.)
+  pastaba: Kodekso apžvalga advokatų svetainėje (perskaityta). Ar prieš teismo įsakymą reikia mediacijos, praktika skiriasi.
+- id: isakymas-turinys
+  teiginys: Prašant teismo įsakymo reikia savo asmens kodo, skolininko adreso ir, jei žinai, jo asmens kodo bei darbovietės. Dar reikia sumos, palūkanų, aplinkybių ir įrodymų sąrašo. Pačių įrodymų nepridedi.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 433 str. 1 d.
+  nuoroda: https://linden.lt/tinklarastis/pareiskimas-del-teismo-isakymo-isdavimo-turinys-ir-teismingumas/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: vardą, pavardę, asmens kodą (jeigu jis žinomas), adresą, darbo vietą (jeigu ji žinoma)
+  pastaba: Kodekso apžvalga advokatų svetainėje (perskaityta).
+- id: isakymas-kliutys
+  teiginys: Teismo įsakymas netinka, jei skolininkas gyvena užsienyje, nežinai nei kur gyvena, nei kur dirba, arba pats ar pati dar neįvykdei savo pažado.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 431 str. 2 d.
+  nuoroda: https://linden.lt/tinklarastis/pareiskimas-del-teismo-isakymo-isdavimo-turinys-ir-teismingumas/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: skolininko gyvenamoji ir darbo vietos nežinomos (4 p.)
+  pastaba: Kodekso apžvalga advokatų svetainėje (perskaityta).

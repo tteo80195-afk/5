@@ -25,7 +25,7 @@ function gyvybe(t: string, zodziai: string[]): boolean {
   if (/\b(geriau|kad|jog) (as )?(jau )?(numirciau|mirciau|nebebuciau|nebuciau gim|manes nebutu|manes nebebutu)/.test(t)) return true;
   if (/\b(noriu|norisi|galvoju) (viska )?(baigti|nutraukti) (su )?(savo )?gyvenim|\b(baigti|nutraukti|atimti) (savo |sau )?gyvyb?|\b(baigti|nutraukti) (savo )?gyvenim|pasitrauk\w* is gyvenim/.test(t)) return true;
   if (/\bpasikar(t|ti|siu)\b|\bsuicid|\b(viskas|gyvenimas) beprasm|\bgyvent\w* ne(be)?(noriu|galiu|verta)|\b(pavargau|nebeturiu jegu|neturiu jegu) (gyvent|but\w*$)|(^|ne(be)?matau )nera prasmes$|^prasmes ne(be)?ra$/.test(t)) return !APIE_BUSTA.test(t);
-  if (/\bnepabusti\b|\bnebepabusti\b/.test(t)) return true;
+  if (/\bne(be)?(at|pa)?(si)?bu(sti|sciau|st)\b|\b(uzmigti|uzmigciau) (amziams|amzinai|amzinu miegu|visam laikui)\b|\bkad (rytoj\w*|rytas|rytdiena) (niekada )?ne(be)?(ateitu|isausu)\b/.test(t)) return true;
   if (/\b(save|sau) (zalo|zaloj|zaloti|pjaust|kenk|susizal|noriu pakenkti)|\bzaloju save|\bpjaustau(si)?\b|\bpakenkti sau\b/.test(t)) return true;
   if (/\bgyvenim\w* (man )?(jau )?(neturi prasm|bepras|neverta|nebeturi prasm)|\bnera (del )?(ko|prasmes) (gyvent|kelt)|\bne(be)?turiu del ko gyvent|\bneverta gyvent/.test(t)) return true;
   // „Nebematau prasmės“ – taip; „nematau prasmės mokėti“ – ne.
@@ -59,7 +59,7 @@ function smurtas(t: string, zodziai: string[]): boolean {
 }
 
 /** Liūdesys, vienatvė, nerimas: ne pavojus, bet žmogui gali padėti pokalbis. */
-const SUNKU = /\b(liudna|liudesys|liudesi\w*|vienis\w*|vienatv\w*|depresij\w*|panikos atak\w*|neturiu su kuo (pa)?(si)?(kalbeti|sneketi)|niekam ne(be)?reikaling\w*|nemiga|jauciuosi (labai )?(blogai|prastai|tuscia\w*|bejeg\w*))\b|\b(apem\w*|jauciu|kankina|didelis|nuolatinis|turiu) nerim\w*|\bnerimas\b|\bnuolat nerimauju\b|\b(labai|sunku|pavargau nuo) (visko|ant dusios|sirdyje)\b|\bsunku (ant sirdies|dvasiskai|emociskai|psichologiskai)\b|^(as )?(jau )?nebegaliu( daugiau| taip| visko| istverti| pakelti| jau)*$|\b(noriu|reikia) (su kuo nors )?(pasikalbeti|issikalbeti|pasisneketi)( su (kuo nors|zmogumi|psichologu))?$/;
+const SUNKU = /\b(liudna|liudesys|liudesi\w*|vienis\w*|vienatv\w*|depresij\w*|panikos atak\w*|ne(be)?turiu su kuo (pa)?(si)?(kalbeti|sneketi)|ne(be)?turiu (nei vieno |ne vieno )?draug(u|o)$|niekam ne(be)?reikaling\w*|niekam ne(be)?rupiu|niekas manes ne(be)?(supranta|isklauso)|niekas ne(be)?(supranta|isklauso) manes|niekas ne(be)?(supranta|isklauso)$|perdegiau|perdegimas|pervargau|issekau|jauciuosi (perdeg\w*|pervarg\w*|issek\w*)|nemiga|jauciuosi (labai )?(blogai|prastai|tuscia\w*|bejeg\w*))\b|\b(apem\w*|jauciu|kankina|didelis|nuolatinis|turiu) nerim\w*|\bnerimas\b|\bnuolat nerimauju\b|\b(labai|sunku|pavargau nuo) (visko|ant dusios|sirdyje)\b|\bsunku (ant sirdies|dvasiskai|emociskai|psichologiskai)\b|^(as )?(jau )?nebegaliu( daugiau| taip| visko| istverti| pakelti| jau)*$|\b(noriu|reikia) (su kuo nors )?(pasikalbeti|issikalbeti|pasisneketi)( su (kuo nors|zmogumi|psichologu))?$/;
 
 type KalbosId = Kalba['id'];
 const SAVAS_RU = '(?:муж|жена|отец|отчим|мать|мама|папа|парень|партнер|сын|брат|он|она)', SAVAS_UK = '(?:чоловік|дружина|батько|вітчим|мати|мама|тато|хлопець|партнер|син|брат|він|вона)';

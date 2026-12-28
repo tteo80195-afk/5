@@ -102,14 +102,14 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
     if (!arRodytiData(teiginys)) return { aprasas, teiginys, tipas: 'nepatikrinta' };
     // Kelios galimos pradžios: imama vėliausia žinoma (pvz., apie atleidimą sužinota anksčiau, nei jis įvyko).
     const datos = (ids: string | string[]) => [ids].flat().map((id) => (id === 'siandien' ? atsakyta : id === 'dabar' ? dabar : atsakymai[id])).filter((x): x is string => !!x && arData(x)).sort();
-    const pradzios = datos(aprasas.nuo), iki = (x: string) => skaiciuokTermina(x, teiginys.terminas!, !aprasas.neperkelti).data;
+    const pradzios = datos(aprasas.nuo), pradek = (x: string) => (aprasas.dar ? skaiciuokTermina(x, aprasas.dar, false).data : x), iki = (x: string) => skaiciuokTermina(pradek(x), teiginys.terminas!, !aprasas.neperkelti).data;
     let nuo = pradzios.at(-1);
     if (!nuo) return { aprasas, teiginys, tipas: 'be_datos' };
     // Atsarga: kol galima, rodoma saugesnė data. Jai praėjus lieka vėlesnė, jei pagal ją dar spėjama.
     const velesne = aprasas.velesne && datos(aprasas.velesne).at(-1);
     if (velesne && velesne > nuo && liko(iki(nuo)) < 0 && liko(iki(velesne)) >= 0) { pradzios.unshift(nuo); nuo = velesne; }
     const gincytina = liko(iki(pradzios[0]!)) < 0 && liko(iki(nuo)) >= 0;
-    const tikras = skaiciuokTermina(nuo, teiginys.terminas!, !aprasas.neperkelti);
+    const tikras = skaiciuokTermina(pradek(nuo), teiginys.terminas!, !aprasas.neperkelti);
     // Nenukeliamas terminas sekmadienį, o įstaiga nedirba: kviečiame anksčiau, kol ta diena dar neatėjo.
     const anksciau = aprasas.istaigoje && aprasas.neperkelti ? ankstesneDarboDiena(tikras.data) : tikras.data;
     const rezultatas = anksciau < tikras.data && liko(anksciau) >= 0 ? { ...tikras, data: anksciau, anksciau: true } : tikras;

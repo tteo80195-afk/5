@@ -125,7 +125,7 @@ export interface Veiksmas {
   /** Kitas tekstas, kai terminas jau praėjo. */
   praejus?: string;
   /** Atsakymą jau suskaičiavome: rodoma nuoroda į skaičiuoklę tame pačiame plane. */
-  skaiciuokle?: 'atleidimas' | 'netesybos' | 'islaikymas';
+  skaiciuokle?: 'atleidimas' | 'netesybos' | 'islaikymas' | 'mokestis';
   /** Kol plano būsena „laukia“, veiksmas atidedamas. */
   palauk?: boolean;
   kur?: string;
@@ -140,6 +140,8 @@ export interface TerminoAprasas {
   pavadinimas: string;
   /** Datos klausimo id, `siandien` – diena, kai žmogus atsakė į klausimus, arba `dabar` – tikroji šiandiena. Jei keli, imama vėliausia data. */
   nuo: string | string[];
+  /** Kiek laiko praeina iki termino pradžios (pvz., kol įstaiga praneša kitai pusei). */
+  dar?: Trukme;
   /** Vėlesnė diena, nuo kurios terminą irgi galima skaičiuoti: naudojama tik saugesnei datai praėjus. */
   velesne?: string;
   /** Smulkus paaiškinimas po data (vietoj įprasto „terminas kitai pusei“). */

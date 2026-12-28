@@ -13,7 +13,7 @@ const KELIAI: [string, object, RegExp, RegExp, RegExp, RegExp][] = [
   ['eismo-ivykis', { kada: 'veliau', kaltas: 'kitas', ivykio_data: '2026-12-10', draudikas: 'laukiu' }, /Atsisakė mokėti/, /./, /Skundas/, /sprendim/i],
   ['skrydis', { kas: 'atsauke', kryptis: 'is_es', atstumas: 'vidutinis', pranese: 'velai' }, /Atsisakė mokėti/, /./, /Skundas/i, /oro linij/i],
   ['skyrybos', { saugu: 'taip', sutariate: 'nekalbejome', vaikai: 'taip', metai: 'taip', skyrium: 'ne', kelias: 'susitarti' }, /Nesutinka skirtis/, /./, /teisininkui/i, /./],
-  ['islaikymas', { kas: 'negaunu', priteista: 'ne', saugu: 'taip', tevyste: 'taip' }, /Atsisakė mokėti/, /Prašyk teismo išlaikymo/, /dėl išlaikymo/i, /Gavau atsakymą/],
+  ['islaikymas', { kas: 'negaunu', priteista: 'ne', saugu: 'taip', tevyste: 'taip', mediacija: 'ne' }, /Atsisakė mokėti/, /reikia mediacijos/, /skirti mediatorių/, /prašau išduoti pažymą/],
   ['skola', { irodymas: 'pavedimas', diena: 'praejo', rasei: 'ne' }, /Atsisakė/, /teismo įsakymo/, /teismo įsakymo/i, /Paskolos diena/],
   ['dokumentai', { ka: 'pinigine', kaip: 'pavoge', kur: 'lietuvoje' }, /Atsisakė išduoti/, /./, /./, /prašau/i],
   ['nedarbas', { registruota: 'ne', kaip: 'darbdavys', stazas: 'taip', kliutis: 'ne' }, /„Sodra“ atsisakė/, /valdybai/, /Skundas „Sodros“ valdybai/, /Panaikinti šį sprendimą/],

@@ -47,9 +47,9 @@ export const situacijaSchema = z.strictObject({
   irodymai: z.array(z.strictObject({ id, kai: salyga.optional(), tekstas, kodel: tekstas.optional() })).min(3),
   veiksmai: z.array(z.strictObject({
     id, kai: salyga.optional(), kada: z.enum(['dabar', 'siandien', 'savaite', 'veliau']), tekstas,
-    kaip: z.array(tekstas).optional(), iki: z.array(id).min(1).optional(), praejus: tekstas.optional(), palauk: z.boolean().optional(), skaiciuokle: z.enum(['atleidimas', 'netesybos', 'islaikymas']).optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
+    kaip: z.array(tekstas).optional(), iki: z.array(id).min(1).optional(), praejus: tekstas.optional(), palauk: z.boolean().optional(), skaiciuokle: z.enum(['atleidimas', 'netesybos', 'islaikymas', 'mokestis']).optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
   })),
-  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: z.union([id, z.array(id).min(2)]), velesne: id.optional(), paaiskinimas: tekstas.optional(), teiginys: id, praleidus: tekstas, lieka: z.array(id).min(1).optional(), neperkelti: z.boolean().optional(), istaigoje: z.boolean().optional(), kito: z.boolean().optional() })),
+  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: z.union([id, z.array(id).min(2)]), velesne: id.optional(), paaiskinimas: tekstas.optional(), teiginys: id, praleidus: tekstas, lieka: z.array(id).min(1).optional(), neperkelti: z.boolean().optional(), istaigoje: z.boolean().optional(), dar: z.strictObject({ kiek: z.number().int().positive(), vienetas: z.enum(['dienos', 'darbo_dienos']) }).optional(), kito: z.boolean().optional() })),
   dokumentai: z.array(z.strictObject({
     id, kai: salyga.optional(), pavadinimas: tekstas, paaiskinimas: tekstas,
     siuntejo_vaidmuo: tekstas.optional(), butini: z.array(id).optional(),

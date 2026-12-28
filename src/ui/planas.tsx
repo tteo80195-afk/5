@@ -14,6 +14,7 @@ import { atleidimoDuomenys } from '../variklis/atleidimas.ts';
 import { AtleidimoSkaiciuokle } from './atleidimas.tsx';
 import { NetesybuSkaiciuokle } from './netesybos.tsx';
 import { IslaikymoSkaiciuokle } from './islaikymas.tsx';
+import { MokescioSkaiciuokle } from './mokestis.tsx';
 import { Ikona } from './ikonos.tsx';
 import { KitaPuse } from './atsakas.tsx';
 import { UzKita } from './uz.tsx';
@@ -60,11 +61,12 @@ const netesybuDiena = (b: Byla): string | undefined => {
   // Kol darbas nesibaigė, vėluoti dar nėra ko.
   return arData(diena) && diena >= siandien() ? undefined : diena;
 };
-const skaiciuokles = (b: Byla) => ({ atleidimas: b.situacija === 'atleido' && !!atleidimoDuomenys(b.atsakymai), netesybos: netesybuDiena(b) !== undefined, islaikymas: b.situacija === 'islaikymas' && b.atsakymai.antstolis === 'taip' });
+const skaiciuokles = (b: Byla) => ({ atleidimas: b.situacija === 'atleido' && !!atleidimoDuomenys(b.atsakymai), netesybos: netesybuDiena(b) !== undefined, islaikymas: b.situacija === 'islaikymas' && b.atsakymai.antstolis === 'taip', mokestis: b.situacija === 'skola' });
 const SKAICIUOKLES = {
   atleidimas: { id: 'skaiciuokle', skyrius: 'Įspėjimas ir išeitinė', nuoroda: 'Mes jau suskaičiavome: žiūrėk rezultatą' },
   netesybos: { id: 'netesybos', skyrius: 'Kiek priklauso už vėlavimą', nuoroda: 'Suskaičiuok, kiek priklauso' },
   islaikymas: { id: 'islaikymas-sk', skyrius: 'Kiek gali mokėti „Sodra“', nuoroda: 'Suskaičiuok, kiek gali mokėti „Sodra“' },
+  mokestis: { id: 'mokestis', skyrius: 'Kiek kainuoja teismo įsakymas', nuoroda: 'Suskaičiuok teismo mokestį' },
 };
 
 /** Suskleista plano dalis: išsigandęs žmogus pirma mato tik tai, ką daryti dabar. Spausdinant atsiveria. */
@@ -182,6 +184,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
       <div class="kiti-skyriai">
         {yra.atleidimas && <Skyrius id="skaiciuokle" pavadinimas={SKAICIUOKLES.atleidimas.skyrius}><AtleidimoSkaiciuokle atsakymai={b.atsakymai} /></Skyrius>}
         {yra.islaikymas && <Skyrius id="islaikymas-sk" pavadinimas={SKAICIUOKLES.islaikymas.skyrius}><IslaikymoSkaiciuokle /></Skyrius>}
+        {yra.mokestis && Object.values(p.veiksmai).flat().some((v) => v.skaiciuokle === 'mokestis') && <Skyrius id="mokestis" pavadinimas={SKAICIUOKLES.mokestis.skyrius}><MokescioSkaiciuokle /></Skyrius>}
         {yra.netesybos && <Skyrius id="netesybos" pavadinimas={SKAICIUOKLES.netesybos.skyrius}><NetesybuSkaiciuokle diena={netesybuDiena(b)} {...(dgk ? { dokumentas: `#/byla/${b.id}/dok/dgk-prasymas` } : {})}
           irasyk={(r) => keiskByla(b.id, (x) => ({ dokumentai: { ...x.dokumentai, 'dgk-prasymas': { ...x.dokumentai['dgk-prasymas'], ...r } } }))} /></Skyrius>}
 
