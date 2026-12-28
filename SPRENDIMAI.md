@@ -1,0 +1,40 @@
+# Sprendimai ir abejonės
+
+Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
+
+## Teisinių teiginių patikra
+
+- **Trys būsenos.** `patikrinta`: puslapį atidariau ir perskaičiau. `is_istraukos`: mačiau tik oficialaus šaltinio ištrauką paieškos rezultatuose. `nepatikrinta`: patvirtinti nepavyko. Vartotojas mato žymas „patikrinta“, „pasitikrink“ ir „nepatikrinta“.
+- **Kodėl tiek daug „pasitikrink“.** e-seimas.lrs.lt, e-tar.lt, *.lrv.lt, sodra.lt, lb.lt, vert.lt ir uzt.lt automatinėms užklausoms grąžina 403. Apsaugos neapeidinėjau. infolex.lt ir lrvalstybe.lt robotams skaityti draudžia, todėl jų neskaičiau ir necituoju.
+- **Kada rodoma data.** Tik kai teiginys `patikrinta` arba kai `is_istraukos` turi tikslią citatą. Antruoju atveju rašoma „Preliminari data“. Kitaip vietoj datos rašoma, kad termino nepatikrinome, ir siūloma veikti kuo greičiau.
+- **Terminų skaičiai tekstuose neįrašyti ranka.** Jie ateina iš teiginio per `{t:id}`. Testas neleidžia rašyti termino be šaltinio.
+- **Nepatikrintas straipsnis nepatenka į dokumentą**, kurį žmogus siunčia.
+- **Dviem metams skirtos sumos** (2026 ir 2027) rašomos abi, nes po Naujųjų dydžiai keičiasi.
+
+## Ką verta patikrinti žmogui
+
+- Darbo kodekso 54, 55, 57, 58, 146 ir 147 straipsniai keisti nuo 2026-11-01 (įstatymas Nr. XV-1058). Viso naujo teksto nemačiau. Delspinigių procento nuo 2026-11-01 neradau, todėl sumos neskaičiuojame.
+- Energetikos įstatymo 34 straipsnis keistas nuo 2026-01-01. Ar įmonės 30 dienų terminas atsakyti išliko, matau tik iš VVTAT ir VERT ištraukų.
+- Civilinio proceso kodekso terminai (antstolis, teismo įsakymas) paimti iš senesnių teismo sprendimų ir Teisingumo ministerijos ištraukų.
+- Fizinių asmenų bankroto taisyklės keičiasi nuo 2027-01-01. Todėl bankroto dokumento nėra, tik nuoroda į teisininką.
+- Gegužės 1 d. ir visas švenčių sąrašas sudėti iš kelių šaltinių, viename oficialiame puslapyje viso sąrašo nemačiau.
+- Ar taisyklė „terminas nukeliamas į kitą darbo dieną“ vienodai taikoma visoms procedūroms, nepatvirtinta. Kai ji taikoma, programa parodo ir pradinę datą.
+- Ką daryti, kai žmogus miršta namuose po ligos: patikimo šaltinio neradau, todėl siūlome skambinti 112.
+- Ar VERT ginčas nemokamas, ar uždrausta atjungti elektrą žiemą, nuo kokios skolos galima išieškoti iš vienintelio būsto: nepatvirtinta, vartotojui kaip taisyklė nerodoma.
+
+## Produktas
+
+- **Kreipinys „tu“.** Trumpiau ir paprasčiau. Dokumentuose, kuriuos žmogus siunčia, rašoma „jūs“.
+- **Ne daugiau kaip 6 klausimai** iki plano. Tai tikrina testas.
+- **Priminimai tik per .ics.** Uždaryta interneto programa be serverio priminti negali, o serveris reikštų duomenų siuntimą. Tai parašyta ir ekrane.
+- **„Vėliau“ plano dalis suskleista**, nes telefone planas buvo per ilgas. Spausdinant ji atsiveria pati.
+- **Žodžių kėlimo brūkšneliais nėra.** Prastėjančiam regėjimui sveiki žodžiai lengviau skaitomi.
+- **Dizainas** remiasi lietuvišku kelio ženklu: žalia lenta, baltas rėmelis, rodyklės. Geltona skirta tik terminams, raudona tik pavojui ir 112.
+
+## Technika
+
+- Vite, TypeScript, Preact. Preact pasirinktas dėl mažo dydžio.
+- Situacijos ir teiginiai yra YAML failai `duomenys/` aplanke. Jie tikrinami zod schema surenkant ir testuose, į naršyklę keliauja jau patikrinti.
+- Service worker parašytas pačių (apie 10 eilučių), nes reikia tik vieno: išsaugoti visus failus pirmo atidarymo metu.
+- PDF ir .docx kuriami naršyklėje, biblioteka įkeliama tik paspaudus.
+- PDF šriftas yra sutrumpinta „Liberation Serif“ kopija kitu vardu, kaip leidžia OFL licencija. Yra lietuviškos, lenkiškos ir kirilicos raidės.

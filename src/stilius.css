@@ -23,8 +23,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
-h1, h2, h3, strong, button, .mygtukas { hyphens: manual; }
-body { margin: 0; background: var(--lapas); color: var(--tekstas); overflow-wrap: anywhere; hyphens: auto; }
+body { margin: 0; background: var(--lapas); color: var(--tekstas); overflow-wrap: anywhere; }
 #app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 1.5rem max(1rem, env(safe-area-inset-left)) 3rem; }
 main:focus, h1:focus, section:focus { outline: none; }
@@ -41,7 +40,7 @@ a { color: var(--nuoroda); text-underline-offset: .18em; }
 :focus-visible { outline: 4px solid var(--fokusas); outline-offset: 3px; border-radius: 4px; }
 .ikona { width: 1.5em; height: 1.5em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-h1 + :is(section, fieldset, h2) { margin-top: 1.5rem; }
+main h1 + :is(section, fieldset, h2) { margin-top: 1.5rem; }
 .siauras { max-width: 44rem; margin: 0 auto; }
 .siauras > h2 { margin-top: 2.25rem; }
 .siauras > .mygtukas { margin-top: .75rem; }
@@ -52,7 +51,7 @@ h1 + :is(section, fieldset, h2) { margin-top: 1.5rem; }
 .virsus nav { display: flex; flex-wrap: wrap; padding: 0 .5rem; }
 .virsus nav a { display: flex; align-items: center; min-height: 3rem; padding: .25rem .6rem; color: var(--tekstas); text-decoration: none; }
 .virsus nav a:hover { text-decoration: underline; }
-.virsus nav a[aria-current] { box-shadow: inset 0 -4px var(--zalia); }
+.virsus nav a[aria-current] { box-shadow: inset 0 -4px var(--nuoroda); }
 .virsus .namo { font-weight: 750; }
 .virsus .namo .ikona { display: none; }
 .sos { display: flex; gap: .4rem; align-items: center; justify-content: center; min-height: 3rem; padding: .25rem 1rem; background: var(--raudona); color: #fff; text-decoration: none; }
@@ -225,7 +224,7 @@ blockquote { margin: .5rem 0; padding: .7rem 1rem; background: var(--plotas); bo
   .virsus nav a { padding: .25rem .35rem; font-size: .95rem; white-space: nowrap; }
   .virsus .namo span { display: none; }
   .virsus .namo .ikona { display: block; }
-  .skyriai { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.2rem), 1fr)); gap: 0 .75rem; }
+  .skyriai { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); gap: 0 .75rem; }
   .planas .mygtukas, .dok-puse .mygtukas { width: 100%; }
   .savi li .mygtukas { width: auto !important; }
   .veiksmo-kunas { padding-left: 0; }

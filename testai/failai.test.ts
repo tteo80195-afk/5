@@ -53,6 +53,13 @@ describe('eksportas', () => {
   const ilgas = pildyk({ vardas: 'Žygimantė Šiaučiūnaitė-Ąžuolienė', adresas: 'Ūkmergės g. 1, Vilnius', kam: 'UAB „Čiurlenimas“ 😀', kiek: '850', kada: '2026-11-30', papildomai: 'Įvykis aprašytas išsamiai. '.repeat(260) + 'x'.repeat(300) });
   const sriftai = { paprastas: readFileSync('public/sriftai/dokumentas-Regular.ttf'), storas: readFileSync('public/sriftai/dokumentas-Bold.ttf') };
   const dir = mkdtempSync(join(tmpdir(), 'kdk-'));
+  it('PDF: lenkiškos ir kirilicos raidės varduose nedingsta', async () => {
+    const f = join(dir, 'v.pdf');
+    writeFileSync(f, await kaipPdf(pildyk({ vardas: 'Łukasz Wiśniewski-Żółć', adresas: 'Сергей Щукин, Їжак', kam: 'X' }), sriftai));
+    const t = execFileSync('pdftotext', ['-layout', f, '-']).toString();
+    expect(t).toContain('Łukasz Wiśniewski-Żółć');
+    expect(t).toContain('Сергей Щукин, Їжак');
+  });
   it('PDF: keli puslapiai, lietuviškos raidės išgaunamos kaip tekstas', async () => {
     const f = join(dir, 'a.pdf');
     writeFileSync(f, await kaipPdf(ilgas, sriftai));

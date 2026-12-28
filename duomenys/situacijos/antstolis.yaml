@@ -213,7 +213,7 @@ dokumentai:
       - {id: byla, etikete: Bylos numeris, pvz: "eL2-0000-000/2026"}
       - {id: kreditorius, etikete: Kas reikalauja pinigų, pvz: UAB „Pavyzdys“}
       - {id: data, etikete: Kada gavai įsakymą, tipas: data, is: is_data}
-      - {id: dalis, etikete: Su kuo nesutinki, tipas: pasirinkimas, variantai: [{id: visa, tekstas: "Su visu reikalavimu"}, {id: dalis, tekstas: "Su reikalavimo dalimi"}]}
+      - {id: dalis, etikete: Su kuo nesutinki, tipas: pasirinkimas, variantai: [{id: visa, tekstas: "visas reikalavimas"}, {id: dalis, tekstas: "dalis reikalavimo"}]}
       - {id: kodel, etikete: Kodėl nesutinki, tipas: ilgas, pvz: "Skolą sumokėjau, pridedu kvitą.", neprivalomas: true}
     gavejas: ["{{teismas}}"]
     antraste: PRIEŠTARAVIMAI
