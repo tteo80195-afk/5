@@ -34,6 +34,14 @@ Siūlomas sakinys skundui bankui: „Prašau nedelsiant, ne vėliau kaip iki kit
 | Kompensacijos prašymas iki mėnesio, kurį baigėsi sezonas, paskutinės dienos; skiriama visam sezonui, taip pat ir už praėjusius jo mėnesius | ištrauka (Klaipėdos ir Ukmergės savivaldybės) | https://www.klaipeda.lt/lt/naujienos/naujienos/7655/del-busto-sildymo-islaidu-kompensaciju-gavimo-2026-2027-sildymo-sezonui:7622 ; https://www.ukzinios.lt/nuo-rugsejo-2-osios-galimybe-kreiptis-del-busto-sildymo-islaidu-kompensacijos/ |
 | Santaupų normatyvas pirmam asmeniui 30 VRP (buvo 15) | ištrauka | https://lsta.lt/wp-content/uploads/2026/10/Kompensaciju-tvarka-2026_27-1.pdf |
 
+### Papildyta 14:55 – šildymas
+
+| Kas | Patikra | Šaltinis |
+|---|---|---|
+| **Daugiabutyje dėl skolos šildymo atjungti negalima**, galima stabdyti tik karštą vandenį skolininko prietaisams | perskaityta, Šilumos ūkio įst. 14 str. 1 d. | https://www.infolex.lt/ta/77310:str14 |
+| Stabdyti galima, kai sąskaita neapmokėta daugiau kaip 30 kalendorinių dienų po vėliausios mokėjimo dienos; raštu įspėja ne vėliau kaip prieš 10 kalendorinių dienų | perskaityta, 14 str. 1–2 d. | ten pat |
+| Atnaujinimo išlaidas moka vartotojas | perskaityta, 14 str. 3 d. | ten pat |
+
 ## Bauda
 
 | Kas | Patikra | Šaltinis |
@@ -53,6 +61,16 @@ Siūlomas sakinys skundui bankui: „Prašau nedelsiant, ne vėliau kaip iki kit
 | Skundas dėl antstolio per 20 d., ne vėliau 90 d.; antstolis sprendžia per 5 darbo dienas | ištrauka iš ministerijos puslapio, CPK 510, 512 str. | https://tm.lrv.lt/lt/veiklos-sritys-1/teisines-institucijos/antstoliai/antstolio-procesiniu-veiksmu-ar-atsisakymo-juos-atlikti-apskundimo-tvarka/ |
 | Išskaitos 10 % iki MMA (30 / 50 % toliau) | ištrauka, CPK 736 str. | https://www.infolex.lt/ta/77554:str736 |
 
+### Papildyta 14:55 – vienintelis būstas
+
+| Kas | Patikra | Šaltinis |
+|---|---|---|
+| Iš paskutinio būsto, kuriame gyveni, išieškoti galima tik kai skola su vykdymo išlaidomis viršija **10 MMA** (2026 m. 11 530 Eur; 2027 m. 12 450 Eur), skaičiuojant pagal MMA varžytynių skelbimo dieną | ištrauka iš kodekso teksto, CPK 663 str. 3 d. (redakcija nuo 2024-07-01) | https://www.infolex.lt/ta/77554 |
+| Išimtys: būstas įkeistas hipoteka; būsto vertė mažesnė už skolą | ištrauka (ne valstybės svetainė) | https://www.parduokbrangiau.lt/varzytynes/ |
+| Turto nelies, jei antstoliui įrodysi, kad iš pajamų skolą išskaitys per 12 mėn., o paskutinio būsto atveju – per 36 mėn. | ištrauka iš kodekso teksto, 663 str. 1 d. | https://www.infolex.lt/ta/77554:str663 |
+
+Teiginys `antstolis-bustas-riba` (2 030 Eur) pasenęs, jį keisti.
+
 ## Kaimynas
 
 | Kas | Patikra | Šaltinis |
@@ -70,7 +88,14 @@ Siūlomas sakinys skundui bankui: „Prašau nedelsiant, ne vėliau kaip iki kit
 ## Nedarbo išmoka (atleidimo planui)
 
 Bedarbio statusas nuo 2026-07-01: 12 mėn. stažo per 24 mėn.; pastovioji dalis 15 % MMA; kintamoji 45 % (1–3 mėn.), 35 % (4–6), 25 % (7–9); mažiausia 370 Eur, didžiausia 1 618,51 Eur per mėn. Šaltinis: https://sodra.lt/naujienos/nuo-liepos-naujos-sodros-ismoku-ribos-ir-svarbios-nedarbo-ismoku-naujoves (ištrauka).
-**Ar išeitinė atideda išmoką – nepatikrinta**, šaltiniai prieštarauja vienas kitam. Vartotojui nerašyti nei taip, nei ne, o siūlyti paklausti „Sodros“.
+
+| Kas | Patikra | Šaltinis |
+|---|---|---|
+| **Atleistam dėl savo kaltės išmoka pradedama mokėti tik praėjus 3 mėnesiams nuo registracijos** Užimtumo tarnyboje | perskaityta, Nedarbo socialinio draudimo įst. 6 str. 2 d. (redakcija nuo 2026-07-01) | https://www.kodeksai.lt/nedarbo-socialinio-draudimo-istatymas/ |
+| Kitais atvejais – nuo 8 dienos po bedarbio statuso įgijimo | perskaityta, 6 str. 1 d. | ten pat |
+| Išeitinė išmoka: dabartiniame 6 str. atidėjimo dėl jos nėra (jis buvo senoje redakcijoje, todėl internete daug klaidingų patarimų) | perskaityta 6 str.; kitų straipsnių netikrinau | ten pat |
+| Išėjus savo noru 3 mėnesių atidėjimo 6 str. nėra | perskaityta | ten pat |
+| Jei jau gauni ligos, motinystės, tėvystės ar vaiko priežiūros išmoką, nedarbo išmoka tik jai pasibaigus | perskaityta, 6 str. 3 d. | ten pat |
 
 ## Sumos po Naujųjų (nuo 2027-01-01)
 

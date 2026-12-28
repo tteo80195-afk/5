@@ -57,6 +57,24 @@ Puikus darbas: 451 + 60 testų praeina, mano nepriklausomas perėjimas per 10 58
 - **Kaip tikrinsiu:** mirtis gruodžio 30 d., planas atidarytas sausio 5 d.: pašalpa 592 Eur; gimė sausio 2 d.: 1 092 Eur; antstolio neliečiama suma 488 Eur nuo sausio.
 - **Svarba:** aukšta. **Būsena:** nauja
 
+### U28. Atleistam dėl kaltės nedarbo išmoka tik po 3 mėnesių
+- **Kodėl:** planas visiems sako „registruokis, kol neužsiregistravai, išmokos negausi“, bet atleistam dėl kaltės ji pradedama mokėti tik praėjus 3 mėnesiams (DUOMENYS/03). Žmogus liks be pinigų nepasiruošęs. Tai ir stiprus motyvas ginčyti atleidimą.
+- **Ką padaryti:** kelyje „mano kaltė“: „Išmoką pradės mokėti po 3 mėnesių nuo registracijos, todėl registruokis iškart“ ir suskaičiuota data. Pasiūlyti savivaldybės socialinę pagalbą. Kitiems keliams – „nuo 8 dienos“; išeitinės kaip kliūties neminėti.
+- **Kaip tikrinsiu:** kaltė, registracija 2026-12-28 → pradžia 2027-03-28; „nebėra darbo“ kelyje šio sakinio nėra.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U29. Daugiabutyje šildymo dėl skolos neatjungs
+- **Kodėl:** gruodį tai didžiausia žmogaus baimė, o atsakymas įstatyme aiškus (Šilumos ūkio įst. 14 str.). Dabar programa kalba tik apie elektrą.
+- **Ką padaryti:** kelyje „neturiu iš ko mokėti už šildymą“ pirmas raminantis sakinys: „Jei gyveni daugiabutyje, šildymo dėl skolos atjungti negali. Gali sustabdyti tik karštą vandenį, ir apie tai turi raštu įspėti prieš 10 dienų.“ Pridėti atsakymą „Gresia karšto vandens atjungimas“ su terminu ir raštu.
+- **Kaip tikrinsiu:** daugiabutis ir nuosavas namas – skirtingi tekstai; įspėjimas gautas 2026-12-28 → ne anksčiau 2027-01-07.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U30. Vienintelis būstas: 10 MMA riba
+- **Kodėl:** „Ar atims butą?“ yra pirmas skolininko klausimas. Programa atsakymo nerodo, o duomenyse guli pasenę 2 030 Eur.
+- **Ką padaryti:** antstolio kelyje aiškus atsakymas su suma pagal metus, dviem išimtimis (hipoteka, būsto vertė mažesnė už skolą) ir 36 mėnesių taisykle; pasiūlyti raštą antstoliui su pajamų skaičiavimu.
+- **Kaip tikrinsiu:** 2026 m. rodo 11 530 Eur, 2027 m. 12 450 Eur; žyma „pasitikrink“ dėl išimčių.
+- **Svarba:** aukšta. **Būsena:** nauja
+
 ## 1 ratas, 2026-12-28, patikrinta šaka claude/amazing-cerf-nbz37h, f66fc7e
 
 Pats paleidau: surinkimas gerai, 236 vieneto testai ir 46 naršyklės testai praeina, konsolės klaidų nėra. Pagrindas stiprus. Žemiau tai, ko testai nemato.
