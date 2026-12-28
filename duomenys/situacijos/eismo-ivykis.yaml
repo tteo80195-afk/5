@@ -86,32 +86,126 @@ pabaigos:
     skubu: "Pranešk savo draudikui dabar, laikas baigiasi"
     praejo: "Pranešk savo draudikui šiandien, nors laikas jau praėjo"
     santrauka: "Tai padaryk {t:eismo-ivykis-pranesti-kaltininkas} nuo įvykio, net jei neaišku, kas kaltas."
+  sutiko:
+    antraste: "Sutiko, bet nemoka? Raštu pareikalauk pinigų"
+    santrauka: "Sutikimas dar ne pinigai. Parašyk sumą, sąskaitą ir paskutinę dieną, iki kurios lauksi."
+  reikalauja:
+    antraste: "Iš tavęs reikalauja pinigų? Raštu pranešk savo draudikui"
+    terminas: [man-pretenzija]
+    skubu: "Pranešk savo draudikui dabar, laikas baigiasi"
+    praejo: "Pranešk savo draudikui šiandien, nors laikas jau praėjo"
+    santrauka: "Tai padaryk {t:eismo-ivykis-gavus-pretenzija} nuo dienos, kai gavai reikalavimą. Žalą turi vertinti draudikas, ne tu."
 eiga:
+  - kai: {pabaiga: [kaltininkas]}
+    klausimas: Kas nutiko toliau?
+    atsakymai:
+      - {id: atsisake, tekstas: "Iš manęs reikalauja pinigų arba gavau teismo laišką", diena: "Kurią dieną gavai reikalavimą?", i: reikalauja, dokumentas: pranesimas-reikalavimas}
+  - kai: {pabaiga: [reikalauja]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: pralaimejau, tekstas: "Teismas nusprendė, kad turiu mokėti", diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+  - kai: {pabaiga: [sutiko], lb: [taip]}
+    klausimas: Ar pinigai atėjo?
+    atsakymai:
+      - {id: atsisake, tekstas: "Ne: nesumokėjo arba atsiuntė tik dalį", diena: "Kurią dieną tai paaiškėjo?", i: teismas, irasyk: {lb: taip}, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [sutiko], kaltas: [neapdraustas, pabego]}
+    klausimas: Ar pinigai atėjo?
+    atsakymai:
+      - {id: atsisake, tekstas: "Ne: nesumokėjo arba atsiuntė tik dalį", diena: "Kurią dieną tai paaiškėjo?", i: teismas_biuras, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [sutiko]}
+    klausimas: Ar pinigai atėjo?
+    atsakymai:
+      - {id: atsisake, tekstas: "Ne: nesumokėjo arba atsiuntė tik dalį", diena: "Kurią dieną tai paaiškėjo?", i: teismas, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [paskutinis_biuras]}
+    klausimas: Ką biuras atsakė į antrą raštą?
+    atsakymai:
+      - {id: laimejau, tekstas: "Sutiko mokėti, bet pinigų dar nėra", diena: "Kurią dieną sutiko?", i: sutiko, dokumentas: priminimas-moketi}
+      - {id: atsisake, tekstas: "Atsisakė arba siūlo per mažai", diena: "Kurią dieną gavai atsakymą?", i: gincas, irasyk: {draudikas: nemoka}, dokumentas: skundas}
+      - {id: tyli, tekstas: Vis dar tyli, diena: "Kurią dieną išsiuntei antrą raštą?", i: teismas_biuras, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [paskutinis]}
+    klausimas: Ką draudikas atsakė į antrą raštą?
+    atsakymai:
+      - {id: laimejau, tekstas: "Sutiko mokėti, bet pinigų dar nėra", diena: "Kurią dieną sutiko?", i: sutiko, dokumentas: priminimas-moketi}
+      - {id: atsisake, tekstas: "Atsisakė arba siūlo per mažai", diena: "Kurią dieną gavai atsakymą?", i: gincas, irasyk: {draudikas: nemoka}, dokumentas: skundas}
+      - {id: tyli, tekstas: Vis dar tyli, diena: "Kurią dieną išsiuntei antrą raštą?", i: gincas, irasyk: {draudikas: nemoka}, antraste: "Vis dar tyli? Parašyk skundą", santrauka: "Į skundą draudikas turi atsakyti {t:eismo-ivykis-skundas-draudikui}. Be skundo toliau eiti sunkiau.", dokumentas: skundas}
+  - kai: {pabaiga: [derybos_biuras]}
+    klausimas: Kuo baigėsi derybos?
+    atsakymai:
+      - {id: laimejau, tekstas: "Susitarėme, bet pinigų dar nėra", diena: "Kurią dieną susitarėte?", i: sutiko, dokumentas: priminimas-moketi}
+      - {id: atsisake, tekstas: Nesusitarėme, diena: "Kurią dieną tai paaiškėjo?", i: teismas_biuras, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [derybos]}
+    klausimas: Kuo baigėsi derybos?
+    atsakymai:
+      - {id: laimejau, tekstas: "Susitarėme, bet pinigų dar nėra", diena: "Kurią dieną susitarėte?", i: sutiko, dokumentas: priminimas-moketi}
+      - {id: atsisake, tekstas: Nesusitarėme, diena: "Kurią dieną tai paaiškėjo?", i: teismas, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [teismas_biuras]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: laimejau, tekstas: "Laimėjau, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau_biuras, dokumentas: prasymas-vykdyti}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+  # `lb` (iš `irasyk`) – Lietuvos bankas jau pasisakė, todėl toliau klausiame tik apie teismą.
+  - kai: {pabaiga: [teismas], lb: [taip]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: laimejau, tekstas: "Laimėjau, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau, dokumentas: prasymas-vykdyti}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+  - kai: {pabaiga: [teismas]}
+    klausimas: Kuo baigėsi ginčas?
+    atsakymai:
+      - {id: laimejau, tekstas: "Laimėjau teisme, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau, dokumentas: prasymas-vykdyti}
+      - {id: pralaimejau, tekstas: Pralaimėjau teisme, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: puse, tekstas: "Lietuvos bankas nusprendė mano naudai, bet pinigų nėra", diena: "Kurią dieną gavai sprendimą?", i: sutiko, irasyk: {lb: taip}, antraste: "Lietuvos bankas tavo pusėje? Raštu pareikalauk pinigų", santrauka: "Jo sprendimas yra rekomendacija, todėl antstolis jo nevykdo. Jei draudikas nepaklus, spręs teismas.", dokumentas: priminimas-moketi}
+      - {id: atmete, tekstas: "Lietuvos bankas ginčo nepriėmė arba nusprendė ne mano naudai", diena: "Kurią dieną gavai atsakymą?", i: teismas, irasyk: {lb: taip}, antraste: "Lietuvos bankas nepadėjo? Pasitark su teisininku dėl teismo", santrauka: "Lietuvos banko sprendimas yra rekomendacija, todėl kelias į teismą lieka. Pirma pasverk, ar verta.", dokumentas: santrauka-teisininkui}
   - kai: {pabaiga: [pranesk, laukiu], kaltas: [neapdraustas, pabego]}
     klausimas: Ką atsakė Draudikų biuras?
     atsakymai:
+      - {id: laimejau, tekstas: "Sutiko mokėti, bet pinigų dar nėra", diena: "Kurią dieną sutiko?", i: sutiko, dokumentas: priminimas-moketi}
       - {id: atsisake, tekstas: Atsisakė mokėti, diena: "Kurią dieną gavai atsakymą?", i: gincas, irasyk: {draudikas: nemoka}, dokumentas: skundas}
-      - {id: tyli, tekstas: Tyli arba vilkina, diena: "Kurią dieną pateikei pretenziją?", i: paskutinis_biuras, dokumentas: antras-rastas}
+      - {id: tyli, tekstas: Tyli arba vilkina, diena: "Kurią dieną pateikei pretenziją?", i: paskutinis_biuras, laukia: {terminas: turi-moketi, antraste: "Biuras dar turi laiko iki {data}. Paskambink ir pasitikrink bylą", santrauka: "Tuo metu įsitikink, kad pretenziją gavo ir nieko netrūksta. Jei iki tos dienos neatsakys, siųsk antrą raštą."}, dokumentas: antras-rastas}
       - {id: puse, tekstas: Siūlo per mažai, diena: "Kurią dieną gavai pasiūlymą?", i: gincas, irasyk: {draudikas: nemoka}, dokumentas: skundas}
   - kai: {pabaiga: [gincas], kaltas: [neapdraustas, pabego]}
     klausimas: Ką Draudikų biuras atsakė į skundą?
     atsakymai:
+      - {id: laimejau, tekstas: "Sutiko mokėti, bet pinigų dar nėra", diena: "Kurią dieną sutiko?", i: sutiko, dokumentas: priminimas-moketi}
       - {id: atsisake, tekstas: Vėl atsisakė, diena: "Kurią dieną gavai atsakymą į skundą?", i: teismas_biuras, dokumentas: santrauka-teisininkui}
       - {id: tyli, tekstas: Neatsakė, diena: "Kurią dieną pateikei skundą?", i: teismas_biuras, dokumentas: santrauka-teisininkui}
       - {id: puse, tekstas: Siūlo pridėti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_biuras, dokumentas: atsakymas-i-pasiulyma}
   - kai: {pabaiga: [pranesk, laukiu]}
     klausimas: Ką atsakė draudikas?
     atsakymai:
+      - {id: laimejau, tekstas: "Sutiko mokėti, bet pinigų dar nėra", diena: "Kurią dieną sutiko?", i: sutiko, dokumentas: priminimas-moketi}
       - {id: atsisake, tekstas: Atsisakė mokėti, diena: "Kurią dieną gavai atsakymą?", i: gincas, irasyk: {draudikas: nemoka}, dokumentas: skundas}
-      - {id: tyli, tekstas: Tyli arba vilkina, diena: "Kurią dieną pateikei pretenziją?", i: paskutinis, dokumentas: antras-rastas}
+      - {id: tyli, tekstas: Tyli arba vilkina, diena: "Kurią dieną pateikei pretenziją?", i: paskutinis, laukia: {terminas: turi-moketi, antraste: "Draudikas dar turi laiko iki {data}. Paskambink ir pasitikrink bylą", santrauka: "Tuo metu įsitikink, kad pretenziją gavo ir nieko netrūksta. Jei iki tos dienos neatsakys, siųsk antrą raštą."}, dokumentas: antras-rastas}
       - {id: puse, tekstas: Siūlo per mažai, diena: "Kurią dieną gavai pasiūlymą?", i: gincas, irasyk: {draudikas: nemoka}, dokumentas: skundas}
   - kai: {pabaiga: [gincas]}
     klausimas: Ką draudikas atsakė į skundą?
     atsakymai:
+      - {id: laimejau, tekstas: "Sutiko mokėti, bet pinigų dar nėra", diena: "Kurią dieną sutiko?", i: sutiko, dokumentas: priminimas-moketi}
       - {id: atsisake, tekstas: Vėl atsisakė, diena: "Kurią dieną gavai atsakymą į skundą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: tyli, tekstas: Neatsakė, diena: "Kurią dieną pateikei skundą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: tyli, tekstas: Neatsakė, diena: "Kurią dieną pateikei skundą?", i: teismas, laukia: {terminas: turi-atsakyti, antraste: "Atsakymo į skundą lauk iki {data}. Užsirašyk pas teisininką jau dabar", santrauka: "Draudikas dar turi laiko atsakyti. Kol lauki, pasiruošk konsultacijai ir susirink sąmatas."}, dokumentas: santrauka-teisininkui}
       - {id: puse, tekstas: Siūlo pridėti dalį, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
 sablonai:
+  laimejau:
+    inst: draudikas
+    lauko_id: draudikas
+    laukas: {id: draudikas, etikete: Draudimo bendrovė, pvz: "UAB „Draudimas“"}
+    paantraste: DĖL ŽALOS PO EISMO ĮVYKIO IŠIEŠKOJIMO
+    antraste: "Laimėjai. Sužinok, ar sprendimas jau įsigaliojo"
+    santrauka: "Tada raštu nurodyk draudikui sąskaitą. Jei jis nesumoka, pinigus išieško antstolis."
+  laimejau_biuras:
+    sablonas: laimejau
+    inst: draudiku-biuras
+    lauko_id: draudikas
+    laukas: {id: draudikas, etikete: Kas turi sumokėti, pvz: Transporto priemonių draudikų biuras}
+    paantraste: DĖL ŽALOS PO EISMO ĮVYKIO IŠIEŠKOJIMO
+    antraste: "Laimėjai. Sužinok, ar sprendimas jau įsigaliojo"
+    santrauka: "Tada raštu nurodyk biurui sąskaitą. Jei jis nesumoka, pinigus išieško antstolis."
+  pralaimejau:
+    laukas: {id: draudikas, etikete: Kita ginčo pusė, pvz: "UAB „Draudimas“"}
+    lauko_id: draudikas
+    prasau_pvz: "Priteisti 1200 eurų už remontą."
+    atsake_pvz: "Teismas nusprendė, kad žala atsirado anksčiau."
+    kodel_pvz: "Teismas neatsižvelgė į nuotraukas, darytas prieš savaitę iki įvykio."
   derybos_biuras:
     sablonas: derybos
     inst: draudiku-biuras
@@ -126,6 +220,7 @@ sablonai:
     toliau_teiginiai: [bendra-tp-pirmine-kas]
   paskutinis_biuras:
     sablonas: paskutinis
+    praleisk: [rasyk-tyli]
     inst: draudiku-biuras
     lauko_id: draudikas
     laukas: {id: draudikas, etikete: Kam rašai, pvz: Transporto priemonių draudikų biurui}
@@ -147,7 +242,9 @@ sablonai:
     antraste: "Biuras nenusileidžia? Paruošk santrauką teisininkui"
     santrauka: "Toliau ginčą spręstų teismas. Teisininkas pasakys, ar verta ir iki kada kreiptis."
     sprendimo_etikete: Kada gavai atsakymą
-    padaryta: "Pateikiau Draudikų biurui pretenziją ir skundą. Klausimas neišspręstas."
+    padaryta:
+      - {kai: {draudikas: [nemoka]}, tekstas: "Pateikiau Draudikų biurui pretenziją ir skundą. Klausimas neišspręstas."}
+      - {kai: {ne: {draudikas: [nemoka]}}, tekstas: "Raštu kreipiausi į Draudikų biurą dėl žalos. Klausimas neišspręstas."}
     kodel_pvz: "Į mane įvažiavo neapdraustas automobilis, biuras žalos neatlygina."
     atsake_pvz: "Trūksta įrodymų, kad kaltas kitas vairuotojas."
     prasau_pvz: "Gauti 1200 eurų už remontą."
@@ -157,12 +254,13 @@ sablonai:
     laukas: {id: draudikas, etikete: Draudimo bendrovė, pvz: "UAB „Draudimas“"}
     dalykas: už eismo įvykio žalą
     kodel_pvz: "Serviso sąmatoje remontas kainuoja 1200 eurų."
-    toliau: kreipsiuosi į teismą arba Lietuvos banką
+    toliau: kreipsiuosi į teismą
     toliau_tau: "paklausk Lietuvos banko, ar nagrinės tavo ginčą. Jei ginčijiesi su kaltininko draudiku, dažniausiai sprendžia teismas"
     toliau_kur: lietuvos-bankas
     toliau_iki: [pretenzija]
     toliau_teiginiai: [eismo-ivykis-lietuvos-bankas-nukentejes, eismo-ivykis-lietuvos-bankas-terminas]
   paskutinis:
+    praleisk: [rasyk-tyli]
     inst: draudikas
     lauko_id: draudikas
     laukas: {id: draudikas, etikete: Draudimo bendrovė, pvz: "UAB „Draudimas“"}
@@ -171,7 +269,7 @@ sablonai:
     atsake_pvz: "Prašo palaukti."
     kodel_pvz: "Automobilį apžiūrėjote gruodžio 1 d., o sprendimo vis dar nėra."
     prasau_pvz: "Priimti sprendimą dėl išmokos ir sumokėti delspinigius, jei vėluojate."
-    toliau: teiksiu skundą ir kreipsiuosi į ginčą sprendžiančią įstaigą
+    toliau: teiksiu skundą ir kreipsiuosi į teismą
     toliau_tau: "pateik draudikui skundą. Už pavėluotas dienas gali prašyti ir delspinigių"
     toliau_kur: draudikas
     toliau_iki: [pretenzija]
@@ -183,7 +281,9 @@ sablonai:
     antraste: "Draudikas nepasiduoda? Paruošk santrauką teisininkui"
     santrauka: "Jei ginčijiesi su savo draudiku, gali nemokamai padėti Lietuvos bankas. Jei su kaltininko draudiku, sprendžia teismas."
     sprendimo_etikete: Kada draudikas atsakė arba kada pateikei skundą
-    padaryta: "Pateikiau draudikui pretenziją ir skundą. Klausimas neišspręstas."
+    padaryta:
+      - {kai: {draudikas: [nemoka]}, tekstas: "Pateikiau draudikui pretenziją ir skundą. Klausimas neišspręstas."}
+      - {kai: {ne: {draudikas: [nemoka]}}, tekstas: "Raštu kreipiausi į draudiką dėl žalos. Klausimas neišspręstas."}
     termino_veiksmas: "Paskambink Lietuvos bankui ir paklausk, ar nagrinės tavo ginčą. Jei ne, teisininko klausk apie terminą teismui."
     termino_teiginiai: [eismo-ivykis-lietuvos-bankas-nukentejes, eismo-ivykis-lietuvos-bankas-terminas]
     kodel_pvz: "Kitas vairuotojas įvažiavo man į galą, draudikas moka tik pusę remonto."
@@ -236,13 +336,32 @@ veiksmai:
   - {id: skundas, iki: [pretenzija], kai: {pabaiga: [gincas], kaltas: [kitas]}, kada: siandien, tekstas: "Parašyk draudikui skundą. Atsakyti jis turi {t:eismo-ivykis-skundas-draudikui}.", dokumentas: skundas, kur: draudikas}
   - {id: vertintojas, kai: {pabaiga: [gincas]}, kada: savaite, tekstas: "Paprašyk kito serviso sąmatos arba samdyk nepriklausomą vertintoją."}
   - {id: gincas-toliau-biuras, kai: {pabaiga: [gincas], kaltas: [neapdraustas, pabego]}, kada: savaite, tekstas: "Jei biuras nenusileidžia, ginčą spręstų teismas. Pirma eik į nemokamą teisininko konsultaciją.", kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas]}
-  - {id: gincas-toliau, kai: {pabaiga: [gincas], kaltas: [kitas]}, kada: savaite, tekstas: "Jei draudikas nenusileidžia, ginčą gali spręsti Lietuvos bankas arba teismas.", kaip: ["Su savo draudiku: į Lietuvos banką kreipkis {t:eismo-ivykis-lietuvos-bankas-terminas} nuo skundo draudikui. Tai nemokama.", "Su kaltininko draudiku: ginčą sprendžia teismas. Lietuvos banko pirma paklausk, ar jis tavo ginčą nagrinės."], kur: lietuvos-bankas, teiginiai: [eismo-ivykis-lietuvos-bankas-terminas, eismo-ivykis-lietuvos-bankas-nukentejes, eismo-ivykis-lietuvos-bankas-trukme]}
+  - {id: gincas-toliau, kai: {pabaiga: [gincas], kaltas: [kitas]}, kada: savaite, tekstas: "Jei draudikas nenusileidžia, ginčą sprendžia teismas. Kartais padeda ir Lietuvos bankas.", kaip: ["Su savo draudiku: į Lietuvos banką kreipkis {t:eismo-ivykis-lietuvos-bankas-terminas} nuo skundo draudikui. Tai nemokama.", "Su kaltininko draudiku: ginčą sprendžia teismas. Lietuvos banko pirma paklausk, ar jis tavo ginčą nagrinės."], kur: lietuvos-bankas, teiginiai: [eismo-ivykis-lietuvos-bankas-terminas, eismo-ivykis-lietuvos-bankas-nukentejes, eismo-ivykis-lietuvos-bankas-trukme]}
   - {id: kalt-pranesk, iki: [pranesti-kalt], kai: {pabaiga: [kaltininkas]}, kada: siandien, tekstas: "Raštu pranešk savo draudikui, kas nutiko. Jei pildėte elektroninę deklaraciją, papildomai pranešti nereikia.", dokumentas: pranesimas, kur: draudikas, teiginiai: [eismo-ivykis-pranesti-kaltininkas]}
   - {id: kalt-neaisku, kai: {pabaiga: [kaltininkas]}, kada: siandien, tekstas: "Jei neaišku, kas kaltas, {t:eismo-ivykis-pranesti-nukentejes} nuo įvykio raštu pranešk ir kito vairuotojo draudikui.", kur: draudikas, teiginiai: [eismo-ivykis-pranesti-nukentejes]}
   - {id: kalt-neprisiimk, kai: {pabaiga: [kaltininkas]}, kada: siandien, tekstas: "Nemokėk pinigų tiesiai kitam vairuotojui. Žalą turi įvertinti ir sumokėti draudikas.", teiginiai: [eismo-ivykis-nesitarti-vietoje]}
   - {id: kalt-neapdraustas, kai: {pabaiga: [kaltininkas]}, kada: siandien, tekstas: "Jei tavo automobilis buvo neapdraustas, raštu pranešk Draudikų biurui {t:eismo-ivykis-kaltininkas-neapdraustas} nuo įvykio. Vėliau pinigus turėsi grąžinti.", kur: draudiku-biuras}
   - {id: kalt-ieskinys, kai: {pabaiga: [kaltininkas]}, kada: veliau, tekstas: "Jei gausi pretenziją ar teismo dokumentą, raštu pranešk draudikui {t:eismo-ivykis-gavus-pretenzija} nuo jo gavimo.", kur: draudikas}
+  - {id: antras-tyli, palauk: true, kai: {pabaiga: [paskutinis], atsakas: [tyli]}, kada: siandien, tekstas: "Išsiųsk draudikui antrą raštą. Primink, ko prašei, ir nurodyk paskutinę dieną.", dokumentas: antras-rastas, kur: draudikas, teiginiai: [eismo-ivykis-ismoka-30-dienu, eismo-ivykis-delspinigiai]}
+  - {id: antras-tyli-biuras, palauk: true, kai: {pabaiga: [paskutinis_biuras], atsakas: [tyli]}, kada: siandien, tekstas: "Išsiųsk biurui antrą raštą. Primink, ko prašei, ir nurodyk paskutinę dieną.", dokumentas: antras-rastas, kur: draudiku-biuras}
+  - {id: tyli-byla, kai: {pabaiga: [paskutinis], atsakas: [tyli]}, kada: siandien, tekstas: "Paskambink draudikui. Paklausk bylos numerio ir ar gavo visus dokumentus.", kur: draudikas}
+  - {id: tyli-byla-biuras, kai: {pabaiga: [paskutinis_biuras], atsakas: [tyli]}, kada: siandien, tekstas: "Paskambink biurui. Paklausk bylos numerio ir ar gavo visus dokumentus.", kur: draudiku-biuras}
+  - {id: sutiko-rasyk, kai: {pabaiga: [sutiko], kaltas: [kitas]}, kada: siandien, tekstas: "Išsiųsk draudikui raštą su suma, sąskaita ir paskutine diena.", dokumentas: priminimas-moketi, kur: draudikas, teiginiai: [eismo-ivykis-ismoka-30-dienu]}
+  - {id: sutiko-rasyk-biuras, kai: {pabaiga: [sutiko], kaltas: [neapdraustas, pabego]}, kada: siandien, tekstas: "Išsiųsk biurui raštą su suma, sąskaita ir paskutine diena.", dokumentas: priminimas-moketi, kur: draudiku-biuras, teiginiai: [eismo-ivykis-neapdraustas]}
+  - {id: sutiko-tikrink, kai: {pabaiga: [sutiko]}, kada: siandien, tekstas: "Patikrink banko sąskaitą ir sutikimo raštą. Ar suma ir sąskaitos numeris teisingi?", kaip: ["Jei sutiko tik telefonu, rašte paprašyk tai patvirtinti."]}
+  - {id: sutiko-delspinigiai, kai: {pabaiga: [sutiko], kaltas: [kitas]}, kada: savaite, tekstas: "Sumokėti turi {t:eismo-ivykis-ismoka-30-dienu} nuo pretenzijos. Jei vėluoja, prašyk ir delspinigių už kiekvieną dieną.", teiginiai: [eismo-ivykis-delspinigiai, eismo-ivykis-ismoka-3-menesiai], kur: draudikas}
+  - {id: sutiko-nepasirasyk, kai: {pabaiga: [sutiko]}, kada: savaite, tekstas: "Jei prašo pasirašyti, kad pretenzijų neturi, pirma patikrink, ar suma padengia visą žalą."}
+  - {id: sutiko-gavai, kai: {pabaiga: [sutiko]}, kada: veliau, tekstas: "Gavai visą sumą? Išsaugok išrašą, tada byla baigta. Jei negavai, grįžk čia ir pažymėk, kas nutiko."}
+  - {id: rekomendacija, kai: {pabaiga: [sutiko], atsakas: [puse]}, kada: savaite, tekstas: "Jei draudikas Lietuvos banko sprendimo nevykdo, užsirašyk pas teisininką. Tada reikės teismo.", kur: teisine-pagalba, teiginiai: [eismo-ivykis-lietuvos-bankas-terminas, bendra-tp-pirmine-kas]}
+  - {id: reikalauja-pranesk, iki: [man-pretenzija], kai: {pabaiga: [reikalauja]}, kada: siandien, tekstas: "Raštu pranešk savo draudikui apie reikalavimą ir pridėk jo kopiją.", dokumentas: pranesimas-reikalavimas, kur: draudikas, teiginiai: [eismo-ivykis-gavus-pretenzija]}
+  - {id: reikalauja-teismas, kai: {pabaiga: [reikalauja]}, kada: siandien, tekstas: "Jei gavai teismo laišką, surask jame, iki kurios dienos turi atsakyti. Šiandien skambink teisininkui.", kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas]}
+  - {id: reikalauja-nemokek, kai: {pabaiga: [reikalauja]}, kada: siandien, tekstas: "Pats ar pati nemokėk ir skolos raštu nepripažink, kol neatsakė draudikas.", teiginiai: [eismo-ivykis-nesitarti-vietoje]}
+  - {id: reikalauja-klausk, kai: {pabaiga: [reikalauja]}, kada: savaite, tekstas: "Paklausk draudiko raštu, ar jis apmokės visą žalą ir ar atstovaus teisme.", kur: draudikas}
+  - {id: reikalauja-neapdraustas, kai: {pabaiga: [reikalauja]}, kada: savaite, tekstas: "Jei automobilis buvo neapdraustas, vietoj draudiko skambink Draudikų biurui. Išmokėtus pinigus turėsi jam grąžinti.", kur: draudiku-biuras, teiginiai: [eismo-ivykis-kaltininkas-neapdraustas]}
 terminai:
+  - {id: turi-moketi, kito: true, kai: {pabaiga: [paskutinis, paskutinis_biuras], atsakas: [tyli]}, pavadinimas: Kita pusė turi sumokėti arba atsakyti, nuo: atsakas_data, teiginys: eismo-ivykis-ismoka-30-dienu, praleidus: "Laikas sumokėti praėjo. Siųsk antrą raštą."}
+  - {id: turi-atsakyti, kito: true, kai: {pabaiga: [teismas], atsakas: [tyli]}, pavadinimas: Draudikas turi atsakyti į skundą, nuo: atsakas_data, teiginys: eismo-ivykis-skundas-draudikui, praleidus: "Neatsakė laiku. Gali kreiptis toliau."}
+  - {id: man-pretenzija, kai: {pabaiga: [reikalauja]}, pavadinimas: Raštu pranešti savo draudikui apie reikalavimą, nuo: atsakas_data, teiginys: eismo-ivykis-gavus-pretenzija, praleidus: "Pranešk šiandien ir paaiškink, kodėl pavėlavai."}
   - {id: pranesti-siandien, kai: {pabaiga: [suzeisti, kviesk, deklaracija]}, pavadinimas: Raštu pranešti draudikui, nuo: siandien, teiginys: eismo-ivykis-pranesti-nukentejes, praleidus: "Pranešk šiandien ir paaiškink, kodėl pavėlavai."}
   - {id: pranesti, kai: {pabaiga: [pranesk]}, pavadinimas: Raštu pranešti draudikui ar biurui, nuo: ivykio_data, teiginys: eismo-ivykis-pranesti-nukentejes, praleidus: "Pranešk šiandien ir paaiškink, dėl kokios svarbios priežasties pavėlavai."}
   - {id: pranesti-kalt, kai: {pabaiga: [kaltininkas]}, pavadinimas: Raštu pranešti savo draudikui, nuo: ivykio_data_as, teiginys: eismo-ivykis-pranesti-kaltininkas, praleidus: "Pranešk šiandien ir paaiškink, kodėl pavėlavai."}
@@ -288,7 +407,7 @@ dokumentai:
       - {id: kitas_auto, etikete: Kaltininko automobilis ir numeris, pvz: "VW, XYZ 789", pagalba: "Jei pabėgo, parašyk, ką matei, arba palik tuščią.", neprivalomas: true}
       - {id: eiga, etikete: Kaip viskas įvyko, tipas: ilgas, pvz: "Stovėjau prie raudonos šviesos. Automobilis iš galo atsitrenkė į mane."}
       - {id: zala, etikete: Kokia žala, tipas: ilgas, pvz: "Galinis bamperis, žibintas, vilkiko išlaidos"}
-      - {id: suzalojimai, kai: {kaltas: [pabego]}, etikete: Kaip nukentėjo tavo sveikata, tipas: ilgas, neprivalomas: true, pvz: "Susitrenkiau petį, tą pačią dieną kreipiausi į gydytoją.", pagalba: "Jei niekas nesužeistas, palik tuščią."}
+      - {id: suzalojimai, etikete: Kaip nukentėjo tavo sveikata, tipas: ilgas, neprivalomas: true, pvz: "Susitrenkiau petį, tą pačią dieną kreipiausi į gydytoją.", pagalba: "Jei niekas nesužeistas, palik tuščią."}
       - {id: apziura, etikete: Kur galima apžiūrėti automobilį, pvz: "Mano kieme, adresas toks, telefonas toks"}
       - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
     gavejas: ["{{draudikas}}"]
@@ -303,6 +422,7 @@ dokumentai:
       - "Kaip įvyko: {{eiga}}"
       - "Dabar žinoma žala: {{zala}}"
       - {kai: {kaltas: [pabego]}, jei: suzalojimai, tekstas: "Per įvykį buvo pakenkta mano sveikatai: {{suzalojimai}} Prašau atlyginti šią žalą {{str:eismo-ivykis-pabego-sveikata}}."}
+      - {kai: {ne: {kaltas: [pabego]}}, jei: suzalojimai, tekstas: "Per įvykį buvo pakenkta mano sveikatai: {{suzalojimai}} Prašau atlyginti ir šią žalą {{str:eismo-ivykis-sveikatos-zala}}."}
       - "Jei serviso apžiūroje paaiškės paslėptų gedimų, žalos sumą patikslinsiu."
       - "Prašau:"
       - {sarasas: ["Apžiūrėti sugadintą transporto priemonę {{str:eismo-ivykis-apziura}}.", "Atlyginti žalą ir pervesti pinigus į sąskaitą {{saskaita}} {{str:eismo-ivykis-ismoka-30-dienu}}.", "Raštu pranešti, kokių dar dokumentų reikia."]}
@@ -343,8 +463,9 @@ dokumentai:
       - {id: byla, etikete: Žalos bylos numeris, pvz: "123456"}
       - {id: data, etikete: Kada įvyko, tipas: data, is: ivykio_data}
       - {id: atsakas_data, kai: {atsakas: [atsisake, puse]}, etikete: Kada gavai atsakymą, tipas: data, is: atsakas_data}
-      - {id: sprendimas, etikete: "Kas parašyta atsakyme", tipas: ilgas, pvz: "Siūlote 400 eurų, nors servisas įvertino 900 eurų."}
-      - {id: kodel, etikete: Kodėl nesutinki, tipas: ilgas, pvz: "Neįskaičiuotas žibintas ir dažymas. Pridedu serviso sąmatą."}
+      - {id: pretenzija_data, kai: {atsakas: [tyli]}, etikete: Kada pateikei pretenziją, tipas: data}
+      - {id: sprendimas, kai: {ne: {atsakas: [tyli]}}, etikete: "Kas parašyta atsakyme", tipas: ilgas, pvz: "Siūlote 400 eurų, nors servisas įvertino 900 eurų."}
+      - {id: kodel, etikete: "Kodėl tau priklauso tiek, kiek prašai", tipas: ilgas, pvz: "Neįskaičiuotas žibintas ir dažymas. Pridedu serviso sąmatą."}
       - {id: suma, etikete: Kiek prašai sumokėti (eurais), tipas: suma, pvz: "900"}
     gavejas: ["{{draudikas}}"]
     antraste: SKUNDAS
@@ -352,20 +473,88 @@ dokumentai:
     pastraipos:
       - "Eismo įvykio data: {{data}}. Žalos bylos numeris: {{byla}}."
       - {kai: {atsakas: [atsisake, puse]}, tekstas: "Jūsų atsakymą gavau {{atsakas_data}}."}
-      - "Jūsų sprendimas: {{sprendimas}}"
-      - "Su juo nesutinku. Kodėl: {{kodel}}"
+      - {kai: {ne: {atsakas: [tyli]}}, tekstas: "Jūsų sprendimas: {{sprendimas}}"}
+      - {kai: {ne: {atsakas: [tyli]}}, tekstas: "Su juo nesutinku. Kodėl: {{kodel}}"}
+      - {kai: {atsakas: [tyli]}, tekstas: "Pretenziją dėl žalos pateikiau {{pretenzija_data}}. Sprendimo iki šiol negavau, todėl skundžiu delsimą."}
+      - {kai: {atsakas: [tyli]}, tekstas: "Kodėl žala turi būti atlyginta: {{kodel}}"}
       - "Prašau:"
       - {sarasas: ["Sumokėti {{suma}}.", "Atsiųsti visą žalos skaičiavimą ir dokumentus, kuriais remiatės.", "Nurodyti, kurių mano sąmatos eilučių nepripažįstate ir kodėl.", "Neginčijamą dalį išmokėti jau dabar.", "Atsakyti raštu."]}
-      - {kai: {kaltas: [kitas]}, tekstas: "Jei nesusitarsime, kreipsiuosi dėl ginčo toliau: į Lietuvos banką arba teismą."}
-      - {kai: {kaltas: [neapdraustas, pabego]}, tekstas: "Jei nesusitarsime, kreipsiuosi į teismą."}
+      - "Jei nesusitarsime, kreipsiuosi į teismą."
     priedai: [Kita sąmata ar vertintojo išvada, Nuotraukos, Išlaidų čekiai]
     kaip_pateikti: ["Siųsk per draudiko savitarną arba el. paštu.", "Įsidėmėk išsiuntimo dieną. Nuo jos skaičiuosi kitus terminus."]
+  - id: priminimas-moketi
+    kai: {pabaiga: [sutiko]}
+    pavadinimas: Reikalavimas pervesti pinigus
+    paaiskinimas: "Raštas, kai žalą pripažino, bet pinigų nėra."
+    laukai:
+      - {id: draudikas, etikete: Kam rašai, pvz: "Draudimo bendrovės pavadinimas arba Draudikų biuras"}
+      - {id: byla, etikete: Žalos bylos numeris, pvz: "123456"}
+      - {id: data, etikete: Kada įvyko, tipas: data, is: ivykio_data}
+      - {id: atsakas_data, etikete: Kada sutiko arba kada gavai sprendimą, tipas: data, is: atsakas_data}
+      - {id: suma, etikete: Kiek turi sumokėti (eurais), tipas: suma, pvz: "900"}
+      - {id: gauta, etikete: Kiek jau sumokėjo (eurais), tipas: suma, neprivalomas: true, pvz: "400"}
+      - {id: pretenzija_data, etikete: Kada pateikei pretenziją, tipas: data}
+      - id: veluoja
+        kai: {kaltas: [kitas]}
+        etikete: Ar nuo pretenzijos praėjo daugiau kaip 30 dienų
+        tipas: pasirinkimas
+        variantai:
+          - {id: ne, tekstas: "Dar ne"}
+          - {id: taip, tekstas: "Taip, praėjo"}
+      - {id: iki, etikete: Iki kurios dienos lauksi, tipas: data, pagalba: "Dažnai duoda 7 ar 14 dienų."}
+      - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000}
+    gavejas: ["{{draudikas}}"]
+    antraste: REIKALAVIMAS
+    paantraste: DĖL ŽALOS ATLYGINIMO IŠMOKĖJIMO
+    pastraipos:
+      - "Eismo įvykio data: {{data}}. Žalos bylos numeris: {{byla}}. Pretenziją pateikiau {{pretenzija_data}}."
+      - {kai: {atsakas: [laimejau]}, tekstas: "Atlyginti {{suma}} žalą sutikote {{atsakas_data}}."}
+      - {kai: {atsakas: [puse]}, tekstas: "Lietuvos bankas ginčą išsprendė mano naudai. Sprendimą gavau {{atsakas_data}}. Pagal jį man priklauso {{suma}}."}
+      - {jei: gauta, tekstas: "Iki šiol sumokėta tik {{gauta}}."}
+      - "Visa suma manęs dar nepasiekė."
+      - {kai: {veluoja: [taip]}, tekstas: "Pinigus turėjote išmokėti per 30 dienų nuo pretenzijos {{str:eismo-ivykis-ismoka-30-dienu}}. Šis laikas praėjo."}
+      - "Prašau:"
+      - sarasas:
+          - "Iki {{iki}} pervesti visą dar nesumokėtą sumą į sąskaitą {{saskaita}}."
+          - {kai: {veluoja: [taip]}, tekstas: "Sumokėti delspinigius už kiekvieną pavėluotą dieną {{str:eismo-ivykis-delspinigiai}}."}
+          - "Jei pinigus jau pervedėte, atsiųsti tai rodantį dokumentą."
+      - "Jei iki nurodytos dienos pinigų negausiu, kreipsiuosi į teismą."
+    priedai: [{kai: {atsakas: [laimejau]}, tekstas: "Sutikimo ar susitarimo kopija, jei jis raštu"}, {kai: {atsakas: [puse]}, tekstas: Lietuvos banko sprendimo kopija}]
+    kaip_pateikti: ["Siųsk el. paštu arba per savitarną. Išsaugok patvirtinimą, kurią dieną gavo.", "Jei sutiko tik telefonu, rašte paprašyk tai patvirtinti."]
+  - id: pranesimas-reikalavimas
+    kai: {pabaiga: [reikalauja]}
+    pavadinimas: Pranešimas draudikui apie gautą reikalavimą
+    paaiskinimas: "Raštas savo draudikui, kai iš tavęs reikalauja pinigų už įvykį."
+    laukai:
+      - {id: draudikas, etikete: Tavo draudimo bendrovė, pvz: "Draudimo bendrovės pavadinimas"}
+      - {id: polisas, etikete: Draudimo liudijimo numeris, pvz: "0000000", neprivalomas: true}
+      - {id: data, etikete: Kada įvyko, tipas: data, is: ivykio_data_as}
+      - {id: atsakas_data, etikete: Kada gavai reikalavimą, tipas: data, is: atsakas_data}
+      - {id: kas, etikete: Kas ir ko reikalauja, tipas: ilgas, pvz: "Vardenis Pavardenis laišku prašo 1200 eurų už remontą."}
+      - {id: atsakyti_iki, etikete: Iki kada tau reikia atsakyti, tipas: data, neprivalomas: true}
+    gavejas: ["{{draudikas}}"]
+    antraste: PRANEŠIMAS
+    paantraste: DĖL GAUTO REIKALAVIMO ATLYGINTI ŽALĄ
+    pastraipos:
+      - "Eismo įvykio data: {{data}}."
+      - {jei: polisas, tekstas: "Draudimo liudijimo numeris: {{polisas}}."}
+      - "Pranešu, kad {{atsakas_data}} gavau reikalavimą atlyginti žalą {{str:eismo-ivykis-gavus-pretenzija}}. Kas ir ko reikalauja: {{kas}}"
+      - {jei: atsakyti_iki, tekstas: "Atsakyti į reikalavimą turiu iki {{atsakyti_iki}}, todėl prašau atsakyti anksčiau."}
+      - "Šiuo raštu kaltės ir reikalaujamos sumos nepripažįstu."
+      - "Prašau:"
+      - sarasas: ["Užregistruoti reikalavimą ir jį išnagrinėti.", "Raštu patvirtinti, ar atlyginsite žalą ir kokią jos dalį.", "Raštu nurodyti, ar atstovausite man teisme, jei byla ten pateks."]
+    priedai: [Gauto reikalavimo ar teismo dokumento kopija]
+    kaip_pateikti: ["Siųsk per draudiko savitarną arba el. paštu. Išsaugok patvirtinimą.", "Jei gavai teismo dokumentą, atsakyti teismui vis tiek turi laiku."]
 telefonai:
   - {id: t112, kai: {pabaiga: [suzeisti, kviesk]}, kam: "112", tikslas: Skambutis 112, sakyk: ["Eismo įvykis. Vieta tokia: gatvė, namas arba kelias ir kilometras.", "Sužeistų yra tiek arba nėra. Jie sąmoningi arba ne.", "Kelias užtvertas arba laisvas."], klausk: ["Ką man daryti, kol atvyksite?", "Ar galiu judinti automobilį?"], uzsirasyk: [Skambučio laikas, Pareigūno vardas ir tyrimo numeris]}
-  - {id: biurui-neapdraustas, kai: {pabaiga: [pranesk, laukiu, gincas], kaltas: [neapdraustas]}, kam: draudiku-biuras, tikslas: Skambutis Draudikų biurui, sakyk: ["Laba diena. Skambinu dėl eismo įvykio. Kaltininkas neturėjo draudimo.", "Pasakysiu įvykio datą, vietą ir automobilio numerį."], klausk: ["Kur siųsti pretenziją ir dokumentus?", "Koks mano žalos bylos numeris?", "Kas ir kada apžiūrės automobilį?"], uzsirasyk: [Žalos bylos numeris, Darbuotojo vardas, Apžiūros diena]}
-  - {id: biurui-pabego, kai: {pabaiga: [pranesk, laukiu, gincas], kaltas: [pabego]}, kam: draudiku-biuras, tikslas: Skambutis Draudikų biurui, sakyk: ["Laba diena. Skambinu dėl eismo įvykio. Kaltininkas pabėgo.", "Pasakysiu įvykio datą, vietą ir ką žinau apie kaltininką."], klausk: ["Kur siųsti pretenziją ir dokumentus?", "Koks mano žalos bylos numeris?", "Kas ir kada apžiūrės automobilį?"], uzsirasyk: [Žalos bylos numeris, Darbuotojo vardas, Apžiūros diena]}
+  - {id: biurui-neapdraustas, kai: {pabaiga: [pranesk, laukiu, gincas, sutiko], kaltas: [neapdraustas]}, kam: draudiku-biuras, tikslas: Skambutis Draudikų biurui, sakyk: ["Laba diena. Skambinu dėl eismo įvykio. Kaltininkas neturėjo draudimo.", "Pasakysiu įvykio datą, vietą ir automobilio numerį."], klausk: ["Kur siųsti pretenziją ir dokumentus?", "Koks mano žalos bylos numeris?", "Kas ir kada apžiūrės automobilį?"], uzsirasyk: [Žalos bylos numeris, Darbuotojo vardas, Apžiūros diena]}
+  - {id: biurui-pabego, kai: {pabaiga: [pranesk, laukiu, gincas, sutiko], kaltas: [pabego]}, kam: draudiku-biuras, tikslas: Skambutis Draudikų biurui, sakyk: ["Laba diena. Skambinu dėl eismo įvykio. Kaltininkas pabėgo.", "Pasakysiu įvykio datą, vietą ir ką žinau apie kaltininką."], klausk: ["Kur siųsti pretenziją ir dokumentus?", "Koks mano žalos bylos numeris?", "Kas ir kada apžiūrės automobilį?"], uzsirasyk: [Žalos bylos numeris, Darbuotojo vardas, Apžiūros diena]}
   - {id: draudikui, kai: {ne: [{pabaiga: [suzeisti, kviesk]}, {kaltas: [neapdraustas, pabego]}]}, kam: draudikas, tikslas: Skambutis draudikui, sakyk: ["Laba diena. Skambinu dėl eismo įvykio. Pasakysiu datą, vietą ir automobilių numerius.", "Noriu užregistruoti žalą arba pasitikslinti dėl savo bylos."], klausk: ["Koks mano žalos bylos numeris?", "Kur siųsti dokumentus raštu?", "Kada apžiūrėsite automobilį?"], uzsirasyk: [Žalos bylos numeris, Žalos specialisto vardas, Apžiūros diena]}
 klaidos:
+  - {kai: {pabaiga: [reikalauja]}, tekstas: "Reikalavimą nutylėti. Draudikas gali pasakyti, kad sužinojo per vėlai."}
+  - {kai: {pabaiga: [reikalauja]}, tekstas: "Parašyti „sutinku sumokėti“ nepasitarus su draudiku."}
+  - {kai: {pabaiga: [sutiko]}, tekstas: "Patikėti pažadu „pervesime netrukus“ be datos ir sumos raštu."}
+  - {kai: {pabaiga: [sutiko]}, tekstas: "Pasirašyti, kad viską gavai, kol pinigų sąskaitoje nėra."}
   - {kai: {pabaiga: [suzeisti, kviesk, deklaracija]}, tekstas: "Išvažiuoti iš vietos. Draudikas vėliau gali pareikalauti grąžinti išmokėtus pinigus.", teiginiai: [eismo-ivykis-nepasisalinti]}
   - {kai: {pabaiga: [suzeisti, kviesk, deklaracija]}, tekstas: "Susitarti grynaisiais vietoje be jokio popieriaus.", teiginiai: [eismo-ivykis-nesitarti-vietoje]}
   - {kai: {pabaiga: [pranesk, laukiu, gincas, kaltininkas]}, tekstas: "Susitarti su draudiku tik telefonu. Viską siųsk raštu, kad liktų įrodymas."}
@@ -375,5 +564,6 @@ klaidos:
 teisininkas:
   - {tekstas: "Kas nors sunkiai sužeistas arba žuvo."}
   - {tekstas: "Tave įtaria pažeidus taisykles, kai yra sužeistų."}
+  - {kai: {pabaiga: [reikalauja]}, tekstas: "Gavai teismo dokumentą arba reikalauja daugiau, nei moka draudikas."}
   - {kai: {pabaiga: [gincas]}, tekstas: "Draudikas atmeta didelę sumą arba kaltina apgaule."}
   - {kai: {kaltas: [pabego, neapdraustas]}, tekstas: "Kaltininkas nežinomas arba neapdraustas, o žala didelė."}
