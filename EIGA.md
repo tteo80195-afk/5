@@ -50,7 +50,10 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | U46 | padaryta | Pirmam ekranui kraunami tik paieškos žodžiai, situacijos atkeliauja dalimis. |
 | U47 | iš dalies | „Atgal“ atsakymų nebetrina. `atleido`, `pardavejas`, `skyrybos` ir `kaimynas` kai kuriuose keliuose turi 6 klausimus. |
 | U48 | iš dalies | Dalis teiginių gavo tikslias citatas. Likusieji pažymėti „pasitikrink“ arba be datos. |
+| U49 | padaryta | Pradžioje „Tęsti: Atleido iš darbo (2 iš 6)“ ir „Pradėti iš naujo“. Grįžus atgal matyti ankstesnis atsakymas. |
 | U50 | padaryta | Klausiama, kas nutiko viršuje. Pretenzija ir antras raštas remiasi atsakomybe be kaltės. Biuletenio patys neatvėrėme, todėl „pasitikrink“. |
+| U51 | padaryta | Atleidimo planas buvo 7 lapai, dabar 4. Kitų situacijų lapų skaičiaus nematavome. |
+| U52 | padaryta | Švelnus įspėjimas dėl sąskaitos, asmens ir įmonės kodo, telefono, el. pašto. Atsisiųsti netrukdo. Word faile ir vieno lapo rašte apačioje rašo „1 iš 1“. |
 | U53 | padaryta | „Geriau būčiau miręs“ ir panašios frazės visada rodo pagalbos numerius, niekada ne laidojimo pašalpą. Išgėrus vaistų pirmas 112. Rašančiam apie artimą žmogų kiti žodžiai. Įstaigos atsisakymas veda į skundo kelią, dingę pinigai į sukčius. Depozito pareiškime tie patys 8 punktai. |
 
 ## Užduotys iš 15:30 žinutės

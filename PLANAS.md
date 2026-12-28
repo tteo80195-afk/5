@@ -73,4 +73,4 @@
 - [x] Nepriklausomas patikrinimas: raštai, planai ir naršyklė dar kartą iš šalies
 - [x] Planų kopija: išsaugoti į failą ir įkelti kitame įrenginyje
 - [x] U41–U48 ir U50: mediacija, teismo įsakymas, įstaigos atsisakymas, sugrupuota pradžia, užliejimas
-- [ ] U49 tęsti nebaigtus atsakymus, U51 trumpesnis spaudinys, U52 laukų patikra
+- [x] U49 tęsti nebaigtus atsakymus, U51 trumpesnis spaudinys, U52 laukų patikra
