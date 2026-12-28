@@ -24,6 +24,7 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 ### U43. Teismo įsakymo pareiškimas dėl skolos: trūksta privalomų duomenų
 - **Kodėl:** nėra tavo asmens kodo, skolininko gimimo datos ar asmens kodo, darbovietės, patvirtinimo, kad nėra kliūčių (CPK 431 str. 2 d.), įrašo dėl vartojimo kredito ir priedų sąrašo. LAT 2026 m. apžvalgoje tai tarp dažnų atsisakymo priežasčių.
 - **Ką padaryti:** pagal DUOMENYS/07, 3 skyrių. Skolininko duomenys neišsaugomi (kaip bauda → vairavo kitas). Pasakyti: skolos įrodymus išvardyk, bet nepridėk; pridėk mokesčio įrodymą. Mokesčio skaičiuoklė su „pasitikrink“. Klausimas „Ar skolininkas gyvena Lietuvoje ir žinai jo adresą arba darbovietę?“ – jei ne, siūlyti ieškinį ir teisininką.
+- Tas pats trūksta ir **depozito** teismo įsakymo pareiškime (`depozitas/duomenys-teismui`): padaryk bendrą šabloną abiem.
 - **Kaip tikrinsiu:** dokumente visi 8 punktai; 500 → 10 / 7,50 Eur, 2 000 → 15 / 11,25, 5 000 → 37,50 / 28,13.
 - **Svarba:** aukšta. **Būsena:** nauja
 
@@ -56,6 +57,24 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 - **Ką padaryti:** pakeisti tekstus pagal lentelę, žyma „pasitikrink“. Kortelės ginčui pridėti preliminarią datą.
 - **Kaip tikrinsiu:** pavyzdys su 2026-11-20; mirties planas gruodžio 26 d. mini budintį gydytoją.
 - **Svarba:** aukšta. **Būsena:** nauja
+
+### U49. Nebaigti atsakymai dingsta iš akių
+- **Kodėl:** atsakiau į pirmą klausimą ir grįžau į pradžią. Atsakymas įrenginyje išsaugotas, bet pradžia apie tai nesako, o situacija vėl prasideda nuo pirmo klausimo, be pažymėto ankstesnio pasirinkimo. Išsigandusį žmogų dažnai pertraukia skambutis.
+- **Ką padaryti:** pradžioje virš sąrašo „Tęsti: Atleido iš darbo (2 iš 6)“ ir „Pradėti iš naujo“; grįžus atgal ankstesnis atsakymas pažymėtas (ir skaitytuvui, `aria-pressed`).
+- **Kaip tikrinsiu:** uždarau kortelę po 2 klausimo, atidarau pradžią; mygtukas nuveda į 3 klausimą; „atgal“ rodo pasirinktą atsakymą.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U50. Užliejimas: pridėti stipriausią argumentą
+- **Kodėl:** pretenzija remiasi tik bendrais straipsniais (6.263, 6.246–6.249), kur kaimynas ginčija kaltę. Kai trūko žarnelė ar vamzdis jo bute, jis atsako **be kaltės** (CK 6.266 str., LAT biuletenis Nr. 62).
+- **Ką padaryti:** klausimas „Kas nutiko viršuje?“: trūko vamzdis, žarnelė, prietaisas / paliko atsuktą čiaupą / nežinau. Pirmu atveju pretenzijoje 6.266 str. ir sakinys „Atsakote net tada, jei nesate kaltas“; antru – bendri straipsniai; nežinant – abu: pirma 6.266, paskui bendri. Atsakymas kaimynui į „aš nekaltas“ antrame rašte.
+- **Kaip tikrinsiu:** trys raštai, žyma „pasitikrink“ lieka.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U51. Spausdintas planas
+- **Kodėl:** atleidimo planas – 7 lapai. Popieriuje lieka nenaudingi „Keisti“, įvesties laukelis su pavyzdžiu „1500“ (atrodo, lyg tai būtų mano alga) ir du puslapiai šaltinių smulkiu šriftu.
+- **Ką padaryti:** spausdinant slėpti mygtukus, nuorodas „Keisti“ ir tuščius laukelius; šaltinius – vienoje eilutėje „Šaltiniai: programoje“, o visą sąrašą tik pasirinkus; tikslas iki 4 lapų.
+- **Kaip tikrinsiu:** tas pats atvejis PDF, ne daugiau 4 lapų, žodžio „Keisti“ nėra.
+- **Svarba:** vidutinė. **Būsena:** nauja
 
 ## 3 ratas, 15:26, šaka 5146218: NAUJOS UŽDUOTYS (imk iš čia, paskui likusias U25–U27, U29, U30, U32)
 

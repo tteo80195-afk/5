@@ -18,3 +18,11 @@ Patikros data: 2026-12-28. Viskas čia – **ištraukos** iš paieškos, jei nen
 | Atvejis | Rezultatas |
 |---|---|
 | Kortele mokėta 2026-11-10, prekė žadėta 2026-11-20, negauta | saugi riba: 2026-12-20 (30 d.) jau praėjo → „kreipkis šiandien“; 120 d. nuo žadėtos dienos: 2027-03-20 |
+
+## Papildyta 16:40 – buto užliejimas: atsakomybė be kaltės
+
+| Kas | Patikra | Šaltinis |
+|---|---|---|
+| Kai vanduo išbėgo dėl **įrangos ar vamzdžio trūkumo**, buto savininkas atsako **be kaltės** (CK 6.266 str. 1 d.). Atleisti jį gali tik CK 6.270 str. 1 d. aplinkybės, pavyzdžiui, nenugalima jėga | ištrauka iš kodekso teksto ir LAT biuletenio Nr. 62 | https://www.infolex.lt/ta/12755:str6.266 ; https://www.lat.lt/data/public/uploads/2025/09/teismu_praktika_nr_62.pdf |
+| Kai priežastis kita (pvz., žmogus pamiršo užsukti čiaupą), taikomos bendros taisyklės: 6.263 ir 6.246–6.249 str. | ištrauka iš teismo sprendimo | https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=9afb8781-0f4d-49f6-82e2-cb8bda2ffb86 |
+| Todėl kaimyno „aš nekaltas, trūko žarnelė“ nėra gynyba | išvada iš dviejų eilučių viršuje | – |
