@@ -27,9 +27,10 @@ Pats paleidau: surinkimas gerai, 236 vieneto testai ir 46 naršyklės testai pra
 - **Svarba:** kritinė. **Būsena:** nauja
 
 ### U3. DGK prašyme trūksta privalomų rekvizitų
-- **Kodėl:** Darbo kodekso 223 str. 2 d. reikalauja daugiau, nei turi šablonas, o prašymas su trūkumais gali būti laikomas nepateiktu (223 str. 4 d.; VDI statistikoje tokių grąžinimų yra šimtai per metus). Žmogus tuo metu praranda mėnesio terminą.
-- **Ką padaryti:** pridėti: ieškovo asmens kodas, o jei jo neturi, gimimo data; telefonas (DGK dokumente privalomas); atsakovo juridinio asmens kodas ir buveinės adresas; žodžiai „Ieškovas“ ir „Atsakovas“; atskiras skyrius „Reikalavimas“. **Asmens kodo neišsaugoti** įrenginyje: arba įvesti tik šiam failui, arba palikti brūkšnį ir priminti įrašyti ranka. Prie įmonės kodo parašyti, kur jį rasti (darbo sutartis, rekvizitai.lt arba Registrų centras).
-- **Kaip tikrinsiu:** .docx ir PDF skaitau kaip komisijos sekretorius pagal DUOMENYS/01 sąrašą; `localStorage` po įvedimo asmens kodo nėra.
+- **Kodėl:** Darbo kodekso 223 str. 2 d. (perskaityta, žr. DUOMENYS/01) reikalauja daugiau, nei turi šablonas. Nepašalinus trūkumų per 5 darbo dienas prašymas laikomas nepateiktu, o mėnesio terminas bėga. Dabar programa po šabloną su trūkumais rašo „Viskas įrašyta“.
+- **Ką padaryti:** naudoti DUOMENYS/01 prašymo tekstą. Pridėti: „Ieškovas“ ir „Atsakovas“; ieškovo asmens kodas arba gimimo data; telefonas ir sąskaitos numeris (privalomi); įmonės kodas; pasirinkimas „noriu grįžti į darbą / nenoriu“ (keičia reikalavimą); pasirenkami prašymai dėl nuotolinio posėdžio ir dokumentų el. paštu. **Asmens kodo neišsaugoti** įrenginyje: įvedamas tik generuojamam failui arba paliekamas brūkšnys su priminimu įrašyti ranka. Pasakyti, kur rasti įmonės kodą.
+- **Smulkiau, rasta skaitant .pdf:** po žmogaus parašyto sakinio be taško dokumente taško nėra („priėmė kitą žmogų“); nuorodos „(Darbo kodeksas, 220 str. 1 d.)“ turi būti „(Darbo kodekso 220 straipsnio 1 dalis)“; reikalavimas „priteisti visas nesumokėtas sumas“ be sumos ir pavadinimo per abstraktus.
+- **Kaip tikrinsiu:** .docx ir PDF skaitau kaip komisijos sekretorius pagal 8 punktų sąrašą; „Viskas įrašyta“ nerodoma, kol trūksta privalomo punkto; po asmens kodo įvedimo jo nėra `localStorage`.
 - **Svarba:** kritinė. **Būsena:** nauja
 
 ### U4. „Kreipkis į VVTAT“ per anksti ir nerodomas pardavėjo terminas grąžinti pinigus
@@ -61,4 +62,34 @@ Pats paleidau: surinkimas gerai, 236 vieneto testai ir 46 naršyklės testai pra
 - **Kodėl:** 59 str. 1 d. išskiria biudžetines įstaigas, valstybės ir savivaldybės įmones, tokias viešąsias įstaigas ir Lietuvos banką. Jei mokytoją atleido „darbdavio valia“, tai stiprus argumentas, o programa jo nemini.
 - **Ką padaryti:** plane po „darbdavio valia“ pridėti: „Jei dirbi valstybės ar savivaldybės įstaigoje, taip atleisti negali“, ir jungiklį, kuris įrašo šį argumentą į DGK prašymą.
 - **Kaip tikrinsiu:** planas ir dokumentas su jungikliu ir be jo.
+- **Svarba:** vidutinė. **Būsena:** nauja
+
+### U9. Teisinė klaida: vaikas iki 3 m. ir „darbdavio valia“
+- **Kodėl:** plane po „darbdavio valia“ + „auginu vaiką iki 3 metų“ rašoma „Be tavo kaltės atleisti neturėtų“, o DGK prašyme tai įrašoma kaip argumentas. DK 61 str. 3 d. vaiko iki 3 m. apsaugą sieja su **57 str. 1 d. 1–3 p.** Darbdavio valia (59 str.) draudžiama tik esantiems nėštumo ir gimdymo, tėvystės ar vaiko priežiūros atostogose. Žmogus remtųsi netinkamu argumentu.
+- **Ką padaryti:** apsaugą „vaikas iki 3 m.“ rodyti tik keliui „nebėra darbo“. Keliui „darbdavio valia“ klausti „Ar dabar esi vaiko priežiūros (ar nėštumo, tėvystės) atostogose?“; jei taip, argumentas stiprus. Keliui „priežasties nežinau“ rašyti sąlygiškai.
+- **Kaip tikrinsiu:** trys keliai, planas ir dokumentas; testas neleidžia 61 str. 3 d. argumento be tinkamo pagrindo.
+- **Svarba:** kritinė. **Būsena:** nauja
+
+### U10. Pasenę duomenys: netesyboms 6 mėnesių ribos nebėra
+- **Kodėl:** `nesumokejo-147-netesybos` sako „ne daugiau kaip už 6 mėnesius“. Dabartinėje redakcijoje tokios ribos nėra; ji taikoma tik jei atsiskaityti turėjo iki 2026-06-06 (DUOMENYS/01). Atleidimo kelyje „noriu visų pinigų“ apie netesybas išvis neužsimenama, nors tai dažnai didžiausia suma.
+- **Ką padaryti:** pataisyti teiginį; atleidimo plane ir prašyme pridėti reikalavimą dėl netesybų pagal 147 str. 2 d.; paprasta skaičiuoklė: skola, vidutinis atlyginimas, uždelsti mėnesiai.
+- **Kaip tikrinsiu:** VDU 2000, skola 2000, 7 mėn. → 14 000 Eur; skola 500, 2 mėn. → 1 000 Eur; terminas 2026-05-31, 8 mėn. → ne daugiau 6 × suma.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U11. Trūksta 2 mėnesių termino pranešti apie gedimą
+- **Kodėl:** pagal CK 6.364(1) str. apie trūkumą pardavėjui reikia pranešti per 2 mėnesius nuo pastebėjimo. Broko kelyje jokio termino nėra, tad žmogus gali jį praleisti.
+- **Ką padaryti:** klausimas „Kada pastebėjai gedimą?“, terminas plane, ta pati data pretenzijoje. Jei praėjo: „Vis tiek rašyk: kad pavėlavai, turi įrodyti pardavėjas.“ Taip pat patikslinti senatį: 2 metai (1.125 str. 8 d.), ne „nepatikrinta“.
+- **Kaip tikrinsiu:** pastebėjo 2026-12-31 → 2027-03-01; pastebėjo 2026-10-31 → 2026-12-31.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U12. Šaltinių būsenas atnaujinti pagal DUOMENYS
+- **Kodėl:** beveik visur geltona „pasitikrink“. Išsigandęs žmogus tai skaito kaip „jie nežino“. Daug teiginių dabar perskaityti dabartinėje redakcijoje (54–65, 146, 147, 223 str. DK; 6.228(10), 6.228(11), 6.364(1) str. CK).
+- **Ką padaryti:** pakelti į „patikrinta“ tik tuos, kurie DUOMENYS pažymėti „perskaityta“, su nuoroda iš lentelės. „Ištrauka“ lieka kaip buvo. Prie veiksmo rodyti ne daugiau kaip vieną žymą, o „patikrinta“ žymos visai nerodyti: ji nieko nekeičia.
+- **Kaip tikrinsiu:** atleidimo plane geltonų žymų sumažėja bent perpus, nė vienas „ištrauka“ teiginys nepakeltas be pagrindo.
+- **Svarba:** vidutinė. **Būsena:** nauja
+
+### U13. VVTAT prašyme trūksta privalomų duomenų
+- **Kodėl:** tarnyba prašo telefono, pardavėjo buveinės adreso, ginčo sumos ir ar tas pats ginčas nenagrinėjamas kitur (DUOMENYS/02). Trūkumams duoda bent 7 dienas, tada atmeta.
+- **Ką padaryti:** papildyti šabloną; pridėti sakinį „Šis ginčas nėra nagrinėjamas teisme ar kitoje institucijoje“; patarti, kad Vilniuje gyvai dokumentų nepriima.
+- **Kaip tikrinsiu:** dokumentą skaitau pagal DUOMENYS/02 sąrašą.
 - **Svarba:** vidutinė. **Būsena:** nauja
