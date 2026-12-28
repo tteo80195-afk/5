@@ -2,6 +2,26 @@
 
 Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal PLANAS.md.
 
+## Trumpai: kas tikra, o ko dar trūksta (17:55)
+
+**Teiginiai.** Iš viso 590. Patikrinti: 231. Pažymėti „pasitikrink“, nes matyta tik ištrauka ar neoficialus šaltinis: 339. Visai nepatikrinta: 20, jų terminai datomis nerodomi.
+
+**Ką teisininkas turi peržiūrėti pirmiausia** (visas sąrašas su nuorodomis yra PERZIUROS.md):
+
+1. Sukčiai: ką sakyti žmogui, kuris pinigus pervedė savo ranka. Nepatvirtinta.
+2. 7 dienos skundui prokurorui, kai policija atsisako tirti. Nepatvirtinta.
+3. Darbo ginčų terminai (1 ir 3 mėnesiai) pagal naują Darbo kodekso redakciją nuo 2027 m. sausio 1 d.
+4. Per kiek laiko įstaiga turi atsakyti. Skaičiuojame 20 darbo dienų be tikslios citatos, o nuo to priklauso tylėjimo terminai.
+5. Raštai teismui, antstoliui ir atsakymas į pasiūlymą susitarti: ar jie žmogui nepakenks.
+
+**5 svarbiausi kiti darbai:**
+
+1. Teisininko peržiūra pagal PERZIUROS.md.
+2. Po Naujųjų sutikrinti Darbo kodekso terminus ir 2027 metų sumas.
+3. Bandymas tikrame „Android“, „iPhone“ ir su ekrano skaitytuvu.
+4. Smurtas namuose kaip atskira situacija, su greito išėjimo mygtuku ir be jokio įrašo įrenginyje. Dabar yra tik pagalbos numeriai paieškoje ir saugesni keliai skyrybose bei išlaikyme.
+5. Plano skaitymas balsu. Dabar yra tik didžiausias tekstas ir spausdinimas didelėmis raidėmis.
+
 ## Užduotys
 
 | Nr. | Būklė | Pastabos |
