@@ -22,7 +22,19 @@ Būsenos: `nauja`, `tikrinama`, `atlikta (patikrinta)`, `grąžinta`.
 - **Kodėl:** patikrinau 17:31. Svetainė „noriu nusinuodyti“, „persipjoviau venas“ ir „vaikinas trenkė mano draugei“ atpažįsta, o atskiras failas rodo „Neatpažinome“: jis sukurtas 17:09, prieš pataisymus. Savininkas atsidarys būtent failą.
 - **Ką padaryti:** `npm run vienas-failas` ir įkelti. Tą patį pakartoti po KIEKVIENO programos ar duomenų pakeitimo iki 17:45. Testas, kuris griūva, kai failas nesutampa su kodu (pavyzdžiui, faile įrašyta duomenų ir kodo kontrolinė suma).
 - **Kaip tikrinsiu:** trys frazės iš `file://`; paskutinė įkelta versija = failas.
-- **Svarba:** kritinė. **Būsena:** nauja
+- **Svarba:** kritinė. **Būsena:** nauja (17:45: naujos „Code“ versijos po 17:22 nėra, šakoje failas tebėra senas. Išbandžiau savo kopijoje: `npm run vienas-failas` pataiso visas tris frazes, 0 klaidų.)
+
+### U59. Darbo kodekso redakcija nuo 2027-01-01
+- **Kodėl:** 1 mėnesio ir 3 mėnesių terminai (DK 220 str.) patikrinti pagal 2026 m. redakciją. Nuo 2027-01-01 galioja nauja. 17:39 bandžiau atsidaryti e-seimas.lrs.lt suvestinę redakciją, puslapis neatsidarė, todėl **nepatikrinta**, ar terminai nepasikeitė.
+- **Ką padaryti:** sausio 1 d. ar vėliau sutikrinti DK 54, 57, 64, 65, 220 ir 231 str.; iki tol planuose, kurių terminas po Naujųjų, rodyti „pasitikrink“.
+- **Kaip tikrinsiu:** teiginių `patikrinta` data vėlesnė nei 2027-01-01, nuoroda į naują redakciją.
+- **Svarba:** aukšta. **Būsena:** nauja
+
+### U60. Teisininko ir tikrų telefonų peržiūra
+- **Kodėl:** nė vieno dokumento neskaitė teisininkas; niekas nebandyta tikrame telefone, „Safari“ ir su tikru ekrano skaitytuvu.
+- **Ką padaryti:** paruošti vieno puslapio sąrašą teisininkui: 10 brangiausių klaidų ir 2 nepatvirtintos vietos; sąrašą telefono bandymui: 5 veiksmai.
+- **Kaip tikrinsiu:** abu sąrašai repozicijoje, suprantami be paaiškinimo.
+- **Svarba:** aukšta. **Būsena:** nauja
 
 ### U57. Paskutinės pavojaus frazės (iki 17:40, po to tik testai)
 - **Kodėl:** „noriu nusinuodyti“, „persipjoviau venas“, „norėčiau nebegyventi“, „manęs niekam nereikia“, „vaikinas trenkė mano draugei“ vis dar „Neatpažinome“.
