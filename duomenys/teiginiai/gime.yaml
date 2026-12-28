@@ -18,7 +18,7 @@
   busena: nepatikrinta
   data: *id001
   citata: null
-  pastaba: Iš paieškos santraukos; dalis šaltinių yra senesnės taisyklių redakcijos. Naujesnėje tvarkoje gali būti leista bet kurioje savivaldybėje.
+  pastaba: Oficialūs šaltiniai skiriasi. Elektroniniai valdžios vartai rašo „bet kurioje tėvų pasirinktoje“ įstaigoje, metrikacijos portalas – gimimo ar tėvų gyvenamojoje vietoje. Todėl plane siūlome internetu arba pirma paskambinti.
 - id: gime-registravimas-internetu
   teiginys: Gimimą galima registruoti internetu, jei tėvai susituokę arba jei nesusituokę ir nenori iš karto registruoti tėvystės pripažinimo.
   aktas: null

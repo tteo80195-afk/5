@@ -299,9 +299,9 @@ veiksmai:
     kai: {ne: {pabaiga: [nepasirasyk, atsiimk]}}
     kada: veliau
     tekstas: "Paprašyk nedarbo išmokos. Jai reikia bent 12 mėnesių nedarbo draudimo stažo per paskutinius 24 mėnesius."
-    kaip: ["Neatidėliok, prašymui yra terminas."]
+    kaip: ["Išmoka yra nuo 370 iki 1 618,51 euro per mėnesį. Kiek gausi, priklauso nuo buvusios algos.", "Laikui bėgant ji mažėja.", "Jei gavai išeitinę, paklausk „Sodros“, nuo kada mokės išmoką.", "Neatidėliok, prašymui yra terminas."]
     kur: sodra
-    teiginiai: [atleido-nedarbo-stazas, atleido-nedarbo-prasymas, atleido-nedarbo-nuo-kada]
+    teiginiai: [atleido-nedarbo-stazas, atleido-nedarbo-prasymas, atleido-nedarbo-nuo-kada, atleido-nedarbo-dydis]
   - id: ilgalaikis
     kai: {kaip: [nera_darbo]}
     kada: veliau
@@ -485,7 +485,7 @@ telefonai:
     kam: uzt
     tikslas: Skambutis Užimtumo tarnybai
     sakyk: ["Laba diena. Baigiasi mano darbas, noriu registruotis ir gauti nedarbo išmoką."]
-    klausk: ["Kurią dieną geriausia registruotis?", "Ar man užtenka stažo išmokai?", "Kada gausiu pirmą išmoką?"]
+    klausk: ["Kurią dieną geriausia registruotis?", "Ar man užtenka stažo išmokai?", "Kada gausiu pirmą išmoką?", "Ar išeitinė atideda išmokos pradžią?"]
     uzsirasyk: [Registracijos diena, Ko reikia atsinešti]
 klaidos:
   - {kai: {pabaiga: [susitarimas]}, tekstas: "Numoti ranka į nesumokėtą dalį. Komisijai rašyti galima tik ribotą laiką.", teiginiai: [atleido-dgk-terminas-kiti]}

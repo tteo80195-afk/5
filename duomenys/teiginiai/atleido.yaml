@@ -439,3 +439,12 @@
     kiek: 5
     vienetas: darbo_dienos
   pastaba: Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).
+- id: atleido-nedarbo-dydis
+  teiginys: Jei bedarbio statusą gavai nuo 2026-07-01, nedarbo išmoka yra nuo 370 iki 1618,51 Eur per mėnesį. Pirmus 3 mėnesius ji didžiausia, vėliau mažėja.
+  aktas: Nedarbo socialinio draudimo įstatymas
+  straipsnis: null
+  nuoroda: https://sodra.lt/naujienos/nuo-liepos-naujos-sodros-ismoku-ribos-ir-svarbios-nedarbo-ismoku-naujoves
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Pastovioji dalis 15 % minimaliosios algos, kintamoji 45 %, 35 % ir 25 % (po 3 mėnesius). Ištrauka iš DUOMENYS/03. Nuo 2027-01-01 ribos gali keistis, nes didėja minimali alga.

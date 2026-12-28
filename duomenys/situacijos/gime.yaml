@@ -57,7 +57,7 @@ pabaigos:
     antraste: Suplanuok tėvystės atostogas
     santrauka: "Tėčiui priklauso atskiros atostogos. Kai vaikas gims, čia grįžk dar kartą."
 veiksmai:
-  - {id: registruok, iki: [registracija], kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [taip]}, kada: siandien, tekstas: "Užregistruok gimimą internetu arba metrikacijos skyriuje. Kartu deklaruok vaiko gyvenamąją vietą.", kur: metrikacija, teiginiai: [gime-registravimo-terminas, gime-registravimas-internetu, gime-registravimas-dokumentas-deklaravimas]}
+  - {id: registruok, iki: [registracija], kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [taip]}, kada: siandien, tekstas: "Užregistruok gimimą, patogiausia internetu. Kartu deklaruok vaiko gyvenamąją vietą.", kaip: ["Jei nori eiti pats ar pati, pirma paskambink į metrikacijos skyrių ir paklausk, ar gali ateiti būtent pas juos."], kur: metrikacija, teiginiai: [gime-registravimo-terminas, gime-registravimas-internetu, gime-registravimas-dokumentas-deklaravimas]}
   - {id: registruok-ne, iki: [registracija], kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [ne]}, kada: siandien, tekstas: "Paskambink į metrikacijos skyrių. Paklausk, kaip kartu užregistruoti gimimą ir pripažinti tėvystę.", kaip: ["Paprastai turi dalyvauti abu tėvai su asmens dokumentais.", "Kai kur prašo pareiškimo iš notaro, todėl pirma pasitikslink.", "Jei tėvystės kol kas nepripažįstate, gimimą vis tiek užregistruok laiku. Tai galima padaryti ir internetu."], kur: metrikacija, teiginiai: [gime-registravimas-internetu, gime-registravimo-terminas, gime-tevyste-nesusituoke, gime-tevyste-internetu]}
   - id: ismokos
     iki: [vienkartine]

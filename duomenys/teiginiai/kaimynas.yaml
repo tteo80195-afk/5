@@ -22,52 +22,46 @@
   aktas: Administracinių nusižengimų kodeksas
   straipsnis: 488 str.
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/48b2f0f0119511ee9f7ec2ffce8b47bc
-  busena: is_istraukos
+  busena: patikrinta
   data: *id001
   citata: null
-  pastaba: Vakaro ribos 19–22 val. matytos 2023-06-24 ANK 488 str. pakeitimo (XIV-2077) ir policijos puslapio „Policija
-    pataria“ santraukose. Triukšmo valdymo įstatymo teksto atsidaryti nepavyko (403). Senesni to įstatymo projektai
-    rodo 18–22 ar 19–23 val. – jais nesiremti.
+  pastaba: Projekto vadovas perskaitė 488 str. (redakcija nuo 2023-06-24, DUOMENYS/03). Mes paties teksto neatsidarėme.
 - id: kaimynas-triuksmas-naktis
   teiginys: Nakties ramybės laikas yra nuo 22 iki 7 valandos. Tuo metu namuose turi būti tylu.
   aktas: Administracinių nusižengimų kodeksas
   straipsnis: 488 str.
   nuoroda: https://policija.lrv.lt/lt/policija-pataria/
-  busena: is_istraukos
+  busena: patikrinta
   data: *id001
   citata: null
-  pastaba: Policijos puslapyje remiamasi Triukšmo valdymo įstatymu; tos pačios ribos ANK 488 str. pakeitimo (XIV-2077)
-    santraukoje ir Tauragės policijos pranešime.
+  pastaba: Projekto vadovas perskaitė 488 str. (redakcija nuo 2023-06-24, DUOMENYS/03). Mes paties teksto neatsidarėme.
 - id: kaimynas-triuksmas-diena
-  teiginys: Vakaro ir nakties laiko taisyklė galioja ir butuose. Dieną ši taisyklė aiškiai kalba tik apie viešas vietas, todėl dėl dieninio triukšmo bute pirmiausia kalbėkis su kaimynu, administratoriumi ar apylinkės pareigūnu.
+  teiginys: Už triukšmą bute baudžia tik vakare ir naktį, nuo 19 iki 7 valandos. Dieną ši taisyklė galioja tik viešose vietose, todėl dėl dieninio triukšmo pirma kalbėkis su kaimynu.
   aktas: Administracinių nusižengimų kodeksas
   straipsnis: 488 str.
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/48b2f0f0119511ee9f7ec2ffce8b47bc
-  busena: nepatikrinta
+  busena: patikrinta
   data: *id001
   citata: null
-  pastaba: Išvada iš santraukos („vakaro ir nakties metu – ir gyvenamosiose patalpose“). Viso straipsnio teksto
-    neperskaičiau, todėl nerodyti kaip tikro.
+  pastaba: Projekto vadovas perskaitė 488 str. (redakcija nuo 2023-06-24, DUOMENYS/03). Mes paties teksto neatsidarėme.
 - id: kaimynas-bauda-pirma
   teiginys: Už triukšmavimą vakare ar naktį žmogui gresia 80–200 eurų bauda.
   aktas: Administracinių nusižengimų kodeksas
   straipsnis: 488 str. 1 d.
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/48b2f0f0119511ee9f7ec2ffce8b47bc
-  busena: is_istraukos
+  busena: patikrinta
   data: *id001
   citata: null
-  pastaba: Dydis galioja nuo 2023-06-24 (įstatymas XIV-2077, paskelbtas TAR 2023-06-23). Senesniuose policijos ir
-    savivaldybių puslapiuose dar likę 20–80 eurų – tai pasenę. Tauragės policijos pranešime minima 100–600 eurų,
-    bet nenurodytas straipsnis. Vėlesnio 488 str. pakeitimo neradau, bet suvestinės redakcijos neatsidariau.
+  pastaba: Projekto vadovas perskaitė 488 str. (redakcija nuo 2023-06-24, DUOMENYS/03). Mes paties teksto neatsidarėme.
 - id: kaimynas-bauda-pakartotinai
   teiginys: Už pakartotinį triukšmavimą žmogui gresia 200–300 eurų bauda.
   aktas: Administracinių nusižengimų kodeksas
   straipsnis: 488 str. 2 d.
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/48b2f0f0119511ee9f7ec2ffce8b47bc
-  busena: is_istraukos
+  busena: patikrinta
   data: *id001
   citata: null
-  pastaba: Žr. kaimynas-bauda-pirma.
+  pastaba: Projekto vadovas perskaitė 488 str. (redakcija nuo 2023-06-24, DUOMENYS/03). Mes paties teksto neatsidarėme.
 - id: kaimynas-remontas-laikas
   teiginys: Triukšmingi statybos ir remonto darbai vakare ir naktį (19–7 val.) bei švenčių dienomis draudžiami.
     Savivaldybė gali nustatyti savo laikus.
