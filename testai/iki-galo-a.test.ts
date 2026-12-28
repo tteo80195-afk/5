@@ -10,7 +10,7 @@ const plan = (id: string, a: Record<string, string>) => sudarykPlana(sit(id), a,
 const tekstas = (p: Planas, id: string, r: Record<string, string> = {}) => kaipTekstas(uzpildyk(p.dokumentai.find((x) => x.id === id)!, r, p.atsakymai, p.pabaigosId, D.teiginiai, N)).replace(/\u00a0/g, ' ');
 
 /** Etapai, po kurių klausti nebėra ko: toliau antstolis, teisininkas arba pinigai. */
-const GALAS = ['laimejau', 'pralaimejau', 'istaiga_vykdo', 'fondas', 'neranda', 'nevykdo', 'atostogu_gincas'];
+const GALAS = ['laimejau', 'pralaimejau', 'istaiga_vykdo', 'fondas', 'neranda', 'sumokejo', 'nevykdo', 'atostogu_gincas'];
 
 describe.each(['nesumokejo', 'atleido', 'nedarbas', 'istaiga', 'gime'])('%s: kelias iki galo', (id) => {
   const planai = visiKeliai(sit(id), '2026-12-15').map((a) => sudarykPlana(sit(id), a, D, N)!);

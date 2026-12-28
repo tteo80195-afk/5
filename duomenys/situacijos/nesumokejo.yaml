@@ -58,6 +58,11 @@ pabaigos:
     skubu: "Kreipkis į darbo ginčų komisiją dabar, laikas baigiasi"
     praejo: "Komisijos laikas praėjo, bet paprašyk jį atnaujinti"
     santrauka: "Tai nemokama ir advokatas nebūtinas. Kreiptis reikia {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus."
+  sumokejo:
+    etapas: true
+    antraste: "Sumokėjo viską? Pasitikrink sumą ir patvirtink ją raštu"
+    pirmas: sumokejo-rasyk
+    santrauka: "Prašymą komisijoje atsiimk tik tada, kai pinigai jau tavo sąskaitoje. Jei gavai ne viską, ginčo nebaik."
 # Atsakymo id „sodra“ čia reiškia „nusprendė mano naudai, bet nemoka“ (leidžiamų id sąrašas – irankiai/schema.ts).
 eiga:
   - kai: {pabaiga: [prasyk]}
@@ -66,6 +71,7 @@ eiga:
       - {id: atsisake, tekstas: Atsisakė mokėti, diena: "Kurią dieną atsisakė?", i: komisija, irasyk: {prasei: atsisake}, dokumentas: dgk-prasymas}
       - {id: tyli, tekstas: Tyli arba vis žada, diena: "Kurią dieną išsiuntei raštą?", i: komisija, irasyk: {prasei: laukiu}, dokumentas: dgk-prasymas}
       - {id: puse, tekstas: Siūlo tik dalį pinigų, diena: "Kurią dieną gavai pasiūlymą?", i: derybos, dokumentas: atsakymas-i-pasiulyma}
+      - {id: laimejau, tekstas: "Sumokėjo viską", diena: "Kurią dieną gavai pinigus?", i: sumokejo, dokumentas: gavau-pinigus}
   - kai: {pabaiga: [komisija]}
     klausimas: Kas nutiko po kreipimosi į komisiją?
     atsakymai:
@@ -74,43 +80,50 @@ eiga:
       - {id: puse, tekstas: Siūlo tik dalį pinigų, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_dgk, dokumentas: atsakymas-i-pasiulyma}
       - {id: atmete, tekstas: Komisija nusprendė ne mano naudai, diena: "Kurią dieną komisija priėmė sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: sodra, tekstas: "Nusprendė mano naudai, bet darbdavys nemoka", diena: "Kurią dieną komisija priėmė sprendimą?", i: vykdyti, dokumentas: prasymas-antstoliui}
+      - {id: laimejau, tekstas: "Sumokėjo viską", diena: "Kurią dieną gavai pinigus?", i: sumokejo, dokumentas: gavau-pinigus}
   - kai: {pabaiga: [komisijoje]}
     klausimas: Kuo baigėsi ginčas komisijoje?
     atsakymai:
       - {id: atmete, tekstas: Komisija nusprendė ne mano naudai, diena: "Kurią dieną komisija priėmė sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: sodra, tekstas: "Nusprendė mano naudai, bet darbdavys nemoka", diena: "Kurią dieną komisija priėmė sprendimą?", i: vykdyti, dokumentas: prasymas-antstoliui}
       - {id: puse, tekstas: Darbdavys siūlo tik dalį pinigų, diena: "Kurią dieną gavai pasiūlymą?", i: derybos_dgk, dokumentas: atsakymas-i-pasiulyma}
+      - {id: laimejau, tekstas: "Sumokėjo viską", diena: "Kurią dieną gavai pinigus?", i: sumokejo, dokumentas: gavau-pinigus}
   - kai: {pabaiga: [derybos_dgk]}
     klausimas: Kuo baigėsi derybos?
     atsakymai:
       - {id: atmete, tekstas: Komisija nusprendė ne mano naudai, diena: "Kurią dieną komisija priėmė sprendimą?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: sodra, tekstas: "Nusprendė mano naudai, bet darbdavys nemoka", diena: "Kurią dieną komisija priėmė sprendimą?", i: vykdyti, dokumentas: prasymas-antstoliui}
+      - {id: laimejau, tekstas: "Sumokėjo viską", diena: "Kurią dieną gavai pinigus?", i: sumokejo, dokumentas: gavau-pinigus}
   - kai: {pabaiga: [derybos]}
     klausimas: Kuo baigėsi derybos?
     atsakymai:
       - {id: atsisake, tekstas: "Nesusitarėme, daugiau nemokės", diena: "Kurią dieną jis atsisakė?", i: komisija, irasyk: {prasei: atsisake}, dokumentas: dgk-prasymas}
       - {id: tyli, tekstas: Žadėjo sumokėti arba nutilo, diena: "Kurią dieną išsiuntei savo atsakymą?", i: komisija, irasyk: {prasei: laukiu}, dokumentas: dgk-prasymas}
+      - {id: laimejau, tekstas: "Sumokėjo viską", diena: "Kurią dieną gavai pinigus?", i: sumokejo, dokumentas: gavau-pinigus}
   - kai: {pabaiga: [vykdyti]}
     klausimas: Kas nutiko toliau?
     atsakymai:
       - {id: atsisake, tekstas: Darbdavys kreipėsi į teismą, diena: "Kurią dieną gavai teismo laišką?", i: teismas_ginu, dokumentas: santrauka-teisininkui}
       - {id: atmete, tekstas: Antstolis pinigų neranda, diena: "Kurią dieną antstolis tai pranešė?", i: neranda, dokumentas: santrauka-teisininkui}
+      - {id: laimejau, tekstas: "Sumokėjo viską", diena: "Kurią dieną gavai pinigus?", i: sumokejo, dokumentas: gavau-pinigus}
   - kai: {pabaiga: [teismas, teismas_ginu]}
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: "Laimėjau, bet pinigų dar negavau", diena: "Kurią dieną priimtas sprendimas?", i: laimejau, dokumentas: prasymas-vykdyti}
-      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [bankrotas]}
     klausimas: Ką atsakė administratorius ar „Sodra“?
     atsakymai:
       - {id: laimejau, tekstas: "Mano sumą pripažino, bet pinigų dar nėra", diena: "Kurią dieną tai sužinojai?", i: fondas, dokumentas: paklausimas-del-vykdymo}
       - {id: atsisake, tekstas: Mano sumos nepripažįsta, diena: "Kurią dieną gavai atsakymą?", i: teismas_b, dokumentas: santrauka-teisininkui}
       - {id: tyli, tekstas: Neatsako, diena: "Kurią dieną išsiuntei raštą?", i: teismas_b, dokumentas: santrauka-teisininkui}
+      - {id: atmete, tekstas: Bankroto bylos dar nėra, diena: "Kurią dieną tai sužinojai?", i: komisija, dokumentas: dgk-prasymas}
   - kai: {pabaiga: [teismas_b]}
     klausimas: Kuo tai baigėsi?
     atsakymai:
       - {id: laimejau, tekstas: "Mano sumą pripažino, bet pinigų dar nėra", diena: "Kurią dieną tai sužinojai?", i: fondas, dokumentas: paklausimas-del-vykdymo}
-      - {id: pralaimejau, tekstas: Teismas mano sumos nepripažino, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Teismas mano sumos nepripažino, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: atmete, tekstas: Bankroto bylos dar nėra, diena: "Kurią dieną tai sužinojai?", i: komisija, dokumentas: dgk-prasymas}
 sablonai:
   teismas_ginu:
     sablonas: teismas
@@ -240,6 +253,35 @@ irodymai:
   - {id: kolegos, tekstas: "Užsirašyk kolegų vardus ir telefonus, kol dar dirbate kartu."}
   - {id: vieta, kai: {padetis: [be_sutarties]}, tekstas: "Nufotografuok darbo vietą, drabužius, įrankius, leidimą ar kortelę.", kodel: "Be sutarties tai įrodo, kad tikrai ten dirbai."}
 veiksmai:
+  - id: sumokejo-rasyk
+    kai: {pabaiga: [sumokejo]}
+    kada: siandien
+    tekstas: "Pasitikrink banke, ar gavai visą sumą, ir raštu patvirtink tik ją."
+    dokumentas: gavau-pinigus
+    kur: darbdavys
+  - id: sumokejo-palygink
+    kai: {pabaiga: [sumokejo]}
+    kada: siandien
+    tekstas: "Palygink, kiek gavai ir kiek priklausė: alga, pinigai už atostogas, pinigai už vėlavimą ir išeitinė, jei ji priklausė."
+    kaip: ["Jei trūksta, neatsiimk prašymo ir likusios sumos paprašyk raštu."]
+    teiginiai: [nesumokejo-146-kada]
+  - id: sumokejo-prasymas
+    kai: {pabaiga: [sumokejo]}
+    kada: siandien
+    tekstas: "Jei prašymas jau komisijoje, atsiimk jį tik tada, kai pinigai jau tavo sąskaitoje. Pažadas nėra mokėjimas."
+    kur: dgk
+  - id: sumokejo-saugok
+    kai: {pabaiga: [sumokejo]}
+    kada: savaite
+    tekstas: "Išsaugok banko išrašą, susitarimą ir visą susirašinėjimą."
+  - id: derybos-dgk
+    kai: {pabaiga: [derybos]}
+    kada: savaite
+    iki: [dgk]
+    tekstas: "Kol deriesi, paruošk ir prašymą darbo ginčų komisijai. Pateik jį laiku, net jei darbdavys vis dar žada."
+    praejus: "Vis tiek pateik prašymą darbo ginčų komisijai ir paprašyk terminą atnaujinti."
+    dokumentas: dgk-prasymas
+    kur: dgk
   - id: susirink
     kada: siandien
     tekstas: "Surink įrodymus, kad dirbai ir kiek turėjo mokėti."
@@ -257,7 +299,7 @@ veiksmai:
     teiginiai: [nesumokejo-146-kada]
   - id: dgk
     iki: [dgk]
-    kai: {ne: {padetis: [bankrotas]}}
+    kai: {ne: {pabaiga: [bankrotas]}}
     kada: savaite
     tekstas: "Pateik prašymą darbo ginčų komisijai {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus. Nelauk, kol darbdavys dar kartą pažadės."
     praejus: "Vis tiek pateik prašymą darbo ginčų komisijai. Terminas praėjo, todėl paprašyk jį atnaujinti ir paaiškink, kodėl nespėjai."
@@ -300,7 +342,7 @@ veiksmai:
     kur: vdi
     teiginiai: [nesumokejo-nelegalus-teise, nesumokejo-nelegalus-pranesti, nesumokejo-nelegalus-dgk]
   - id: administratorius
-    kai: {padetis: [bankrotas]}
+    kai: {pabaiga: [bankrotas]}
     kada: siandien
     tekstas: "Sužinok, kas yra įmonės nemokumo administratorius, ir raštu parašyk, kiek tau skolingi."
     kaip: ["Administratoriaus vardo klausk įmonėje, „Sodroje“ arba darbo inspekcijoje.", "Jei įmonė tik sako, kad bankrutuoja, bet bylos nėra, kreipkis į darbo ginčų komisiją."]
@@ -308,7 +350,7 @@ veiksmai:
     kur: sodra
     teiginiai: [nesumokejo-bankrotas-administratorius]
   - id: garantinis
-    kai: {padetis: [bankrotas]}
+    kai: {pabaiga: [bankrotas]}
     kada: savaite
     tekstas: "Paprašyk išmokos iš Garantinio fondo. Ją moka „Sodra“."
     kur: sodra
@@ -316,14 +358,14 @@ veiksmai:
   - id: bankrotas-dgk
     iki: [dgk-b]
     praejus: "Jei teismas bankroto bylos dar neiškėlė, vis tiek kreipkis į darbo ginčų komisiją. Paprašyk atnaujinti praėjusį terminą ir paaiškink priežastį."
-    kai: {padetis: [bankrotas]}
+    kai: {pabaiga: [bankrotas, teismas_b], ne: {atsakas: [atsisake]}}
     kada: savaite
     tekstas: "Jei teismas bankroto bylos dar neiškėlė, kreipkis į darbo ginčų komisiją {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus."
     dokumentas: dgk-prasymas
     kur: dgk
     teiginiai: [nesumokejo-dgk-kaina]
   - id: antstolis
-    kai: {ne: {padetis: [bankrotas]}}
+    kai: {ne: {pabaiga: [bankrotas]}}
     kada: veliau
     tekstas: "Jei komisija liepė sumokėti, o darbdavys nemoka, nešk įsigaliojusį sprendimą antstoliui."
     kur: antstolis
@@ -331,9 +373,26 @@ veiksmai:
 terminai:
   - {id: isigalioja, kito: true, kai: {pabaiga: [vykdyti]}, pavadinimas: Komisijos sprendimas turi įsigalioti, nuo: atsakas_data, teiginys: nesumokejo-dgk-isiteisejimas, praleidus: "Jei į teismą niekas nesikreipė, sprendimas jau turėtų galioti. Pasitikrink komisijoje."}
   - {id: teismas-po, kai: {pabaiga: [teismas]}, pavadinimas: Kreiptis į teismą dėl komisijos sprendimo, nuo: atsakas_data, teiginys: atleido-teismas-terminas, praleidus: "Skambink teisininkui šiandien. Jei vėlavai dėl svarbios priežasties, teismas gali terminą atnaujinti."}
-  - {id: dgk-b, kai: {pabaiga: [bankrotas]}, pavadinimas: "Prašymas darbo ginčų komisijai (jei bankroto bylos dar nėra)", nuo: diena_b, teiginys: nesumokejo-dgk-terminas, praleidus: "Paklausk administratoriaus ir darbo inspekcijos, ką dar gali padaryti. Garantinio fondo išmokos prašyk vis tiek."}
-  - {id: dgk, lieka: [prasyk], kai: {ne: {pabaiga: [bankrotas]}}, pavadinimas: Prašymas darbo ginčų komisijai, nuo: diena, teiginys: nesumokejo-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Dėl vėlesnių mėnesių gal dar nevėlu. Dėl senesnių paprašyk atnaujinti terminą ir paaiškink priežastį."}
+  - {id: dgk-b, kai: {pabaiga: [bankrotas, teismas_b], ne: {atsakas: [atsisake]}}, pavadinimas: "Prašymas darbo ginčų komisijai (jei bankroto bylos dar nėra)", nuo: diena_b, teiginys: nesumokejo-dgk-terminas, praleidus: "Paklausk administratoriaus ir darbo inspekcijos, ką dar gali padaryti. Garantinio fondo išmokos prašyk vis tiek."}
+  - {id: dgk, lieka: [prasyk], kai: {ne: {pabaiga: [bankrotas]}}, pavadinimas: Prašymas darbo ginčų komisijai, nuo: [diena, diena_b], teiginys: nesumokejo-dgk-terminas, praleidus: "Vis tiek rašyk komisijai. Dėl vėlesnių mėnesių gal dar nevėlu. Dėl senesnių paprašyk atnaujinti terminą ir paaiškink priežastį."}
 dokumentai:
+  - id: gavau-pinigus
+    kai: {pabaiga: [sumokejo]}
+    pavadinimas: "Patvirtinimas, kokią sumą gavai"
+    paaiskinimas: "Trumpas raštas darbdaviui: patvirtini tik gautus pinigus ir nieko daugiau."
+    laukai:
+      - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
+      - {id: gauta, etikete: Kada gavai pinigus, tipas: data, is: atsakas_data}
+      - {id: suma, etikete: Kiek gavai (eurais), tipas: suma, pvz: "850"}
+      - {id: uz_ka, etikete: Už ką sumokėjo, pvz: "alga už spalį ir pinigai už atostogas"}
+    gavejas: ["{{darbdavys}} vadovui"]
+    antraste: PATVIRTINIMAS
+    paantraste: DĖL GAUTŲ PINIGŲ
+    pastraipos:
+      - "Patvirtinu, kad {{gauta}} gavau {{suma}}. Už ką: {{uz_ka}}."
+      - "Patvirtinu tik šią sumą. Šis raštas nereiškia, kad atsisakau kitų pinigų, dėl kurių raštu nesusitarėme."
+      - "Jei jūsų skaičiavimas kitoks, prašau jį atsiųsti raštu."
+    kaip_pateikti: ["Siųsk tik tada, kai pinigai jau tavo sąskaitoje.", "Pasilik rašto kopiją ir banko išrašą."]
   - id: reikalavimas
     kai: {pabaiga: [prasyk]}
     pavadinimas: Reikalavimas sumokėti
@@ -375,7 +434,7 @@ dokumentai:
       - {id: pradzia, etikete: Kada pradėjai dirbti, tipas: data}
       - {id: uz_ka, etikete: Už kurį laiką nesumokėjo, pvz: 2026 m. spalį ir lapkritį}
       - {id: suma, etikete: Kiek skolingas (eurais), tipas: suma, pvz: "850"}
-      - {id: turejo, etikete: Kada turėjo sumokėti, tipas: data, is: diena}
+      - {id: turejo, etikete: Kada turėjo sumokėti, tipas: data, is: [diena, diena_b]}
       - {id: darba_rodo, kai: {padetis: [be_sutarties]}, etikete: "Kas rodo, kad tikrai dirbai", tipas: ilgas, pvz: "Žinutės su vadovu, nuotraukos iš statybų, kolega Vardenis.", pagalba: "Be sutarties darbdavys gali sakyti, kad pas jį nedirbai. Todėl tai svarbiausia vieta."}
       - {id: baigesi, kai: {padetis: [isejau]}, etikete: Paskutinė darbo diena, tipas: data}
       - {id: netesybos, kai: {padetis: [isejau]}, etikete: Kiek netesybų susidarė (eurais), tipas: suma, neprivalomas: true, pvz: "1500", pagalba: "Sumą parodys plano skaičiuoklė „Kiek dar priklauso už vėlavimą“."}
@@ -439,7 +498,7 @@ dokumentai:
       - {sarasas: ["Visą nesumokėtą darbo užmokestį su delspinigiais.", "Pinigus už nepanaudotas atostogas.", "Išeitinę išmoką {{str:nesumokejo-56-iseitine}}."]}
     kaip_pateikti: ["Pirma paskambink darbo inspekcijai ir pasitikrink, ar ši priežastis tau tinka.", "Įteik taip, kad liktų įrodymas: el. paštu, registruotu laišku arba su parašu ant kopijos."]
   - id: administratoriui
-    kai: {padetis: [bankrotas]}
+    kai: {pabaiga: [bankrotas]}
     pavadinimas: Reikalavimas nemokumo administratoriui
     paaiskinimas: "Raštas žmogui, kuris tvarko bankrutuojančią įmonę. Be jo Garantinis fondas nemokės."
     laukai:
@@ -462,6 +521,13 @@ dokumentai:
     priedai: [Darbo sutarties kopija, Banko sąskaitos išrašas]
     kaip_pateikti: ["Siųsk el. paštu ir registruotu laišku.", "Paklausk, iki kurios dienos priimami reikalavimai. Ši diena nurodyta teismo nutartyje."]
 telefonai:
+  - id: vdi-sumokejo
+    kai: {pabaiga: [sumokejo]}
+    kam: vdi
+    tikslas: Pasitikrinti, ar sumokėjo viską
+    sakyk: ["Laba diena. Darbdavys sumokėjo pinigus. Noriu pasitikrinti, ar suma teisinga."]
+    klausk: ["Kokios sumos man priklausė?", "Ar priklauso pinigai už vėlavimą?", "Ką daryti su prašymu komisijai?"]
+    uzsirasyk: [Konsultanto vardas, Kiek dar trūksta]
   - id: vdi
     kam: vdi
     tikslas: Nemokama konsultacija dėl nesumokėtos algos
@@ -476,6 +542,7 @@ telefonai:
     klausk: ["Ar įmonei jau iškelta bankroto byla?", "Kas yra administratorius ir kaip jį rasti?", "Kaip pateikti prašymą?"]
     uzsirasyk: [Administratoriaus vardas ir telefonas, Ką reikia pateikti]
 klaidos:
+  - {kai: {pabaiga: [sumokejo]}, tekstas: "Atsiimti prašymą arba pasirašyti „pretenzijų neturiu“, kol visa suma dar negauta."}
   - {tekstas: "Laukti mėnesių mėnesius, nes „tuoj sumokės“. Dėl seniausių algų gali pavėluoti kreiptis.", teiginiai: [nesumokejo-dgk-terminas]}
   - {tekstas: "Rašyti skundą tik darbo inspekcijai. Pinigus priteisia darbo ginčų komisija, ne inspekcija.", teiginiai: [nesumokejo-dgk-ne-vdi-skundas]}
   - {kai: {padetis: [dirbu]}, tekstas: "Nebeiti į darbą, nes nesumokėjo. Sustabdyti darbą galima tik tada, kai visos algos negauni 2 mėnesius ar ilgiau, ir tik įspėjus raštu.", teiginiai: [nesumokejo-50-sustabdymas]}
