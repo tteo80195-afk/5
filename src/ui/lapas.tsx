@@ -43,7 +43,7 @@ export function PlanoLapas({ bylosId }: { bylosId: string }) {
   if (!b || !p) return <NeraEkrano />;
 
   const t = artimiausiasTerminas(p, b);
-  const darbai = [...p.veiksmai.dabar, ...p.veiksmai.siandien, ...p.veiksmai.savaite].filter((v) => !b.atlikta.includes(v.id));
+  const darbai = [...p.veiksmai.dabar, ...p.veiksmai.siandien, ...p.veiksmai.savaite].filter((v) => !b.atlikta.includes(v.id)).sort((x, y) => Number(y.id === p.pirmas) - Number(x.id === p.pirmas));
   const numeriai = [...new Set([...p.telefonai.map((x) => x.kam), ...darbai.flatMap((v) => v.kur ?? [])])].map((id) => duomenys.institucijos[id]!).filter((i) => i.telefonas).slice(0, 3);
   const { vardas, padejejas, padejejo_tel: tel } = b.uz ?? {};
   return (

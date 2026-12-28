@@ -71,39 +71,52 @@ klausimai:
 pabaigos:
   protokolas:
     antraste: "Jei nesutinki, nemokėk pusės baudos ir parašyk paaiškinimą"
+    pirmas: paaiskinimas
     santrauka: "Sumokėjus pusę baudos byla baigiama ir ginčytis nebegalėsi. Jei nemokėsi, lauksi nutarimo, o tada bauda gali būti didesnė. Įvertink, ar verta."
   protokolas_kitas:
     antraste: "Pranešk, kas vairavo automobilį"
+    pirmas: vairavo-kitas
+    skubu_pirmas: vairavo-kitas
     terminas: [vairavo-kitas]
     skubu: "Pranešk dabar, kas vairavo: laikas baigiasi"
     praejo: "Pranešti vis tiek reikia, nors laikas praėjo"
     santrauka: "Tai reikia padaryti {t:bauda-vairavo-kitas-terminas} nuo protokolo išsiuntimo. Pusės baudos nemokėk: sumokėjus byla baigiama."
   protokolas_didele:
     antraste: "Pasverk: pusė mažiausios baudos gali būti pigiausia"
+    pirmas: nemokek
+    skubu_pirmas: nemokek
+    praejo_pirmas: paaiskinimas
     terminas: [puse-iteikta, puse-atsiusta]
     skubu: "Nuspręsk dabar: pusės baudos laikas baigiasi"
     praejo: "Pusės baudos laikas praėjo. Rašyk paaiškinimą ir lauk nutarimo"
     santrauka: "Jei nesumokėsi laiku, gausi nutarimą, o jame bauda gali būti didesnė. Nutarimą galėsi skųsti."
   nutarimas:
     antraste: "Pateik skundą dėl baudos"
+    pirmas: skundas
+    praejo_pirmas: skundas
     terminas: [skundas]
     skubu: "Pateik skundą dabar, laikas baigiasi"
     praejo: "Skundo laikas praėjo, bet dar prašyk jį atnaujinti"
     santrauka: "Skųsti gali {t:bauda-skundas-20d} nuo nutarimo išsiuntimo ar įteikimo. Skundą paduodi per tą įstaigą, kuri skyrė baudą."
   skundas_tyli:
     antraste: "Skundas pateiktas? Sužinok, ar jis pasiekė teismą"
+    pirmas: skundas-kur
     santrauka: "Paskambink įstaigai, kuriai atidavei skundą. Paklausk, ar jį persiuntė teismui ir koks bylos numeris."
   issiaiskink:
-    antraste: "Pirma sužinok, ką tiksliai gavai"
+    antraste: "Prisijunk prie portalo ir sužinok, ką tiksliai gavai"
+    pirmas: prisijunk
     santrauka: "Nuo dokumento rūšies priklauso viskas. Prisijunk prie portalo ir per kelias minutes pamatysi."
   lapelis:
-    antraste: Perskaityk lapelį ir patikrink laiką jame
+    antraste: "Nufotografuok lapelį ir patikrink laiką jame"
+    pirmas: lapelio-foto
     santrauka: "Dažnai spėjus sumokėti stovėjimo mokestį baudos išvengsi. Kiek turi laiko, parašyta lapelyje."
   privati:
     antraste: "Tai ne valstybės bauda. Gali ją ginčyti raštu"
+    pirmas: privati-pretenzija
     santrauka: "Privati įmonė prašo mokesčio pagal savo taisykles. Jei nesutinki, parašyk jai pretenziją."
   privati_gincas:
     antraste: Kreipkis į vartotojų teisių tarnybą
+    pirmas: privati-vvtat
     terminas: [aikstele-vvtat]
     skubu: "Kreipkis į vartotojų teisių tarnybą dabar, laikas baigiasi"
     praejo: "Tarnybos laikas galėjo praeiti. Paskambink ir paklausk"
@@ -112,13 +125,14 @@ pabaigos:
       terminas: aikstele-atsako
       kai: {rasei_aikstelei: [tyli]}
       antraste: "Palauk atsakymo iki {data}"
+      pirmas: privati-laukia
       santrauka: "Įmonė dar turi laiko atsakyti. Jei neatsakys, kreipkis į vartotojų teisių tarnybą."
 eiga:
   - kai: {pabaiga: [protokolas, protokolas_didele, protokolas_kitas]}
     klausimas: Ką atsakė įstaiga?
     atsakymai:
       - {id: atsisake, tekstas: "Nesutiko: gavau nutarimą su bauda", diena: "Kokia data ant nutarimo?", dienai: nutarimo_data, i: nutarimas, irasyk: {ka_gavai: nutarimas, kodel_nutarimas: "=kodel_protokolas"}, dokumentas: skundas}
-      - {id: tyli, tekstas: Nieko neatsakė, diena: "Kurią dieną parašei įstaigai?", antraste: "Tyli? Tikrink, ar neatsirado nutarimo", santrauka: "Kol nutarimo nėra, skųsti dar nėra ko. Kai jį gausi, laikas skųsti bus trumpas.", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: tyli, tekstas: Nieko neatsakė, diena: "Kurią dieną parašei įstaigai?", antraste: "Tyli? Tikrink, ar neatsirado nutarimo", pirmas: lauk-nutarimo, santrauka: "Kol nutarimo nėra, skųsti dar nėra ko. Kai jį gausi, laikas skųsti bus trumpas.", i: istaiga, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [istaiga]}
     klausimas: Kas nutiko toliau?
     atsakymai:
@@ -137,7 +151,7 @@ eiga:
     atsakymai:
       - {id: atsisake, tekstas: "Atsisakė, reikalauja mokėti", diena: "Kurią dieną išsiuntei pretenziją?", dienai: aiksteles_data, i: privati_gincas, irasyk: {rasei_aikstelei: atsisake}, dokumentas: prasymas-vvtat}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei pretenziją?", dienai: aiksteles_data, i: privati_gincas, irasyk: {rasei_aikstelei: tyli}, dokumentas: prasymas-vvtat}
-      - {id: puse, tekstas: Siūlo mokėti mažiau, diena: "Kurią dieną gavai pasiūlymą?", antraste: "Siūlo mažesnį mokestį? Pasverk ir atsakyk raštu", santrauka: "Jei sumokėsi mažesnę sumą, paprašyk raštu patvirtinti, kad daugiau nieko nereikalaus.", dokumentas: atsakymas-aikstelei}
+      - {id: puse, tekstas: Siūlo mokėti mažiau, diena: "Kurią dieną gavai pasiūlymą?", antraste: "Siūlo mažesnį mokestį? Pasverk ir atsakyk raštu", pirmas: aikstele-maziau, santrauka: "Jei sumokėsi mažesnę sumą, paprašyk raštu patvirtinti, kad daugiau nieko nereikalaus.", dokumentas: atsakymas-aikstelei}
   - kai: {pabaiga: [privati_gincas]}
     klausimas: Kuo baigėsi ginčas tarnyboje?
     atsakymai:

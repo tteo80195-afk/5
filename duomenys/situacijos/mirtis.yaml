@@ -45,27 +45,36 @@ pabaigos:
     santrauka: "Mirtį turi patvirtinti medikai. Kitus reikalus galėsi tvarkyti rytoj."
   ligonineje:
     antraste: Paklausk ligoninės dėl mirties dokumento
+    pirmas: liudijimas
     santrauka: "Gydytojas išrašo mirties dokumentą, o mirtį užregistruoja be tavęs. Šiandien užtenka kelių žingsnių."
   neaisku:
     antraste: "Skambink 112 ir daryk, ką sako operatorius"
     santrauka: "Atvyks medikai ir policija. Tai įprasta tvarka, ne įtarimas tau. Jie pasakys, kas toliau."
   uzsienyje:
     antraste: Susisiek su vietos tarnybomis ir pasirūpink dokumentais
+    pirmas: uzsienis-dok
     santrauka: "Mirtį įregistruos ta šalis. Paskui tai reikės įrašyti ir Lietuvoje."
   laidotuves:
     antraste: Pasiimk laidojimo pašalpą ir paprašyk laisvų dienų
+    pirmas: pasalpa
     terminas: [pasalpa]
     skubu: "Prašyk laidojimo pašalpos dabar, laikas baigiasi"
     praejo: "Pašalpos laikas praėjo, bet paklausk savivaldybės"
     santrauka: "Pašalpą moka savivaldybė. Prašyti jos reikia {t:mirtis-pasalpa-terminas} nuo mirties."
   palikimas:
     antraste: "Laiku nueik pas notarą"
+    pirmas: notaras
+    skubu_pirmas: notaras
+    praejo_pirmas: notaras
     terminas: [palikimas]
     skubu: "Eik pas notarą dabar, laikas baigiasi"
     praejo: "Palikimo laikas praėjo. Skambink notarui šiandien"
     santrauka: "Tai reikia padaryti {t:mirtis-palikimas-3-menesiai} nuo mirties. Pas notarą eik, net jei palikimo atsisakai."
   palikimas_skolos:
     antraste: "Pirma sužinok apie skolas, tada eik pas notarą"
+    pirmas: skolu-pazyma
+    skubu_pirmas: notaras-apyrasas
+    praejo_pirmas: notaras-apyrasas
     terminas: [palikimas]
     skubu: "Eik pas notarą dabar, nors dėl skolų dar nežinai"
     praejo: "Palikimo laikas praėjo. Skambink notarui šiandien"

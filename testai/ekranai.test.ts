@@ -47,7 +47,7 @@ describe('pirmi trys darbai', () => {
       const p = plan(s.id, a), v = pirmiDarbai(p, []);
       expect(new Set(v).size).toBe(v.length);
       expect(v.length).toBeLessThanOrEqual(3);
-      if (p.pavojus && !p.padetis.zingsniai.length) expect(v[0]).toBe([...p.veiksmai.dabar, ...p.veiksmai.siandien][0]!.id);
+      if (p.pavojus && !p.padetis.zingsniai.length) expect(v[0]).toBe(p.pirmas ?? [...p.veiksmai.dabar, ...p.veiksmai.siandien][0]!.id);
     }
   });
 });

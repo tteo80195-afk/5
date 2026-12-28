@@ -39,15 +39,18 @@ klausimai:
 pabaigos:
   pareikalauk:
     antraste: "Pareikalauk skolos raštu"
+    pirmas: reikalavimas
     santrauka: "Žinutės „grąžink“ kartais užtenka, bet teismui svarbus aiškus raštas su suma ir diena."
   toliau:
     antraste: "Raštas nepadėjo? Prašyk teismo įsakymo"
+    pirmas: isakymas
     santrauka: "Tai greitesnis ir pigesnis kelias nei ilga byla. Pirma patikrink, ar turi skolininko adresą ir įrodymus."
     kitaip:
       - {kai: {ne: {vieta: [taip]}}, santrauka: "Tai greitesnis ir pigesnis kelias nei ilga byla. Reikia, kad skolininkas gyventų Lietuvoje ir žinotum jo adresą arba darbovietę."}
-    laukia: {terminas: grazinti, kai: {diena: [nesutarta]}, antraste: "Skolininkas dar turi laiko. Pasiruošk kitą žingsnį", santrauka: "Kai grąžinimo diena nesutarta, reikia palaukti. Tuo metu susirink įrodymus."}
+    laukia: {terminas: grazinti, kai: {diena: [nesutarta]}, antraste: "Skolininkas dar turi laiko. Susirink įrodymus", pirmas: irodymai, santrauka: "Kai grąžinimo diena nesutarta, reikia palaukti. Tuo metu susirink įrodymus."}
   palauk:
     antraste: "Skolos diena dar neatėjo. Dabar susitvarkyk įrodymus"
+    pirmas: irodymai
     santrauka: "Reikalauti dar anksti, bet dabar lengviausia gauti raštelį ar patvirtinimą žinute."
 eiga:
   - kai: {pabaiga: [pareikalauk]}
@@ -73,7 +76,7 @@ sablonai:
     laukas: {id: skolininkas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
     lauko_id: skolininkas
     paantraste: DĖL NEGRĄŽINTOS PASKOLOS
-    antraste: "Teismo įsakymas čia netinka. Reikia ieškinio"
+    antraste: "Teismo įsakymas čia netinka. Pasitark dėl ieškinio"
     santrauka: "Trumpasis kelias galimas tik tada, kai skolininkas gyvena Lietuvoje ir žinai, kur. Teisininkas padės surasti adresą ir parašyti ieškinį."
     sprendimo_etikete: Kada raštu pareikalavai skolos
     padaryta: "Raštu pareikalavau skolos. Teismo įsakymas netinka: skolininkas gyvena užsienyje arba nežinau nei jo adreso, nei darbovietės."
@@ -109,7 +112,7 @@ sablonai:
     laukas: {id: skolininkas, etikete: Skolininko vardas ir pavardė, pvz: Vardenis Pavardenis}
     lauko_id: skolininkas
     paantraste: DĖL NEGRĄŽINTOS PASKOLOS
-    antraste: "Paprieštaravo? Dabar reikia ieškinio, laiko mažai"
+    antraste: "Paprieštaravo? Pasitark dėl ieškinio, laiko mažai"
     santrauka: "Prieštaravimas nereiškia, kad pralaimėjai. Bet laiku nepateikus ieškinio teismo įsakymas nustos galioti."
     sprendimo_etikete: Kada gavai teismo laišką
     padaryta: "Raštu pareikalavau skolos ir prašiau teismo įsakymo. Skolininkas pateikė prieštaravimus."

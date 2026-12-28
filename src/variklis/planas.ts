@@ -31,6 +31,8 @@ export interface Planas {
   /** Atsakymai kartu su plano būsena: jų reikia dokumentų sąlygoms. */
   atsakymai: Atsakymai;
   antraste: string;
+  /** Veiksmas, kurį liepia antraštė (jei duomenyse nurodytas). */
+  pirmas: string | undefined;
   santrauka: string;
   pavojus?: string;
   veiksmai: Record<Kada, PlanoVeiksmas[]>;
@@ -174,6 +176,10 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   const kitaip = p.kitaip?.find((x) => tinka(x.kai, atsakymai, p.id));
   const antraste = laukia ? p.laukia!.antraste.replace('{data}', laukiamaIki ? dataZodziais(laukiamaIki) : '')
     : kitaip?.antraste ?? (bukle === 'skubu' || bukle === 'praejo' ? p[bukle] : undefined) ?? p.antraste;
+  // Antraštė ir pirmas darbas imami iš tos pačios vietos: kita antraštė reiškia ir kitą darbą.
+  const pirmas = [(laukia ? p.laukia!.pirmas : kitaip?.antraste ? kitaip.pirmas
+    : (bukle === 'skubu' || bukle === 'praejo') && p[bukle] ? p[`${bukle}_pirmas`] : p.pirmas) ?? []].flat()
+    .find((id) => Object.values(veiksmai).some((x) => x.some((v) => v.id === id)));
   const santrauka = laukia ? p.laukia!.santrauka
     : bukle === 'praejo' && p.praejo ? pagrindinis!.aprasas.praleidus
     : kitaip?.santrauka ?? p.santrauka;
@@ -192,7 +198,7 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
   const dokumentai = s.dokumentai.filter(savas).map(paruosk).sort((a, b) => pirmasRastas(a) - pirmasRastas(b));
 
   return {
-    situacija: s, padetis: pad, irodymai: s.irodymai.filter((x) => tinka(x.kai, isAtsakymu, eik(s, isAtsakymu).dabar.id)), pabaigosId: p.id, bukle, atsakymai, antraste, santrauka: rodyk(santrauka), pavojus,
+    situacija: s, padetis: pad, irodymai: s.irodymai.filter((x) => tinka(x.kai, isAtsakymu, eik(s, isAtsakymu).dabar.id)), pabaigosId: p.id, bukle, atsakymai, antraste, pirmas, santrauka: rodyk(santrauka), pavojus,
     veiksmai, terminai, klaidos, teisininkas,
     dokumentai,
     // Pirmasis raštas nedingsta: jo gali prireikti kaip priedo.
@@ -214,14 +220,18 @@ export const KADA_EILE: Kada[] = ['dabar', 'siandien', 'savaite', 'veliau'];
 
 /**
  * Iki trijų darbų, nuo kurių pradėti. Raštas, kurį šiandien liepia parašyti antraštė, ir darbas, nuo kurio
- * priklauso terminas, tarp jų turi būti visada; pirmas lieka pirmas (dažniausiai tai saugumas ar 112).
+ * priklauso terminas, tarp jų turi būti visada. Pirmas – tas, kurį duomenyse nurodo antraštė (`pirmas`), o jam
+ * atlikus ar nenurodžius lieka įprasta eilė (dažniausiai pradžioje saugumas ar 112).
  */
 export function pirmiDarbai(p: Planas, atlikta: string[]): string[] {
   const visi = KADA_EILE.flatMap((k) => p.veiksmai[k]);
   const like = visi.filter((v) => !atlikta.includes(v.id));
   const r = (like.length ? like : visi).slice(0, 3);
   const rastas = p.padetis.zingsniai.at(-1)?.atsakas.dokumentas;
-  const antras = rastas && like.find((v) => v.dokumentas === rastas);
+  // Kol laukiame kitos pusės, rašto, kurį siųsti dar anksti, pirmo nesiūlome.
+  const antras = rastas && like.find((v) => v.dokumentas === rastas && !(v.palauk && p.bukle === 'laukia'));
+  const liepiamas = like.find((v) => v.id === p.pirmas);
+  if (liepiamas) return [liepiamas, ...(antras && antras !== liepiamas ? [antras] : []), ...r.filter((v) => v !== antras && v !== liepiamas)].slice(0, 3).map((v) => v.id);
   if (antras) return [antras, ...r.filter((v) => v !== antras).slice(0, 2)].map((v) => v.id);
   const rastai = like.filter((v) => v.dokumentas);
   // Antraštė „...parašyk paaiškinimą“ ir darbas „Parašyk paaiškinimą įstaigai“ atpažįstami iš bendros žodžio šaknies.

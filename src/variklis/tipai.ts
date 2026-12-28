@@ -71,18 +71,26 @@ export interface Klausimas {
  */
 export type PlanoBukle = 'yra' | 'skubu' | 'praejo' | 'laukia' | 'nezinoma';
 
+/** Veiksmo id arba keli iš eilės. */
+export type Pirmas = string | string[];
+
 export interface Pabaiga {
   antraste: string;
   santrauka: string;
   /** Svarbiausio termino id. Jei jų keli, imamas pirmas, kuris šiam keliui tinka. */
   terminas?: string[];
+  /** Veiksmas, kurį liepia antraštė: jis plane pirmas. Jei keli, imamas pirmas, kuris šiame plane yra. */
+  pirmas?: Pirmas;
   /** Antraštės pagal termino būseną; nenurodyta – lieka įprasta. */
   skubu?: string;
   praejo?: string;
+  /** Tas pats antraštėms `skubu` ir `praejo`. Nenurodyta – pirmas tas, kurio terminas arčiausiai. */
+  skubu_pirmas?: Pirmas;
+  praejo_pirmas?: Pirmas;
   /** Kol nepraėjo kitos pusės terminas, pirmiausia reikia palaukti. `{data}` – paskutinė jos diena. */
-  laukia?: { terminas: string | string[]; kai?: Salyga; antraste: string; santrauka: string };
+  laukia?: { terminas: string | string[]; kai?: Salyga; antraste: string; santrauka: string; pirmas?: Pirmas };
   /** Ta pati pabaiga, bet pagal suskaičiuotą faktą reikia pasakyti kitaip (pvz., garantija jau baigėsi). */
-  kitaip?: { kai: Salyga; antraste?: string; santrauka: string }[];
+  kitaip?: { kai: Salyga; antraste?: string; santrauka: string; pirmas?: Pirmas }[];
   /** Bylos eigos pabaiga: lieka ir pradinio plano terminai, nes derybos jų nesustabdo. */
   kartu?: boolean;
   /** Etapas iš `sablonai.yaml`: rodomi tik jam skirti veiksmai, raštai ir pokalbiai, bendrieji jau buvo pradiniame plane. */
@@ -104,6 +112,8 @@ export interface EigosAtsakymas {
   irasyk?: Record<string, string>;
   antraste?: string;
   santrauka?: string;
+  /** Veiksmas, kurį liepia antraštė. Nenurodyta – tas, kuriame yra `dokumentas`. */
+  pirmas?: Pirmas;
   /** Antrasis raštas: jį siūlome pirmiausia. */
   dokumentas: string;
 }

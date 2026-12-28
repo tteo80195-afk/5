@@ -42,15 +42,18 @@ klausimai:
 pabaigos:
   prasyk:
     antraste: Šiandien paprašyk pinigų raštu
+    pirmas: prasymas
     terminas: [dgk]
     skubu: "Rašyk darbo ginčų komisijai dabar, laikas baigiasi"
     praejo: "Komisijos laikas praėjo, bet paprašyk jį atnaujinti"
     santrauka: "Dažnai užtenka aiškaus laiško. Jei nesumokės, kreipkis į darbo ginčų komisiją {t:nesumokejo-dgk-terminas} nuo dienos, kai turėjai gauti pinigus."
   bankrotas:
     antraste: Parašyk įmonės nemokumo administratoriui
+    pirmas: administratorius
     santrauka: "Jei bankroto byla jau iškelta, pinigų prašyk administratoriaus ir Garantinio fondo. Jei bylos dar nėra, kreipkis į darbo ginčų komisiją."
   komisija:
     antraste: Kreipkis į darbo ginčų komisiją
+    pirmas: dgk
     terminas: [dgk]
     skubu: "Kreipkis į darbo ginčų komisiją dabar, laikas baigiasi"
     praejo: "Komisijos laikas praėjo, bet paprašyk jį atnaujinti"
@@ -119,7 +122,7 @@ sablonai:
     laukas: {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
     lauko_id: darbdavys
     paantraste: DĖL NESUMOKĖTO DARBO UŽMOKESČIO
-    antraste: "Komisija nepadėjo? Dar gali kreiptis į teismą"
+    antraste: "Komisija nepadėjo? Pasitark su teisininku dėl teismo"
     santrauka: "Laikas skaičiuojamas nuo sprendimo priėmimo dienos. Pasitark su teisininku jau dabar."
     sprendimo_etikete: Kada komisija priėmė sprendimą
     padaryta: "Kreipiausi į darbo ginčų komisiją. Jos sprendimas man netinka."

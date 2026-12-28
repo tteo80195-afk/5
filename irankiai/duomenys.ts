@@ -42,6 +42,12 @@ function isplesk(s: Mazgas, sablonai: Record<string, Mazgas>): Mazgas {
     // Su kuriais atsakymais į šį etapą patenkama: kitiems skirtos eilutės šioje situacijoje nereikalingos.
     const atsakymai = r.eiga.flatMap((e: Mazgas) => e.atsakymai).filter((a: Mazgas) => a.i === id).map((a: Mazgas) => a.id);
     const reikia = (y: Mazgas) => !y.kai?.atsakas || y.kai.atsakas.some((a: string) => atsakymai.includes(a));
+    // Antraštė gali rodyti į kelis veiksmus (pvz., atsisakius ir tylint): lieka tik tie, kurių šiai situacijai reikia.
+    const nereikia = new Set((x.veiksmai ?? []).filter((y: Mazgas) => !reikia(y) || praleista.has(y.id)).map((y: Mazgas) => y.id));
+    for (const y of [r.pabaigos[id], r.pabaigos[id].laukia, ...(r.pabaigos[id].kitaip ?? [])]) for (const k of ['pirmas', 'skubu_pirmas', 'praejo_pirmas']) if (y?.[k]) {
+      const lieka = [y[k]].flat().filter((v: string) => !nereikia.has(v));
+      if (!lieka.length) delete y[k]; else y[k] = lieka.length > 1 ? lieka : lieka[0];
+    }
     for (const d of DALYS) if (x[d]) r[d] = [...r[d], ...x[d].filter((y: Mazgas) => reikia(y) && !praleista.has(y.id)).map((y: Mazgas) => ({ ...y, kai: { ...y.kai, pabaiga: [id] } }))];
   }
   // Tuščias `iki` reiškia, kad situacija termino neturi.

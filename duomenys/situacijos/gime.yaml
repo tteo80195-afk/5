@@ -41,21 +41,25 @@ klausimai:
 pabaigos:
   gime_dirba:
     antraste: "Užregistruok vaiką, tada prašyk išmokų"
+    pirmas: [registruok, registruok-ne]
     terminas: [registracija]
     skubu: "Užregistruok vaiką dabar, laikas baigiasi"
     praejo: "Užregistruok vaiką šiandien, nors laikas jau praėjo"
     santrauka: "Pirmiausia registracija. Tada savivaldybės išmokos ir prašymai darbdaviui bei Sodrai."
   gime_nedirba:
     antraste: "Užregistruok vaiką ir prašyk savivaldybės išmokų"
+    pirmas: [registruok, registruok-ne]
     terminas: [registracija]
     skubu: "Užregistruok vaiką dabar, laikas baigiasi"
     praejo: "Užregistruok vaiką šiandien, nors laikas jau praėjo"
     santrauka: "Net jei nedirbai, priklauso vienkartinė išmoka, vaiko pinigai ir gali priklausyti išmoka vaikui prižiūrėti."
   laukia_mama:
-    antraste: Pasiruošk iš anksto trims dalykams
+    antraste: "Paklausk gydytojo dėl atostogų ir pasitikrink stažą"
+    pirmas: l-pazyma
     santrauka: "Atostogos darbe, Sodros išmoka ir registracijos planas. Kai vaikas gims, čia grįžk dar kartą."
   laukia_tetis:
-    antraste: Suplanuok tėvystės atostogas
+    antraste: "Pasikalbėk su darbdaviu dėl tėvystės atostogų"
+    pirmas: l-darbdavys-t
     santrauka: "Tėčiui priklauso atskiros atostogos. Kai vaikas gims, čia grįžk dar kartą."
 eiga:
   - kai: {pabaiga: [gime_dirba, gime_nedirba]}

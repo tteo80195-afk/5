@@ -29,6 +29,9 @@ export function Antraste({ children, pavadinimas, klase }: { children: Component
 /** Pakeitus tą patį ekraną paspaustas mygtukas dingsta. Kad fokusas nenukristų į puslapio pradžią, jis pereina į antraštę. */
 export const fokusasAntrastei = () => setTimeout(() => { if (!document.activeElement || document.activeElement === document.body) document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }, 50);
 
+/** Sklandus slinkimas tik tiems, kurie judesio neatsisakė. */
+export const slinkimas = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
 /** Data ekranui: skaičius neatskiriamas nuo „m.“ ir „d.“ eilutės lūžyje. */
 export const dataEkranui = (d: string) => dataZodziais(d).replace(/ (?=m\.|d\.|\d)/g, '\u00a0');
 

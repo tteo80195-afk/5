@@ -8,7 +8,7 @@ import { KADA_EILE, pirmiDarbai, type Planas, type PlanoTerminas, type PlanoVeik
 import { arSenas, busenaDabar, likoZodziais, terminoBukle, trukmeZodziais } from '../variklis/terminai.ts';
 import type { Dokumentas, Kada } from '../variklis/tipai.ts';
 import { keisk, keiskByla, useBusena, type Byla } from '../saugykla.ts';
-import { Antraste, atsisiusk, situacija, dataEkranui, artimiausiasTerminas, InstitucijaKortele, KontaktasSpaudai, Saltiniai, TeiginioTekstas, telHref } from './bendra.tsx';
+import { Antraste, atsisiusk, situacija, dataEkranui, artimiausiasTerminas, InstitucijaKortele, KontaktasSpaudai, Saltiniai, TeiginioTekstas, telHref, slinkimas } from './bendra.tsx';
 import { bylosPlanas } from './bylos.tsx';
 import { atleidimoDuomenys } from '../variklis/atleidimas.ts';
 import { AtleidimoSkaiciuokle } from './atleidimas.tsx';
@@ -34,7 +34,7 @@ const slink = (id: string) => (e: Event) => {
   e.preventDefault();
   const el = document.getElementById(id);
   el?.querySelector('details')?.setAttribute('open', '');
-  el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  el?.scrollIntoView({ behavior: slinkimas() });
   el?.focus({ preventScroll: true });
 };
 

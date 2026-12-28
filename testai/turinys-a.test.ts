@@ -13,7 +13,7 @@ describe('sukčiai: bankui jau pranešta', () => {
   it('nebeliepia pranešti iš naujo, prašo pasitikrinti ir siųsti raštą', () => {
     for (const a of <Record<string, string>[]>[{ kas: 'ne_as', kada_ne_as: '2026-12-20', bankas_ne_as: 'laukiu' }, { kas: 'pats', kada_pats: '2026-12-20', bankas_pats: 'laukiu' }]) {
       const p = plan('sukciai', a);
-      expect(p.antraste).toMatch(/^Paklausk banko/);
+      expect(p.antraste).toMatch(/^(Paklausk banko|Pasitikrink, ar kortelė)/);
       expect(ids(p)).not.toContain('skambink-bankui');
       expect(p.telefonai.map((t) => t.id)).toEqual(['bankui-laukiu']);
       expect(p.veiksmai.dabar[0]!.id).toMatch(/^pasitikrink/);

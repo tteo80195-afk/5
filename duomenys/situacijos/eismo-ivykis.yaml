@@ -53,32 +53,40 @@ klausimai:
 pabaigos:
   suzeisti:
     antraste: Skambink 112 dabar
+    pirmas: sos
     santrauka: "Pirma žmonės, tada automobiliai. Lik vietoje ir lauk pagalbos."
   kviesk:
-    antraste: Kviesk policiją ir nejudink automobilių
+    antraste: "Įjunk avarinius žibintus, tada kviesk policiją"
+    pirmas: sustok
     santrauka: "Tokiu atveju deklaracijos neužtenka. Skambink 112 ir lauk pareigūnų."
   deklaracija:
-    antraste: Policijos nereikia. Užpildykite deklaraciją
+    antraste: "Įjunk avarinius žibintus, tada pildykite deklaraciją"
+    pirmas: sustok
     santrauka: "Kai visi sveiki ir sutaria, užtenka deklaracijos telefone. Prieš pasirašant viską perskaityk."
   pranesk:
     antraste: Raštu pranešk draudikui ir pateik pretenziją
+    pirmas: [pranesk, pranesk-neapdraustas, pranesk-pabego]
     terminas: [pranesti]
     skubu: "Pranešk raštu dabar, laikas baigiasi"
     praejo: "Pranešk raštu šiandien, nors laikas jau praėjo"
     kitaip:
-      - {kai: {kaltas: [neapdraustas, pabego], ne: {bukle: [skubu, praejo]}}, antraste: "Raštu pranešk Draudikų biurui ir pateik pretenziją", santrauka: "Biuras padeda, kai kaltininkas neapdraustas arba pabėgo. Pranešti reikia {t:eismo-ivykis-pranesti-nukentejes} nuo įvykio. Neremontuok, kol automobilio neapžiūrėjo."}
+      - {kai: {kaltas: [neapdraustas, pabego], ne: {bukle: [skubu, praejo]}}, antraste: "Raštu pranešk Draudikų biurui ir pateik pretenziją", pirmas: [pranesk-neapdraustas, pranesk-pabego], santrauka: "Biuras padeda, kai kaltininkas neapdraustas arba pabėgo. Pranešti reikia {t:eismo-ivykis-pranesti-nukentejes} nuo įvykio. Neremontuok, kol automobilio neapžiūrėjo."}
     santrauka: "Pranešti reikia {t:eismo-ivykis-pranesti-nukentejes} nuo įvykio. Neremontuok automobilio, kol jo neapžiūrėjo."
   laukiu:
     antraste: "Patikrink, ar pateikei pretenziją raštu"
+    pirmas: [laukiu-pretenzija, laukiu-pretenzija-biuras]
+    praejo_pirmas: [laukiu-pretenzija, laukiu-pretenzija-biuras]
     terminas: [pretenzija]
     skubu: "Pateik pretenziją raštu dabar, laikas baigiasi"
-    praejo: "Laikas pretenzijai praėjo. Pasitark su teisininku"
+    praejo: "Laikas pretenzijai praėjo, bet pateik ją šiandien"
     santrauka: "Pranešti ir paprašyti pinigų yra du skirtingi dalykai. Laikas sumokėti skaičiuojamas nuo pretenzijos."
   gincas:
     antraste: "Nesutik iš karto. Parašyk skundą"
+    pirmas: [skundas, skundas-biurui]
+    praejo_pirmas: [skundas, skundas-biurui]
     terminas: [pretenzija]
     skubu: "Parašyk skundą dabar, pretenzijos laikas baigiasi"
-    praejo: "Laikas pretenzijai praėjo. Pasitark su teisininku"
+    praejo: "Laikas pretenzijai praėjo, bet skundą vis tiek parašyk"
     santrauka: "Paprašyk skaičiavimo ir paaiškinimo raštu. Jei nepadės, kreipsiesi toliau."
   kaltininkas:
     antraste: Pranešk savo draudikui raštu
@@ -144,7 +152,7 @@ sablonai:
     laukas: {id: draudikas, etikete: Kas atsisakė, pvz: Transporto priemonių draudikų biuras}
     lauko_id: draudikas
     paantraste: DĖL ŽALOS PO EISMO ĮVYKIO
-    antraste: "Biuras nenusileidžia? Paruošk santrauką teisininkui"
+    antraste: "Biuras nenusileidžia? Pasitark su teisininku dėl teismo"
     santrauka: "Toliau ginčą spręstų teismas. Teisininkas pasakys, ar verta ir iki kada kreiptis."
     sprendimo_etikete: Kada gavai atsakymą
     padaryta: "Pateikiau Draudikų biurui pretenziją ir skundą. Klausimas neišspręstas."
@@ -180,7 +188,7 @@ sablonai:
     laukas: {id: draudikas, etikete: Draudimo bendrovė, pvz: "UAB „Draudimas“"}
     lauko_id: draudikas
     paantraste: DĖL DRAUDIMO IŠMOKOS PO EISMO ĮVYKIO
-    antraste: "Draudikas nepasiduoda? Paruošk santrauką teisininkui"
+    antraste: "Draudikas nepasiduoda? Pasitark su teisininku dėl teismo"
     santrauka: "Jei ginčijiesi su savo draudiku, gali nemokamai padėti Lietuvos bankas. Jei su kaltininko draudiku, sprendžia teismas."
     sprendimo_etikete: Kada draudikas atsakė arba kada pateikei skundą
     padaryta: "Pateikiau draudikui pretenziją ir skundą. Klausimas neišspręstas."

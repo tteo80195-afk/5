@@ -42,6 +42,7 @@ klausimai:
 pabaigos:
   prasyk:
     antraste: "Registruokis ir prašyk išmokos kuo greičiau"
+    pirmas: registruokis
     terminas: [prasymas]
     skubu: "Prašyk nedarbo išmokos dabar, laikas baigiasi"
     praejo: "Laikas prašyti išmokos galėjo praeiti. Skambink „Sodrai“"
@@ -49,16 +50,20 @@ pabaigos:
     kitaip:
       - kai: {registruota: [ne], kliutis: [taip]}
         antraste: "Pirma paklausk „Sodros“, kada registruotis"
+        pirmas: serga
         santrauka: "Kol gauni kitą išmoką, nedarbo išmokos nemokės. „Sodra“ pasakys, kurią dieną tau geriausia registruotis."
       - kai: {registruota: [taip], ne: {bukle: [skubu, praejo]}}
         antraste: "Pateik prašymą dėl nedarbo išmokos"
+        pirmas: prasymas
         santrauka: "Statusą jau turi. Dabar reikia atskiro prašymo: be jo pinigų nemokės."
   be_stazo:
     antraste: "Registruokis vis tiek ir paklausk apie kitą paramą"
+    pirmas: [registruokis, registruokis-veliau]
     santrauka: "Nedarbo išmokai stažo gali neužtekti. Bet gali gauti pagalbą ieškant darbo ir savivaldybės paramą."
     kitaip:
       - kai: {registruota: [taip]}
         antraste: "Pasitikrink stažą ir paklausk apie kitą paramą"
+        pirmas: stazas
         santrauka: "Nedarbo išmokai stažo gali neužtekti. Bet gali gauti pagalbą ieškant darbo ir savivaldybės paramą."
 eiga:
   - kai: {pabaiga: [prasyk, be_stazo]}

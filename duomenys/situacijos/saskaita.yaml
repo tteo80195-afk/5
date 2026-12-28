@@ -81,31 +81,39 @@ klausimai:
 pabaigos:
   klaida_pirma:
     antraste: "Palygink skaičius ir parašyk įmonei"
+    pirmas: [rodmenys, silumos-palyginimas]
     terminas: [pretenzija]
     skubu: "Parašyk įmonei dabar, laikas baigiasi"
     praejo: "Parašyk įmonei, nors laikas jau praėjo"
     santrauka: "Įmonė turi atsakyti nemokamai {t:saskaita-tiekejas-atsako}. Kol aiškinsitės, sumokėk tą dalį, dėl kurios nesiginčiji."
   klaida_gincas:
     antraste: Kreipkis į energetikos tarybą VERT
+    pirmas: vert
+    praejo_pirmas: vert
     terminas: [vert]
     skubu: "Kreipkis į energetikos tarybą VERT dabar, laikas baigiasi"
-    praejo: "VERT laikas praėjo. Pasitark su teisininku"
+    praejo: "VERT laikas galėjo praeiti, bet vis tiek parašyk"
     santrauka: "Ji sprendžia ginčus su elektros ir šilumos įmonėmis. Kreiptis galima {t:saskaita-vert-terminas} nuo pirmo tavo rašto."
     laukia:
       terminas: atsakymas-g
       kai: {ar_rasei: [tyli]}
       antraste: "Palauk atsakymo iki {data}"
+      pirmas: laukiu-atsakymo
       santrauka: "Įmonė dar turi laiko atsakyti. Kreipimąsi į energetikos tarybą VERT gali pasiruošti jau dabar."
   sunku:
     antraste: Prašyk kompensacijos ir susitark mokėti dalimis
+    pirmas: kompensacija
     santrauka: "Kompensaciją gauna ne tik labai mažas pajamas turintys žmonės. Pasitikrink skaičiuoklėje, tai trunka kelias minutes."
     kitaip:
       - kai: {bustas: [daugiabutis], uz_ka_p: [abu]}
+        antraste: "Susitark dėl elektros, tada prašyk šildymo kompensacijos"
+        pirmas: elektra-pirma
         santrauka: "Šildymo daugiabutyje dėl skolos neatjungs. Bet elektrą ir karštą vandenį atjungti gali, jei pirma įspėja. Todėl pirmiausia tarkis dėl elektros."
       - kai: {bustas: [daugiabutis]}
         santrauka: "Daugiabutyje šildymo dėl skolos neatjungs. Sustabdyti gali tik karštą vandenį, ir apie tai turi raštu įspėti prieš 10 dienų."
   karstas:
     antraste: "Susitark dėl skolos, kol neatjungė karšto vandens"
+    pirmas: skambink-v
     terminas: [vanduo]
     skubu: "Skambink įmonei dabar, kol karšto vandens neatjungė"
     praejo: "Karštą vandenį gali atjungti bet kada. Skambink įmonei dabar"
@@ -115,12 +123,15 @@ pabaigos:
         santrauka: "Nuosavame name gali sustabdyti ir šildymą, todėl nelauk. Apie tai turi raštu įspėti prieš 10 dienų."
   sunku_elektra:
     antraste: Susitark mokėti dalimis ir paklausk apie pigesnę elektrą
+    pirmas: dalimis
     santrauka: "Kuo anksčiau susitarsi, tuo mažiau rizikos, kad atjungs."
   atjungta:
     antraste: "Skambink įmonei ir susitark, kada vėl įjungs"
+    pirmas: skambink-atjungta
     santrauka: "Paprastai reikia sumokėti skolą ir išlaidas už atjungimą bei įjungimą. Jei visko neturi, prašyk savivaldybės pagalbos."
   atjungimas:
     antraste: Skambink įmonei šiandien ir susitark dėl skolos
+    pirmas: skambink
     terminas: [atjungimas]
     skubu: "Skambink įmonei dabar, kol elektros neatjungė"
     praejo: "Elektrą gali atjungti bet kada. Skambink įmonei dabar"
@@ -131,7 +142,7 @@ eiga:
     atsakymai:
       - {id: atsisake, tekstas: "Atsisakė, sako, kad viskas teisinga", diena: "Kurią dieną parašei įmonei?", dienai: rasei_data, i: klaida_gincas, irasyk: {ar_rasei: atsisake}, dokumentas: vert}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną parašei įmonei?", dienai: rasei_data, i: klaida_gincas, irasyk: {ar_rasei: tyli}, dokumentas: vert}
-      - {id: puse, tekstas: Sumažino tik dalį, diena: "Kurią dieną gavai atsakymą?", antraste: "Sumažino per mažai? Parašyk, kas dar neteisinga", santrauka: "Sumažintą dalį priimk, bet raštu nurodyk, ką dar reikia perskaičiuoti. Laikas kreiptis į VERT skaičiuojamas nuo pirmo tavo rašto.", i: paskutinis, dokumentas: antras-rastas}
+      - {id: puse, tekstas: Sumažino tik dalį, diena: "Kurią dieną gavai atsakymą?", antraste: "Sumažino per mažai? Parašyk, kas dar neteisinga", pirmas: paskutinis-rasyk, santrauka: "Sumažintą dalį priimk, bet raštu nurodyk, ką dar reikia perskaičiuoti. Laikas kreiptis į VERT skaičiuojamas nuo pirmo tavo rašto.", i: paskutinis, dokumentas: antras-rastas}
   - kai: {pabaiga: [paskutinis]}
     klausimas: Ką įmonė atsakė į antrą raštą?
     atsakymai:

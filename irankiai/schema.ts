@@ -34,18 +34,21 @@ const klausimas = z.strictObject({
   return k.tipas === 'keli' ? k.i && k.atsakymai?.at(-1)?.id === 'ne' && k.atsakymai.every((a) => !a.i) : !k.i && k.atsakymai?.every((a) => a.i);
 }, 'datai reikia i+riba; pasirinkimui – atsakymų su i; keliems – bendro i ir paskutinio atsakymo „ne“');
 
+const pirmas = z.union([id, z.array(id).min(2)]).optional();
+
 export const situacijaSchema = z.strictObject({
   id, pavadinimas: tekstas, trumpai: tekstas, ikona: tekstas, paieska: z.array(tekstas).min(8), raktai: z.array(tekstas).min(3), pavojus: tekstas.optional(), pavojus_kai: salyga.optional(),
   pradzia: id, klausimai: z.record(id, klausimas), pabaigos: z.record(id, z.strictObject({
     antraste: tekstas, santrauka: tekstas, terminas: z.array(id).min(1).optional(), skubu: tekstas.optional(), praejo: tekstas.optional(),
-    kitaip: z.array(z.strictObject({ kai: salyga, antraste: tekstas.optional(), santrauka: tekstas })).optional(),
+    pirmas, skubu_pirmas: pirmas, praejo_pirmas: pirmas,
+    kitaip: z.array(z.strictObject({ kai: salyga, antraste: tekstas.optional(), santrauka: tekstas, pirmas })).optional(),
     kartu: z.boolean().optional(),
     etapas: z.boolean().optional(),
-    laukia: z.strictObject({ terminas: z.union([id, z.array(id).min(1)]), kai: salyga.optional(), antraste: tekstas, santrauka: tekstas }).optional(),
+    laukia: z.strictObject({ terminas: z.union([id, z.array(id).min(1)]), kai: salyga.optional(), antraste: tekstas, santrauka: tekstas, pirmas }).optional(),
   }).refine((p) => !p.terminas || (p.skubu && p.praejo), 'pabaigai su terminu reikia antraščių skubu ir praejo')),
   eiga: z.array(z.strictObject({ kai: salyga, klausimas: tekstas, atsakymai: z.array(z.strictObject({
     id: z.enum(['atsisake', 'tyli', 'puse', 'atmete', 'sodra']), tekstas, paaiskinimas: tekstas.optional(), diena: tekstas, dienai: id.optional(), i: id.optional(),
-    irasyk: z.record(id, tekstas).optional(), antraste: tekstas.optional(), santrauka: tekstas.optional(), dokumentas: id,
+    irasyk: z.record(id, tekstas).optional(), antraste: tekstas.optional(), santrauka: tekstas.optional(), pirmas, dokumentas: id,
   }).refine((a) => a.i || (a.antraste && a.santrauka), 'be naujos pabaigos reikia naujos antraštės ir santraukos')).min(1) })).default([]),
   irodymai: z.array(z.strictObject({ id, kai: salyga.optional(), tekstas, kodel: tekstas.optional() })).min(3),
   veiksmai: z.array(z.strictObject({
@@ -67,6 +70,15 @@ export const situacijaSchema = z.strictObject({
   })),
   telefonai: z.array(z.strictObject({ id, kai: salyga.optional(), kam: id, tikslas: tekstas, sakyk: z.array(tekstas).min(1), klausk: z.array(tekstas).min(1), uzsirasyk: z.array(tekstas).min(1) })),
   klaidos: z.array(salyginis).min(3), teisininkas: z.array(salyginis).min(1),
+}).superRefine((s, ctx) => {
+  const yra = new Set(s.veiksmai.map((v) => v.id));
+  const tikrink = (path: (string | number)[], x: string | string[] | undefined) => [x ?? []].flat().forEach((v) => { if (!yra.has(v)) ctx.addIssue({ code: 'custom', path, message: `nėra veiksmo „${v}“` }); });
+  for (const [k, p] of Object.entries(s.pabaigos)) {
+    for (const r of ['pirmas', 'skubu_pirmas', 'praejo_pirmas'] as const) tikrink(['pabaigos', k, r], p[r]);
+    tikrink(['pabaigos', k, 'laukia', 'pirmas'], p.laukia?.pirmas);
+    p.kitaip?.forEach((x, n) => tikrink(['pabaigos', k, 'kitaip', n, 'pirmas'], x.pirmas));
+  }
+  s.eiga.forEach((e, i) => e.atsakymai.forEach((a, n) => tikrink(['eiga', i, 'atsakymai', n, 'pirmas'], a.pirmas)));
 });
 
 export const krizesSchema = z.array(z.strictObject({
