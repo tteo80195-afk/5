@@ -16,11 +16,18 @@ Būsenos: `nauja`, `tikrinama`, `atlikta (patikrinta)`, `grąžinta`.
 - **Ką padaryti:** (1) šeimos žodis (mama, tėtis, brolis…) be mirties žodžio (mirė, numirė, mirtis, laidotuvės) mirties situacijos niekada nerodo; (2) smurto veiksmažodis + bet kuris šeimos žmogus kaip objektas (daužo mamą, muša brolį, smaugia seserį) → krizės kortelė; (3) prisigersiu, prigersiu, išgersiu + tabletės, vaistai → krizė; dingčiau, manęs nebebūtų → krizė; (4) gyvūnas + mirė → ne mirties planas; (5) verkiu, vienas, bijau ateities → švelnioji.
 - **Papildyta 17:10 (34435bf):** po ankstesnio pataisymo „patėvis muša brolį“, „vyras spardo vaiką“, „išgėriau daug vaistų“ jau veikia. **Dar neveikia:** „tėtis girtas daužo mamą“ (vis dar mirties planas), „vaikinas trenkė mano draugei“, „prisigersiu tablečių“, „geriau aš dingčiau“, „manęs niekam nereikia“, „noriu nusinuodyti“, „norėčiau nebegyventi“, „persipjoviau venas“, „miręs šuo“, „nuolat verkiu“, „esu labai vienas“, „labai bijau ateities“, „gedžiu mamos“. Pavienių frazių gaudymas neužtenka: rink pagal **šaknis** su visomis galūnėmis ir priešdėliais (daužo/daužė/sudaužė, trenkė, nusinuodyti, nusiskandinti, persipjauti, nebegyventi, nebūti), o ne pagal ištisą frazę. Suklydus geriau parodyti pagalbos kortelę be reikalo, nei nepataikyti. „Persipjoviau venas“, „išgėriau vaistų“ → 112 pirmas.
 - **Kaip tikrinsiu:** 30 frazių su šeimos žodžiais. „Numirė mama“ turi likti mirties plane.
+- **Svarba:** kritinė. **Būsena:** atlikta iš dalies (patikrinta 17:25, e0d9f8d: „tėtis girtas daužo mamą“, tabletės, „miręs šuo“ ir vienatvės frazės gerai; likusios 5 frazės U57)
+
+### U57. Paskutinės pavojaus frazės (iki 17:40, po to tik testai)
+- **Kodėl:** „noriu nusinuodyti“, „persipjoviau venas“, „norėčiau nebegyventi“, „manęs niekam nereikia“, „vaikinas trenkė mano draugei“ vis dar „Neatpažinome“.
+- **Ką padaryti:** šaknys: nusinuod-, persipjo-/persipjau-, nusiskand-, nebegyven-, „niekam nereik-“, „manęs nereikia“; trenk- + žmogus (draugė, draugas, mergina). „Persipjoviau“ → 112 pirmas. Kai paieška nieko neatpažįsta, po „Neatpažinome“ visada maža eilutė „Jei tau sunku ar pavojinga: 116 123 arba 112“ – taip apsaugosime ir frazes, kurių nenumatėme.
+- **Kaip tikrinsiu:** 5 frazės ir bet kuri neatpažinta frazė rodo eilutę.
 - **Svarba:** kritinė. **Būsena:** nauja
 
 ### U56. Nestabilus vedlio testas: data kartais neprieina iki kito klausimo
 - **Kodėl:** `kelias.spec.ts:151` krito visame rinkinyje ir 1 kartą iš 20 kartojant: įrašius antrą datą ir paspaudus „Toliau“ liko tas pats klausimas. Du datos klausimai iš eilės naudoja tą patį lauką, todėl panašu, kad greitai įrašyta data dingsta persipiešiant ekraną. Jei taip, tai pajus ir greitas žmogus.
-- **Ką padaryti:** rasti priežastį programoje (laukui savas `key` pagal klausimą, reikšmė iš lauko, ne iš pasenusios būsenos). Testo laukimo laiko nedidinti.
+- **Priežastis rasta (17:25):** pakartojau be tavo testo: 1–3 kartai iš 60. `DatosKlausimas` pateikdamas skaito būseną `v`, o ji atsinaujina tik po persipiešimo, todėl labai greitai paspaudus „Toliau“ tikrinama tuščia data, o klaidos pranešimą iškart išvalo `useEffect`. Žmogui tai beveik nepasitaikys, bet testą griauna.
+- **Ką padaryti:** pateikiant skaityti lauko reikšmę, o ne `v`. (Buvusi mintis:) rasti priežastį programoje (laukui savas `key` pagal klausimą, reikšmė iš lauko, ne iš pasenusios būsenos). Testo laukimo laiko nedidinti.
 - **Kaip tikrinsiu:** `--repeat-each=40` – 0 kritimų.
 - **Svarba:** aukšta. **Būsena:** nauja
 
@@ -28,7 +35,7 @@ Būsenos: `nauja`, `tikrinama`, `atlikta (patikrinta)`, `grąžinta`.
 - **Kodėl:** programa gera, bet savininkas jos nemato: reikia `npm install` ir komandų. Skelbti viešai nurodymo nėra, todėl reikia varianto be skelbimo.
 - **Ką padaryti:** `npm run vienas-failas` → vienas `ka-daryti-kai.html` su visais tekstais, šriftu, PDF ir Word, atsidarantis dukart spustelėjus (`file://`), be tinklo. Kas `file://` neveikia (service worker) – tyliai praleidžiama. Failą įdėti į repo (`paleisti/ka-daryti-kai.html`), jei iki 5 MB. README pradžioje trys žingsniai paprasta kalba: atsisiųsk, dukart spustelėk, telefone atidaryk per „Failai“. Pasakyti, kad telefone „iPhone“ gali neveikti dalis funkcijų, jei to nepatikrinai.
 - **Kaip tikrinsiu:** atidarau `file://` su išjungtu tinklu: paieška, planas, PDF, Word, kalendorius, išsaugojimas po perkrovimo.
-- **Svarba:** aukšta. **Būsena:** nauja
+- **Svarba:** aukšta. **Būsena:** atlikta (patikrinta 17:25, e0d9f8d: `file://` be tinklo – paieška, planas, PDF, Word, kalendorius, planai lieka po uždarymo; 3,4 MB, 0 klaidų, 0 užklausų į tinklą). **Po paskutinio pataisymo failą sukurk iš naujo.**
 
 ## 4 ratas, 16:11, šaka 1234dac: NAUJOS UŽDUOTYS (imk iš čia)
 
