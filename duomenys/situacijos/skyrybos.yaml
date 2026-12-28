@@ -50,7 +50,7 @@ pabaigos:
     pirmas: k-juodrastis
     santrauka: "Greičiausia, kai abu sutariate dėl visko. Pradėkite nuo susitarimo juodraščio."
     kitaip:
-      - {kai: {metai: [ne]}, antraste: "Susitarėte? Surašykite viską ir palaukite, kol praeis metai", santrauka: "Bendras prašymas priimamas tik tada, kai nuo santuokos praėjo daugiau nei metai. Susitarimo juodraštį paruoškite jau dabar."}
+      - {kai: {metai: [ne]}, antraste: "Susitarėte? Užpildykite juodraštį ir palaukite, kol praeis metai", santrauka: "Bendras prašymas priimamas tik tada, kai nuo santuokos praėjo daugiau nei metai. Susitarimo juodraštį paruoškite jau dabar."}
       - {kai: {vaikai: [ne], skyrium: [taip]}, antraste: "Susitarkite raštu, tada eikite pas notarą", pirmas: k-juodrastis, santrauka: "Greičiausia, kai abu sutariate dėl visko. Pradėkite nuo susitarimo juodraščio."}
   vienas:
     antraste: "Skirtis gali ir be kito sutikimo. Pasitark su teisininku"
