@@ -126,7 +126,12 @@ export function DatosKlausimas({ k, pradine, atsakyk }: { k: Pick<Klausimas, 'ri
     ? [['Šiandien', sand], ['Rytoj', pridekDienu(sand, 1)]]
     : [['Šiandien', sand], ['Vakar', pridekDienu(sand, -1)]];
   return (
-    <form class="datos-forma" noValidate onSubmit={(e) => { e.preventDefault(); const kl = tikrink(v); kl ? setKlaida(kl) : atsakyk(v); }}>
+    <form class="datos-forma" noValidate onSubmit={(e) => {
+      e.preventDefault();
+      // Skaitome patį lauką: labai greitai paspaudus būsena `v` dar gali būti sena.
+      const d = e.currentTarget.querySelector<HTMLInputElement>('input[type=date]')?.value || v, kl = tikrink(d);
+      kl ? setKlaida(kl) : atsakyk(d);
+    }}>
       <div class="mygtukai">
         {greiti.map(([t, d]) => <button key={t} type="button" class="mygtukas antrinis" onClick={() => atsakyk(d)}>{t}</button>)}
       </div>
