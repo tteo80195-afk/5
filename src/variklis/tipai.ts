@@ -27,6 +27,8 @@ export interface Institucija {
   pavadinimas: string;
   ka_daro: string;
   telefonas?: string | null;
+  /** Skelbiamos telefono valandos: `i_iv` – pirmadienis–ketvirtadienis, `v` – penktadienis. */
+  darbo_laikas?: { i_iv: string; v: string; pietus?: string | undefined } | undefined;
   nuoroda?: string | null;
   busena: Busena;
   data: string;
@@ -75,6 +77,8 @@ export interface Pabaiga {
   praejo?: string;
   /** Kol nepraėjo kitos pusės terminas, pirmiausia reikia palaukti. `{data}` – paskutinė jos diena. */
   laukia?: { terminas: string | string[]; kai?: Salyga; antraste: string; santrauka: string };
+  /** Ta pati pabaiga, bet pagal suskaičiuotą faktą reikia pasakyti kitaip (pvz., garantija jau baigėsi). */
+  kitaip?: { kai: Salyga; antraste?: string; santrauka: string }[];
   /** Bylos eigos pabaiga: lieka ir pradinio plano terminai, nes derybos jų nesustabdo. */
   kartu?: boolean;
   /** Etapas iš `sablonai.yaml`: rodomi tik jam skirti veiksmai, raštai ir pokalbiai, bendrieji jau buvo pradiniame plane. */

@@ -2,7 +2,7 @@ id: saskaita
 pavadinimas: Per didelė sąskaita už šildymą ar elektrą
 trumpai: "Klaida sąskaitoje, nėra iš ko mokėti, gresia atjungimas"
 ikona: lempute
-paieska: [per didelė sąskaita, sąskaita už šildymą, sąskaita už elektrą, šildymas brangus, neturiu iš ko sumokėti, didelė sąskaita, šildymo kompensacija, kompensacija už šildymą, atjungs elektrą, išjungė elektrą, skola už elektrą, skola už šildymą, neteisinga sąskaita, skaitiklis rodo neteisingai, komunaliniai mokesčiai, šalta bute, karštas vanduo brangus, per daug priskaičiavo, didelė sąskaita už vandenį, šiluma brangi, radiatorius, dujos brangios, negaliu susimokėti už elektrą, elektra brangi]
+paieska: [per didelė sąskaita, sąskaita už šildymą, sąskaita už elektrą, šildymas brangus, neturiu iš ko sumokėti, didelė sąskaita, šildymo kompensacija, kompensacija už šildymą, atjungs elektrą, atjungs karštą vandenį, atjungs šildymą, išjungė elektrą, skola už elektrą, skola už šildymą, neteisinga sąskaita, skaitiklis rodo neteisingai, komunaliniai mokesčiai, šalta bute, karštas vanduo brangus, per daug priskaičiavo, didelė sąskaita už vandenį, šiluma brangi, radiatorius, dujos brangios, negaliu susimokėti už elektrą, elektra brangi]
 raktai: [sąskaita už, šildymas, elektra, šiluma, skaitiklis, komunaliniai, karštas vanduo, didelė sąskaita, brangiai šildymas]
 pradzia: beda
 klausimai:
@@ -12,6 +12,7 @@ klausimai:
       - {id: klaida, tekstas: "Sąskaita atrodo neteisinga", i: uz_ka}
       - {id: pinigai, tekstas: "Sąskaita teisinga, bet neturiu iš ko mokėti", i: uz_ka_p}
       - {id: atjungs, tekstas: Gavau įspėjimą dėl elektros atjungimo, i: ispejimo_data}
+      - {id: vanduo, tekstas: Gresia karšto vandens atjungimas, paaiskinimas: "Gavau šilumos įmonės įspėjimą", i: bustas_v}
       - {id: atjunge, tekstas: Elektrą jau atjungė, i: parama_a}
   uz_ka:
     klausimas: Už ką sąskaita?
@@ -40,9 +41,25 @@ klausimai:
   uz_ka_p:
     klausimas: Už ką sunkiausia mokėti?
     atsakymai:
-      - {id: sildymas, tekstas: Už šildymą, i: "pabaiga:sunku"}
+      - {id: sildymas, tekstas: Už šildymą, i: bustas}
       - {id: elektra, tekstas: Už elektrą, i: "pabaiga:sunku_elektra"}
-      - {id: abu, tekstas: Už viską, i: "pabaiga:sunku"}
+      - {id: abu, tekstas: Už viską, i: bustas}
+  bustas:
+    klausimas: Kur gyveni?
+    atsakymai:
+      - {id: daugiabutis, tekstas: Daugiabutyje, i: "pabaiga:sunku"}
+      - {id: namas, tekstas: Nuosavame name, i: "pabaiga:sunku"}
+  bustas_v:
+    klausimas: Kur gyveni?
+    atsakymai:
+      - {id: daugiabutis, tekstas: Daugiabutyje, i: ispejimo_data_v}
+      - {id: namas, tekstas: Nuosavame name, i: ispejimo_data_v}
+  ispejimo_data_v:
+    klausimas: Kurią dieną gavai įspėjimą raštu?
+    tipas: data
+    riba: praeitis
+    i: "pabaiga:karstas"
+    nezinau: "pabaiga:karstas"
   ispejimo_data:
     klausimas: Kurią dieną gavai įspėjimą?
     tipas: data
@@ -82,6 +99,18 @@ pabaigos:
   sunku:
     antraste: Prašyk kompensacijos ir susitark mokėti dalimis
     santrauka: "Kompensaciją gauna ne tik labai mažas pajamas turintys žmonės. Pasitikrink skaičiuoklėje, tai trunka kelias minutes."
+    kitaip:
+      - kai: {bustas: [daugiabutis]}
+        santrauka: "Daugiabutyje šildymo dėl skolos neatjungs. Sustabdyti gali tik karštą vandenį, ir apie tai turi raštu įspėti prieš 10 dienų."
+  karstas:
+    antraste: "Susitark dėl skolos, kol neatjungė karšto vandens"
+    terminas: [vanduo]
+    skubu: "Skambink įmonei dabar, kol karšto vandens neatjungė"
+    praejo: "Karštą vandenį gali atjungti bet kada. Skambink įmonei dabar"
+    santrauka: "Daugiabutyje šildymo dėl skolos neatjungs. Karštą vandenį sustabdyti gali tik iš anksto raštu įspėję."
+    kitaip:
+      - kai: {bustas_v: [namas]}
+        santrauka: "Nuosavame name gali sustabdyti ir šildymą, todėl nelauk. Apie tai turi raštu įspėti prieš 10 dienų."
   sunku_elektra:
     antraste: Susitark mokėti dalimis ir paklausk apie pigesnę elektrą
     santrauka: "Kuo anksčiau susitarsi, tuo mažiau rizikos, kad atjungs."
@@ -110,7 +139,7 @@ eiga:
     atsakymai:
       - {id: atsisake, tekstas: "Savivaldybė atsisakė, sako, kad nepriklauso", diena: "Kurią dieną gavai atsisakymą?", i: skundas_lagk, dokumentas: skundas-istaigai}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
-  - kai: {pabaiga: [sunku_elektra, atjungimas, atjungta]}
+  - kai: {pabaiga: [sunku_elektra, atjungimas, atjungta, karstas]}
     klausimas: Ką atsakė įmonė?
     atsakymai:
       - {id: atsisake, tekstas: Nesutiko mokėti dalimis, diena: "Kurią dieną atsisakė?", i: antras_dalimis, dokumentas: antras-rastas}
@@ -151,7 +180,7 @@ sablonai:
     toliau: prašysiu savivaldybės socialinės pagalbos ir kreipsiuosi į Valstybinę energetikos reguliavimo tarybą
     toliau_tau: "skambink savivaldybei dėl socialinės pagalbos ir paklausk energetikos tarybos VERT"
     toliau_kur: savivaldybe
-    toliau_iki: [atjungimas]
+    toliau_iki: [atjungimas, vanduo]
   istaiga:
     tylai: "Jei laikas atsakyti baigėsi, dėl tylėjimo gali skųstis Administracinių ginčų komisijai."
     tylos_teiginiai: [lagk-tyli]
@@ -177,7 +206,7 @@ irodymai:
   - {id: skaitiklis, tekstas: "Šiandien nufotografuok skaitiklį: rodmenis ir jo numerį.", kodel: "Rytoj rodmenys jau bus kiti."}
   - {id: saskaitos, tekstas: "Atsisiųsk šių ir praėjusių metų sąskaitas.", kodel: "Palyginus iškart matyti, kur šuolis."}
   - {id: temperatura, kai: {uz_ka: [sildymas]}, tekstas: "Nufotografuok termometrą kambaryje ryte ir vakare, kelias dienas iš eilės."}
-  - {id: ispejimas, kai: {beda: [atjungs, atjunge]}, tekstas: "Nufotografuok įspėjimą ir voką su data.", kodel: "Data parodo, ar įspėjo laiku."}
+  - {id: ispejimas, kai: {beda: [atjungs, atjunge, vanduo]}, tekstas: "Nufotografuok įspėjimą ir voką su data.", kodel: "Data parodo, ar įspėjo laiku."}
   - {id: mokejimai, tekstas: "Atsisiųsk banko išrašą su visais mokėjimais šiai įmonei."}
   - {id: pokalbiai, tekstas: "Užsirašyk kiekvieno skambučio dieną, laiką ir darbuotojo vardą."}
 veiksmai:
@@ -192,11 +221,14 @@ veiksmai:
   - {id: laukiu-atsakymo, kai: {pabaiga: [klaida_gincas], ar_rasei: [tyli]}, kada: siandien, tekstas: "Patikrink paštą ir šlamšto aplanką, ar įmonė neatsakė. Atsakyti ji turi {t:saskaita-tiekejas-atsako}."}
   - {id: vert, palauk: true, iki: [vert], kai: {pabaiga: [klaida_gincas]}, kada: siandien, tekstas: "Parašyk kreipimąsi į VERT.", kaip: ["Jei ginčijiesi dėl mažesnės nei 20 eurų sumos, VERT gali jo nenagrinėti."], dokumentas: vert, kur: vert, teiginiai: [saskaita-tiekejas-atsako, saskaita-vert-terminas, saskaita-vert-mazos-sumos]}
   - {id: vert-lauk, kai: {pabaiga: [klaida_gincas]}, kada: veliau, tekstas: "Lauk sprendimo. VERT ginčą turi išspręsti {t:saskaita-vert-trukme}. Sudėtingais atvejais gali užtrukti ilgiau.", kur: vert}
-  - {id: skaiciuokle, kai: {pabaiga: [sunku], uz_ka_p: [sildymas, abu]}, kada: siandien, tekstas: "Pasitikrink spis.lt skaičiuoklėje, ar priklauso šildymo kompensacija.", kaip: ["Vertina ir pajamas, ir turtą.", "Jei nuomojiesi, nuomos sutartis turi būti įregistruota."], kur: savivaldybe, teiginiai: [saskaita-kompensacija-skaiciuokle, saskaita-kompensacija-kas]}
-  - {id: kompensacija, kai: {pabaiga: [sunku], uz_ka_p: [sildymas, abu]}, kada: siandien, tekstas: "Paprašyk kompensacijos dabar, kol tebešildo. Vėliau gali gauti mažiau.", kaip: ["Reikės pastarųjų 3 mėnesių pajamų.", "Turint skolą reikia ir susitarimo dėl jos grąžinimo."], dokumentas: savivaldybei, kur: savivaldybe, teiginiai: [saskaita-kompensacija-terminas, saskaita-kompensacija-po-sezono, saskaita-kompensacija-kur, saskaita-kompensacija-kas]}
-  - {id: dalimis, kai: {pabaiga: [sunku, sunku_elektra, atjungimas, atjungta]}, kada: siandien, tekstas: "Paprašyk įmonės leisti mokėti dalimis. Pasiūlyk sumą, kurią tikrai pajėgsi mokėti.", kaip: ["„Ignitis“ klientai skolą už elektrą gali išdalyti 2–4 mėnesiams telefonu ar internetu."], dokumentas: dalimis, kur: tiekejas, teiginiai: [saskaita-ignitis-dalimis]}
+  - {id: sildymo-neatjungs, kai: {pabaiga: [sunku, karstas], ne: [{bustas: [namas]}, {bustas_v: [namas]}, {uz_ka_p: [elektra]}]}, kada: siandien, tekstas: "Nebijok likti be šildymo. Daugiabutyje dėl tavo skolos jo atjungti negali.", kaip: ["Sustabdyti gali tik karštą vandenį tavo bute.", "Apie tai turi raštu įspėti prieš 10 dienų."], teiginiai: [saskaita-daugiabutis-sildymas, saskaita-karstas-ispejimas]}
+  - {id: sildymas-name, kai: {pabaiga: [sunku], bustas: [namas]}, kada: siandien, tekstas: "Pasitikrink, ar negavai įspėjimo. Nuosavame name šilumą dėl skolos sustabdyti gali, bet turi raštu įspėti prieš 10 dienų.", kur: tiekejas, teiginiai: [saskaita-karstas-ispejimas]}
+  - {id: skambink-v, iki: [vanduo], kai: {pabaiga: [karstas]}, kada: dabar, tekstas: "Skambink šilumos įmonei. Paprašyk neatjungti ir pasiūlyk mokėjimo planą.", kaip: ["Įspėjime surask atjungimo dieną ir skolos sumą.", "Paklausk, ar neatjungs, jei šiandien sumokėsi dalį."], kur: tiekejas, teiginiai: [saskaita-karstas-ispejimas]}
+  - {id: skaiciuokle, kai: {pabaiga: [sunku, karstas], ne: {uz_ka_p: [elektra]}}, kada: siandien, tekstas: "Pasitikrink spis.lt skaičiuoklėje, ar priklauso šildymo kompensacija.", kaip: ["Vertina ir pajamas, ir turtą.", "Jei nuomojiesi, nuomos sutartis turi būti įregistruota."], kur: savivaldybe, teiginiai: [saskaita-kompensacija-skaiciuokle, saskaita-kompensacija-kas]}
+  - {id: kompensacija, kai: {pabaiga: [sunku, karstas], ne: {uz_ka_p: [elektra]}}, kada: siandien, tekstas: "Paprašyk kompensacijos dabar, kol tebešildo. Vėliau gali gauti mažiau.", kaip: ["Reikės pastarųjų 3 mėnesių pajamų.", "Turint skolą reikia ir susitarimo dėl jos grąžinimo."], dokumentas: savivaldybei, kur: savivaldybe, teiginiai: [saskaita-kompensacija-terminas, saskaita-kompensacija-po-sezono, saskaita-kompensacija-kur, saskaita-kompensacija-kas]}
+  - {id: dalimis, kai: {pabaiga: [sunku, sunku_elektra, atjungimas, atjungta, karstas]}, kada: siandien, tekstas: "Paprašyk įmonės leisti mokėti dalimis. Pasiūlyk sumą, kurią tikrai pajėgsi mokėti.", kaip: ["„Ignitis“ klientai skolą už elektrą gali išdalyti 2–4 mėnesiams telefonu ar internetu."], dokumentas: dalimis, kur: tiekejas, teiginiai: [saskaita-ignitis-dalimis]}
   - {id: pazeidziamas, kai: {pabaiga: [sunku, sunku_elektra], uz_ka_p: [elektra, abu]}, kada: savaite, tekstas: "Jei gauni socialinę paramą arba turi negalią, paklausk apie pigesnę elektrą pažeidžiamiems žmonėms.", kaip: ["Nuo 2027 metų prie pigesnio tiekimo perkelia tik tau sutikus. Būtinai atsakyk į tiekėjo pranešimą."], kur: tiekejas, teiginiai: [saskaita-pazeidziamas-kas, saskaita-pazeidziamas-kaina-2027, saskaita-pazeidziamas-perejimas-2027]}
-  - {id: socialinis, kai: {pabaiga: [sunku, sunku_elektra, atjungimas, atjungta]}, kada: siandien, tekstas: "Paskambink savivaldybės socialinės paramos skyriui. Paklausk, kokia dar pagalba galima.", kur: savivaldybe}
+  - {id: socialinis, kai: {pabaiga: [sunku, sunku_elektra, atjungimas, atjungta, karstas]}, kada: siandien, tekstas: "Paskambink savivaldybės socialinės paramos skyriui. Paklausk, kokia dar pagalba galima.", kur: savivaldybe}
   - {id: taupyk, kai: {pabaiga: [sunku, sunku_elektra], uz_ka_p: [elektra, abu]}, kada: veliau, tekstas: "Palygink elektros planus ir pasitikrink, kas namie naudoja daugiausia."}
   - {id: skambink, iki: [atjungimas], kai: {pabaiga: [atjungimas]}, kada: dabar, tekstas: "Skambink įmonei. Paprašyk neatjungti ir pasiūlyk mokėjimo planą.", kur: tiekejas, teiginiai: [saskaita-elektra-atjungimas, saskaita-elektra-alternatyvos]}
   - {id: skambink-atjungta, kai: {pabaiga: [atjungta]}, kada: dabar, tekstas: "Skambink įmonei. Paklausk, kiek tiksliai sumokėti ir kurią dieną įjungs.", kaip: ["Patikrink, ar neišjungė visame name. Tada tai gedimas, o ne skola.", "„Ignitis“ klientams, sumokėjusiems viską, elektrą įjungia per 2 darbo dienas."], kur: tiekejas, teiginiai: [saskaita-elektra-ijungimas]}
@@ -212,6 +244,7 @@ terminai:
   - {id: atsakymas-g, kito: true, kai: {pabaiga: [klaida_gincas], ar_rasei: [tyli]}, pavadinimas: Įmonė turi atsakyti, nuo: rasei_data, teiginys: saskaita-tiekejas-atsako, praleidus: "Jei neatsakė, jau gali kreiptis į VERT."}
   - {id: vert, kai: {pabaiga: [klaida_gincas]}, pavadinimas: Kreiptis į VERT, nuo: rasei_data, teiginys: saskaita-vert-terminas, praleidus: "Pasitark su teisininku. Dėl ginčo dar gali būti galima kreiptis į teismą."}
   - {id: atjungimas, kai: {pabaiga: [atjungimas]}, pavadinimas: Susitarti arba sumokėti skolą, nuo: ispejimo_data, teiginys: saskaita-elektra-atjungimas, praleidus: "Skambink įmonei dabar pat. Kol neatjungė, dar gali susitarti.", neperkelti: true}
+  - {id: vanduo, kai: {pabaiga: [karstas]}, pavadinimas: "Susitarti dėl skolos, kol neatjungė karšto vandens", nuo: ispejimo_data_v, teiginys: saskaita-karstas-ispejimas, praleidus: "Skambink įmonei dabar pat. Kol neatjungė, dar gali susitarti.", paaiskinimas: "Anksčiau šios dienos atjungti neturi.", neperkelti: true}
 dokumentai:
   - id: pretenzija
     kai: {pabaiga: [klaida_pirma]}
@@ -261,7 +294,7 @@ dokumentai:
     priedai: [Sąskaitų kopijos, Mano raštas įmonei, {kai: {ne: {ar_rasei: [tyli]}}, tekstas: Įmonės atsakymas}, Skaitiklio nuotraukos]
     kaip_pateikti: ["Paskambink į VERT ir paklausk, kurią formą pildyti.", "Internetu reikia el. parašo arba prisijungimo per valdžios vartus."]
   - id: savivaldybei
-    kai: {pabaiga: [sunku], uz_ka_p: [sildymas, abu]}
+    kai: {pabaiga: [sunku, karstas], ne: {uz_ka_p: [elektra]}}
     pavadinimas: Prašymas dėl šildymo kompensacijos
     paaiskinimas: "Savivaldybė paprašys ir savo formos. Greičiausia per spis.lt."
     laukai:
@@ -282,7 +315,7 @@ dokumentai:
     priedai: [Pajamų dokumentai, Sąskaitos už šildymą kopija]
     kaip_pateikti: ["Pildyk internetu per spis.lt.", "Arba nunešk į savivaldybę ar seniūniją. Ten padės užpildyti formą."]
   - id: dalimis
-    kai: {pabaiga: [sunku, sunku_elektra, atjungimas, atjungta]}
+    kai: {pabaiga: [sunku, sunku_elektra, atjungimas, atjungta, karstas]}
     pavadinimas: Prašymas mokėti dalimis
     paaiskinimas: "Raštas įmonei su tavo pasiūlymu."
     laukai:
@@ -303,18 +336,21 @@ dokumentai:
       - {kai: {pabaiga: [atjungta], parama_a: [taip]}, tekstas: "Gaunu socialinę paramą arba turiu negalią. Prašau patikrinti, ar atjungėte ne penktadienį, savaitgalį, per šventes, prieš jas ar per didelius šalčius {{str:saskaita-elektra-ziema-sventes}}. Jei taip, prašau elektrą įjungti nedelsiant."}
       - {kai: {pabaiga: [atjungta]}, tekstas: "Elektrą jau atjungėte. Prašau pranešti, kiek tiksliai turiu sumokėti ir kurią dieną ją vėl įjungsite."}
       - {kai: {pabaiga: [atjungimas]}, tekstas: "Man pranešėte apie elektros atjungimą. Prašau jos neatjungti, kol svarstote šį prašymą ir kol laikausi plano."}
+      - {kai: {pabaiga: [karstas]}, tekstas: "Gavau įspėjimą dėl karšto vandens ar šilumos tiekimo sustabdymo. Prašau jo nestabdyti, kol svarstote šį prašymą ir kol laikausi plano."}
+      - {kai: {pabaiga: [karstas], bustas_v: [daugiabutis]}, tekstas: "Gyvenu daugiabutyje. Primenu, kad šildymo dėl skolos čia sustabdyti negalima {{str:saskaita-daugiabutis-sildymas}}."}
       - "Prašau atsiųsti skolos skaičiavimą pagal mėnesius. Prašymas mokėti dalimis nereiškia, kad sutinku su klaidomis jame."
       - "Prašau atsakyti raštu."
     kaip_pateikti: ["Pirma paskambink, tada išsiųsk šį raštą.", "Kol negavai sutikimo, mokėk tiek, kiek pasiūlei."]
 telefonai:
   - {id: imonei, kai: {pabaiga: [klaida_pirma, sunku, sunku_elektra]}, kam: tiekejas, tikslas: Skambutis elektros ar šilumos įmonei, sakyk: ["Laba diena. Skambinu dėl sąskaitos. Mano mokėtojo kodas toks.", "Noriu suprasti sumą arba susitarti mokėti dalimis."], klausk: ["Pagal kokius rodmenis apskaičiuota suma?", "Ar galite išdalyti skolą? Keliems mėnesiams?", "Kur siųsti prašymą raštu?"], uzsirasyk: [Su kuo kalbėjai, Ką pažadėjo, Iki kada mokėti]}
   - {id: atjungimo, kai: {pabaiga: [atjungimas]}, kam: tiekejas, tikslas: Skambutis elektros įmonei, sakyk: ["Laba diena. Gavau įspėjimą dėl elektros atjungimo. Prašau neatjungti.", "Mano mokėtojo kodas toks. Galiu mokėti po tiek per mėnesį."], klausk: ["Kurią dieną planuojate atjungti?", "Ar atidėsite, jei šiandien sumokėsiu dalį?", "Kur siųsti prašymą raštu?"], uzsirasyk: [Su kuo kalbėjai, Ką pažadėjo, Iki kada mokėti]}
+  - {id: karsto, kai: {pabaiga: [karstas]}, kam: tiekejas, tikslas: Skambutis šilumos įmonei, sakyk: ["Laba diena. Gavau įspėjimą dėl karšto vandens atjungimo. Prašau neatjungti.", "Mano mokėtojo kodas toks. Galiu mokėti po tiek per mėnesį."], klausk: ["Kurią dieną planuojate atjungti?", "Ar atidėsite, jei šiandien sumokėsiu dalį?", "Kur siųsti prašymą raštu?"], uzsirasyk: [Su kuo kalbėjai, Ką pažadėjo, Iki kada mokėti]}
   - {id: ijungimo, kai: {pabaiga: [atjungta]}, kam: tiekejas, tikslas: Skambutis elektros įmonei, sakyk: ["Laba diena. Man atjungė elektrą. Noriu, kad vėl įjungtų.", "Mano mokėtojo kodas toks."], klausk: ["Kiek tiksliai turiu sumokėti?", "Ar galite įjungti, jei dalį sumokėsiu dabar, o kitą dalimis?", "Kurią dieną įjungsite?"], uzsirasyk: [Su kuo kalbėjai, Tiksli suma, Įjungimo diena]}
   - {id: vertui, kai: {pabaiga: [klaida_gincas]}, kam: vert, tikslas: Skambutis į VERT, sakyk: ["Laba diena. Ginčijuosi su įmone dėl sąskaitos.", "Įmonei rašiau, bet problema neišspręsta."], klausk: ["Ar mano ginčą nagrinėsite jūs?", "Kokią formą pildyti ir ką pridėti?", "Ar tai man ką nors kainuos?"], uzsirasyk: [Su kuo kalbėjai, Reikalingi priedai]}
 klaidos:
   - {tekstas: "Visai nemokėti, kol aiškiniesi. Skola auga, o paslaugą gali sustabdyti.", teiginiai: [saskaita-moketi-gincijant]}
   - {kai: {ne: {pabaiga: [sunku]}}, tekstas: "Susitarti tik žodžiu. Paprašyk, kad patvirtintų raštu arba el. paštu."}
-  - {kai: {pabaiga: [sunku], uz_ka_p: [sildymas, abu]}, tekstas: "Kompensacijos prašyti tik pavasarį. Pavėlavus gali negauti pinigų už dalį žiemos.", teiginiai: [saskaita-kompensacija-po-sezono]}
+  - {kai: {pabaiga: [sunku, karstas], ne: {uz_ka_p: [elektra]}}, tekstas: "Kompensacijos prašyti tik pavasarį. Pavėlavus gali negauti pinigų už dalį žiemos.", teiginiai: [saskaita-kompensacija-po-sezono]}
   - {tekstas: "Savavališkai atjungti radiatorius ar liesti skaitiklio plombas. Už tai gali tekti mokėti daugiau."}
 teisininkas:
   - {tekstas: "Tau priskaičiavo didelę sumą už kelerius praėjusius metus."}

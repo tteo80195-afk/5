@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
 import type { Busena, Institucija, Teiginys } from '../variklis/tipai.ts';
 import { dataZodziais, siandien } from '../variklis/datos.ts';
+import { arDirba, vilniausMinutes } from '../variklis/darbolaikas.ts';
 import { arSenas, busenaDabar, terminoBukle } from '../variklis/terminai.ts';
 import type { Planas } from '../variklis/planas.ts';
 import type { Byla } from '../saugykla.ts';
@@ -73,11 +74,18 @@ export const KontaktasSpaudai = ({ i, vardas }: { i: Institucija; vardas?: boole
   return k.length ? <p class="tik-spaudai">{vardas && 'Kur kreiptis: '}{k.join(', ')}</p> : null;
 };
 
+/** Pagal skelbiamas valandas ir Vilniaus laiką: ar dabar verta skambinti. */
+function DarboLaikas({ l }: { l: NonNullable<Institucija['darbo_laikas']> }) {
+  const x = arDirba(l, siandien(), vilniausMinutes());
+  return <p class={`darbo-laikas tik-ekranui ${x.dirba ? 'dirba' : 'nedirba'}`}><strong>{x.tekstas}</strong></p>;
+}
+
 export function InstitucijaKortele({ i }: { i: Institucija }) {
   return (
     <div class="institucija">
       <p><strong>{i.pavadinimas}</strong><br />{i.ka_daro}</p>
       <KontaktasSpaudai i={i} />
+      {i.telefonas && i.darbo_laikas && <DarboLaikas l={i.darbo_laikas} />}
       <div class="mygtukai">
         {i.telefonas && <a class="mygtukas antrinis" href={telHref(i.telefonas)}><Ikona v="ragelis" />{i.telefonas}</a>}
         {i.nuoroda && <Isorine klase="mygtukas antrinis" href={i.nuoroda}>Atidaryti puslapį</Isorine>}

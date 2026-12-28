@@ -143,14 +143,32 @@
   citata: išieškojimas negali būti nukreipiamas į buities, ūkio, darbo, mokymosi reikmenis ir kitą turtą, kurie būtini skolininko ar jo šeimos pragyvenimui
   pastaba: Pačios nutarties tekstą atsidariau, bet ji cituoja to meto redakciją; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403). Konkretų sąrašą nustato Sprendimų vykdymo instrukcija; jo neperskaičiau.
 - id: antstolis-bustas-riba
-  teiginys: Iš vienintelio būsto išieškoti galima tik tada, kai skola viršija 2030 Eur.
+  teiginys: "Iš vienintelio būsto, kuriame gyveni, išieškoti galima tik tada, kai skola su išlaidomis viršija 10 minimalių algų. Tai 11 530 Eur 2026 metais ir 12 450 Eur 2027 metais."
   aktas: Civilinio proceso kodeksas
-  straipsnis: null
-  nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/9dc74a210be511e88a05839ea3846d8e/transcript
-  busena: nepatikrinta
-  data: *id001
+  straipsnis: 663 str. 3 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.2E7C18F61454/asr
+  busena: is_istraukos
+  data: 2026-12-28
   citata: null
-  pastaba: 2018 m. ir ankstesnių dokumentų duomenys; svarstyta didinti iki 4000 Eur. Kas galioja dabar, nepatvirtinau. Vartotojui nerodyti.
+  pastaba: Projekto vadovas matė kodekso teksto ištrauką, redakcija nuo 2024-07-01 (DUOMENYS/03). Skaičiuojama pagal minimalią algą varžytynių skelbimo dieną. Mes registro neatsidarėme. Seni teismų sprendimai dar mini 2 030 Eur.
+- id: antstolis-bustas-isimtys
+  teiginys: Ši apsauga negalioja, jei būstas įkeistas (hipoteka) arba jo vertė mažesnė už skolą.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 663 str.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.2E7C18F61454/asr
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Pirmą išimtį mini ir teismų sprendimai. Antrą projekto vadovas matė ne valstybės svetainėje (DUOMENYS/03).
+- id: antstolis-bustas-36
+  teiginys: Būsto nelies, jei antstoliui įrodysi, kad skolą iš tavo pajamų galima išskaityti per 36 mėnesius.
+  aktas: Civilinio proceso kodeksas
+  straipsnis: 663 str. 1 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.2E7C18F61454/asr
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Projekto vadovas matė kodekso teksto ištrauką (DUOMENYS/03). Kitam turtui galioja trumpesnis, 12 mėnesių, laikas.
 - id: antstolis-suma-saskaitoje-2026
   teiginys: 'Areštuotoje sąskaitoje turi likti neliečiama suma: 2026 m. ne mažiau kaip 468 Eur per mėnesį.'
   aktas: Civilinio proceso kodeksas

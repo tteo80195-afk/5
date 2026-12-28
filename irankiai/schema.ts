@@ -15,8 +15,10 @@ export const teiginiaiSchema = z.array(z.strictObject({
   pastaba: tekstas.nullish(),
 }).refine((t) => t.busena === 'nepatikrinta' || t.nuoroda, 'patikrintas teiginys privalo turėti nuorodą'));
 
+const laikotarpis = z.string().regex(/^\d{1,2}\.\d{2}–\d{1,2}\.\d{2}$/);
 export const institucijosSchema = z.array(z.strictObject({
   id, pavadinimas: tekstas, ka_daro: tekstas, telefonas: tekstas.nullish(), nuoroda: url.nullish(), busena, data,
+  darbo_laikas: z.strictObject({ i_iv: laikotarpis, v: laikotarpis, pietus: laikotarpis.optional() }).optional(),
 }));
 
 const salyginis = z.strictObject({ kai: salyga.optional(), tekstas, teiginiai: z.array(id).optional() });
@@ -33,6 +35,7 @@ export const situacijaSchema = z.strictObject({
   id, pavadinimas: tekstas, trumpai: tekstas, ikona: tekstas, paieska: z.array(tekstas).min(8), raktai: z.array(tekstas).min(3), pavojus: tekstas.optional(), pavojus_kai: salyga.optional(),
   pradzia: id, klausimai: z.record(id, klausimas), pabaigos: z.record(id, z.strictObject({
     antraste: tekstas, santrauka: tekstas, terminas: z.array(id).min(1).optional(), skubu: tekstas.optional(), praejo: tekstas.optional(),
+    kitaip: z.array(z.strictObject({ kai: salyga, antraste: tekstas.optional(), santrauka: tekstas })).optional(),
     kartu: z.boolean().optional(),
     etapas: z.boolean().optional(),
     laukia: z.strictObject({ terminas: z.union([id, z.array(id).min(1)]), kai: salyga.optional(), antraste: tekstas, santrauka: tekstas }).optional(),

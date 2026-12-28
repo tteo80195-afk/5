@@ -55,6 +55,7 @@ export function suma(r: string): string {
 
 /**
  * Šablono kalba: `{{laukas}}` – įvesta reikšmė; `{{str:teiginio-id}}` – akto ir straipsnio nuoroda.
+ * `{{x36:laukas}}` – mėnesio suma, padauginta iš 36 mėnesių.
  * Nepatikrintas straipsnis į dokumentą nepatenka.
  */
 export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsakymai: Atsakymai, pabaigosId: string,
@@ -73,6 +74,10 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
       const f = atsakymai[raktas];
       if (!f) throw new Error(`${d.id}: nesuskaičiuota „${raktas}“`);
       return tarpas + f;
+    }
+    if (raktas.startsWith('x36:')) {
+      const n = Number(suma(reiksmes[raktas.slice(4)]?.trim() ?? '').replace(/[^\d,]/g, '').replace(',', '.'));
+      return tarpas + (n ? suma(String(Math.round(n * 3600) / 100)) : TUSCIA);
     }
     const laukas = laukai.get(raktas);
     if (!laukas) throw new Error(`${d.id}: nėra lauko „${raktas}“`);

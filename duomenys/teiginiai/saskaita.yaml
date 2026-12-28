@@ -202,15 +202,25 @@
   data: *id001
   citata: null
   pastaba: 'Redakciją nuo 2026-01-01 perskaitė projekto vadovas (DUOMENYS/03). Galioja pažeidžiamiems vartotojams ir patiriantiems energijos nepriteklių. Vėliau 2026 m. įstatymas dar keistas, tų redakcijų nematėme. Ar galioja visiems gyventojams, nepatvirtinome.'
-- id: saskaita-siluma-atjungimas
-  teiginys: Šilumos tiekėjas gali sustabdyti tiekimą, jei sąskaita neapmokėta ilgiau kaip 30 dienų po paskutinės mokėjimo dienos.
+- id: saskaita-daugiabutis-sildymas
+  teiginys: Daugiabutyje dėl tavo skolos šildymo atjungti negali. Sustabdyti gali tik karštą vandenį tavo butui.
   aktas: Šilumos ūkio įstatymas
-  straipsnis: null
+  straipsnis: 14 str. 1 d.
   nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.215352/
-  busena: nepatikrinta
-  data: *id001
-  citata: neapmokėjusiam sąskaitos už šilumą daugiau kaip 30 kalendorinių dienų
-  pastaba: Matyta senos redakcijos tekste, galiojanti nepatikrinta. Termino nerodyti.
+  busena: patikrinta
+  data: 2026-12-28
+  citata: null
+  pastaba: Projekto vadovas perskaitė įstatymo tekstą neoficialioje svetainėje (DUOMENYS/03).
+- id: saskaita-karstas-ispejimas
+  teiginys: Prieš sustabdydama karštą vandenį ar šilumą dėl skolos, įmonė turi tave raštu įspėti prieš 10 dienų.
+  aktas: Šilumos ūkio įstatymas
+  straipsnis: 14 str. 2 d.
+  nuoroda: https://lrs.lt/tais-portal/dokpaieska.showdoc_l?p_id=211524
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: ne vėliau kaip prieš 10 kalendorinių dienų iki numatomos šilumos ir(ar) karšto vandens pristatymo sustabdymo datos įspėti įsiskolinusį vartotoją
+  terminas: {kiek: 10, vienetas: dienos}
+  pastaba: Matyta įstatymo teksto ištrauka paieškoje. Tą patį 10 dienų terminą nurodo projekto vadovas (U29).
 - id: saskaita-skaitiklis-patikra
   teiginys: Jei įtari, kad elektros skaitiklis rodo neteisingai, pranešk ESO ir prašyk patikrinti. Jei skaitiklis pasirodys tvarkingas, patikros išlaidas gali tekti sumokėti tau.
   aktas: null

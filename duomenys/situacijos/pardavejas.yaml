@@ -20,12 +20,12 @@ klausimai:
     atsakymai:
       - {id: negavau, tekstas: Prekės negavau, i: uzsakymo_data}
       - {id: persigalvojau, tekstas: "Persigalvojau, noriu grąžinti", paaiskinimas: "Prekė gera, bet netinka", i: gavimo_data}
-      - {id: brokas, tekstas: Prekė sugedusi arba ne tokia, i: pastebejo_data}
+      - {id: brokas, tekstas: Prekė sugedusi arba ne tokia, i: preke_gauta}
   kas_parduotuveje:
     klausimas: Kas negerai?
     atsakymai:
       - {id: persigalvojau, tekstas: "Persigalvojau, noriu grąžinti", paaiskinimas: "Prekė gera, bet netinka", i: pirkimo_data}
-      - {id: brokas, tekstas: Prekė sugedusi arba ne tokia, i: pastebejo_data}
+      - {id: brokas, tekstas: Prekė sugedusi arba ne tokia, i: preke_gauta}
   kas_paslauga:
     klausimas: Kas negerai?
     atsakymai:
@@ -51,13 +51,20 @@ klausimai:
     riba: praeitis
     i: rasei_parduotuvei
     nezinau: rasei_parduotuvei
+  preke_gauta:
+    klausimas: Kurią dieną gavai prekę?
+    pagalba: "Nuo jos priklauso, ar pardavėjas dar atsako. Užtenka apytikslės datos."
+    tipas: data
+    riba: praeitis
+    i: rasei_brokas
+    nezinau: rasei_brokas
   pastebejo_data:
     klausimas: Kurią dieną pastebėjai gedimą?
     pagalba: Nuo jos skaičiuosime laiką pranešti pardavėjui.
     tipas: data
     riba: praeitis
-    i: rasei_brokas
-    nezinau: rasei_brokas
+    i: "pabaiga:brokas"
+    nezinau: "pabaiga:brokas"
   sutarties_data:
     klausimas: Kurią dieną užsakei paslaugą?
     tipas: data
@@ -88,7 +95,7 @@ klausimai:
   rasei_brokas:
     klausimas: Ar jau rašei pardavėjui apie gedimą?
     atsakymai:
-      - {id: ne, tekstas: "Dar ne arba tik žodžiu", i: "pabaiga:brokas"}
+      - {id: ne, tekstas: "Dar ne arba tik žodžiu", i: pastebejo_data}
       - {id: taip, tekstas: "Taip, raštu", i: rasymo_data}
   rasei_paslauga:
     klausimas: Ar jau rašei įmonei?
@@ -132,6 +139,14 @@ pabaigos:
     skubu: "Parašyk pretenziją dabar: laikas pranešti baigiasi"
     praejo: "Parašyk pretenziją šiandien, nors laikas praėjo"
     santrauka: "Už gedimą atsako pardavėjas, o ne gamintojas. Tai galioja, net jei parduotuvės garantija trumpesnė."
+    kitaip:
+      - kai: {garantija: [antri]}
+        santrauka: "Pardavėjas dar atsako. Bet nuo gavimo praėjo daugiau nei metai, todėl gali tekti įrodyti, kad trūkumas buvo nuo pradžių."
+      - kai: {garantija: [baigesi]}
+        antraste: "Įstatymo garantija baigėsi. Ieškok gamintojo garantijos"
+        santrauka: "Pardavėjas atsako už gedimus, kurie paaiškėjo {t:pardavejas-garantija-2m} nuo gavimo. Gamintojas ar parduotuvė galėjo pažadėti ilgesnę garantiją."
+      - kai: {garantija: [nezinoma]}
+        santrauka: "Pardavėjas atsako už gedimus, kurie paaiškėjo {t:pardavejas-garantija-2m} nuo gavimo. Susirask čekį ar užsakymo laišką ir pasitikrink datą."
   gincas:
     antraste: Kreipkis nemokamos pagalbos dėl ginčo
     terminas: [vvtat]
@@ -398,8 +413,26 @@ veiksmai:
     kada: siandien
     tekstas: "Turėk su savimi prašymą raštu. Tada bus įrodymas, kada kreipeisi."
     dokumentas: pretenzija
+  - id: garantija-gamintojo
+    kai: {pabaiga: [brokas], garantija: [baigesi]}
+    kada: siandien
+    tekstas: "Surask garantijos lapą ar gamintojo puslapį. Pažiūrėk, ar garantija ilgesnė nei 2 metai."
+    kaip: ["Jei garantija galioja, nusiųsk raštą pardavėjui arba gamintojui.", "Jei negalioja, paprašyk įvertinti taisymo kainą. Gal pigiau nei nauja prekė."]
+    dokumentas: pretenzija
+    kur: pardavejas
+    teiginiai: [pardavejas-garantija-2m]
+  - id: garantija-taisyta
+    kai: {pabaiga: [brokas], garantija: [baigesi]}
+    kada: siandien
+    tekstas: "Prisimink, ar šią prekę jau taisė pagal garantiją po 2026 m. liepos 31 d. Tada garantija gali būti 1 metais ilgesnė."
+    teiginiai: [pardavejas-taisymas-plius-1m]
+  - id: garantija-gincas
+    kai: {pabaiga: [gincas], garantija: [baigesi, nezinoma]}
+    kada: siandien
+    tekstas: "Pasitikrink, kada gedimas paaiškėjo. Jei vėliau nei per 2 metus nuo gavimo, be gamintojo garantijos ginčą laimėti sunku."
+    teiginiai: [pardavejas-garantija-2m]
   - id: pretenzija-brokas
-    kai: {pabaiga: [brokas]}
+    kai: {pabaiga: [brokas], ne: {garantija: [baigesi]}}
     kada: siandien
     iki: [pranesti]
     tekstas: "Nusiųsk pardavėjui pretenziją {t:pardavejas-trukumas-pranesti-2m} nuo gedimo pastebėjimo. Rinkis: pataisyti arba pakeisti."
@@ -408,13 +441,19 @@ veiksmai:
     dokumentas: pretenzija
     kur: pardavejas
     teiginiai: [pardavejas-trukumas-pranesti-2m, pardavejas-garantija-2m, pardavejas-garantija-naudotos, pardavejas-trukumas-taisyti-keisti]
+  - id: irodineju-as
+    kai: {pabaiga: [brokas], garantija: [antri]}
+    kada: savaite
+    tekstas: "Jei pardavėjas nesutinka, paprašyk meistro ar eksperto išvados raštu. Ji parodys, kad trūkumas buvo nuo pradžių."
+    kaip: ["Pirma paklausk kainos. Neverta mokėti daugiau, nei verta prekė."]
+    teiginiai: [pardavejas-garantija-prezumpcija-1m]
   - id: irodineja-pardavejas
-    kai: {pabaiga: [brokas]}
+    kai: {pabaiga: [brokas], garantija: [pirmi, nezinoma]}
     kada: savaite
     tekstas: "Jei sako „pats sugadinai“, paprašyk įrodyti. Per pirmus metus tai turi įrodyti pardavėjas."
     teiginiai: [pardavejas-garantija-prezumpcija-1m]
   - id: nepataise
-    kai: {pabaiga: [brokas]}
+    kai: {pabaiga: [brokas], ne: {garantija: [baigesi]}}
     kada: veliau
     tekstas: "Jei per protingą laiką nepataisė ir nepakeitė, prašyk pinigų atgal arba mažesnės kainos."
     teiginiai: [pardavejas-trukumas-kaina-nutraukti, pardavejas-trukumas-grazinimo-islaidos, pardavejas-taisymas-plius-1m]
@@ -508,7 +547,7 @@ terminai:
   - {id: atsakyti, kito: true, kai: {pabaiga: [gincas], atsake: [tyli, pazadejo]}, pavadinimas: Pardavėjas turi atsakyti, nuo: rasymo_data, teiginys: pardavejas-atsakymas-14d, praleidus: "Jei neatsakė, jau gali kreiptis pagalbos."}
   - {id: grazinti-pinigus, kito: true, kai: {pabaiga: [gincas], kas_internetu: [persigalvojau]}, pavadinimas: Pardavėjas turi grąžinti pinigus, nuo: rasymo_data, teiginys: pardavejas-internetu-pinigai-14d, praleidus: "Pardavėjas vėluoja. Pirma pasitikrink, ar jau išsiuntei prekę: kol jos negavo, jis gali pinigų negrąžinti."}
   - {id: atsisakyti-paslaugos, kai: {pabaiga: [atsisakymas_p]}, pavadinimas: Pranešti apie atsisakymą, nuo: sutarties_data, teiginys: pardavejas-paslauga-internetu-14d, praleidus: "Pasitikrink užsakymo laiške, ar tave informavo apie teisę atsisakyti. Jei ne, dar gali spėti."}
-  - {id: pranesti, kai: {pabaiga: [brokas]}, pavadinimas: Pranešti pardavėjui apie gedimą, nuo: pastebejo_data, teiginys: pardavejas-trukumas-pranesti-2m, praleidus: "Vis tiek rašyk šiandien. Kad pavėlavai, turi įrodyti pardavėjas."}
+  - {id: pranesti, kai: {pabaiga: [brokas], ne: {garantija: [baigesi]}}, pavadinimas: Pranešti pardavėjui apie gedimą, nuo: pastebejo_data, teiginys: pardavejas-trukumas-pranesti-2m, praleidus: "Vis tiek rašyk šiandien. Kad pavėlavai, turi įrodyti pardavėjas."}
   - {id: vvtat, kai: {pabaiga: [gincas], ne: {kur: [es]}}, pavadinimas: Kreiptis į vartotojų teisių tarnybą, nuo: rasymo_data, teiginys: pardavejas-vvtat-1m, praleidus: "Tarnyba gali prašymo nebepriimti. Paklausk jos telefonu ir pasitark su teisininku dėl teismo."}
 dokumentai:
   - id: prasymas-bankui
@@ -569,12 +608,13 @@ dokumentai:
       - {id: preke, etikete: Ką pirkai, pvz: Skalbimo mašina}
       - {id: pirkau, etikete: Kada pirkai, tipas: data, is: uzsakymo_data}
       - {id: suma, etikete: Kiek sumokėjai (eurais), tipas: suma, pvz: "349"}
+      - {id: gavau, kai: {pabaiga: [brokas]}, etikete: Kada gavai prekę, tipas: data, is: preke_gauta, neprivalomas: true}
       - {id: pastebejau, kai: {pabaiga: [brokas]}, etikete: Kada pastebėjai gedimą, tipas: data, is: pastebejo_data}
       - {id: problema, kai: {ne: {pabaiga: [parduotuvei, nepristatyta]}}, etikete: Kas negerai, tipas: ilgas, pvz: "Po mėnesio nustojo veikti, nors naudota pagal instrukciją."}
       - {id: pazadas, kai: {pabaiga: [nepristatyta]}, etikete: Kada žadėjo pristatyti, pvz: "iki gruodžio 10 d."}
       - {id: iki, etikete: Iki kurios dienos lauki, tipas: data, pagalba: "Tai tavo pasirinkta diena. Dažnai duodama viena arba dvi savaitės."}
       - id: noras
-        kai: {ne: {pabaiga: [nepristatyta]}}
+        kai: {ne: [{pabaiga: [nepristatyta]}, {garantija: [baigesi]}]}
         etikete: Ko prašai
         tipas: pasirinkimas
         variantai:
@@ -589,10 +629,14 @@ dokumentai:
       - {kai: {ne: {pabaiga: [parduotuvei, nepristatyta]}}, tekstas: "Kas negerai: {{problema}}"}
       - {kai: {pabaiga: [nepristatyta]}, tekstas: "Prekės iki šiol negavau. Pristatyti žadėjote: {{pazadas}}"}
       - {kai: {pabaiga: [parduotuvei]}, tekstas: "Prekė man netiko, noriu ją grąžinti {{str:pardavejas-parduotuveje-14d}}. Ji nenaudota ir nesugadinta."}
-      - {kai: {pabaiga: [brokas]}, tekstas: "Gedimą pastebėjau {{pastebejau}}. Apie jį jums pranešu šiuo raštu {{str:pardavejas-trukumas-pranesti-2m}}."}
-      - {kai: {pabaiga: [brokas]}, tekstas: "Pardavėjas atsako už prekės trūkumus {{str:pardavejas-garantija-2m}}."}
+      - {kai: {pabaiga: [brokas]}, jei: gavau, tekstas: "Prekę gavau {{gavau}}."}
+      - {kai: {pabaiga: [brokas], ne: {garantija: [baigesi]}}, tekstas: "Gedimą pastebėjau {{pastebejau}}. Apie jį jums pranešu šiuo raštu {{str:pardavejas-trukumas-pranesti-2m}}."}
+      - {kai: {pabaiga: [brokas], garantija: [baigesi]}, tekstas: "Gedimą pastebėjau {{pastebejau}}."}
+      - {kai: {pabaiga: [brokas], ne: {garantija: [baigesi]}}, tekstas: "Pardavėjas atsako už prekės trūkumus {{str:pardavejas-garantija-2m}}."}
+      - {kai: {pabaiga: [brokas], garantija: [pirmi]}, tekstas: "Trūkumas paaiškėjo per pirmus metus, todėl laikoma, kad jis buvo jau perduodant prekę {{str:pardavejas-garantija-prezumpcija-1m}}."}
+      - {kai: {garantija: [baigesi]}, tekstas: "Prašau patikrinti, ar šiai prekei galioja gamintojo arba jūsų suteikta ilgesnė garantija. Jei galioja, prašau prekę pagal ją nemokamai sutaisyti."}
       - {kai: {pabaiga: [nepristatyta]}, tekstas: "Prašau prekę pristatyti iki {{iki}}. Tai papildomas laikas. Jei ir tada jos negausiu, sutartį nutrauksiu, o jūs turėsite grąžinti {{suma}}."}
-      - {kai: {ne: {pabaiga: [nepristatyta]}}, tekstas: "Mano prašymas: {{noras}}."}
+      - {kai: {ne: [{pabaiga: [nepristatyta]}, {garantija: [baigesi]}]}, tekstas: "Mano prašymas: {{noras}}."}
       - {kai: {ne: {pabaiga: [nepristatyta]}}, tekstas: "Prašau tai padaryti iki {{iki}} ir atsakyti man raštu."}
       - {kai: {pabaiga: [brokas]}, tekstas: "Jei manote, kad prekę sugadinau aš, prašau tai pagrįsti raštu: kas tikrino, kada ir ką nustatė."}
       - {kai: {pabaiga: [privatus]}, tekstas: "Apie šį trūkumą prieš parduodant man nepasakėte."}
@@ -747,7 +791,7 @@ klaidos:
   - {tekstas: "Išmesti čekį. Jei jo neturi, pabandyk su banko išrašu ar užsakymo laišku."}
   - {kai: {ne: {pabaiga: [privatus, toli, dingo, paslauga, atsisakymas_p], kur: [paslauga]}}, tekstas: "Patikėti, kad dėl gedimo reikia kreiptis į gamintoją. Atsako parduotuvė, kurioje pirkai.", teiginiai: [pardavejas-garantija-2m]}
   - {kai: {pabaiga: [atsisakymas]}, tekstas: "Išsiųsti prekę atgal be jokio laiško. Pirma pranešk, kad atsisakai pirkinio.", teiginiai: [pardavejas-internetu-kaip-pranesti]}
-  - {kai: {pabaiga: [brokas]}, tekstas: "Pastebėti gedimą ir laukti. Pranešk pardavėjui {t:pardavejas-trukumas-pranesti-2m}.", teiginiai: [pardavejas-trukumas-pranesti-2m]}
+  - {kai: {pabaiga: [brokas], ne: {garantija: [baigesi]}}, tekstas: "Pastebėti gedimą ir laukti. Pranešk pardavėjui {t:pardavejas-trukumas-pranesti-2m}.", teiginiai: [pardavejas-trukumas-pranesti-2m]}
   - {kai: {pabaiga: [atsisakymas]}, tekstas: "Patikėti, kad elektronikos ar kosmetikos negrąžina. Internetu pirktai prekei parduotuvės sąrašas negalioja.", teiginiai: [pardavejas-parduotuveje-negrazinamos, pardavejas-internetu-isimtys]}
   - {kai: {pabaiga: [privatus]}, tekstas: "Kitą kartą nemokėk iš anksto nepažįstamam žmogui už daiktą, kurio nematei."}
   - {tekstas: "Grasinti ar įžeidinėti. Toks laiškas vėliau pakenks tau."}

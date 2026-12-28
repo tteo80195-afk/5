@@ -1,3 +1,4 @@
+import { arDirba, vilniausMinutes } from '../src/variklis/darbolaikas.ts';
 import { describe, expect, it } from 'vitest';
 import { ikelkDuomenis } from '../irankiai/duomenys.ts';
 import { sudarykPlana, type Planas } from '../src/variklis/planas.ts';
@@ -165,7 +166,7 @@ describe('U4, U7, U11, U13: pardavėjas', () => {
     expect(p.teiginiai.map((t) => t.id)).not.toContain('pardavejas-kita-es-salis');
   });
   it('apie gedimą pranešti per 2 mėnesius', () => {
-    const b = (d: string, dabar = d) => plan('pardavejas', { kur: 'parduotuveje', kas_parduotuveje: 'brokas', pastebejo_data: d, rasei_brokas: 'ne' }, dabar);
+    const b = (d: string, dabar = d) => plan('pardavejas', { kur: 'parduotuveje', kas_parduotuveje: 'brokas', preke_gauta: 'nezinau', pastebejo_data: d, rasei_brokas: 'ne' }, dabar);
     const data = (p: Planas) => p.terminai.find((t) => t.aprasas.id === 'pranesti')!.rezultatas!.data;
     expect([data(b('2026-12-31')), data(b('2026-10-31'))]).toEqual(['2027-03-01', '2026-12-31']);
     const velu = b('2026-09-01', DABAR);
@@ -435,4 +436,82 @@ describe('U38: skundas dėl įstaigos atsisakymo', () => {
     }
   });
   it('niekur nežadami du mėnesiai skųsti atsisakymą', () => expect(duomenys.teiginiai['lagk-terminas']!.terminas).toEqual({ kiek: 1, vienetas: 'menesiai' }));
+});
+
+describe('U26: gedimas ir garantijos laikas', () => {
+  const b = (gauta: string) => plan('pardavejas', { kur: 'parduotuveje', kas_parduotuveje: 'brokas', preke_gauta: gauta, rasei_brokas: 'ne', pastebejo_data: DABAR });
+  const zodziai = (p: Planas) => [p.antraste, p.santrauka, ...visi(p).flatMap((v) => [v.tekstas, ...(v.kaip ?? [])])].join(' ');
+  it('iki 1 metų įrodinėja pardavėjas', () => {
+    const p = b('2026-06-01');
+    expect(zodziai(p)).toContain('Per pirmus metus tai turi įrodyti pardavėjas');
+    expect(dok(p, 'pretenzija', { gavau: '2026-06-01' }).tekstas).toContain('laikoma, kad jis buvo jau perduodant prekę');
+  });
+  it('nuo 1 iki 2 metų pardavėjas atsako, bet gali tekti įrodyti tau', () => {
+    for (const x of ['2025-06-01', '2024-12-28']) {
+      const p = b(x);
+      expect(p.santrauka, x).toContain('gali tekti įrodyti');
+      expect(visi(p).map((v) => v.id)).toContain('pretenzija-brokas');
+      expect(dok(p, 'pretenzija').tekstas).not.toContain('laikoma, kad');
+    }
+  });
+  it('po 2 metų nežada, kad atsako pardavėjas', () => {
+    for (const x of ['2024-06-01', '2024-12-27']) {
+      const p = b(x), { d, tekstas } = dok(p, 'pretenzija', { gavau: x });
+      expect(p.antraste, x).toContain('Ieškok gamintojo garantijos');
+      expect(p.terminai).toEqual([]);
+      expect(zodziai(p)).toContain('po 2026 m. liepos 31 d.');
+      expect(tekstas).not.toMatch(/Pardavėjas atsako|Mano prašymas/);
+      expect(tekstas).toContain('gamintojo arba jūsų suteikta ilgesnė garantija');
+      expect(d.id).toBe('pretenzija');
+    }
+  });
+});
+
+describe('U29: šildymo daugiabutyje dėl skolos neatjungs', () => {
+  it('daugiabutis ir nuosavas namas skiriasi', () => {
+    const [d, n] = ['daugiabutis', 'namas'].map((bustas) => plan('saskaita', { beda: 'pinigai', uz_ka_p: 'sildymas', bustas })) as [Planas, Planas];
+    expect(d.santrauka).toMatch(/^Daugiabutyje šildymo dėl skolos neatjungs/);
+    expect(visi(d)[0]!.id).toBe('sildymo-neatjungs');
+    expect(n.santrauka).not.toContain('neatjungs');
+    expect(visi(n).map((v) => v.id)).toEqual(expect.arrayContaining(['sildymas-name']));
+  });
+  it('karšto vandens įspėjimas 12-28: ne anksčiau kaip sausio 7 d.', () => {
+    const p = plan('saskaita', { beda: 'vanduo', bustas_v: 'daugiabutis', ispejimo_data_v: DABAR });
+    expect(p.terminai.map((t) => t.rezultatas!.data)).toEqual(['2027-01-07']);
+    expect(dok(p, 'dalimis').tekstas).toMatch(/Prašau jo nestabdyti[\s\S]*Šilumos ūkio įstatymo 14 straipsnio 1 dalis/);
+    expect(plan('saskaita', { beda: 'vanduo', bustas_v: 'namas', ispejimo_data_v: DABAR }).santrauka).toContain('gali sustabdyti ir šildymą');
+  });
+});
+
+describe('U30: vienintelis būstas', () => {
+  const p = (dabar: string) => plan('antstolis', { kas: 'raginimas', rag_data: dabar, sutinki: 'taip' }, dabar);
+  const eil = (x: Planas) => visi(x).find((v) => v.id === 'bustas')!;
+  it('riba pagal metus, su išimtimis ir 36 mėnesiais', () => {
+    expect(eil(p(DABAR)).tekstas.replace(/\u00a0/g, ' ')).toContain('11 530 eurų (2026 metų suma)');
+    expect(eil(p('2027-01-04')).tekstas.replace(/\u00a0/g, ' ')).toContain('12 450 eurų (2027 metų suma)');
+    expect(eil(p(DABAR)).kaip!.join(' ')).toMatch(/įkeistas[\s\S]*mažesnė už skolą[\s\S]*36 mėnesius/);
+    for (const id of ['antstolis-bustas-riba', 'antstolis-bustas-isimtys', 'antstolis-bustas-36']) expect(duomenys.teiginiai[id]!.busena).toBe('is_istraukos');
+  });
+  it('raštas suskaičiuoja 36 mėnesių sumą', () => {
+    expect(dok(p(DABAR), 'bustas', { iskaito: '250,50' }).tekstas.replace(/\u00a0/g, ' ')).toContain('Per 36 mėnesius tai sudaro 9 018,00 Eur.');
+    expect(dok(p(DABAR), 'bustas').tekstas).toContain('tai sudaro ____________.');
+  });
+});
+
+describe('U25: ar įstaiga dabar dirba', () => {
+  const vdi = duomenys.institucijos.vdi!.darbo_laikas!, vvtat = duomenys.institucijos.vvtat!.darbo_laikas!;
+  it.each([
+    ['2026-12-28', '14:30', 'Dabar dirba iki 15.00.'],
+    ['2026-12-28', '16:00', 'Dabar nedirba. Skambink rytoj nuo 9.00.'],
+    ['2026-12-28', '12:30', 'Dabar pietūs. Skambink šiandien nuo 13.00.'],
+    ['2026-12-28', '09:30', 'Dabar dirba iki 12.00, po pietų nuo 13.00 iki 15.00.'],
+    ['2026-12-31', '13:30', 'Dabar dirba iki 14.00. Prieš šventę dirba trumpiau.'],
+    ['2026-12-31', '14:30', 'Dabar nedirba. Skambink sausio 4 d. nuo 9.00.'],
+    ['2027-01-01', '10:00', 'Dabar nedirba. Skambink sausio 4 d. nuo 9.00.'],
+  ])('VDI %s %s', (data, val, tekstas) => {
+    const [h, m] = val.split(':').map(Number) as [number, number];
+    expect(arDirba(vdi, data, h * 60 + m).tekstas).toBe(tekstas);
+  });
+  it('kita įstaiga gruodžio 31 d. dar dirba', () => expect(arDirba(vvtat, '2026-12-31', 14 * 60 + 30)).toEqual({ dirba: true, tekstas: 'Dabar dirba iki 16.00. Prieš šventę dirba trumpiau.' }));
+  it('laikas Vilniaus, ne įrenginio', () => expect(vilniausMinutes(new Date('2026-12-28T12:30:00Z'))).toBe(14 * 60 + 30));
 });

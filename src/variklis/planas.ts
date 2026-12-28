@@ -167,11 +167,12 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
     veiksmai[kada] = pavojus ? [...veiksmai[kada], ...pirmi] : [...pirmi, ...veiksmai[kada]];
   }
 
+  const kitaip = p.kitaip?.find((x) => tinka(x.kai, atsakymai, p.id));
   const antraste = laukiamaIki ? p.laukia!.antraste.replace('{data}', dataZodziais(laukiamaIki))
-    : (bukle === 'skubu' || bukle === 'praejo' ? p[bukle] : undefined) ?? p.antraste;
+    : kitaip?.antraste ?? (bukle === 'skubu' || bukle === 'praejo' ? p[bukle] : undefined) ?? p.antraste;
   const santrauka = laukiamaIki ? p.laukia!.santrauka
     : bukle === 'praejo' && p.praejo ? pagrindinis!.aprasas.praleidus
-    : p.santrauka;
+    : kitaip?.santrauka ?? p.santrauka;
 
   const tekstai = (x: SalyginisTekstas[]) => x.filter(ar).map((k) => {
     k.teiginiai?.forEach((id) => panaudoti.add(id));

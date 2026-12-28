@@ -10,7 +10,7 @@ const SIANDIEN = '2026-12-28';
 const DATA = '2026-12-15';
 
 /** Suskaičiuojami faktai (`src/variklis/faktai.ts`). */
-const FAKTAI: Record<string, string[]> = { atsakas: ['atsisake', 'tyli', 'puse', 'atmete', 'sodra'], atsakas_data: ['nezinau'], ispejo: ['veluota', 'laiku'], gincytina: ['taip', 'ne'], nukelta: ['taip'] };
+const FAKTAI: Record<string, string[]> = { atsakas: ['atsisake', 'tyli', 'puse', 'atmete', 'sodra'], atsakas_data: ['nezinau'], ispejo: ['veluota', 'laiku'], gincytina: ['taip', 'ne'], nukelta: ['taip'], garantija: ['pirmi', 'antri', 'baigesi', 'nezinoma'] };
 
 /** Visi naudotojui rodomi situacijos tekstai. */
 function tekstai(x: unknown, raktas = ''): string[] {
@@ -29,7 +29,10 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
   const keliai = visiKeliai(s, DATA);
   const planai = keliai.map((a) => sudarykPlana(s, a, d, SIANDIEN)!);
   /** Tie patys keliai, kai datos dar tik ateis (pvz., paskutinė darbo diena). */
-  const busimi = visiKeliai(s, '2027-01-15').map((a) => sudarykPlana(s, a, d, SIANDIEN)!);
+  const busimi = [...visiKeliai(s, '2027-01-15'),
+    // Prekė gauta seniai: nuo to priklauso, ar pardavėjas dar atsako.
+    ...(s.klausimai.preke_gauta ? ['2025-06-01', '2024-06-01'].flatMap((x) => keliai.filter((a) => a.preke_gauta).map((a) => ({ ...a, preke_gauta: x }))) : []),
+  ].map((a) => sudarykPlana(s, a, d, SIANDIEN)!);
 
   it('kiekvienas kelias pasiekia pabaigą, be ratų ir aklaviečių', () => {
     expect(keliai.length).toBeGreaterThan(1);

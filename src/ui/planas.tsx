@@ -8,7 +8,7 @@ import type { Planas, PlanoTerminas, PlanoVeiksmas } from '../variklis/planas.ts
 import { arSenas, busenaDabar, likoZodziais, terminoBukle, trukmeZodziais } from '../variklis/terminai.ts';
 import type { Dokumentas, Kada } from '../variklis/tipai.ts';
 import { keisk, keiskByla, useBusena, type Byla } from '../saugykla.ts';
-import { Antraste, atsisiusk, dataEkranui, artimiausiasTerminas, InstitucijaKortele, KontaktasSpaudai, Saltiniai, TeiginioTekstas, telHref } from './bendra.tsx';
+import { Antraste, atsisiusk, situacija, dataEkranui, artimiausiasTerminas, InstitucijaKortele, KontaktasSpaudai, Saltiniai, TeiginioTekstas, telHref } from './bendra.tsx';
 import { bylosPlanas } from './bylos.tsx';
 import { atleidimoDuomenys } from '../variklis/atleidimas.ts';
 import { AtleidimoSkaiciuokle } from './atleidimas.tsx';
@@ -100,7 +100,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
     <div class="siauras">
       <Antraste pavadinimas="Planas pasikeitė">Šį planą reikia sudaryti iš naujo</Antraste>
       <p>Atnaujinome klausimus, todėl seni atsakymai nebetinka.</p>
-      <a class="mygtukas" href={`#/s/${b.situacija}/0`} onClick={() => redaguok(b)}>Atsakyti iš naujo</a>
+      <a class="mygtukas" href={`#/s/${b.situacija}/${eik(situacija(b.situacija)!, b.atsakymai).kelias.length}`} onClick={() => redaguok(b)}>Atsakyti iš naujo</a>
     </div>
   );
   const s = p.situacija;
@@ -129,6 +129,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
             <span>{artimiausias.aprasas.pavadinimas}</span>
             <strong>{artimiausias.rezultatas!.data < siandien() ? 'Buvo iki' : 'Iki'} {dataEkranui(artimiausias.rezultatas!.data)}</strong>
             <span>{likoZodziais(terminoBukle(artimiausias.rezultatas!.data, siandien()).liko)}{artimiausias.gincytina ? '. Abejotina data, pateik šiandien' : busenaDabar(artimiausias.teiginys, siandien()) !== 'patikrinta' && '. Preliminari data, pasitikrink'}</span>
+            {[0, 1].includes(terminoBukle(artimiausias.rezultatas!.data, siandien()).liko) && <span class="suspek"><b>Internetu iki 24.00.</b> Jei neši pats, iki įstaigos darbo pabaigos.</span>}
           </a>
         )}
       </header>

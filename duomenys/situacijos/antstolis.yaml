@@ -2,7 +2,7 @@ id: antstolis
 pavadinimas: Antstolis arba skola
 trumpai: "Raginimas, areštuota sąskaita, išskaitos, skolų įmonė"
 ikona: svarstykles
-paieska: [antstolis, antstolio laiškas, gavau laišką iš antstolio, antstolis areštavo sąskaitą, užblokavo sąskaitą, areštuota sąskaita, nuskaitė pinigus, skola, skolų išieškojimas, skolos, raginimas sumokėti, teismo įsakymas, išskaito iš algos, skolininkas, greitasis kreditas, neturiu iš ko grąžinti skolos, išieškotojai skambina, bankrotas, paskola, negaliu grąžinti paskolos, laiškas iš teismo dėl skolos, nuskaičiuoja nuo atlyginimo]
+paieska: [antstolis, antstolio laiškas, gavau laišką iš antstolio, antstolis areštavo sąskaitą, užblokavo sąskaitą, areštuota sąskaita, nuskaitė pinigus, skola, skolų išieškojimas, skolos, raginimas sumokėti, ar atims butą, atims namą už skolas, teismo įsakymas, išskaito iš algos, skolininkas, greitasis kreditas, neturiu iš ko grąžinti skolos, išieškotojai skambina, bankrotas, paskola, negaliu grąžinti paskolos, laiškas iš teismo dėl skolos, nuskaičiuoja nuo atlyginimo]
 raktai: [antstolis, skola, skolos, kreditas, išieškojimas, bankrotas, teismo įsakymas, areštavo, nuskaičiuoja algos, nuskaičiuoja atlyginimo, turiu skolų, blokuota sąskaita]
 pradzia: kas
 klausimai:
@@ -188,6 +188,14 @@ veiksmai:
   - {id: portalas, kai: {pabaiga: [dalimis, nesutinku, saskaita, alga]}, kada: siandien, tekstas: "Prisijunk prie antstoliai.lt ir pažiūrėk visas savo bylas. Tai nemokama.", kur: antstoliai-lt, teiginiai: [antstolis-inst-portalas]}
   - {id: dalimis, kai: {pabaiga: [dalimis]}, kada: siandien, tekstas: "Paskambink antstoliui ir nusiųsk prašymą mokėti dalimis. Tą patį pasiūlyk tam, kam esi skoloje.", dokumentas: dalimis, kur: antstolis, teiginiai: [antstolis-dalimis-susitarimas]}
   - {id: mokek, iki: [raginimas], praejus: "Raginimo laikas baigėsi. Vis tiek sumokėk tiek, kiek gali, ir pasilik kvitą. Tada paskambink antstoliui.", kai: {pabaiga: [dalimis]}, kada: savaite, tekstas: "Sumokėk tiek, kiek gali, iki raginime nurodytos dienos. Pasilik kvitą.", kaip: ["Jei sumokėsi tik dalį, išlaidos dar gali padidėti."], teiginiai: [antstolis-raginimas-nauda]}
+  - id: bustas
+    kai: {pabaiga: [dalimis, nesutinku, saskaita, alga]}
+    kada: savaite
+    tekstas: "Bijai netekti vienintelio būsto? Kol skola su išlaidomis ne didesnė kaip {f:bustas_riba}, iš jo išieškoti negali."
+    kaip: ["Tai negalioja, jei būstas įkeistas bankui arba jo vertė mažesnė už skolą.", "Jei skola didesnė, parodyk, kad ją išskaitys iš tavo pajamų per 36 mėnesius. Tada būsto irgi nelies.", "Nusiųsk antstoliui raštą su pajamų skaičiavimu."]
+    dokumentas: bustas
+    kur: antstolis
+    teiginiai: [antstolis-bustas-riba, antstolis-bustas-isimtys, antstolis-bustas-36]
   - {id: isdestymas, kai: {pabaiga: [dalimis]}, kada: siandien, tekstas: "Jei skolą priteisė teismas, paklausk teisininko, ar dar gali prašyti teismo leisti mokėti dalimis.", kaip: ["Teismas tai leidžia retai. Prašyti geriausia dar prieš antstoliui pradedant."], kur: teisine-pagalba, teiginiai: [antstolis-isdestymas-teisme]}
   - {id: paklausk, kai: {pabaiga: [nesutinku]}, kada: siandien, tekstas: "Paprašyk antstolio dokumento, pagal kurį jis išieško skolą.", kur: antstolis}
   - {id: skundas, iki: [skundas-r], kai: {pabaiga: [nesutinku]}, kada: siandien, tekstas: "Jei antstolis suklydo, paduok skundą jam pačiam. Kartu prašyk sustabdyti bylą.", kaip: ["Pats skundas išieškojimo nesustabdo.", "Jei antstolis nesutinka, jis pats persiunčia skundą teismui."], dokumentas: skundas, kur: antstolis, teiginiai: [antstolis-skundas-terminas, antstolis-skundas-riba, antstolis-skundas-kam, antstolis-skundas-nestabdo]}
@@ -319,6 +327,32 @@ dokumentai:
       - "Jei išskaityta per daug, prašau permoką grąžinti ir raštu pranešti mano darbdaviui teisingą dydį."
     priedai: [Algos lapelis, {kai: {vaikai: [taip]}, tekstas: Vaikų gimimo ar išlaikymo dokumentai}]
     kaip_pateikti: ["Siųsk antstolio el. paštu, kuris nurodytas laiške.", "Kopiją duok savo buhalterijai."]
+  - id: bustas
+    kai: {pabaiga: [dalimis, nesutinku, saskaita, alga]}
+    pavadinimas: Prašymas nelieti vienintelio būsto
+    paaiskinimas: "Raštas antstoliui su tavo pajamų skaičiavimu."
+    laukai:
+      - {id: antstolis, etikete: Antstolio vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: byla, etikete: Bylos numeris (iš laiško), pvz: "0000/26/00000"}
+      - {id: skola, etikete: Skola su išlaidomis (eurais), tipas: suma, pvz: "8000"}
+      - {id: bustas, etikete: Vienintelio būsto adresas, pvz: "Gatvės g. 1-2, Miestas"}
+      - {id: pajamos, etikete: Mėnesio pajamos į rankas (eurais), tipas: suma, pvz: "1000"}
+      - {id: iskaito, etikete: Kiek per mėnesį galima išskaityti (eurais), tipas: suma, pvz: "250", pagalba: "Kiek išskaito dabar, matyti algos lapelyje. Gali siūlyti ir daugiau. Per 36 mėnesius suskaičiuosime už tave."}
+    gavejas: ["Antstolis (-ė) {{antstolis}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL IŠIEŠKOJIMO IŠ VIENINTELIO BŪSTO
+    pastraipos:
+      - "Vykdomosios bylos numeris: {{byla}}. Skola su išlaidomis: {{skola}}."
+      - "Vienintelis mano būstas yra šiuo adresu: {{bustas}}. Jame gyvenu."
+      - "Mano mėnesio pajamos į rankas yra {{pajamos}}. Iš jų kas mėnesį galima išskaityti {{iskaito}}. Per 36 mėnesius tai sudaro {{x36:iskaito}}."
+      - "Prašau:"
+      - sarasas:
+          - "Iš šio būsto neišieškoti, jei skola su išlaidomis neviršija 10 minimalių mėnesinių algų {{str:antstolis-bustas-riba}}."
+          - "Jei skola didesnė, įvertinti, kad ją galima išieškoti iš mano pajamų per 36 mėnesius {{str:antstolis-bustas-36}}."
+          - "Raštu nurodyti, kiek sudaro skola, palūkanos ir vykdymo išlaidos."
+      - "Šis prašymas nereiškia, kad sutinku su skolos dydžiu."
+    priedai: [Pajamų dokumentai, Dokumentai apie būstą]
+    kaip_pateikti: ["Siųsk antstolio el. paštu, kuris nurodytas laiške.", "Jei būstas įkeistas arba skola didelė, pirma pasitark su teisininku."]
   - id: priestaravimai
     kai: {pabaiga: [isakymas]}
     pavadinimas: Prieštaravimai dėl teismo įsakymo
