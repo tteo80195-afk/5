@@ -321,6 +321,8 @@ sablonai:
     toliau_teiginiai: [pardavejas-kita-es-salis]
   vvtat_vykdyti:
     sablonas: ivykdyk
+    dienos_etikete: Kada priimtas sprendimas
+    dienos_sakinys: "Sprendimas priimtas {{atsakas_data}}."
     inst: pardavejas
     lauko_id: pardavejas
     laukas: {id: pardavejas, etikete: Pardavėjo vardas ar pavadinimas, pvz: "UAB „Parduotuvė“"}
@@ -350,6 +352,8 @@ sablonai:
     laukas: {id: pardavejas, etikete: Pardavėjo vardas ar pavadinimas, pvz: "UAB „Parduotuvė“"}
   laimejau_es:
     sablonas: ivykdyk
+    dienos_etikete: Kada priimtas sprendimas
+    dienos_sakinys: "Sprendimas priimtas {{atsakas_data}}."
     antraste: "Laimėjai. Paprašyk pardavėjo sumokėti raštu"
     inst: pardavejas
     lauko_id: pardavejas
@@ -385,9 +389,10 @@ sablonai:
     toliau_teiginiai: [sukciai-lb-gincas-nemokamai, sukciai-lb-gincas-terminas, pardavejas-chargeback]
   bankas_ne:
     sablonas: pralaimejau
+    praleisk: [terminas]
     laukas: {id: bankas, etikete: Tavo banko pavadinimas, pvz: "AB „Bankas“"}
     lauko_id: bankas
-    antraste: "Bankas negrąžina? Pasverk, ar verta tęsti"
+    antraste: "Bankas negrąžina? Skambink Lietuvos bankui ir pasverk, ar tęsti"
     santrauka: "Lietuvos bankas ginčus su banku nagrinėja nemokamai, bet kortelės mokėjimo grąžinimas nėra įstatymo garantija. Į teismą dėl mažos sumos eiti dažnai neverta."
     kainos: ["Kreiptis į Lietuvos banką nieko nekainuoja.", "Prieš teismą paklausk teisininko, koks būtų mokestis ir ką mokėtum pralaimėjimo atveju.", "Palygink su suma, kurią sumokėjai."]
     kainos_teiginiai: [sukciai-lb-gincas-nemokamai, pardavejas-chargeback]
@@ -457,6 +462,7 @@ sablonai:
     prasau_pvz: "Atgauti 420 eurų."
   teismas_byla:
     sablonas: teismas
+    klausimai: ["Iki kada ir kaip turiu atsakyti teismui?", "Ką pridėti prie atsakymo, kad liktų galioti man palankus sprendimas?", "Kiek gali tekti sumokėti, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?"]
     laukas: {id: pardavejas, etikete: Pardavėjo pavadinimas, pvz: "UAB „Parduotuvė“"}
     lauko_id: pardavejas
     paantraste: DĖL GINČO, KURĮ PARDAVĖJAS PERDAVĖ TEISMUI
@@ -506,6 +512,13 @@ irodymai:
   - {id: brokas, kai: {pabaiga: [brokas, gincas, privatus, toli, parduotuvei]}, tekstas: "Nufilmuok, kas prekei negerai. Nufotografuok pakuotę ir gamyklinį numerį.", kodel: "Atidavus prekę taisyti, to nebepadarysi."}
   - {id: pakuote, tekstas: "Neišmesk pakuotės ir visų dalių, kol ginčas nebaigtas."}
 veiksmai:
+  - id: bankas-lb
+    kai: {pabaiga: [bankas_ne]}
+    kada: siandien
+    tekstas: "Paskambink į Lietuvos banką. Paklausk, ar priims tavo ginčą su banku ir kokių dokumentų reikia."
+    kaip: ["Turėk po ranka abu savo raštus bankui ir banko atsakymus."]
+    kur: lietuvos-bankas
+    teiginiai: [sukciai-lb-gincas-nemokamai, sukciai-lb-gincas-terminas]
   - id: vvtat-antstolis
     kai: {pabaiga: [laimejau_vvtat]}
     kada: savaite

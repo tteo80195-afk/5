@@ -738,6 +738,8 @@ ivykdyk:
     galia_teiginiai: []
     neivykde_teiginiai: []
     paantraste: DĖL SPRENDIMO ĮVYKDYMO
+    dienos_etikete: Kada gavai sprendimą
+    dienos_sakinys: "Sprendimą gavau {{atsakas_data}}."
     ko_prasau: "Pervesti {{suma}} į sąskaitą {{saskaita}}."
   pabaiga:
     antraste: "[[antraste]]"
@@ -768,7 +770,7 @@ ivykdyk:
       paaiskinimas: "Raštas kitai pusei, kai sprendimas tavo naudai, bet niekas nepasikeitė."
       laukai:
         - "[[laukas]]"
-        - {id: atsakas_data, etikete: Kada priimtas ar gautas sprendimas, tipas: data, is: atsakas_data}
+        - {id: atsakas_data, etikete: "[[dienos_etikete]]", tipas: data, is: atsakas_data}
         - {id: sprendimo_nr, etikete: Sprendimo numeris, neprivalomas: true, pvz: "Nr. 000"}
         - {id: ka_nusprende, etikete: Ką nusprendė, tipas: ilgas, pvz: "[[nusprende_pvz]]"}
         - {id: suma, etikete: Kiek tau priklauso (eurais), tipas: suma, pvz: "400"}
@@ -778,12 +780,12 @@ ivykdyk:
       antraste: PRAŠYMAS
       paantraste: "[[paantraste]]"
       pastraipos:
-        - "Mūsų ginčą išnagrinėjo [[kas_nusprende]]. Sprendimo diena: {{atsakas_data}}."
+        - "Mūsų ginčą išnagrinėjo [[kas_nusprende]]. [[dienos_sakinys]]"
         - {jei: sprendimo_nr, tekstas: "Sprendimo numeris: {{sprendimo_nr}}."}
         - "Sprendimo esmė: {{ka_nusprende}}"
         - "Kol kas sprendimo neįvykdėte. Prašau iki {{iki}}:"
         - sarasas: ["[[ko_prasau]]", "Raštu patvirtinti, kad sprendimą įvykdėte."]
-        - "Jei su sprendimu nesutinkate, iki tos pačios dienos raštu nurodykite, kodėl ir ar kreipėtės į teismą."
+        - "Jei su sprendimu nesutinkate, iki tos pačios dienos raštu nurodykite, kodėl ir ar jį ginčijate teisme."
         - "Jei iki nurodytos dienos sprendimo neįvykdysite, [[toliau]]."
       priedai: ["Sprendimo kopija"]
       kaip_pateikti: ["Siųsk registruotu laišku arba el. paštu.", "Pasilik išsiuntimo įrodymą."]

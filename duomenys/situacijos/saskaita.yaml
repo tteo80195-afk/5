@@ -240,6 +240,7 @@ sablonai:
     kiti_keliai: "Jei skųsti neverta, iš karto susitark su įmone skolą mokėti dalimis. Taip išvengsi atjungimo."
   teismas_byla:
     sablonas: teismas
+    klausimai: ["Iki kada ir kaip turiu atsakyti teismui?", "Ką pridėti prie atsakymo, kad liktų galioti man palankus sprendimas?", "Kiek gali tekti sumokėti, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?"]
     laukas: {id: imone, etikete: Įmonės pavadinimas, pvz: "UAB „Šiluma“"}
     lauko_id: imone
     paantraste: DĖL GINČO, KURĮ ĮMONĖ PERDAVĖ TEISMUI
@@ -278,6 +279,7 @@ sablonai:
     kiti_keliai: "Jei pajamos sumažėjo, pateik savivaldybei naują prašymą su naujais dokumentais. Tai dažnai greičiau nei teismas."
   tyla:
     sablonas: teismas
+    klausimai: ["Kur skųstis dėl savivaldybės tylėjimo: komisijai ar teismui?", "Iki kurios dienos tai padaryti?", "Kokį dokumentą rašyti ir ką pridėti?", "Ar man priklauso valstybės apmokamas advokatas?"]
     laukas: {id: savivaldybe, etikete: Savivaldybės pavadinimas, pvz: Kauno miesto savivaldybė}
     lauko_id: savivaldybe
     paantraste: DĖL SAVIVALDYBĖS NEVEIKIMO
@@ -352,6 +354,7 @@ irodymai:
   - {id: mokejimai, tekstas: "Atsisiųsk banko išrašą su visais mokėjimais šiai įmonei."}
   - {id: pokalbiai, tekstas: "Užsirašyk kiekvieno skambučio dieną, laiką ir darbuotojo vardą."}
 veiksmai:
+  - {id: vert-antstolis, kai: {pabaiga: [laimejau_vert]}, kada: savaite, tekstas: "Kai VERT patvirtins, kad sprendimą galima vykdyti priverstinai, paduok prašymą antstoliui.", kaip: ["Kaip pateikti dokumentą, paklausk Antstolių rūmų: +370 5 275 0068.", "Paklausk, ar reikia ką nors mokėti iš anksto."], dokumentas: prasymas-vykdyti, kur: antstolis}
   - {id: su-rastas, kai: {pabaiga: [sutarta]}, kada: siandien, tekstas: "Išsiųsk įmonei laišką: kiek, kada ir kad iki tol neatjungs.", dokumentas: susitarimas, kur: tiekejas}
   - {id: su-pirma, kai: {pabaiga: [sutarta]}, kada: siandien, tekstas: "Pirmą dalį sumokėk laiku ir pasilik mokėjimo kvitą.", kaip: ["Banke įsijunk automatinį mokėjimą sutartai dienai."]}
   - {id: su-velu, kai: {pabaiga: [sutarta]}, kada: veliau, tekstas: "Jei kurį mėnesį nespėsi, paskambink įmonei prieš mokėjimo dieną, ne po jos.", kur: tiekejas}

@@ -154,6 +154,8 @@ sablonai:
     kodel_pvz: "Teismas neatsižvelgė į vaizdo įrašą, kurį padariau išsikraustymo dieną."
   vvtat_vykdyti:
     sablonas: ivykdyk
+    dienos_etikete: Kada priimtas sprendimas
+    dienos_sakinys: "Sprendimas priimtas {{atsakas_data}}."
     inst: nuomotojas
     lauko_id: nuomotojas
     laukas: {id: nuomotojas, etikete: Nuomotojo pavadinimas, pvz: "UAB „Nuoma“"}
@@ -194,6 +196,7 @@ sablonai:
     prasau_pvz: "Atgauti 500 eurų depozitą."
   teismas_byla:
     sablonas: teismas
+    klausimai: ["Iki kada ir kaip turiu atsakyti teismui?", "Ką pridėti prie atsakymo, kad liktų galioti man palankus sprendimas?", "Kiek gali tekti sumokėti, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?"]
     laukas: {id: nuomotojas, etikete: Nuomotojo pavadinimas, pvz: "UAB „Nuoma“"}
     lauko_id: nuomotojas
     paantraste: DĖL GINČO, KURĮ NUOMOTOJAS PERDAVĖ TEISMUI

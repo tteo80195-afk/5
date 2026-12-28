@@ -91,7 +91,7 @@ pabaigos:
   grazino:
     etapas: true
     antraste: "Pinigai grįžo. Pasitikrink sumą ir gauk patvirtinimą raštu"
-    santrauka: "Bankas kartais grąžina tik laikinai, kol aiškinasi. Todėl paklausk raštu, ar tai galutinis sprendimas."
+    santrauka: "Bankas vėliau dar gali grįžti prie šio klausimo. Todėl paklausk raštu, ar tai galutinis sprendimas."
 eiga:
   - kai: {pabaiga: [neautorizuota]}
     klausimas: Ką atsakė bankas?
