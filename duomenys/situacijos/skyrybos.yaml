@@ -48,6 +48,7 @@ pabaigos:
     antraste: "Susitarkite raštu, tada eikite į teismą"
     santrauka: "Greičiausia, kai abu sutariate dėl visko. Pradėkite nuo susitarimo juodraščio."
     kitaip:
+      - {kai: {metai: [ne]}, antraste: "Susitarėte? Surašykite viską ir palaukite, kol praeis metai", santrauka: "Bendras prašymas priimamas tik tada, kai nuo santuokos praėjo daugiau nei metai. Susitarimo juodraštį paruoškite jau dabar."}
       - {kai: {vaikai: [ne], skyrium: [taip]}, antraste: "Susitarkite raštu, tada eikite pas notarą", santrauka: "Greičiausia, kai abu sutariate dėl visko. Pradėkite nuo susitarimo juodraščio."}
   vienas:
     antraste: "Skirtis gali ir be kito sutikimo, tam reikia teismo"
@@ -70,23 +71,89 @@ pabaigos:
   ieskinys:
     antraste: "Pažymą turi. Dabar su teisininku ruošk ieškinį"
     santrauka: "Skyrybų ieškinį geriausia rašyti su teisininku. Prie jo pridėk mediacijos pažymą."
+    kitaip:
+      - {kai: {saugu: [ne]}, antraste: "Turi dokumentą dėl smurto? Su teisininku ruošk ieškinį", santrauka: "Mediacijos tau nereikia. Savo adresą teisme gali prašyti paslėpti. Pats ar pati su tuo žmogumi nesitark."}
+  isskyre:
+    etapas: true
+    antraste: "Skyrybos baigtos. Dabar sutvarkyk dokumentus ir pinigus"
+    santrauka: "Pats sprendimas nei turto, nei pinigų neperveda. Pirma pasitikrink, ar jis jau įsigaliojo."
 eiga:
-  - kai: {pabaiga: [kartu, vienas, anksti]}
+  - kai: {pabaiga: [kartu], ratas: [antras], metai: [taip]}
+    klausimas: Kuo baigėsi pas notarą ar teisme?
+    atsakymai:
+      - {id: laimejau, tekstas: Skyrybas patvirtino, diena: "Kurią dieną patvirtino?", i: isskyre, dokumentas: prasymas-del-sprendimo}
+      - {id: atsisake, tekstas: Susitarimas sugriuvo, diena: "Kurią dieną tai paaiškėjo?", i: nesutinka, dokumentas: santrauka-advokatui}
+  - kai: {pabaiga: [kartu], ne: {ratas: [antras]}}
+    klausimas: Kuo baigėsi?
+    atsakymai:
+      - {id: laimejau, tekstas: Notaras ar teismas skyrybas patvirtino, diena: "Kurią dieną patvirtino?", i: isskyre, dokumentas: prasymas-del-sprendimo}
+      - {id: atsisake, tekstas: Nesutinka skirtis ar tartis, diena: "Kurią dieną atsakė?", i: nesutinka, dokumentas: santrauka-advokatui}
+      - {id: tyli, tekstas: Tyli arba vengia kalbos, diena: "Kurią dieną parašei?", i: nesutinka, dokumentas: santrauka-advokatui}
+      - {id: puse, tekstas: "Sutinka skirtis, bet ne dėl sąlygų", diena: "Kurią dieną atsakė?", i: paskutinis, dokumentas: antras-rastas}
+  - kai: {pabaiga: [vienas]}
     klausimas: Ką atsakė sutuoktinis?
     atsakymai:
       - {id: atsisake, tekstas: Nesutinka skirtis ar tartis, diena: "Kurią dieną atsakė?", i: nesutinka, dokumentas: santrauka-advokatui}
       - {id: tyli, tekstas: Tyli arba vengia kalbos, diena: "Kurią dieną parašei?", i: nesutinka, dokumentas: santrauka-advokatui}
       - {id: puse, tekstas: "Sutinka skirtis, bet ne dėl sąlygų", diena: "Kurią dieną atsakė?", i: paskutinis, dokumentas: antras-rastas}
+      - {id: laimejau, tekstas: Sutinka su viskuo, diena: "Kurią dieną sutiko?", irasyk: {ratas: antras}, i: kartu, dokumentas: susitarimas}
+  - kai: {pabaiga: [anksti]}
+    klausimas: Ką atsakė sutuoktinis?
+    atsakymai:
+      - {id: atsisake, tekstas: Nesutinka skirtis ar tartis, diena: "Kurią dieną atsakė?", i: nesutinka, dokumentas: santrauka-advokatui}
+      - {id: tyli, tekstas: Tyli arba vengia kalbos, diena: "Kurią dieną parašei?", i: nesutinka, dokumentas: santrauka-advokatui}
+      - {id: puse, tekstas: "Sutinka skirtis, bet ne dėl sąlygų", diena: "Kurią dieną atsakė?", i: paskutinis, dokumentas: antras-rastas}
+      - {id: laimejau, tekstas: Sutinka su viskuo, diena: "Kurią dieną sutiko?", irasyk: {ratas: antras}, i: kartu, dokumentas: susitarimas}
+  - kai: {pabaiga: [paskutinis]}
+    klausimas: Ką atsakė į antrą raštą?
+    atsakymai:
+      - {id: laimejau, tekstas: Susitarėme dėl visko, diena: "Kurią dieną susitarėte?", irasyk: {ratas: antras}, i: kartu, dokumentas: susitarimas}
+      - {id: atsisake, tekstas: Dėl sąlygų nesutinka, diena: "Kurią dieną atsakė?", i: nesutinka, dokumentas: santrauka-advokatui}
+      - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei antrą raštą?", i: nesutinka, dokumentas: santrauka-advokatui}
   - kai: {pabaiga: [nesutinka]}
     klausimas: Kaip sekasi su mediacija?
     atsakymai:
       - {id: tyli, tekstas: "Prašymą pateikiau, laukiu atsakymo", diena: "Kurią dieną pateikei prašymą?", i: mediacija_laukiu, dokumentas: santrauka-advokatui}
       - {id: atsisake, tekstas: "Turiu pažymą: nesutiko arba nesusitarėme", diena: "Kurią dieną gavai pažymą?", i: ieskinys, dokumentas: santrauka-advokatui}
+      - {id: laimejau, tekstas: Mediacijoje susitarėme dėl visko, diena: "Kurią dieną susitarėte?", irasyk: {ratas: antras}, i: kartu, dokumentas: susitarimas}
   - kai: {pabaiga: [mediacija_laukiu]}
     klausimas: Kaip baigėsi mediacija?
     atsakymai:
       - {id: atsisake, tekstas: "Turiu pažymą: nesutiko arba nesusitarėme", diena: "Kurią dieną gavai pažymą?", i: ieskinys, dokumentas: santrauka-advokatui}
+      - {id: laimejau, tekstas: Susitarėme dėl visko, diena: "Kurią dieną susitarėte?", irasyk: {ratas: antras}, i: kartu, dokumentas: susitarimas}
+  - kai: {pabaiga: [nesaugu]}
+    klausimas: Ar jau esi saugioje vietoje ir turi dokumentą dėl smurto?
+    atsakymai:
+      - {id: laimejau, tekstas: "Taip, turiu pažymą, orderį ar bylą", diena: "Kurią dieną gavai dokumentą?", i: ieskinys, dokumentas: santrauka-advokatui}
+  - kai: {pabaiga: [ieskinys]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: laimejau, tekstas: Teismas mus išskyrė, diena: "Kurią dieną priimtas sprendimas?", i: isskyre, dokumentas: prasymas-del-sprendimo}
+      - {id: pralaimejau, tekstas: Teismas atsisakė arba sąlygos man netinka, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+  - kai: {pabaiga: [isskyre]}
+    klausimas: Ar kita pusė įvykdė, ką nusprendė ar sutarėte?
+    atsakymai:
+      - {id: atsisake, tekstas: "Ne: nemoka arba neatiduoda turto", diena: "Kurią dieną priimtas sprendimas ar patvirtinta sutartis?", i: laimejau, dokumentas: prasymas-vykdyti}
 sablonai:
+  laimejau:
+    antraste: "Nevykdo to, kas nuspręsta? Kreipkis į antstolį"
+    santrauka: "Teismo sprendimą dėl pinigų ar turto vykdo antstolis. Tam reikia vykdomojo rašto."
+    inst: antstolis
+    lauko_id: sutuoktinis
+    laukas: {id: sutuoktinis, etikete: Buvusio sutuoktinio vardas ir pavardė, pvz: Vardenis Pavardenis}
+    sprendimas: Teismo sprendimas arba notaro patvirtinta sutartis
+    sprendimo_ko: sprendimą arba patvirtintą sutartį dėl skyrybų pasekmių
+    kaip_gauti: ["Teismo raštinėje ar svetainėje e.teismas.lt paprašyk vykdomojo rašto.", "Jei skyrėtės pas notarą, jo paklausk, kokio dokumento reikės antstoliui."]
+    laimejus_primink: "Jei buvo smurto ar bijai, pats ar pati nerašyk. Kitu atveju raštu primink, ką ir iki kada reikia padaryti."
+    paantraste: DĖL SKYRYBŲ SPRENDIMO VYKDYMO
+  pralaimejau:
+    laukas: {id: sutuoktinis, etikete: Sutuoktinio vardas ir pavardė, pvz: Vardenis Pavardenis}
+    lauko_id: sutuoktinis
+    prasau_pvz: "Išskirti ir pusę buto priteisti man."
+    atsake_pvz: "Išskyrė, bet butą paliko kitam sutuoktiniui."
+    kodel_pvz: "Teismas neatsižvelgė į tai, kad paskolą mokėjome abu."
+    kainos: ["Paklausk, koks mokestis už skundą ir ar gali jo nemokėti ar sumokėti vėliau.", "Paklausk, ar gali skųsti tik turto, vaikų ar išlaikymo dalį.", "Paklausk, kiek mokėtum kitai pusei, jei nepavyktų."]
+    kiti_keliai: "Jei skųsti neverta, paklausk teisininko, ką galima keisti vėliau. Išlaikymo sumą teismas gali keisti, kai pasikeičia pajamos ar vaiko poreikiai."
   paskutinis:
     inst: sutuoktinis
     lauko_id: sutuoktinis
@@ -123,15 +190,24 @@ veiksmai:
   - {id: v-konsultacija, kai: {pabaiga: [vienas, anksti, nesutinka, mediacija_laukiu, ieskinys]}, kada: siandien, tekstas: "Užsirašyk į nemokamą teisininko konsultaciją savo savivaldybėje.", kaip: ["Jei pajamos nedidelės, paklausk ir apie nemokamą advokatą teismui."], dokumentas: santrauka-advokatui, kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur, bendra-tp-antrine-kaip]}
   - {id: v-pasiulymas, kai: {pabaiga: [vienas, anksti]}, kada: savaite, tekstas: "Jei kalbėtis saugu, pasiūlyk susitarti raštu. Tai pigiau ir greičiau nei ginčas.", dokumentas: pasiulymas}
   - {id: v-pagrindas, kai: {pabaiga: [vienas, nesutinka, mediacija_laukiu, ieskinys]}, kada: savaite, tekstas: "Su teisininku pasirink pagrindą: gyvenate atskirai daugiau nei metus arba dėl kito kaltės.", kur: teismas, teiginiai: [skyrybos-vienas, skyrybos-kalte, skyrybos-teismas]}
-  - {id: vaikams, kai: {vaikai: [taip], pabaiga: [kartu, vienas, anksti, nesutinka, mediacija_laukiu, ieskinys]}, kada: savaite, tekstas: "Susitarkite, su kuo vaikas gyvens, kada matysis su kitu ir kiek kas mėnesį skirsite.", kaip: ["Jei susitarti nepavyksta, išlaikymo prašyk teismo. Už tokį prašymą mokėti nereikia.", "Skyrybų laukti nebūtina: išlaikymo gali prašyti ir dabar."], teiginiai: [skyrybos-isl-vaikui, skyrybos-isl-nemokamai]}
+  - {id: vaikams, kai: {ne: {saugu: [ne]}, vaikai: [taip], pabaiga: [kartu, vienas, anksti, nesutinka, mediacija_laukiu, ieskinys]}, kada: savaite, tekstas: "Susitarkite, su kuo vaikas gyvens, kada matysis su kitu ir kiek kas mėnesį skirsite.", kaip: ["Jei susitarti nepavyksta, išlaikymo prašyk teismo. Už tokį prašymą mokėti nereikia.", "Skyrybų laukti nebūtina: išlaikymo gali prašyti ir dabar."], teiginiai: [skyrybos-isl-vaikui, skyrybos-isl-nemokamai]}
   - {id: sodra, kai: {vaikai: [taip], pabaiga: [kartu, vienas, anksti, nesutinka]}, kada: veliau, tekstas: "Jei teismas išlaikymą priteisė, o pinigų negauni ilgiau nei mėnesį, kreipkis į „Sodrą“.", kur: sodra, teiginiai: [skyrybos-isl-sodra]}
   - {id: p-pasiruosk, kai: {pabaiga: [nesutinka, mediacija_laukiu, ieskinys]}, kada: siandien, tekstas: "Surašyk, ko prašysi teismo: skyrybų, turto dalies, o jei yra vaikų, su kuo jie gyvens ir kiek jiems skirti."}
   - {id: med-pradek, kai: {pabaiga: [nesutinka]}, kada: siandien, tekstas: "Pateik prašymą dėl mediacijos. Mediatorių nemokamai paskirs tarnyba.", kaip: ["Sutuoktinis turės 14 dienų sutikti. Jei tylės ar atsisakys, gausi pažymą teismui.", "Galima pateikti internetu per teisis.lt."], dokumentas: prasymas-mediacijai, kur: teisine-pagalba, teiginiai: [mediacija-privaloma, mediacija-atsakymas, mediacija-prasymas, mediacija-kaina]}
   - {id: med-vienas, kai: {pabaiga: [vienas]}, kada: savaite, tekstas: "Jei per kelias dienas nesusitarsite, pateik prašymą dėl mediacijos. Be jos teismas ieškinio nepriims.", dokumentas: prasymas-mediacijai, kur: teisine-pagalba, teiginiai: [mediacija-privaloma, mediacija-atsakymas, mediacija-kaina]}
   - {id: med-pazyma, palauk: true, kai: {pabaiga: [mediacija_laukiu]}, kada: siandien, tekstas: "Paprašyk pažymos, kad sutuoktinis nesutiko arba neatsakė.", kaip: ["Ją išduoda tarnyba arba mediatorius."], kur: teisine-pagalba, teiginiai: [mediacija-pazyma, mediacija-atsakymas]}
-  - {id: med-pridek, kai: {pabaiga: [ieskinys]}, kada: siandien, tekstas: "Mediacijos pažymą nunešk teisininkui. Jis pridės ją prie ieškinio.", kur: teisine-pagalba, teiginiai: [mediacija-pazyma]}
+  - {id: b-pridek, kai: {pabaiga: [ieskinys], saugu: [ne]}, kada: siandien, tekstas: "Dokumentą dėl smurto nunešk teisininkui. Su juo mediacijos nereikia.", kaip: ["Paklausk, kaip teisme neatskleisti savo naujo adreso.", "Prašyk ir laikino išlaikymo, jei yra vaikų."], kur: teisine-pagalba, teiginiai: [mediacija-smurtas, skyrybos-isl-nemokamai]}
+  - {id: b-centras, kai: {pabaiga: [ieskinys, isskyre, laimejau, pralaimejau], saugu: [ne]}, kada: dabar, tekstas: "Jei vėl grasina, skambink 112. Pagalbos centras padės ir toliau: nemokamai ir slaptai.", kur: spc, teiginiai: [bendra-krize-skpc, bendra-112-kada]}
+  - {id: med-pridek, kai: {pabaiga: [ieskinys], ne: {saugu: [ne]}}, kada: siandien, tekstas: "Mediacijos pažymą nunešk teisininkui. Jis pridės ją prie ieškinio.", kur: teisine-pagalba, teiginiai: [mediacija-pazyma]}
   - {id: p-ramiai, kai: {pabaiga: [nesutinka]}, kada: savaite, tekstas: "Toliau bendrauk tik raštu ir trumpai. Žinutės gali tapti įrodymu.", kaip: ["Dėl vaikų ir pinigų rašyk konkrečiai: suma, diena, laikas."]}
   - {id: palaikymas, kai: {ne: {pabaiga: [nesaugu]}}, kada: veliau, tekstas: "Pasikalbėk su žmogumi, kuriuo pasitiki. Jei sunku, paskambink Vilties linijai 116 123.", teiginiai: [bendra-krize-vilties]}
+  - {id: is-isigalioja, kai: {pabaiga: [isskyre]}, kada: siandien, tekstas: "Sužinok, kurią dieną skyrybos įsigalioja, ir paprašyk dokumento kopijos.", kaip: ["Teismo sprendimas įsigalioja po 30 dienų nuo paskelbimo, jei jo niekas neskundžia.", "Notaro patvirtinta sutartis įsigalioja kitą darbo dieną."], dokumentas: prasymas-del-sprendimo, kur: teismas, teiginiai: [skyrybos-notaras-isigalioja]}
+  - {id: is-sarasas, kai: {pabaiga: [isskyre]}, kada: siandien, tekstas: "Iš sprendimo ar sutarties išsirašyk, kas, ką ir iki kada turi padaryti: turtas, skolos, išlaikymas."}
+  - {id: is-turtas, kai: {pabaiga: [isskyre]}, kada: savaite, tekstas: "Jei tau atiteko būstas ar automobilis, paklausk, kaip pakeisti savininko įrašą.", kaip: ["Dėl būsto klausk notaro arba Registrų centro.", "Dėl automobilio klausk „Regitros“."], kur: notaras}
+  - {id: is-bankas, kai: {pabaiga: [isskyre]}, kada: savaite, tekstas: "Nueik į banką dėl bendros paskolos, sąskaitos ir kortelių. Paklausk, kas nuo šiol atsako už paskolą.", kaip: ["Paklausk, ar bankas sutinka, kad už paskolą atsakytų tik vienas iš jūsų. Prašyk atsakymo raštu."], kur: bankas}
+  - {id: is-pavarde, kai: {pabaiga: [isskyre]}, kada: savaite, tekstas: "Pasikeitė pavardė? Paklausk, kuriuos dokumentus ir iki kada reikia pasikeisti.", kur: metrikacija}
+  - {id: is-vaikai, kai: {pabaiga: [isskyre], ne: {vaikai: [ne]}}, kada: savaite, tekstas: "Jei išlaikymo vaikui negauni, čia pasirink situaciją „Negaunu išlaikymo vaikui“. Ten yra kelias pas antstolį ir į „Sodrą“.", kur: antstolis, teiginiai: [skyrybos-isl-sodra, islaikymas-antstolis]}
+  - {id: is-testamentas, kai: {pabaiga: [isskyre]}, kada: veliau, tekstas: "Peržiūrėk testamentą, įgaliojimus ir gyvybės draudimą. Ten dar gali būti įrašytas buvęs sutuoktinis.", kur: notaras}
 terminai:
   - {id: mediacija, kito: true, neperkelti: true, kai: {pabaiga: [mediacija_laukiu]}, pavadinimas: "Iki kada turi paaiškėti dėl mediacijos", nuo: atsakas_data, dar: {kiek: 6, vienetas: darbo_dienos}, paaiskinimas: "Skaičiuojame vėliausią dieną: 3 darbo dienos mediatoriui paskirti, 3 pranešti ir 14 dienų atsakyti. Jei sutuoktinis gyvena užsienyje, jis turi 30 dienų.", teiginys: mediacija-atsakymas, praleidus: "Laikas jau praėjo. Paprašyk pažymos."}
 dokumentai:
@@ -210,6 +286,26 @@ dokumentai:
       - "Prašau pranešti man, kas paskirtas mediatoriumi ir kurią dieną pranešta kitai šaliai."
     priedai: [Mano asmens dokumento kopija]
     kaip_pateikti: ["Pateik per teisis.lt arba nunešk į tarnybą.", "Siunčiant el. paštu reikia elektroninio parašo.", "Užsirašyk pateikimo dieną: nuo jos lauksi atsakymo."]
+  - id: prasymas-del-sprendimo
+    kai: {pabaiga: [isskyre]}
+    pavadinimas: Prašymas išduoti skyrybų dokumentą
+    paaiskinimas: "Raštas teismui arba notarui. Kopijos reikės bankui, registrams ir antstoliui."
+    laukai:
+      - {id: kam, etikete: Kam rašai, pvz: Šiaulių apylinkės teismui}
+      - {id: numeris, etikete: Bylos arba sutarties numeris, pvz: "e2-0000-000/2027"}
+      - {id: atsakas_data, etikete: Kada priimtas sprendimas ar patvirtinta sutartis, tipas: data, is: atsakas_data}
+      - {id: vykdomasis, etikete: Ar reikia vykdomojo rašto antstoliui, tipas: pasirinkimas, pagalba: "Reikia tada, kai kita pusė pati nemoka ar neatiduoda turto.", variantai: [{id: ne, tekstas: Dar ne}, {id: taip, tekstas: "Taip"}]}
+    gavejas: ["{{kam}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL SKYRYBŲ DOKUMENTO KOPIJOS
+    pastraipos:
+      - "Kreipiuosi dėl savo skyrybų. Numeris: {{numeris}}. Data: {{atsakas_data}}."
+      - "Prašau išduoti dokumento kopiją su žyma, kurią dieną jis įsigaliojo."
+      - {kai: {vykdomasis: [taip]}, tekstas: "Taip pat prašau vykdomojo dokumento, su kuriuo galėčiau kreiptis į antstolį."}
+      - "Jei dokumentas dar neįsigaliojo arba buvo apskųstas, prašau raštu apie tai pranešti."
+      - "Prašau nurodyti, ar už kopiją reikia mokėti ir kaip ją atsiimti."
+    priedai: [Asmens dokumento kopija]
+    kaip_pateikti: ["Teismui pateik per e.teismas.lt arba raštinėje. Notarui paskambink arba rašyk el. paštu.", "Paprašyk bent dviejų kopijų."]
   - id: santrauka-advokatui
     kai: {pabaiga: [nesaugu, vienas, anksti, nesutinka, mediacija_laukiu, ieskinys]}
     pavadinimas: Santrauka teisininkui dėl skyrybų
@@ -218,11 +314,11 @@ dokumentai:
       - {id: sutuoktinis, etikete: Sutuoktinio vardas ir pavardė, pvz: Vardenis Pavardenis}
       - {id: santuoka, etikete: Santuokos data, tipas: data}
       - {id: padetis, etikete: Kaip gyvenate dabar, tipas: ilgas, pvz: "Nuo kovo mėnesio gyvename atskirai, vaikai su manimi."}
-      - {id: smurtas, kai: {pabaiga: [nesaugu]}, etikete: Kas buvo ir kada, tipas: ilgas, pvz: "Lapkričio 12 d. trenkė, atvyko policija."}
+      - {id: smurtas, kai: {saugu: [ne]}, etikete: Kas buvo ir kada, tipas: ilgas, pvz: "Lapkričio 12 d. trenkė, atvyko policija."}
       - {id: vaikai_kas, kai: {ne: {vaikai: [ne]}}, etikete: Vaikų vardai ir amžius, neprivalomas: true, pvz: "Vardenė, 8 metai"}
       - {id: turtas, etikete: Bendras turtas ir skolos, tipas: ilgas, pvz: "Butas su paskola, automobilis, 3000 eurų santaupų."}
       - {id: ka_atsake, kai: {atsakas: [atsisake]}, etikete: Ką atsakė sutuoktinis, tipas: ilgas, pvz: "Skirtis nesutinka ir liepia laukti."}
-      - {id: mediacija_kada, kai: {pabaiga: [ieskinys, mediacija_laukiu]}, etikete: Kaip vyko mediacija, tipas: ilgas, pvz: "Prašymą pateikiau gruodžio 28 d. Sutuoktinis neatsakė."}
+      - {id: mediacija_kada, kai: {ne: {saugu: [ne]}, pabaiga: [ieskinys, mediacija_laukiu]}, etikete: Kaip vyko mediacija, tipas: ilgas, pvz: "Prašymą pateikiau gruodžio 28 d. Sutuoktinis neatsakė."}
       - {id: noriu, etikete: Ko nori, tipas: ilgas, pvz: "Išsiskirti, likti bute su vaikais, gauti išlaikymą vaikams."}
     gavejas: ["Teisininkui, teikiančiam valstybės garantuojamą teisinę pagalbą"]
     antraste: SANTRAUKA
@@ -230,20 +326,20 @@ dokumentai:
     pastraipos:
       - "Sutuoktinis (-ė): {{sutuoktinis}}. Santuokos data: {{santuoka}}."
       - "Dabartinė padėtis: {{padetis}}"
-      - {kai: {pabaiga: [nesaugu]}, tekstas: "Šeimoje buvo smurto arba jo bijau. Kas buvo: {{smurtas}}"}
+      - {kai: {saugu: [ne]}, tekstas: "Šeimoje buvo smurto arba jo bijau. Kas buvo: {{smurtas}}"}
       - {jei: vaikai_kas, tekstas: "Vaikai: {{vaikai_kas}}."}
       - "Bendras turtas ir skolos: {{turtas}}"
       - {kai: {atsakas: [atsisake]}, tekstas: "Siūliau susitarti. Atsakymas: {{ka_atsake}}"}
       - {kai: {atsakas: [tyli]}, tekstas: "Siūliau susitarti, bet atsakymo negavau."}
-      - {kai: {pabaiga: [ieskinys, mediacija_laukiu]}, tekstas: "Mediacija: {{mediacija_kada}}"}
+      - {kai: {ne: {saugu: [ne]}, pabaiga: [ieskinys, mediacija_laukiu]}, tekstas: "Mediacija: {{mediacija_kada}}"}
       - "Noriu: {{noriu}}"
       - {skyrius: Klausimai}
       - sarasas:
           - "Kokiu pagrindu man geriausia prašyti skyrybų?"
           - {kai: {ne: {vaikai: [ne]}}, tekstas: "Kaip kuo greičiau gauti laikiną išlaikymą vaikams?"}
           - "Kaip apsaugoti bendrą turtą, kol vyksta byla?"
-          - {kai: {pabaiga: [nesaugu]}, tekstas: "Kaip uždrausti smurtautojui artintis prie manęs ir vaikų?"}
-          - {kai: {pabaiga: [nesaugu]}, tekstas: "Ar mano turimų dokumentų užtenka, kad mediacijos nereikėtų?"}
+          - {kai: {saugu: [ne]}, tekstas: "Kaip uždrausti smurtautojui artintis prie manęs ir vaikų?"}
+          - {kai: {saugu: [ne]}, tekstas: "Ar mano turimų dokumentų užtenka, kad mediacijos nereikėtų?"}
           - {kai: {pabaiga: [vienas, anksti, nesutinka]}, tekstas: "Kaip geriausia pradėti privalomąją mediaciją?"}
           - {kai: {pabaiga: [ieskinys, mediacija_laukiu]}, tekstas: "Ar padėsite parašyti ieškinį ir ko jame prašyti?"}
           - "Kuo mano padėtis silpniausia ir kokių įrodymų trūksta?"
@@ -251,6 +347,7 @@ dokumentai:
     priedai: [Santuokos liudijimo kopija, Turto ir paskolų dokumentai]
     kaip_pateikti: ["Pasiimk į konsultaciją.", "Lapą laikyk ten, kur kitas sutuoktinis jo neras."]
 telefonai:
+  - {id: is-tel, kai: {pabaiga: [isskyre]}, kam: teismas, tikslas: Klausimas dėl skyrybų dokumento, sakyk: ["Laba diena. Skambinu dėl skyrybų bylos. Noriu sužinoti, ar sprendimas jau įsigaliojo."], klausk: ["Ar kita pusė sprendimą apskundė?", "Kaip gauti kopiją ir vykdomąjį raštą?"], uzsirasyk: [Įsigaliojimo diena, Bylos numeris]}
   - {id: spc, kai: {pabaiga: [nesaugu]}, kam: spc, tikslas: Skambutis pagalbos centrui, sakyk: ["Laba diena. Noriu skirtis, bet namuose nesaugu. Man reikia patarimo."], klausk: ["Kaip man saugiai išeiti?", "Kur galėčiau pabūti su vaikais?", "Ar padėsite gauti advokatą?"], uzsirasyk: [Darbuotojo vardas, Kito pokalbio laikas]}
   - {id: teisininkui, kai: {pabaiga: [vienas, anksti, nesutinka, mediacija_laukiu, ieskinys]}, kam: teisine-pagalba, tikslas: Kaip užsirašyti pas teisininką, sakyk: ["Laba diena. Man reikia nemokamos teisininko konsultacijos dėl skyrybų."], klausk: ["Kada artimiausias laikas?", "Kokius dokumentus atsinešti?", "Ar man gali priklausyti nemokamas advokatas teismui?"], uzsirasyk: [Konsultacijos diena ir vieta]}
   - {id: teismui, kai: {pabaiga: [kartu], ne: {vaikai: [ne], skyrium: [taip]}}, kam: teismas, tikslas: Skambutis teismo raštinei, sakyk: ["Laba diena. Abu sutariame dėl skyrybų. Noriu paklausti, kaip pateikti bendrą prašymą."], klausk: ["Kokių dokumentų reikia?", "Ar tiks mūsų pačių paruošta sutartis?", "Kiek laiko trunka tokia byla?"], uzsirasyk: [Dokumentų sąrašas, Kaip pateikti]}
@@ -260,8 +357,10 @@ klaidos:
   - {kai: {ne: {vaikai: [ne]}}, tekstas: "Bendrauti per vaikus arba neleisti jiems matytis su kitu tėvu ar mama, kai tai saugu."}
   - {tekstas: "Išvežti ar parduoti bendrą turtą be kito sutikimo. Teismas į tai atsižvelgs."}
   - {kai: {pabaiga: [kartu]}, tekstas: "Eiti į teismą, kai sutarta tik žodžiu. Susitarimą dėl turto ir pinigų surašykite."}
-  - {kai: {ne: {pabaiga: [nesaugu, kartu]}}, tekstas: "Nešti ieškinį į teismą be mediacijos pažymos. Jo nepriims.", teiginiai: [mediacija-privaloma]}
+  - {kai: {pabaiga: [vienas, anksti, nesutinka, mediacija_laukiu, ieskinys, paskutinis], ne: {saugu: [ne]}}, tekstas: "Nešti ieškinį į teismą be mediacijos pažymos. Jo nepriims.", teiginiai: [mediacija-privaloma]}
   - {kai: {vaikai: [taip]}, tekstas: "Tenkintis pažadu mokėti vaikui. Susitarimą turi patvirtinti teismas, kitaip „Sodra“ nepadės.", teiginiai: [skyrybos-isl-sodra]}
+  - {kai: {pabaiga: [isskyre]}, tekstas: "Palikti bendrą paskolą ar sąskaitą kaip buvo. Bankas gali prašyti pinigų iš abiejų."}
+  - {kai: {pabaiga: [isskyre]}, tekstas: "Laukti ir tikėtis, kad kita pusė pati viską įvykdys. Užsirašyk dienas ir primink raštu arba per teisininką."}
 teisininkas:
   - {tekstas: "Kitas nesutinka skirtis arba nesutariate dėl būsto, skolų ar vaikų."}
   - {tekstas: "Buvo smurto, grasinimų arba kitas slepia turtą."}
