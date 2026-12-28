@@ -303,13 +303,13 @@
   aktas: Vilniaus m. savivaldybės tarybos rinkliavos nuostatai
   straipsnis: null
   nuoroda: https://judu.lt/vairuotojams/rinkliavos-apmokejimas-gavus-pranesima/
-  busena: nepatikrinta
+  busena: is_istraukos
   data: 2026-12-28
-  citata: privaloma sumokėti per 168 val. nuo pranešimo surašymo dienos pabaigos
+  citata: Apmokėti parkavimo pranešimą per 168 valandas (7 dienas)
   terminas:
     kiek: 168
     vienetas: valandos
-  pastaba: 'PRIEŠTARINGA: senesni JUDU ir savivaldybės puslapiai rašo 72 val., naujesni – 168 val. Galioja tik Vilniui, kitur tvarka kita. Vartotojui rodyti „žiūrėk terminą pranešime“.'
+  pastaba: 'Skaičius perskaitytas dabartiniame JUDU puslapyje. Senesniuose puslapiuose rašyta 72 val. Galioja tik Vilniui, kitur tvarka kita. Vartotojui rodyti „žiūrėk terminą pranešime“.'
 
 - id: bauda-privati-aikstele-sutartis
   teiginys: Privačios aikštelės „bauda“ nėra valstybės bauda. Tai privačios įmonės mokestis pagal sutartį („padidintas tarifas“).

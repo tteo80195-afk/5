@@ -83,13 +83,13 @@
   busena: is_istraukos
   data: 2026-12-28
 - id: skrydis-iki-kada
-  teiginys: Iki kada vėliausiai Lietuvoje galima reikalauti kompensacijos už skrydį, patikimo šaltinio neradome.
+  teiginys: Kreipkis kuo greičiau. Dažnai nurodoma 3 metų riba, bet jos patvirtinti nepavyko.
   aktas: null
   straipsnis: null
-  nuoroda: null
+  nuoroda: https://curia.europa.eu/jcms/jcms/P_93818/en
   busena: nepatikrinta
   data: 2026-12-28
-  pastaba: Terminą nustato šalies teisė. Todėl patariame neatidėlioti.
+  pastaba: ES reglamente termino nėra, jį nustato kiekvienos šalies teisė (ES Teisingumo Teismas, C-139/11). 3 metus nurodo tik kompensacijų svetainės.
 - id: skrydis-naujos-taisykles
   teiginys: 2026 m. spalį paskelbtos naujos keleivių taisyklės pradės galioti 2027 m. spalio 23 d. Tada kompensacijos turėsi prašyti per 9 mėnesius nuo skrydžio, o oro linija turės atsakyti per 30 dienų. Sumos nesikeis.
   aktas: Reglamentas (ES) 2026/2202
