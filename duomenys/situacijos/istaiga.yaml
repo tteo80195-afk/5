@@ -2,8 +2,8 @@ id: istaiga
 pavadinimas: Įstaiga atsisakė arba tyli
 trumpai: "„Sodra“, savivaldybė, Užimtumo tarnyba, migracija"
 ikona: istaiga
-paieska: [sodra atsisakė mokėti išmoką, sodra atsisakė, sodra nedavė išmokos, sodra tyli, sodra neatsako, savivaldybė atsisakė kompensacijos, savivaldybė atsisakė, savivaldybė nedavė pašalpos, savivaldybė neatsako į prašymą, savivaldybė tyli, užimtumo tarnyba atsisakė, užimtumo tarnyba neatsako, migracija atsisakė, migracija nedavė leidimo, migracija neatsako, įstaiga atsisakė, įstaiga neatsako į prašymą, valdininkai neatsako, atmetė mano prašymą, apskųsti įstaigos sprendimą, skundas dėl savivaldybės, nepaskyrė pašalpos, neskyrė išmokos]
-raktai: [sodra atsisakė, sodra nedavė, sodra neskyrė, sodra tyli, sodra neatsako, sodra atmetė, savivaldybė atsisakė, savivaldybė nedavė, savivaldybė neskyrė, savivaldybė tyli, savivaldybė neatsako, savivaldybė atmetė, tarnyba atsisakė, tarnyba nedavė, tarnyba neatsako, tarnyba tyli, migracija atsisakė, migracija nedavė, migracija neatsako, migracija tyli, migracija atmetė, įstaiga atsisakė, įstaiga tyli, įstaiga neatsako, valdininkai neatsako]
+paieska: [sodra atsisakė mokėti išmoką, sodra atsisakė, sodra nedavė išmokos, sodra tyli, sodra neatsako, savivaldybė atsisakė kompensacijos, savivaldybė atsisakė, savivaldybė nedavė pašalpos, savivaldybė neatsako į prašymą, savivaldybė tyli, užimtumo tarnyba atsisakė, užimtumo tarnyba neatsako, migracija atsisakė, migracija nedavė leidimo, migracija neatsako, įstaiga atsisakė, įstaiga neatsako į prašymą, valdininkai neatsako, atmetė mano prašymą, apskųsti įstaigos sprendimą, skundas dėl savivaldybės, nepaskyrė pašalpos, neskyrė išmokos, sodra atmetė prašymą, sodra sako kad nepriklauso, savivaldybė sako kad nepriklauso, savivaldybė nepaskyrė kompensacijos, nepriklauso išmoka sako sodra, sodra neskyrė išmokos, savivaldybė atmetė prašymą, seniūnija neatsako, užimtumo tarnyba nesuteikė statuso, užimtumo tarnyba atsisakė registruoti, užimtumo tarnyba atsisakė suteikti statusą]
+raktai: [sodra atsisakė, sodra nedavė, sodra neskyrė, sodra tyli, sodra neatsako, sodra atmetė, savivaldybė atsisakė, savivaldybė nedavė, savivaldybė neskyrė, savivaldybė tyli, savivaldybė neatsako, savivaldybė atmetė, tarnyba atsisakė, tarnyba nedavė, tarnyba neatsako, tarnyba tyli, migracija atsisakė, migracija nedavė, migracija neatsako, migracija tyli, migracija atmetė, įstaiga atsisakė, įstaiga tyli, įstaiga neatsako, valdininkai neatsako, sodra nepriklauso, savivaldybė nepriklauso, sodra nepaskyrė, savivaldybė nepaskyrė, įstaiga nepriklauso, įstaiga atmetė, tarnyba atmetė, seniūnija neatsako, seniūnija atsisakė, ministerija neatsako, valdžia neatsako]
 pradzia: kas
 klausimai:
   kas:
@@ -130,7 +130,7 @@ dokumentai:
       - "Rašytinio sprendimo iki šiol neturiu."
       - "Prašau:"
       - sarasas:
-          - "Mano prašymą išnagrinėti {{str:bendra-institucija-atsakymas}}."
+          - "Mano prašymą išnagrinėti per įstatymo nustatytą laiką {{str:bendra-institucija-atsakymas}}."
           - "Sprendimą atsiųsti raštu, su priežastimis ir teisės akto straipsniu."
           - "Nurodyti, kam ir iki kurios dienos galiu sprendimą skųsti."
           - "Jei trūksta dokumentų, parašyti, kokių tiksliai."

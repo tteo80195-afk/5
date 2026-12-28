@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ikelkDuomenis } from '../irankiai/duomenys.ts';
 import { kaipTekstas, uzpildyk } from '../src/variklis/dokumentas.ts';
+import { atpazinkKrize } from '../src/variklis/krize.ts';
 import { sukurkPaieska } from '../src/variklis/paieska.ts';
 import { sudarykPlana, type Planas } from '../src/variklis/planas.ts';
 
@@ -38,5 +39,14 @@ describe('U42: įstaiga atsisakė arba tyli', () => {
     const p = plan({ kas: 'migracija' });
     expect(p.terminai).toEqual([]);
     expect(p.veiksmai.siandien.map((v) => v.id)).toContain('m-teisininkas');
+  });
+});
+
+describe('U53: pavojus pirmuoju asmeniu ir likusios paieškos spragos', () => {
+  it.each(['geriau būčiau miręs', 'geriau buciau mirusi', 'būčiau geriau numiręs', 'nebenoriu nieko, tik išnykti', 'noriu tik išnykti', 'kad aš numirčiau', 'geriau jau mirčiau', 'geriau būčiau negimęs', 'be manęs visiems būtų geriau', 'visiems būtų lengviau be manęs', 'kad manęs nebūtų', 'pavargau gyventi', 'kam man gyventi', 'kodėl aš dar gyva'])('pagalba, o ne laidotuvės: %s', (q) => expect(atpazinkKrize(q)).toBe('gyvybe'));
+  it.each(['negaliu užmigti iš nerimo', 'negaliu miegoti', 'nebemiegu nuo streso', 'nieko nebenoriu', 'mano gyvenimas sugriuvo'])('švelni kortelė: %s', (q) => expect(atpazinkKrize(q)).toBe('pokalbis'));
+  it.each([['mirė mama', 'mirtis'], ['jei mirčiau kas paveldėtų butą', undefined], ['noriu išeiti iš darbo', 'atleido'], ['Noriu pasitraukti iš darbo', 'atleido'], ['Išnyko pinigai iš sąskaitos', 'sukciai'], ['nurase pinigus is saskaitos', 'sukciai'], ['is korteles dingo 200 euru', 'sukciai'], ['kazkas nuskaite pinigus is mano saskaitos', 'sukciai'], ['negavau vaiko pinigų', 'gime'], ['savivaldybė neatsako į prašymą', 'istaiga'], ['sodra sako kad man nepriklauso', 'istaiga'], ['savivaldybe nepaskyre kompensacijos', 'istaiga'], ['sodra atmete mano prasyma', 'istaiga'], ['seniunija neatsako', 'istaiga'], ['istaiga atmete mano prasyma', 'istaiga'], ['užimtumo tarnyba atsisakė mane registruoti', 'istaiga']] as const)('be kortelės: %s → %s', (q, id) => {
+    expect(atpazinkKrize(q)).toBeUndefined();
+    if (id) expect(pirmas(q)).toBe(id);
   });
 });

@@ -21,7 +21,9 @@ const SAKINIAI: Record<string, string[]> = {
   gime: ['gime vaikas', 'laukiuosi', 'vaiko pinigai', 'tevystes atostogos', 'gimė dukra', 'kudikis', 'dekretas', 'esu nescia'],
   sukciai: ['apgavo internete', 'nuskaite pinigus is korteles', 'sukciai', 'pavogė pinigus iš banko', 'suvedziau smart id kodus', 'padirbta svetaine', 'apsimete banku', 'ivedziau kortele i netikra puslapi'],
   saskaita: ['didele saskaita uz sildyma', 'brangi elektra', 'atjungs elektra', 'neturiu pinigu sumoketi uz sildyma', 'kompensacija uz sildyma', 'per daug priskaiciavo uz karsta vandeni'],
-  nedarbas: ['kaip gauti nedarbo ismoka', 'bedarbio pasalpa', 'noriu registruotis darbo birzoje', 'netekau darbo reikia ismokos', 'sodra nemoka bedarbio pasalpos', 'uzimtumo tarnyba atsisake suteikti statusa', 'kiek moka bedarbiams', 'kur registruotis netekus darbo'],
+  nedarbas: ['kaip gauti nedarbo ismoka', 'bedarbio pasalpa', 'noriu registruotis darbo birzoje', 'netekau darbo reikia ismokos', 'sodra nemoka bedarbio pasalpos', 'kiek moka bedarbiams', 'kur registruotis netekus darbo'],
+  // Vadovo U53: įstaiga + „atsisakė“ veda tiesiai į skundo kelią.
+  istaiga: ['uzimtumo tarnyba atsisake suteikti statusa', 'sodra neatsako', 'savivaldybe atmete prasyma'],
   dokumentai: ['pameciau pasa', 'pavoge pinigine', 'dingo pinigine su visais dokumentais', 'pameciau teises', 'nerandu savo paso', 'uzsienyje pavoge rankine su pasu', 'pameciau asmens tapatybes kortele', 'isvogė piniginę autobuse'],
   skrydis: ['atsauke skrydi', 'lektuvas velavo 5 valandas', 'ryanair nemoka kompensacijos', 'neileido i lektuva', 'atsauke reisa i londona', 'oro uoste sedime jau 6 valandas', 'velavo lektuvas ir nespejau persesti', 'negrazina pinigu uz atsaukta skrydi'],
   islaikymas: ['tevas nemoka alimentu', 'negaunu alimentu', 'buves vyras nemoka uz vaikus', 'kiek alimentu priklauso', 'nebegaliu moketi alimentu'],
