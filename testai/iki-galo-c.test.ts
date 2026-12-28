@@ -8,7 +8,7 @@ const BAIGTA: Record<string, { gerai: string[]; blogai: string[] }> = {
   islaikymas: { gerai: ['moka', 'sodra_moka', 'sumazinta'], blogai: ['pralaimejau', 'pralaimejau_sodra', 'pralaimejau_antstolis'] },
   skyrybos: { gerai: ['isskyre', 'laimejau'], blogai: ['pralaimejau'] },
   kaimynas: { gerai: ['laimejau', 'nurimo', 'laimejau_triuksmas'], blogai: ['pralaimejau', 'pralaimejau_triuksmas'] },
-  mirtis: { gerai: ['pasalpa_laimeta', 'paveldejau', 'atsisakiau', 'teismo_pabaiga'], blogai: ['pralaimejau', 'pralaimejau_komisija'] },
+  mirtis: { gerai: ['pasalpa_laimeta', 'paveldejau', 'atsisakiau', 'teismo_pabaiga'], blogai: ['pralaimejau', 'pralaimejau_pasalpa'] },
 };
 
 describe.each(Object.entries(BAIGTA))('%s: kelias iki galo', (id, { gerai, blogai }) => {

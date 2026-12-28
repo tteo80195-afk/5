@@ -87,7 +87,9 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
       for (const [raktas, v] of Object.entries(k)) {
         if (raktas === 'ne') { [v as Salyga | Salyga[]].flat().forEach(tikrink); continue; }
         const galimi = FAKTAI[raktas] ?? (raktas.endsWith('_jau') && s.klausimai[raktas.slice(0, -4)]?.tipas === 'data') ? FAKTAI[raktas] ?? ['taip', 'ne'] : raktas === 'bukle' ? ['yra', 'skubu', 'praejo', 'laukia', 'nezinoma'] : raktas === 'pabaiga' ? Object.keys(s.pabaigos)
-          : s.klausimai[raktas]?.tipas === 'data' ? [NEZINAU] : s.klausimai[raktas]?.atsakymai?.map((a) => a.id);
+          : s.klausimai[raktas]?.tipas === 'data' ? [NEZINAU] : s.klausimai[raktas]?.atsakymai?.map((a) => a.id)
+            // Ne klausimas, o tai, ką įrašo eigos atsakymas.
+            ?? s.eiga.flatMap((e) => e.atsakymai.map((a) => a.irasyk?.[raktas])).filter((x) => x !== undefined).reduce<string[] | undefined>((r, x) => [...(r ?? []), x], undefined);
         expect(galimi, `sąlyga ${raktas}`).toBeDefined();
         for (const r of v as string[]) expect(galimi, `sąlyga ${raktas}`).toContain(r);
       }
