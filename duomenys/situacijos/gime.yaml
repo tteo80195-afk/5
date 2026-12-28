@@ -2,7 +2,7 @@ id: gime
 pavadinimas: Gimė vaikas
 trumpai: "Registracija, išmokos, atostogos"
 ikona: vaikas
-paieska: [gimė vaikas, gimė kūdikis, naujagimis, laukiuosi, laukiames vaiko, nėštumas, vaiko pinigai, vienkartinė išmoka gimus vaikui, tėvystės atostogos, motinystės išmoka, dekretas, dekretinės atostogos, vaiko priežiūros atostogos, užregistruoti vaiką, gimimo liudijimas, tėvystės pripažinimas]
+paieska: [gimė vaikas, gimė kūdikis, naujagimis, laukiuosi, laukiames vaiko, nėštumas, vaiko pinigai, vienkartinė išmoka gimus vaikui, tėvystės atostogos, motinystės išmoka, dekretas, dekretinės atostogos, vaiko priežiūros atostogos, užregistruoti vaiką, gimimo liudijimas, tėvystės pripažinimas, esu nėščia, nėščioji, gimė sūnus dukra, gimdymas, motinystės atostogos, kūdikio pinigai]
 pradzia: ar_gime
 klausimai:
   ar_gime:

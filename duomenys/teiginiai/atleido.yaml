@@ -230,11 +230,11 @@
   nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/10c6bfd07bd511e6a0f68fd135e6f40c/
   busena: is_istraukos
   data: 2026-12-28
-  citata: null
+  citata: 'jis turi teisę atšaukti prašymą nutraukti darbo sutartį ne vėliau kaip per 3 darbo dienas nuo jo įteikimo dienos (išskyrus atvejus, kai terminas yra sutrumpintas ir darbo sutartis jau nutraukta). Vėliau jis gali atšaukti pareiškimą tik darbdaviui sutikus.'
   terminas:
     kiek: 3
     vienetas: darbo_dienos
-  pastaba: Svarbu, jei prašymą pasirašei spaudžiamas. Tą patį sako VDI. Viename sename dokumente – 3 kalendorinės dienos, todėl saugiau atsiimti kuo greičiau.
+  pastaba: 'Citata iš Valstybinės darbo inspekcijos pranešimo (2025 m. balandis), perskaityto https://gamtostyrimai.lt/wp-content/uploads/2025/04/6-Darbdavio-spaudimas-darbuotojui-iseiti-is-darbo-savo-noru.docx . 55 str. keistas nuo 2026-11-01 (XV-1058): projekte terminas tas pats, galutinio teksto nemačiau.'
 - id: atleido-61-nestumas
   teiginys: Nuo dienos, kai darbdavys sužino apie nėštumą, iki kūdikiui sukanka 4 mėnesiai, darbdavys paprastai negali nei įspėti, nei atleisti. Apie nėštumą pranešk raštu ir pridėk gydytojo pažymą.
   aktas: Darbo kodeksas

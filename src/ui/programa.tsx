@@ -43,6 +43,15 @@ export function Programa() {
     return () => removeEventListener('hashchange', f);
   }, []);
   useEffect(() => {
+    // Spausdinant suskleistos plano dalys turi matytis, po to grįžta kaip buvo.
+    let atverti: HTMLDetailsElement[] = [];
+    const pries = () => { atverti = [...document.querySelectorAll<HTMLDetailsElement>('details[data-spaudai]:not([open])')]; atverti.forEach((d) => { d.open = true; }); };
+    const po = () => { atverti.forEach((d) => { d.open = false; }); atverti = []; };
+    addEventListener('beforeprint', pries);
+    addEventListener('afterprint', po);
+    return () => { removeEventListener('beforeprint', pries); removeEventListener('afterprint', po); };
+  }, []);
+  useEffect(() => {
     document.documentElement.dataset.tekstas = nustatymai.tekstas;
     document.documentElement.dataset.tema = nustatymai.tema;
   }, [nustatymai]);

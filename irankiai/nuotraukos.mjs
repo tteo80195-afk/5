@@ -9,11 +9,19 @@ const byla = (o) => ({ id: 'x1', sukurta: '2026-12-28', atlikta: [], dokumentai:
 const BYLOS = {
   atleido: byla({ situacija: 'atleido', atsakymai: { kaip: 'kalte', kada: '2026-12-21', apsauga: 'ne', paskutine: '2026-12-30', tikslas: 'gincyti' }, atlikta: ['rastas'], priminimai: [{ id: '1', data: '2027-01-04', tekstas: 'Patikrinti, ar atsakė' }] }),
   sukciai: byla({ id: 'x2', situacija: 'sukciai', atsakymai: { kas: 'ne_as', kada_ne_as: '2026-12-27', bankas_ne_as: 'nesikreipiau' } }),
+  kaimynas: byla({ situacija: 'kaimynas', atsakymai: { kas: 'uzliejo', is_kur: 'butas', uzliejimo_data: '2026-12-26', draustas: 'taip' } }),
+  avarija: byla({ situacija: 'eismo-ivykis', atsakymai: { kada: 'vietoje', suzeisti: 'taip' } }),
+  mirtis: byla({ situacija: 'mirtis', atsakymai: { kada: 'anksciau', mirties_data: '2026-12-22', rupestis: 'palikimas', skolos: 'nezinau' } }),
+  gime: byla({ situacija: 'gime', atsakymai: { ar_gime: 'taip', gimimo_data: '2026-12-20', santuoka: 'ne', kas_tu: 'tetis', darbas: 'taip' } }),
+  saskaita: byla({ situacija: 'saskaita', atsakymai: { beda: 'atjungs', ispejimo_data: '2026-12-23' } }),
+  antstolis: byla({ situacija: 'antstolis', atsakymai: { kas: 'saskaita', ar_data: 'nezinau' } }),
 };
 const ekranai = {
   pradzia: [''], paieska: ['', [], async (p) => { await p.getByRole('searchbox').fill('ismete is darbo'); }],
   'pradzia-terminai': ['', ['atleido']], klausimas: ['#/s/atleido'], data: ['#/s/atleido/1', [], null, { atleido: { atsakymai: { kaip: 'kalte' } } }],
   pavojus: ['#/s/sukciai'], planas: ['#/byla/x1', ['atleido']], 'planas-sukciai': ['#/byla/x2', ['sukciai']],
+  ...Object.fromEntries(['kaimynas', 'avarija', 'mirtis', 'gime', 'saskaita', 'antstolis'].map((k) => [`planas-${k}`, ['#/byla/x1', [k]]])),
+  'dokumentas-antstolis': ['#/byla/x1/dok/skundas', ['antstolis']],
   dokumentas: ['#/byla/x1/dok/dgk-prasymas', ['atleido']], bylos: ['#/bylos', ['atleido', 'sukciai']], pagalba: ['#/pagalba'], saltiniai: ['#/saltiniai'], nustatymai: ['#/nustatymai'],
 };
 const darbai = Object.entries(ekranai).filter(([v]) => v.includes(filtras)).flatMap(([v, e]) => [[390, 844], [1440, 900]].map((d) => [v, e, d]));

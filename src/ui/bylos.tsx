@@ -1,9 +1,9 @@
 import duomenys from 'virtual:duomenys';
-import { dataZodziais, siandien } from '../variklis/datos.ts';
+import { siandien } from '../variklis/datos.ts';
 import { sudarykPlana, type Planas } from '../variklis/planas.ts';
 import { likoZodziais, terminoBukle, type TerminoBukle } from '../variklis/terminai.ts';
 import { istrinkByla, useBusena, type Byla } from '../saugykla.ts';
-import { Antraste, situacija } from './bendra.tsx';
+import { Antraste, dataEkranui, situacija } from './bendra.tsx';
 import { Ikona } from './ikonos.tsx';
 
 /** Duomenims atsinaujinus senos bylos atsakymai gali nebetikti – tada plano nėra. */
@@ -32,7 +32,7 @@ export const TerminoEilute = ({ t }: { t: Artimas }) => (
   <li class={`termino-eilute ${t.bukle}`}>
     <a href={`#/byla/${t.byla.id}`}>
       <strong>{likoZodziais(t.liko)}</strong>
-      <span>{t.pavadinimas}, {dataZodziais(t.data)}</span>
+      <span>{t.pavadinimas}, {dataEkranui(t.data)}</span>
       <small>{t.situacija}</small>
     </a>
   </li>
@@ -70,7 +70,7 @@ export function Bylos() {
                 <Ikona v={s?.ikona ?? 'dokumentas'} />
                 <span><strong>{s?.pavadinimas ?? 'Nežinoma situacija'}</strong>
                   <small>{p?.antraste ?? 'Planą reikia sudaryti iš naujo'}</small>
-                  <small>Sudaryta {dataZodziais(b.sukurta)} Atlikta {padaryta} iš {visi.length}.</small></span>
+                  <small>Sudaryta {dataEkranui(b.sukurta)} Atlikta {padaryta} iš {visi.length}.</small></span>
               </a>
               <button type="button" class="mygtukas antrinis" aria-label={`Ištrinti planą „${s?.pavadinimas}“`}
                 onClick={() => { if (confirm('Ištrinti šį planą ir jo dokumentų duomenis? Atkurti nebus galima.')) istrinkByla(b.id); }}>

@@ -18,6 +18,9 @@ export function Antraste({ children, pavadinimas, klase }: { children: Component
   return <h1 ref={r} tabIndex={-1} class={klase}>{children}</h1>;
 }
 
+/** Data ekranui: skaičius neatskiriamas nuo „m.“ ir „d.“ eilutės lūžyje. */
+export const dataEkranui = (d: string) => dataZodziais(d).replace(/ (?=m\.|d\.|\d)/g, '\u00a0');
+
 const BUSENOS: Record<Busena, { trumpai: string; ilgai: string }> = {
   patikrinta: { trumpai: 'patikrinta', ilgai: 'Perskaityta oficialiame puslapyje' },
   is_istraukos: { trumpai: 'pasitikrink', ilgai: 'Matyta tik oficialaus šaltinio ištrauka, visas puslapis neperskaitytas. Prieš remdamasis pasitikrink' },
@@ -41,14 +44,16 @@ export const TeiginioTekstas = ({ t }: { t: Teiginys }) => (
 );
 
 const RIMTUMAS: Busena[] = ['patikrinta', 'is_istraukos', 'nepatikrinta'];
-export function Saltiniai({ ids }: { ids: string[] | undefined }) {
+export function Saltiniai({ ids, i }: { ids: string[] | undefined; i?: Institucija | undefined }) {
   const t = (ids ?? []).map((id) => duomenys.teiginiai[id]!).filter(Boolean);
-  if (!t.length) return null;
-  const blogiausia = RIMTUMAS[Math.max(...t.map((x) => RIMTUMAS.indexOf(x.busena)))]!;
+  if (!t.length && !i) return null;
+  const blogiausia = RIMTUMAS[Math.max(...t.map((x) => RIMTUMAS.indexOf(x.busena)))];
   return (
     <details class="saltinis">
-      <summary>Kuo remiamės <Zyma b={blogiausia} /></summary>
-      <ul>{t.map((x) => <li key={x.id}><TeiginioTekstas t={x} /></li>)}</ul>
+      <summary>{i ? `Kur kreiptis: ${i.pavadinimas}` : 'Kuo remiamės'}{blogiausia && <Zyma b={blogiausia} />}</summary>
+      {i && <InstitucijaKortele i={i} />}
+      {i && t.length > 0 && <p><strong>Kuo remiamės</strong></p>}
+      {t.length > 0 && <ul>{t.map((x) => <li key={x.id}><TeiginioTekstas t={x} /></li>)}</ul>}
     </details>
   );
 }

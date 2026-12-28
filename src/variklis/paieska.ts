@@ -73,10 +73,10 @@ export function sukurkPaieska(situacijos: Situacija[]): (uzklausa: string) => Ra
         }
         balai += ger;
       }
-      if (visa.length >= 4 && frazes.some((f) => f.includes(visa) || (f.length >= 5 && visa.includes(f)))) balai += 3;
+      if (visa.length >= 4 && frazes.some((f) => f.includes(visa) || (f.length >= 5 && visa.includes(f)))) balai += 2;
       return { situacija: s, balai };
     });
     const max = Math.max(...rez.map((r) => r.balai), 0);
-    return rez.filter((r) => r.balai > 0.8 && r.balai >= max * 0.45).sort((a, b) => b.balai - a.balai);
+    return rez.filter((r) => r.balai > 0.8 && r.balai >= max * 0.35).sort((a, b) => b.balai - a.balai);
   };
 }

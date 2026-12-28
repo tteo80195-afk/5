@@ -2,7 +2,7 @@ id: saskaita
 pavadinimas: Per didelė sąskaita už šildymą ar elektrą
 trumpai: "Klaida sąskaitoje, nėra iš ko mokėti, gresia atjungimas"
 ikona: lempute
-paieska: [per didelė sąskaita, sąskaita už šildymą, sąskaita už elektrą, šildymas brangus, neturiu iš ko sumokėti, didelė sąskaita, šildymo kompensacija, kompensacija už šildymą, atjungs elektrą, išjungė elektrą, skola už elektrą, skola už šildymą, neteisinga sąskaita, skaitiklis rodo neteisingai, komunaliniai mokesčiai, šalta bute]
+paieska: [per didelė sąskaita, sąskaita už šildymą, sąskaita už elektrą, šildymas brangus, neturiu iš ko sumokėti, didelė sąskaita, šildymo kompensacija, kompensacija už šildymą, atjungs elektrą, išjungė elektrą, skola už elektrą, skola už šildymą, neteisinga sąskaita, skaitiklis rodo neteisingai, komunaliniai mokesčiai, šalta bute, karštas vanduo brangus, per daug priskaičiavo, didelė sąskaita už vandenį, šiluma brangi, radiatorius, dujos brangios, negaliu susimokėti už elektrą, elektra brangi]
 pradzia: beda
 klausimai:
   beda:

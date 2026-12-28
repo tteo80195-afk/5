@@ -92,11 +92,11 @@
   nuoroda: https://vert.lt/Puslapiai/bendra/vartotojams/energijos%20vartotoju%20bendroji%20informacija/Iskilus-nesutarimams-su-tiekeju-kuri-institucija-gali-padeti-isspresti-ginca.aspx
   busena: is_istraukos
   data: *id001
-  citata: null
+  citata: 'ne vėliau kaip per 30 dienų nuo kreipimosi gavimo'
   terminas:
     kiek: 30
     vienetas: dienos
-  pastaba: Terminas įmonei. Tą patį rašo ir Energetikos ministerija. Vandens tiekėjui taikomas kitas, 14 dienų terminas.
+  pastaba: 'Terminas įmonei. Citata iš VVTAT DUK ištraukos, tą patį rašo VERT. 34 str. keistas nuo 2026-01-01, naujo teksto nemačiau. Vandens tiekėjui taikomas kitas, 14 dienų terminas.'
 - id: saskaita-vert-terminas
   teiginys: Jei įmonė atsisakė ar neatsakė, dėl ginčo galima kreiptis į VERT per 1 metus nuo pirmo kreipimosi į įmonę.
   aktas: Vartotojų teisių apsaugos įstatymas

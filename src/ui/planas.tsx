@@ -1,12 +1,12 @@
 import { useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
-import { arData, dataZodziais, dienosPavadinimas, siandien } from '../variklis/datos.ts';
+import { arData, dienosPavadinimas, siandien } from '../variklis/datos.ts';
 import { icsKalendorius, type IcsIvykis } from '../variklis/ics.ts';
 import type { Planas, PlanoTerminas } from '../variklis/planas.ts';
 import { likoZodziais, terminoBukle, trukmeZodziais } from '../variklis/terminai.ts';
 import type { Kada, Veiksmas } from '../variklis/tipai.ts';
 import { keiskByla, useBusena, type Byla } from '../saugykla.ts';
-import { Antraste, atsisiusk, InstitucijaKortele, Saltiniai, TeiginioTekstas, telHref } from './bendra.tsx';
+import { Antraste, atsisiusk, dataEkranui, InstitucijaKortele, Saltiniai, TeiginioTekstas, telHref } from './bendra.tsx';
 import { bylosPlanas } from './bylos.tsx';
 import { Ikona } from './ikonos.tsx';
 import { NeraEkrano } from './programa.tsx';
@@ -65,7 +65,7 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
         {artimiausias && (
           <a class="artimiausias" href={`#/byla/${b.id}`} onClick={slink('terminai')}>
             <span>{artimiausias.aprasas.pavadinimas}</span>
-            <strong>Iki {dataZodziais(artimiausias.rezultatas!.data)}</strong>
+            <strong>Iki {dataEkranui(artimiausias.rezultatas!.data)}</strong>
             <span>{likoZodziais(terminoBukle(artimiausias.rezultatas!.data, siandien()).liko)}{artimiausias.teiginys.busena !== 'patikrinta' && '. Preliminari data, pasitikrink'}</span>
           </a>
         )}
@@ -78,12 +78,17 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
       <div class="plano-tinklelis">
         <section class="marsrutas" aria-labelledby="m-h">
           <h2 id="m-h">Tavo planas</h2>
-          {KADA.map(([kada, vardas]) => p.veiksmai[kada].length > 0 && (
-            <section key={kada} class={`stotele ${kada}`}>
-              <h3>{vardas}</h3>
-              <ul>{p.veiksmai[kada].map((v) => <VeiksmoEilute key={v.id} v={v} b={b} p={p} />)}</ul>
-            </section>
-          ))}
+          {KADA.map(([kada, vardas]) => {
+            const v = p.veiksmai[kada];
+            const sarasas = <ul>{v.map((x) => <VeiksmoEilute key={x.id} v={x} b={b} p={p} />)}</ul>;
+            return v.length > 0 && (
+              <section key={kada} class={`stotele ${kada}`}>
+                {kada === 'veliau'
+                  ? <details data-spaudai><summary><h3>{vardas} ({v.length})</h3></summary>{sarasas}</details>
+                  : <><h3>{vardas}</h3>{sarasas}</>}
+              </section>
+            );
+          })}
         </section>
 
         <section id="terminai" tabIndex={-1} class="terminai" aria-labelledby="t-h">
@@ -104,9 +109,11 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
         <h2 id="d-h">Dokumentai</h2>
         <ul class="korteles">{p.dokumentai.map((d) => (
           <li key={d.id}>
-            <h3>{d.pavadinimas}</h3>
-            <p>{d.paaiskinimas}</p>
-            <a class="mygtukas" href={`#/byla/${b.id}/dok/${d.id}`}><Ikona v="dokumentas" />{b.dokumentai[d.id] ? 'Tęsti pildymą' : 'Paruošti dokumentą'}</a>
+            <a href={`#/byla/${b.id}/dok/${d.id}`}>
+              <Ikona v="dokumentas" />
+              <span><strong>{d.pavadinimas}</strong><small>{d.paaiskinimas}</small>{b.dokumentai[d.id] && <small><strong>Pradėtas pildyti</strong></small>}</span>
+              <Ikona v="rodykle" />
+            </a>
           </li>
         ))}</ul>
       </section>
@@ -123,8 +130,7 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
               {t.sakyk.map((x) => <blockquote key={x}>{x}</blockquote>)}
               <h4>Paklausk</h4>
               <ul>{t.klausk.map((x) => <li key={x}>{x}</li>)}</ul>
-              <h4>Užsirašyk</h4>
-              <ul>{t.uzsirasyk.map((x) => <li key={x}>{x}</li>)}</ul>
+              <p><strong>Užsirašyk:</strong> {t.uzsirasyk.map((x) => x[0]!.toLowerCase() + x.slice(1)).join(', ')}.</p>
             </div>
           );
         })}
@@ -167,8 +173,7 @@ function VeiksmoEilute({ v, b, p }: { v: Veiksmas; b: Byla; p: Planas }) {
             {v.telefonas && <a class="mygtukas" href={telHref(v.telefonas)}><Ikona v="ragelis" />Skambinti {v.telefonas}</a>}
           </div>
         )}
-        {i && <details class="kur"><summary>Kur kreiptis: {i.pavadinimas}</summary><InstitucijaKortele i={i} /></details>}
-        <Saltiniai ids={v.teiginiai} />
+        <Saltiniai ids={v.teiginiai} i={i} />
       </div>
     </li>
   );
@@ -192,13 +197,13 @@ function TerminoKortele({ t, b }: { t: PlanoTerminas; b: Byla }) {
   return (
     <li class={`terminas ${atlikta || aprasas.kito ? 'padarytas' : bukle}`}>
       <h3>{aprasas.pavadinimas}</h3>
-      <p class="data"><time dateTime={r.data}>{dataZodziais(r.data)}</time> <span>{dienosPavadinimas(r.data)}</span></p>
+      <p class="data"><time dateTime={r.data}>{dataEkranui(r.data)}</time> <span>{dienosPavadinimas(r.data)}</span></p>
       <p class="liko">{atlikta ? 'Padaryta' : aprasas.kito && liko === 0 ? 'Tai šiandien' : likoZodziais(liko)}</p>
       {aprasas.kito && <p class="smulku">Tai terminas kitai pusei. Tau reikia tik pasitikrinti.</p>}
-      {teiginys.busena === 'is_istraukos' && <p class="smulku"><strong>Preliminari data.</strong> Visas šaltinis neperskaitytas, todėl pasitikrink ir nelauk paskutinės dienos.</p>}
-      {r.perkelta && <p class="smulku">Terminas baigtųsi {dataZodziais(r.pradine)} ({r.priezastis}), todėl nukėlėme į kitą darbo dieną.</p>}
+      {teiginys.busena === 'is_istraukos' && <p class="smulku"><strong>Preliminari data.</strong> Pasitikrink įstaigoje ir nelauk paskutinės dienos.</p>}
+      {r.perkelta && <p class="smulku">Terminas baigtųsi {dataEkranui(r.pradine)} ({r.priezastis}), todėl nukėlėme į kitą darbo dieną.</p>}
       {bukle === 'praejo' && !atlikta && <p>{aprasas.praleidus}</p>}
-      <p class="smulku">Skaičiuota: {trukmeZodziais(teiginys.terminas!)} nuo {dataZodziais(t.nuo!)}</p>
+      <p class="smulku">Skaičiuota: {trukmeZodziais(teiginys.terminas!)} nuo {dataEkranui(t.nuo!)}</p>
       <label class="padaryta"><input type="checkbox" checked={atlikta} onChange={() => perjunk(b, raktas)} /><span>Padaryta</span></label>
       <Saltiniai ids={[teiginys.id]} />
     </li>
@@ -213,7 +218,7 @@ function Priminimai({ b }: { b: Byla }) {
     <div class="savi">
       {b.priminimai.length > 0 && <ul>{[...b.priminimai].sort((x, y) => x.data.localeCompare(y.data)).map((x) => (
         <li key={x.id} class={b.atlikta.includes(`p:${x.id}`) ? 'atlikta' : undefined}>
-          <label><input type="checkbox" checked={b.atlikta.includes(`p:${x.id}`)} onChange={() => perjunk(b, `p:${x.id}`)} /><span><strong>{dataZodziais(x.data)}</strong> {x.tekstas}</span></label>
+          <label><input type="checkbox" checked={b.atlikta.includes(`p:${x.id}`)} onChange={() => perjunk(b, `p:${x.id}`)} /><span><strong>{dataEkranui(x.data)}</strong> {x.tekstas}</span></label>
           <button type="button" class="mygtukas antrinis" aria-label={`Ištrinti priminimą „${x.tekstas}“`} onClick={() => keiskByla(b.id, (y) => ({ priminimai: y.priminimai.filter((z) => z.id !== x.id) }))}><Ikona v="siuksles" /></button>
         </li>
       ))}</ul>}

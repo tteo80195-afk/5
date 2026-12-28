@@ -116,11 +116,11 @@
   nuoroda: https://www.lb.lt/lt/spreskite-nesutarima-su-finansiniu-paslaugu-teikeju
   busena: is_istraukos
   data: *id001
-  citata: null
+  citata: 'jei finansinių paslaugų teikėjo atsakymas į pretenziją Jūsų netenkina arba per 15 darbo dienų negavote jokio atsakymo į pretenziją, turite teisę per vienus metus nuo pretenzijos pateikimo finansų rinkos dalyviui dienos dėl ginčo nagrinėjimo kreiptis į Lietuvos banką'
   terminas:
     kiek: 1
     vienetas: metai
-  pastaba: Ginčą gali kelti tik vartotojas (ne verslo reikalais).
+  pastaba: 'Citata iš paieškos rezultatų ištraukos (lb.lt). Ginčą gali kelti tik vartotojas (ne verslo reikalais). Kitame lb.lt puslapyje minimas 6 mėnesių terminas skundui dėl pažeidimo: tai kita procedūra.'
 - id: sukciai-lb-gincas-nemokamai
   teiginys: Lietuvos bankas ginčus nagrinėja nemokamai, paprastai per 90 dienų (sudėtingus iki 30 dienų ilgiau). Sprendimas yra rekomendacinis.
   aktas: null
