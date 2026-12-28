@@ -18,7 +18,7 @@ test('„Einu į įstaigą“: ką pasiimti, ką pasakyti, užrašai lieka, o sp
   await expect(k.locator('.pasiimk')).toContainText('Asmens dokumentą');
   await expect(k.locator('blockquote').first()).toContainText('Prašau jį priimti ir užregistruoti');
   await k.getByLabel('Darbuotojo vardas ir pavardė').fill('Vardenė');
-  await k.getByLabel('Kurią dieną').fill('2026-12-28');
+  await k.getByLabel('Vizito diena').fill('2026-12-28');
   await k.getByLabel('Registracijos numeris').fill('AB-15');
   await k.getByLabel('Ką pažadėjo ir iki kada').fill('Atsakyti iki sausio 15 d.');
   await foto(page, 'langelis');

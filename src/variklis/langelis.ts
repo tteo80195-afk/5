@@ -49,7 +49,7 @@ export function pirmasSakinys(v: Vizitas, uz: string | undefined): string {
 
 export const LANGELIO_LAUKAI: { id: string; etikete: string; tipas?: 'data' | 'ilgas' }[] = [
   { id: 'darbuotojas', etikete: 'Darbuotojo vardas ir pavardė' },
-  { id: 'diena', etikete: 'Kurią dieną', tipas: 'data' },
+  { id: 'diena', etikete: 'Vizito diena', tipas: 'data' },
   { id: 'nr', etikete: 'Registracijos numeris' },
   { id: 'pazadas', etikete: 'Ką pažadėjo ir iki kada', tipas: 'ilgas' },
 ];
