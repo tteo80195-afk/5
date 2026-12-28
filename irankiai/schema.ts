@@ -12,7 +12,7 @@ export const teiginiaiSchema = z.array(z.strictObject({
   id, teiginys: tekstas, aktas: tekstas.nullable(), straipsnis: z.preprocess((v) => (typeof v === 'number' ? String(v) : v), tekstas.nullable()),
   nuoroda: url.nullable(), busena, skaityta: z.string().regex(/^[a-z0-9.-]+\.lt$/).optional(), data, galioja_iki: data.optional(), citata: tekstas.nullish(),
   terminas: z.strictObject({ kiek: z.number().int().positive(), vienetas: z.enum(['valandos', 'dienos', 'darbo_dienos', 'menesiai', 'metai']) }).nullish(),
-  pastaba: tekstas.nullish(),
+  pastaba: tekstas.nullish(), teisininkas_siandien: z.literal(true).optional(),
 }).refine((t) => t.busena === 'nepatikrinta' || t.nuoroda, 'patikrintas teiginys privalo turėti nuorodą'));
 
 const laikotarpis = z.string().regex(/^\d{1,2}\.\d{2}–\d{1,2}\.\d{2}$/);
@@ -83,3 +83,14 @@ export const kalbosSchema = z.array(z.strictObject({
 export const kitosTemosSchema = z.array(z.strictObject({
   id, tema: tekstas, institucija: id, raktai: z.array(tekstas).optional(), paieska: z.array(tekstas).min(5),
 })).min(5);
+
+const saltinis = z.strictObject({
+  pavadinimas: tekstas, nuoroda: url, skaityta: data, citata: tekstas, oficialus: z.boolean(),
+  /** Kas atidarė patį puslapį; `istrauka` – niekas, matyta tik paieškoje. */
+  kaip: z.enum(['perskaityta', 'perskaite_vadovas', 'istrauka']),
+});
+/** Vietos, kur neteisingas patarimas žmogui kainuotų daugiausia. Patvirtinta – abu šaltiniai perskaityti ir bent vienas oficialus. */
+export const brangiosSchema = z.array(z.strictObject({
+  id, kas_blogiausia: tekstas, situacijos: z.array(id).min(1), teiginiai: z.array(id).min(1), saltinis1: saltinis, saltinis2: saltinis,
+  isvada: z.enum(['patvirtinta', 'nepatvirtinta']), pastaba: tekstas.optional(),
+}).refine((x) => x.isvada === 'nepatvirtinta' || ([x.saltinis1, x.saltinis2].every((y) => y.kaip !== 'istrauka') && (x.saltinis1.oficialus || x.saltinis2.oficialus)), 'patvirtinta tik tada, kai abu šaltiniai perskaityti ir bent vienas oficialus')).length(10);

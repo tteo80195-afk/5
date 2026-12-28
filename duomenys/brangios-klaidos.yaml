@@ -1,0 +1,199 @@
+# 10 vietų, kur neteisingas patarimas žmogui kainuotų daugiausia. Kiekviena tikrinta dviem šaltiniais.
+# Nepatvirtintų vietų teiginiai turi `teisininkas_siandien: true`, ir planas tai parodo. Tikrina testai/brangios.test.ts.
+- id: darbo-gincas
+  kas_blogiausia: "Dėl atleidimo palauksi 3 mėnesius, nors turi tik 1. Tada komisija prašymą gali atmesti, ir liksi be darbo ir be kompensacijos."
+  situacijos: [atleido, nesumokejo, nedarbas]
+  teiginiai: [atleido-dgk-terminas, atleido-dgk-terminas-kiti, nesumokejo-dgk-terminas]
+  saltinis1:
+    pavadinimas: "Lietuvos Aukščiausiojo Teismo 2020-02-20 nutartis e3K-3-28-701/2020 (cituoja DK 220 str. 1 d.)"
+    nuoroda: "https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=ac851326-a4a6-4cb1-87e2-45aadd1e6d43"
+    skaityta: 2026-12-28
+    citata: "per vieną mėnesį nuo tada, kai sužinojo ar turėjo sužinoti apie jo teisių pažeidimą"
+    oficialus: true
+    kaip: perskaityta
+  saltinis2:
+    pavadinimas: "LRT: gavau įspėjimą apie atleidimą"
+    nuoroda: "https://www.lrt.lt/naujienos/verslas/4/2819045/gavau-ispejima-apie-atleidima-ka-svarbu-zinoti-apie-savo-teises-ir-pareigas"
+    skaityta: 2026-12-28
+    citata: "per 1 mėnesį nuo tada, kai jis sužinojo ar turėjo sužinoti apie atleidimą"
+    oficialus: false
+    kaip: perskaityta
+  isvada: patvirtinta
+  pastaba: "Tą patį rašo 15min.lt (2026-11-15), o 3 mėnesius dėl algos – LRT (2026-10-31). Po Naujųjų galioja kita Darbo kodekso redakcija: patikrinti iš naujo."
+- id: palikimas
+  kas_blogiausia: "Praleisi 3 mėnesius arba priimsi palikimą be turto apyrašo ir mirusiojo skolas mokėsi iš savo pinigų."
+  situacijos: [mirtis]
+  teiginiai: [mirtis-palikimas-3-menesiai, mirtis-atsisakyti, mirtis-skolos-visu-turtu, mirtis-skolos-apyrasas]
+  saltinis1:
+    pavadinimas: "Lietuvos notarų rūmai: testamentai ir turto paveldėjimas"
+    nuoroda: "https://www.notarurumai.lt/data/public/uploads/2024/01/testamentai-ir-paveldejimai_3.pdf"
+    skaityta: 2026-12-28
+    citata: "Įpėdinis, priėmęs palikimą, už palikėjo skolas atsako ne tik paveldėtu, bet ir savo turtu."
+    oficialus: true
+    kaip: perskaityta
+  saltinis2:
+    pavadinimas: "ES e. teisingumo portalas: paveldėjimas Lietuvoje"
+    nuoroda: "https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt"
+    skaityta: 2026-12-28
+    citata: "turi teisę per tris mėnesius nuo palikimo atsiradimo dienos atsisakyti palikimo"
+    oficialus: true
+    kaip: perskaityta
+  isvada: patvirtinta
+- id: susitarimas
+  kas_blogiausia: "Pasirašysi „šalių susitarimą“ tą pačią dieną, be išeitinės. Atsiimti parašo įstatymas nenumato."
+  situacijos: [atleido]
+  teiginiai: [atleido-54-susitarimas]
+  saltinis1:
+    pavadinimas: "Lietuvos Aukščiausiojo Teismo 2019-10-29 nutartis (DK 54 str.)"
+    nuoroda: "https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=74a690b3-6210-4884-aa45-7cc9ffb437e0"
+    skaityta: 2026-12-28
+    citata: "pasiūlymą priimanti šalis turi įstatymu suteiktą penkių dienų apsisprendimo teisę"
+    oficialus: true
+    kaip: perskaityta
+  saltinis2:
+    pavadinimas: "Lietuvos profesinių sąjungų konfederacija"
+    nuoroda: "https://www.lpsk.lt/profesines-sajungos-pataria/"
+    skaityta: 2026-12-28
+    citata: "Per šį laiką neatsakius į pasiūlymą, laikoma, kad jis atmestas."
+    oficialus: false
+    kaip: perskaityta
+  isvada: patvirtinta
+  pastaba: "Teismas sako ir tai, kad pasirašyti tą pačią dieną nedraudžiama. Todėl 5 dienos saugo tik nepasirašiusį žmogų."
+- id: teismo-isakymas
+  kas_blogiausia: "Padėsi teismo įsakymą į stalčių ir po 20 dienų skolą išieškos antstolis. Arba skolintojas po prieštaravimų nespės pateikti ieškinio per 14 dienų."
+  situacijos: [antstolis, skola]
+  teiginiai: [antstolis-teismo-isakymas-terminas, antstolis-teismo-isakymas-pasekme, skola-priestarauja]
+  saltinis1:
+    pavadinimas: "ES e. teisingumo portalas: teismo įsakymas Lietuvoje"
+    nuoroda: "https://e-justice.europa.eu/topics/money-monetary-claims/european-payment-order/lt_lt"
+    skaityta: 2026-12-28
+    citata: "Teismo įsakymas įsiteisėja, jeigu per dvidešimt dienų skolininkas nepareiškia prieštaravimų dėl kreditoriaus pareiškimo."
+    oficialus: true
+    kaip: perskaityta
+  saltinis2:
+    pavadinimas: "Lietuvos Aukščiausiojo Teismo 2014-04-18 nutartis 3K-3-222/2014 (CPK 439 str.)"
+    nuoroda: "https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=4d92fb28-26ff-4436-98eb-d4c862498dd3"
+    skaityta: 2026-12-28
+    citata: "privalo skirti kreditoriui keturiolikos dienų terminą ieškiniui pareikšti"
+    oficialus: true
+    kaip: perskaityta
+  isvada: patvirtinta
+  pastaba: "20 dienų cituoja ir Kauno apygardos teismo 2020-07-07 nutartis e2S-1139-657/2020."
+- id: antstolio-skundas
+  kas_blogiausia: "Praleisi 20 dienų ir nebegalėsi ginčyti neteisingai nuskaitytų pinigų. Po 90 dienų terminas nebeatnaujinamas."
+  situacijos: [antstolis, islaikymas]
+  teiginiai: [antstolis-skundas-terminas, antstolis-skundas-riba]
+  saltinis1:
+    pavadinimas: "ES e. teisingumo portalas: sprendimų vykdymas Lietuvoje"
+    nuoroda: "https://e-justice.europa.eu/topics/court-procedures/civil-cases/recognition-enforcement-court-decisions/how-enforce-court-decision/lt_lt"
+    skaityta: 2026-12-28
+    citata: "Skundas dėl antstolių atliktų procesinių veiksmų gali būti paduodamas ne vėliau kaip per 20 dienų"
+    oficialus: true
+    kaip: perskaityta
+  saltinis2:
+    pavadinimas: "Teismo 2021-06-08 nutartis (cituoja CPK 512 str.)"
+    nuoroda: "https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=a0b7142c-20df-400f-9805-e83419993073"
+    skaityta: 2026-12-28
+    citata: "bet ne vėliau kaip per devyniasdešimt dienų nuo skundžiamo veiksmo atlikimo"
+    oficialus: true
+    kaip: perskaityta
+  isvada: patvirtinta
+- id: baudos-skundas
+  kas_blogiausia: "Skaičiuosi 20 dienų nuo laiško perskaitymo, o ne nuo išsiuntimo, ir baudos nebeapskųsi."
+  situacijos: [bauda]
+  teiginiai: [bauda-skundas-20d, bauda-skundas-20d-pradzia]
+  saltinis1:
+    pavadinimas: "Valstybinė mokesčių inspekcija: baudos"
+    nuoroda: "https://www.vmi.lt/evmi/5257"
+    skaityta: 2026-12-28
+    citata: "Asmuo nutarimą administracinio nusižengimo byloje gali apskųsti per 20 dienų nuo jo išdavimo dienos"
+    oficialus: true
+    kaip: perskaityta
+  saltinis2:
+    pavadinimas: "Teismo 2018-03-09 nutartis (cituoja ANK 623 str.)"
+    nuoroda: "https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=089f1126-b842-4984-87d4-f7a79686ac5b"
+    skaityta: 2026-12-28
+    citata: "per 20 (dvidešimt) kalendorinių dienų nuo nutarimo kopijos (nuorašo) išsiuntimo ar išdavimo dienos"
+    oficialus: true
+    kaip: perskaityta
+  isvada: patvirtinta
+- id: sukciai-nepatvirtintas
+  kas_blogiausia: "Patikėsi banku, kad dėl neatsargumo pinigai negrąžinami, ir nebeprašysi grąžinti mokėjimo, kurio nepatvirtinai."
+  situacijos: [sukciai]
+  teiginiai: [sukciai-teismas-c70, sukciai-bankas-grazina, sukciai-didelis-neatsargumas]
+  saltinis1:
+    pavadinimas: "ES Teisingumo Teismo pranešimas Nr. 147/26, byla C-70/25"
+    nuoroda: "https://curia.europa.eu/site/upload/docs/application/pdf/2026-10/cp260147en.pdf"
+    skaityta: 2026-12-28
+    citata: "There is only one exception to that immediate refund obligation: where the payment service provider has reasonable grounds for suspecting fraud committed by the customer"
+    oficialus: true
+    kaip: perskaityta
+  saltinis2:
+    pavadinimas: "CMS teisininkų apžvalga, 2026-10-28"
+    nuoroda: "https://cms.law/en/hun/legal-updates/cjeu-confirms-immediate-refund-of-unauthorised-payments-even-in-case-of-gross-negligence"
+    skaityta: 2026-12-28
+    citata: "a payer's gross negligence cannot justify refusing an immediate refund"
+    oficialus: false
+    kaip: perskaityta
+  isvada: patvirtinta
+  pastaba: "Vėliau bankas pinigų gali reikalauti atgal, jei įrodo didelį neatsargumą. Ko nesakyti bankui: pasakok faktus, bet nerašyk, kad „pats kaltas“ ar „pati kalta“, ir nerašyk netiesos."
+- id: sukciai-pats-pervede
+  kas_blogiausia: "Pasakysime, kad bankas negrąžins, ir žmogus nustos kovoti. Arba pasakysime, kad grąžins, ir praras laiką."
+  situacijos: [sukciai]
+  teiginiai: [sukciai-pats-pervede]
+  saltinis1:
+    pavadinimas: "Lietuvos bankas: ginčo sprendimas"
+    nuoroda: "https://www.lb.lt/lt/frd/view_dispute?id=10729"
+    skaityta: 2026-12-28
+    citata: "neturi imperatyvios pareigos grąžinti mokėtojui jos sumos"
+    oficialus: true
+    kaip: istrauka
+  saltinis2:
+    pavadinimas: "TV3: banko klientams svarbūs pokyčiai"
+    nuoroda: "https://www.tv3.lt/naujiena/verslas/banku-klientams-svarbus-pokyciai-net-ir-patvirtine-pavedima-galesite-atgauti-pinigus-n1572139"
+    skaityta: 2026-12-28
+    citata: "Jau dabar bankams numatyta pareiga grąžinti pinigus už mokėjimus, atliktus be žmogaus sutikimo."
+    oficialus: false
+    kaip: perskaityta
+  isvada: nepatvirtinta
+  pastaba: "Lietuvos banko puslapis neatsidarė (403), o antras šaltinis kalba tik apie mokėjimus be sutikimo."
+- id: istaigos-skundas
+  kas_blogiausia: "Rašysi įstaigai antrą prašymą vietoj skundo ir praleisi 1 mėnesį. Tada atsisakymas lieka galioti."
+  situacijos: [istaiga, gime, mirtis, saskaita]
+  teiginiai: [lagk-terminas]
+  saltinis1:
+    pavadinimas: "Lietuvos administracinių ginčų komisija: kaip pateikti skundą"
+    nuoroda: "https://lagk.lrv.lt/lt/naudinga-informacija/kaip-pateikti-skunda-prasyma/"
+    skaityta: 2026-12-28
+    citata: "per 1 mėnesį nuo skundžiamo akto paskelbimo ar gavimo dienos"
+    oficialus: true
+    kaip: perskaite_vadovas
+  saltinis2:
+    pavadinimas: "Teismo 2016-04-26 nutartis (cituoja ABTĮ 30 str. 1 d.)"
+    nuoroda: "https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=c35c5623-3772-4e8b-b6fe-1b1fcf767e5a"
+    skaityta: 2026-12-28
+    citata: "skundas (prašymas) administracinių ginčų komisijai turi būti paduotas ne vėliau kaip per vieną mėnesį"
+    oficialus: true
+    kaip: perskaityta
+  isvada: patvirtinta
+  pastaba: "Planuojama nuo 2027-01-01 pailginti iki 2 mėnesių (LRT, 2026-08-10). Kad priimta, neradome, todėl rodome saugesnį 1 mėnesį."
+- id: policija-prokuroras
+  kas_blogiausia: "Policijai atsisakius tirti, prašysi jos persigalvoti ir praleisi labai trumpą skundo prokurorui laiką."
+  situacijos: [kaimynas, sukciai]
+  teiginiai: [bendra-prokuroras-terminas, bendra-prokuroras-teisejas]
+  saltinis1:
+    pavadinimas: "Žmogaus teisių gidas: baudžiamojo proceso pradžia"
+    nuoroda: "https://www.zmogausteisiugidas.lt/temos/prekyba-zmonemis/criminal-proceedings-in-cases-of-human-trafficking/initiating-criminal-proceedings"
+    skaityta: 2026-12-28
+    citata: "nukentėjusysis turi teisę apskųsti sprendimą per 7 dienas nuo jo gavimo."
+    oficialus: false
+    kaip: perskaityta
+  saltinis2:
+    pavadinimas: "LRT, 2026-11-16: dėl prokuratūros atsisakymo pradėti tyrimą"
+    nuoroda: "https://www.lrt.lt/naujienos/lietuvoje/2/3116252/generaline-prokuratura-atsisake-pradeti-ikiteismini-tyrima-del-prokuroro-ivanausko"
+    skaityta: 2026-12-28
+    citata: "Pagal įstatymą minėtas nutarimas per septynias dienas gali būti skundžiamas ikiteisminio tyrimo teisėjui."
+    oficialus: false
+    kaip: perskaityta
+  isvada: nepatvirtinta
+  pastaba: "Šaltiniai sutaria, bet nė vienas nėra oficialus: prokuraturos.lt ir e-tar.lt atsakė 403, nukentejusiems.lt atsakė 503. Todėl rodome 7 dienas ir „pasitikslink su teisininku šiandien“."

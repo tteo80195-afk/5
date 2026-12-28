@@ -54,6 +54,10 @@ export const TeiginioTekstas = ({ t }: { t: Teiginys }) => (
   </>
 );
 
+/** Ten, kur suklydus kainuotų daug, o dviejų šaltinių neradome. */
+export const TeisininkasSiandien = ({ ids }: { ids: string[] | undefined }) => (ids?.some((id) => duomenys.teiginiai[id]?.teisininkas_siandien)
+  ? <p class="teisininkas-siandien"><strong>Pasitikslink su teisininku šiandien.</strong> <a href="#/pagalba">Kaip tai padaryti nemokamai</a></p> : null);
+
 const RIMTUMAS: Busena[] = ['patikrinta', 'is_istraukos', 'nepatikrinta'];
 /** `tekstas` – prie ko rodoma: jei jame nėra nei skaičiaus, nei teisės, žyma lieka tik viduje, prie paties teiginio. */
 export function Saltiniai({ ids, i, tekstas }: { ids: string[] | undefined; i?: Institucija | undefined; tekstas?: string }) {

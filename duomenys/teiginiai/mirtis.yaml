@@ -202,12 +202,11 @@
   teiginys: Priėmęs palikimą be apyrašo, už mirusiojo skolas atsakai visu savo turtu.
   aktas: Civilinis kodeksas
   straipsnis: 5.52 str.
-  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
+  nuoroda: "https://www.notarurumai.lt/data/public/uploads/2024/01/testamentai-ir-paveldejimai_3.pdf"
   busena: patikrinta
   data: *id001
-  citata: už palikėjo skolas atsako visu savo turtu
-  pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
-    atsidaryti nepavyko (403).
+  citata: "už palikėjo skolas atsako ne tik paveldėtu, bet ir savo turtu"
+  pastaba: "Notarų rūmų leidinys, perskaitytas 2026-12-28. Tą patį rašo ES e. teisingumo portalas."
 - id: mirtis-skolos-apyrasas
   teiginys: Jei nežinai, ar mirusysis turėjo skolų, notarui sakyk, kad palikimą priimi pagal turto apyrašą. Tada už skolas atsakysi tik paveldėtu turtu.
   aktas: Civilinis kodeksas
@@ -227,15 +226,13 @@
   aktas: Civilinis kodeksas
   straipsnis: 5.53 str.
   nuoroda: https://www.notarurumai.lt/data/public/uploads/2024/01/testamentai-ir-paveldejimai_3.pdf
-  busena: is_istraukos
+  busena: "patikrinta"
   data: *id001
-  citata: ne vėliau kaip per dvi savaites turi būti pateiktas vykdyti bet kuriam palikimo atsiradimo vietos (...)
-    antstoliui
+  citata: "ne vėliau kaip per dvi savaites turi būti pateiktas vykdyti bet kuriam palikimo atsiradimo vietos apylinkės teismo veiklos teritorijoje veikiančiam antstoliui"
   terminas:
     kiek: 14
     vienetas: dienos
-  pastaba: Notarų rūmų leidinys (nuoroda parinkta iš paieškos rezultatų; ištrauka be tikslaus šaltinio priskyrimo).
-    Antstolis apyrašą sudaro per 1 mėnesį, sudėtingais atvejais – per 3 mėnesius.
+  pastaba: "Notarų rūmų leidinys, perskaitytas 2026-12-28. LRT 2021-05-20 straipsnis: per dvi savaites nepateiktas pavedimas nebegalioja. Antstolis apyrašą sudaro per 1 mėnesį, sudėtingais atvejais per 3 mėnesius."
 - id: mirtis-skolos-patikra
   teiginys: Įpėdinis gali raštu paprašyti Antstolių rūmų pažymos apie mirusiojo skolas. Kaina 30 eurų, parengia
     per 15 darbo dienų.
@@ -255,16 +252,14 @@
     dalies (pavyzdžiui, tik skolų) negalima.
   aktas: Civilinis kodeksas
   straipsnis: 5.60 str.
-  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
+  nuoroda: "https://www.notarurumai.lt/data/public/uploads/2024/01/testamentai-ir-paveldejimai_3.pdf"
   busena: patikrinta
   data: *id001
-  citata: turi teisę per tris mėnesius nuo palikimo atsiradimo dienos atsisakyti palikimo. Neleidžiama atsisakyti
-    (...) dalies palikimo
+  citata: "turi teisę per tris mėnesius nuo palikimo atsiradimo dienos atsisakyti nuo palikimo paduodamas pareiškimą notarui"
   terminas:
     kiek: 3
     vienetas: menesiai
-  pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
-    atsidaryti nepavyko (403).
+  pastaba: "Notarų rūmų leidinys, perskaitytas 2026-12-28. Tą patį rašo ES e. teisingumo portalas ir 2021-10-07 teismo nutartis (liteko, CK 5.60 str.)."
 - id: mirtis-atsisakyti-negalima
   teiginys: Jei jau padavei notarui pareiškimą, kad palikimą priimi, atsisakyti nebegalima. Todėl pirma išsiaiškink skolas.
   aktas: Civilinis kodeksas
