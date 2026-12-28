@@ -38,7 +38,7 @@ describe('bauda: po tylos', () => {
     const p = plan('bauda', { ...N1, atsakas: 'tyli', atsakas_data: '2026-12-10' });
     expect(p.antraste).toContain('ar jis pasiekė teismą');
     expect(dok(p, 'prasymas-persiuntimas', { pateikiau: '2026-12-10' })).toContain('2026 m. gruodžio 10 d. pateikiau jums skundą teismui');
-    expect(p.padetis.eiga?.atsakymai.map((a) => a.i)).toEqual(['teismas']);
+    expect(p.padetis.eiga?.atsakymai.map((a) => a.i)).toEqual(['panaikinta', 'moku', 'teismas']);
   });
   const P = { kas: 'valstybe', ka_gavai: 'protokolas', kaip_gavai: 'iteike', protokolo_data: '2026-12-20', kodel_protokolas: 'klaida', atsakas: 'tyli', atsakas_data: '2026-12-21' };
   it('dėl protokolo tyli: pusės baudos laikas matomas, o gavus nutarimą atsiranda skundas', () => {
