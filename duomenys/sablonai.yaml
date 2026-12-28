@@ -681,6 +681,8 @@ vykdyti:
     antraste: "Komisija tavo pusėje, bet pinigų nėra? Kreipkis į antstolį"
     pirmas: "[[id]]-antstolis"
     santrauka: "Įsigaliojęs komisijos sprendimas tinka antstoliui. Atskiro teismo dokumento nereikia."
+    kitaip:
+      - {kai: {atsakas_data: [nezinau]}, antraste: "Pirma paklausk komisijos, ar sprendimas jau įsigaliojo", pirmas: "[[id]]-komisija", santrauka: "Kai įsigalios, su sprendimu eik pas antstolį. Atskiro teismo dokumento nereikia."}
     laukia:
       terminas: isigalioja
       antraste: "Sprendimas tavo naudai. Palauk iki {data}"
