@@ -222,7 +222,11 @@ export function pirmiDarbai(p: Planas, atlikta: string[]): string[] {
   const r = (like.length ? like : visi).slice(0, 3);
   const rastas = p.padetis.zingsniai.at(-1)?.atsakas.dokumentas;
   const antras = rastas && like.find((v) => v.dokumentas === rastas);
-  if (antras) return [antras, ...r.filter((v) => v !== antras).slice(0, 2)].map((v) => v.id);
+  if (antras) {
+    const kiti = r.filter((v) => v !== antras).slice(0, 2);
+    // Kai gresia pavojus, skambutis 112 lieka pirmas net tada, kai laukia raštas.
+    return (p.pavojus && kiti[0]?.telefonas === '112' ? [kiti[0], antras, ...kiti.slice(1)] : [antras, ...kiti]).map((v) => v.id);
+  }
   const rastai = like.filter((v) => v.dokumentas);
   // Antraštė „...parašyk paaiškinimą“ ir darbas „Parašyk paaiškinimą įstaigai“ atpažįstami iš bendros žodžio šaknies.
   const saknys = (p.antraste.toLowerCase().match(/[a-ząčęėįšųūž]{8,}/g) ?? []).map((z) => z.slice(0, 7)).filter((z) => !/^(parašyk|šiandie|kreipki|vartoto)/.test(z));

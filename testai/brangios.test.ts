@@ -5,7 +5,7 @@ import { ikelkDuomenis } from '../irankiai/duomenys.ts';
 import { brangiosSchema } from '../irankiai/schema.ts';
 import { kaipTekstas, uzpildyk } from '../src/variklis/dokumentas.ts';
 import { visiKeliai } from '../src/variklis/medis.ts';
-import { sudarykPlana, type Planas } from '../src/variklis/planas.ts';
+import { pirmiDarbai, sudarykPlana, type Planas } from '../src/variklis/planas.ts';
 import type { Atsakymai } from '../src/variklis/tipai.ts';
 
 const d = ikelkDuomenis(), DABAR = '2026-12-28';
@@ -50,6 +50,7 @@ describe('policija atsisakė tirti: skundas prokurorui', () => {
     // 7 dienos nuo 2026-12-27 yra sekmadienis, 2027-01-03, todėl rodoma paskutinė darbo diena prieš Naujuosius.
     expect(p.terminai.find((t) => t.aprasas.id === 'prokuroras')!.rezultatas).toMatchObject({ data: '2026-12-31', pradine: '2027-01-03' });
     expect(p.veiksmai.dabar[0]!.id).toBe('skambink-112');
+    expect(pirmiDarbai(p, []).slice(0, 2)).toEqual(['skambink-112', 'skundas-prokurorui']);
     const v = [...p.veiksmai.dabar, ...p.veiksmai.siandien];
     expect(v.find((x) => x.id === 'skundas-prokurorui')).toMatchObject({ dokumentas: 'skundas-prokurorui', kur: 'prokuratura' });
     expect(Object.values(p.veiksmai).flat().map((x) => x.dokumentas)).not.toContain('prasymas-perziureti');

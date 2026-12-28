@@ -110,6 +110,9 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
   const platus = matchMedia('(min-width: 62rem)').matches;
   const pradek = pirmi.flatMap((id) => visiDarbai.find((v) => v.id === id) ?? []);
   const like = visiDarbai.length - pradek.length;
+  // Įspėjimas dėl nepatvirtintos taisyklės neturi likti tik suskleistame skyriuje.
+  const zymetas = (v: PlanoVeiksmas) => v.teiginiai?.find((id) => duomenys.teiginiai[id]?.teisininkas_siandien);
+  const paslepta = pradek.some(zymetas) ? undefined : [...p.veiksmai.dabar, ...p.veiksmai.siandien].map(zymetas).find(Boolean);
   const klausimu = eik(s, b.atsakymai).kelias.length;
   const baigti = pradek.every((v) => b.atlikta.includes(v.id));
   const surinkta = p.irodymai.filter((x) => b.atlikta.includes(`i:${x.id}`)).length;
@@ -140,6 +143,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
           <section class="pradek" aria-labelledby="m-h">
             <h2 id="m-h" tabIndex={-1}>{PRADEK[pradek.length]}</h2>
             <ul class="darbai">{pradek.map((x) => <VeiksmoEilute key={x.id} v={x} b={b} p={p} trumpai />)}</ul>
+            {paslepta && <TeisininkasSiandien ids={[paslepta]} kodel="Vienos šio plano taisyklės dviem šaltiniais patvirtinti nepavyko." />}
             {baigti && atliktaPries < visiDarbai.length && <button type="button" class="mygtukas" onClick={() => { setRatas(ratas + 1); document.getElementById('m-h')?.focus(); }}>Padaryta! Rodyti kitus darbus</button>}
           </section>
           <KitaPuse key={p.padetis.zingsniai.length} b={b} p={p} atverta={atsakas && p.padetis.eiga !== undefined} />
