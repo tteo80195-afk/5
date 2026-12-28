@@ -368,7 +368,8 @@ describe('U33: atsakius kitai pusei pirmo žingsnio terminas nebegąsdina', () =
     const a = visiKeliai(duomenys.situacijos.find((s) => s.id === 'eismo-ivykis')!, '2026-12-01').find((x) => plan('eismo-ivykis', x).pabaigosId === 'pranesk')!;
     const p = plan('eismo-ivykis', { ...a, atsakas: 'tyli', atsakas_data: '2026-12-10' });
     expect(p.antraste).not.toMatch(/praėjo/);
-    expect(p.terminai.map((t) => [t.aprasas.id, t.rezultatas?.data])).toEqual([['pretenzija', '2027-12-01']]);
+    // `kito` – kiek laiko dar turi draudikas: žmogus tik laukia.
+    expect(p.terminai.filter((t) => !t.aprasas.kito).map((t) => [t.aprasas.id, t.rezultatas?.data])).toEqual([['pretenzija', '2027-12-01']]);
   });
   it('po kreipimosi į komisiją nebeprašoma kreiptis į komisiją', () => {
     const p = plan('atleido', { ...ATL, atsakas: 'atsisake', atsakas_data: '2026-12-20' });
