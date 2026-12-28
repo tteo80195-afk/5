@@ -387,7 +387,7 @@
   busena: is_istraukos
   data: *id001
   citata: null
-  pastaba: Skambutis 1883 gali būti brangesnis nei įprastas. Dirba I–IV 8–17 val., V 9–15.45 val.
+  pastaba: Dirba I–IV 8–17 val., V 9–15.45 val.
 - id: gime-inst-spis
   teiginys: 'SPIS – internetinė prašymų dėl vaiko pinigų, vienkartinės ir kitų savivaldybės išmokų sistema: www.spis.lt.'
   aktas: null

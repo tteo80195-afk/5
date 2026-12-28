@@ -136,3 +136,24 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
     }
   });
 });
+
+describe('plano smulkmenos', () => {
+  const s = (id: string) => d.situacijos.find((x) => x.id === id)!;
+  it('įspėjimas dėl 112 rodomas tik ten, kur tinka', () => {
+    const palikimas = visiKeliai(s('mirtis'), DATA).map((a) => sudarykPlana(s('mirtis'), a, d, SIANDIEN)!);
+    expect(palikimas.filter((p) => p.pavojus).map((p) => p.pabaigosId).sort()).toEqual(['namuose', 'neaisku']);
+  });
+  it('avarijos vietoje terminas skaičiuojamas nuo atsakymo dienos', () => {
+    const p = sudarykPlana(s('eismo-ivykis'), { kada: 'vietoje', suzeisti: 'taip' }, d, '2026-12-23')!;
+    // Gruodžio 24, 25 ir 26 – šventės, 27 – sekmadienis.
+    expect(p.terminai.map((t) => t.rezultatas?.data)).toEqual(['2026-12-30']);
+  });
+});
+
+it('į žmogų ir jo vardu nerašoma vien vyriška forma', () => {
+  const vyriska = /\b[Pp]rieš [a-ząčęėįšųūž]+(damas|damasis)\b|\bnesu tikras\b|\bnesi tikras\b|\bGavęs\b|\baš kaltas\b/u;
+  const blogi: string[] = [];
+  const eik2 = (x: unknown) => { if (typeof x === 'string') { if (vyriska.test(x)) blogi.push(x); } else if (x && typeof x === 'object') Object.values(x).forEach(eik2); };
+  eik2(d.situacijos);
+  expect(blogi).toEqual([]);
+});

@@ -4,6 +4,7 @@ trumpai: "Avarija, įbrėžtas automobilis, draudikas nemoka"
 ikona: automobilis
 paieska: [eismo įvykis, avarija, susidūrimas, trenkė į mašiną, susidūriau su automobiliu, įbrėžė mašiną, apgadino automobilį, kaltininkas pabėgo, draudimas nemoka, draudikas nemoka, eismo įvykio deklaracija, partrenkė pėsčiąjį, partrenkė mane, numušė dviratį, kasko, neapdraustas automobilis, apdaužė mašiną stovėjimo aikštelėje, bamperis, paspirtukas, apibraižė automobilį, nubraukė veidrodėlį, partrenkė šunį, smūgis į automobilį, įvažiavo į galą, įvažiavo į mašiną]
 pavojus: "Jei yra sužeistų, pirmiausia skambink 112."
+pavojus_kai: {pabaiga: [suzeisti, kviesk, deklaracija]}
 pradzia: kada
 klausimai:
   kada:
@@ -15,7 +16,7 @@ klausimai:
     klausimas: Ar yra sužeistų?
     pagalba: "Sužeistas gali būti ir žmogus, kuris vaikšto, bet jam skauda."
     atsakymai:
-      - {id: taip, tekstas: Taip arba nesu tikras, i: "pabaiga:suzeisti"}
+      - {id: taip, tekstas: Taip arba nežinau, i: "pabaiga:suzeisti"}
       - {id: ne, tekstas: "Ne, visi sveiki", i: policija}
   policija:
     klausimas: Ar tinka bent vienas iš šių?
@@ -57,7 +58,7 @@ pabaigos:
     santrauka: "Tokiu atveju deklaracijos neužtenka. Skambink 112 ir lauk pareigūnų."
   deklaracija:
     antraste: Policijos nereikia. Užpildykite deklaraciją
-    santrauka: "Kai visi sveiki ir sutaria, užtenka deklaracijos telefone. Prieš pasirašydamas viską perskaityk."
+    santrauka: "Kai visi sveiki ir sutaria, užtenka deklaracijos telefone. Prieš pasirašant viską perskaityk."
   pranesk:
     antraste: Raštu pranešk draudikui ir pateik pretenziją
     santrauka: "Pranešti reikia {t:eismo-ivykis-pranesti-nukentejes} nuo įvykio. Neremontuok automobilio, kol jo neapžiūrėjo."
@@ -102,10 +103,11 @@ veiksmai:
   - {id: vertintojas, kai: {pabaiga: [gincas]}, kada: savaite, tekstas: "Paprašyk kito serviso sąmatos arba samdyk nepriklausomą vertintoją."}
   - {id: gincas-toliau, kai: {pabaiga: [gincas]}, kada: veliau, tekstas: "Jei ginčijiesi su savo draudiku, kreipkis į Lietuvos banką. Jei su kaltininko draudiku, pirma paklausk, ar bankas tokį ginčą nagrinės.", kur: lietuvos-bankas, teiginiai: [eismo-ivykis-lietuvos-bankas-terminas, eismo-ivykis-lietuvos-bankas-nukentejes, eismo-ivykis-lietuvos-bankas-trukme]}
   - {id: kalt-pranesk, kai: {pabaiga: [kaltininkas]}, kada: siandien, tekstas: "Raštu pranešk savo draudikui, kas nutiko. Jei pildėte elektroninę deklaraciją, papildomai pranešti nereikia.", dokumentas: pranesimas, kur: draudikas, teiginiai: [eismo-ivykis-pranesti-kaltininkas]}
-  - {id: kalt-neprisiimk, kai: {pabaiga: [kaltininkas]}, kada: siandien, tekstas: "Nemokėk pinigų kitam vairuotojui pats. Žalą turi įvertinti ir sumokėti draudikas.", teiginiai: [eismo-ivykis-nesitarti-vietoje]}
+  - {id: kalt-neprisiimk, kai: {pabaiga: [kaltininkas]}, kada: siandien, tekstas: "Nemokėk pinigų tiesiai kitam vairuotojui. Žalą turi įvertinti ir sumokėti draudikas.", teiginiai: [eismo-ivykis-nesitarti-vietoje]}
   - {id: kalt-neapdraustas, kai: {pabaiga: [kaltininkas]}, kada: savaite, tekstas: "Jei tavo automobilis buvo neapdraustas, raštu pranešk Draudikų biurui {t:eismo-ivykis-kaltininkas-neapdraustas} nuo įvykio. Vėliau pinigus turėsi grąžinti.", kur: draudiku-biuras}
   - {id: kalt-ieskinys, kai: {pabaiga: [kaltininkas]}, kada: veliau, tekstas: "Jei gausi pretenziją ar teismo dokumentą, raštu pranešk draudikui {t:eismo-ivykis-gavus-pretenzija}.", kur: draudikas}
 terminai:
+  - {id: pranesti-siandien, kai: {pabaiga: [suzeisti, kviesk, deklaracija]}, pavadinimas: Raštu pranešti draudikui, nuo: siandien, teiginys: eismo-ivykis-pranesti-nukentejes, praleidus: "Pranešk šiandien ir paaiškink, kodėl pavėlavai."}
   - {id: pranesti, kai: {pabaiga: [pranesk]}, pavadinimas: Raštu pranešti draudikui ar biurui, nuo: ivykio_data, teiginys: eismo-ivykis-pranesti-nukentejes, praleidus: "Pranešk šiandien ir paaiškink, kodėl pavėlavai. Teisė į išmoką dėl to savaime nedingsta, bet gali būti sunkiau."}
   - {id: pranesti-kalt, kai: {pabaiga: [kaltininkas]}, pavadinimas: Raštu pranešti savo draudikui, nuo: ivykio_data_as, teiginys: eismo-ivykis-pranesti-kaltininkas, praleidus: "Pranešk šiandien ir paaiškink, kodėl pavėlavai."}
   - {id: pretenzija, kai: {pabaiga: [pranesk, gincas]}, pavadinimas: Pateikti pretenziją dėl žalos, nuo: ivykio_data, teiginys: eismo-ivykis-pretenzija-metai, praleidus: "Pasitark su teisininku. Kartais terminas skaičiuojamas nuo dienos, kai sužinojai apie žalą."}
@@ -113,7 +115,7 @@ dokumentai:
   - id: aprasymas
     kai: {pabaiga: [suzeisti, kviesk, deklaracija]}
     pavadinimas: Eismo įvykio aprašymas
-    paaiskinimas: "Kas, kur ir kaip. Tinka tau pačiam, policijai ir draudikui. Jei nėra interneto, gali pasirašyti ir kitas vairuotojas."
+    paaiskinimas: "Kas, kur ir kaip. Tinka tau, policijai ir draudikui. Jei nėra interneto, gali pasirašyti ir kitas vairuotojas."
     laukai:
       - {id: data, etikete: Kada įvyko, tipas: data}
       - {id: laikas, etikete: Kelintą valandą, pvz: "17.40"}
@@ -169,7 +171,7 @@ dokumentai:
   - id: pranesimas
     kai: {pabaiga: [kaltininkas]}
     pavadinimas: Pranešimas savo draudikui
-    paaiskinimas: "Trumpas raštas apie įvykį, dėl kurio gali būti kaltas tu."
+    paaiskinimas: "Trumpas raštas apie įvykį, dėl kurio gali būti tavo kaltė."
     laukai:
       - {id: draudikas, etikete: Tavo draudimo bendrovė, pvz: "Draudimo bendrovės pavadinimas"}
       - {id: polisas, etikete: Draudimo liudijimo numeris, pvz: "0000000", neprivalomas: true}

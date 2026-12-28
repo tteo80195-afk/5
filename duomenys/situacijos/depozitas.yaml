@@ -63,7 +63,7 @@ veiksmai:
   - id: aktas
     kai: {pabaiga: [pasiruosk]}
     kada: veliau
-    tekstas: "Atiduodamas raktus pasirašykite buto grąžinimo aktą. Jame turi būti skaitiklių rodmenys ir depozito suma."
+    tekstas: "Kai atiduodi raktus, pasirašykite buto grąžinimo aktą. Jame turi būti skaitiklių rodmenys ir depozito suma."
     dokumentas: aktas
     kur: nuomotojas
     teiginiai: [depozitas-nusidevejimas]
@@ -231,7 +231,7 @@ dokumentai:
       - "Raštu grąžinti pinigus pareikalavau {{reikalavau}}. Skola nesumokėta."
       - "Prašau išduoti teismo įsakymą ir priteisti iš skolininko:"
       - {sarasas: ["Negrąžintą depozitą: {{suma}}.", "Palūkanas iki sprendimo įvykdymo {{str:depozitas-palukanos-procesines}}.", "Sumokėtą žyminį mokestį."]}
-    kaip_pateikti: ["Atidaryk e.teismas.lt, prisijunk ir perrašyk duomenis į formą.", "Teismo formoje gali prašyti papildomų duomenų, pavyzdžiui, asmens kodo. Čia jo nerašyk.", "Prieš siųsdamas parodyk teisininkui. Pirma konsultacija savivaldybėje nemokama."]
+    kaip_pateikti: ["Atidaryk e.teismas.lt, prisijunk ir perrašyk duomenis į formą.", "Teismo formoje gali prašyti papildomų duomenų, pavyzdžiui, asmens kodo. Čia jo nerašyk.", "Prieš siunčiant parodyk teisininkui. Pirma konsultacija savivaldybėje nemokama."]
   - id: prasymas-vvtat
     kai: {pabaiga: [toliau], nuomotojas: [imone]}
     pavadinimas: Prašymas vartotojų teisių tarnybai

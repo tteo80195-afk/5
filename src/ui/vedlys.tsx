@@ -31,7 +31,7 @@ export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number
       return;
     }
     const sena = gauk().bylos.find((b) => b.id === juodrastis.byla);
-    const byla: Byla = sena ? { ...sena, atsakymai } : { id: naujasId(), situacija: id, atsakymai, sukurta: siandien(), atlikta: [], dokumentai: {}, priminimai: [] };
+    const byla: Byla = sena ? { ...sena, atsakymai, sukurta: JSON.stringify(sena.atsakymai) === JSON.stringify(atsakymai) ? sena.sukurta : siandien() } : { id: naujasId(), situacija: id, atsakymai, sukurta: siandien(), atlikta: [], dokumentai: {}, priminimai: [] };
     keisk((b) => ({
       bylos: sena ? b.bylos.map((x) => (x.id === byla.id ? byla : x)) : [byla, ...b.bylos],
       juodrasciai: { ...b.juodrasciai, [id]: { atsakymai, byla: byla.id } },

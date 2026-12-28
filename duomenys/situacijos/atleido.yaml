@@ -1,6 +1,6 @@
 id: atleido
 pavadinimas: Atleido iš darbo
-trumpai: "Atleido, ruošiasi atleisti arba spaudžia išeiti pačiam"
+trumpai: "Atleido, ruošiasi atleisti arba spaudžia išeiti savo noru"
 ikona: portfelis
 paieska: [atleido iš darbo, išmetė iš darbo, neteko darbo, netekau darbo, darbdavys atleidžia, nori kad išeičiau savo noru, spaudžia išeiti, atleidimas, atleidimo lapelis, šalių susitarimas, išeitinė, išeitinė išmoka, likau be darbo, bedarbis, nedarbo išmoka, bosas išvarė, etatų mažinimas, bandomasis laikotarpis, atleido per nėštumą, atleido sergant, neteisėtas atleidimas, šefas pasakė neateiti rytoj, nutraukė darbo sutartį, liepė išeiti savo noru, etatų mažinimas, baigėsi darbas, bandomasis laikotarpis, nebedirbu, direktorius atleido]
 pradzia: kaip
@@ -11,9 +11,9 @@ klausimai:
     atsakymai:
       - {id: nera_darbo, tekstas: "Sako, kad nebėra darbo ar pareigų", paaiskinimas: "Mažina etatus, keičia tvarką, tavo kaltės nėra", i: kada}
       - {id: valia, tekstas: Darbdavio valia, paaiskinimas: Pranešime parašyta „darbdavio valia“, i: kada}
-      - {id: kalte, tekstas: "Sako, kad aš kaltas", paaiskinimas: "Vėlavai, neatėjai, padarei pažeidimą", i: kada}
+      - {id: kalte, tekstas: "Sako, kad tai mano kaltė", paaiskinimas: "Vėlavai, neatėjai, padarei pažeidimą", i: kada}
       - {id: isbandymas, tekstas: Per bandomąjį laikotarpį, i: kada}
-      - {id: pats, tekstas: Siūlo ar verčia išeiti pačiam, paaiskinimas: Prašo pasirašyti prašymą arba susitarimą, i: pasirasei}
+      - {id: pats, tekstas: Siūlo ar verčia išeiti savo noru, paaiskinimas: Prašo pasirašyti prašymą arba susitarimą, i: pasirasei}
       - {id: neaisku, tekstas: Priežasties nežinau, paaiskinimas: "Pasakė žodžiu, raštu nieko nedavė", i: kada}
   pasirasei:
     klausimas: Ar jau ką nors pasirašei?
@@ -130,7 +130,7 @@ veiksmai:
   - id: pasiaiskinimas
     kai: {kaip: [kalte]}
     kada: siandien
-    tekstas: Parašyk pasiaiškinimą raštu. Net jei jaučiesi kaltas, paaiškink aplinkybes.
+    tekstas: Parašyk pasiaiškinimą raštu. Net jei suklydai, paaiškink aplinkybes.
     dokumentas: pasiaiskinimas
     kur: darbdavys
     teiginiai: [atleido-58-pasiaiskinimas, atleido-58-terminai]
@@ -282,7 +282,7 @@ dokumentai:
     antraste: PRAŠYMAS
     paantraste: DĖL ATLEIDIMO DOKUMENTŲ IR ATSISKAITYMO
     pastraipos:
-      - "Dirbu ar dirbau pas jus. Mano pareigos: {{pareigos}}. Paskutinė darbo diena: {{atleidimas}}."
+      - "Mano pareigos: {{pareigos}}. Paskutinė darbo diena: {{atleidimas}}."
       - "Prašau:"
       - {sarasas: ["Raštu nurodyti, kodėl baigiasi mano darbo sutartis.", "Atsiųsti įsakymo dėl atleidimo ir darbo sutarties kopijas.", "Atsiųsti skaičiavimą: darbo užmokestis, pinigai už nepanaudotas atostogas, išeitinė.", "Sumokėti visas man priklausančias sumas {{str:atleido-146-atsiskaitymas}}."]}
       - {jei: saskaita, tekstas: "Pinigus prašau pervesti į sąskaitą {{saskaita}}."}
@@ -339,7 +339,7 @@ dokumentai:
       - "Šiuo metu tam nesutinku ir jokio prašymo išeiti savo noru neteikiu."
       - "Jei norite siūlyti susitarimą, prašau raštu nurodyti:"
       - {sarasas: ["Kodėl siūlote nutraukti sutartį.", "Kokia būtų paskutinė darbo diena.", "Kokią išeitinę ir kitas sumas sumokėsite ir kada."]}
-      - "Gavęs siūlymą raštu, jį apsvarstysiu ir atsakysiu. Iki tol dirbu toliau."
+      - "Kai gausiu siūlymą raštu, jį apsvarstysiu ir atsakysiu. Iki tol dirbu toliau."
     kaip_pateikti: ["Siųsk el. paštu iš asmeninio adreso.", "Toliau eik į darbą. Neatėjimas gali tapti priežastimi atleisti."]
 telefonai:
   - id: vdi

@@ -23,7 +23,7 @@ export const dataEkranui = (d: string) => dataZodziais(d).replace(/ (?=m\.|d\.|\
 
 const BUSENOS: Record<Busena, { trumpai: string; ilgai: string }> = {
   patikrinta: { trumpai: 'patikrinta', ilgai: 'Perskaityta oficialiame puslapyje' },
-  is_istraukos: { trumpai: 'pasitikrink', ilgai: 'Matyta tik oficialaus šaltinio ištrauka, visas puslapis neperskaitytas. Prieš remdamasis pasitikrink' },
+  is_istraukos: { trumpai: 'pasitikrink', ilgai: 'Matyta tik oficialaus šaltinio ištrauka, visas puslapis neperskaitytas. Prieš remiantis pasitikrink' },
   nepatikrinta: { trumpai: 'nepatikrinta', ilgai: 'Nepatikrinta. Nelaikyk to tikru faktu, kol nepasitikrinsi' },
 };
 export const Zyma = ({ b }: { b: Busena }) => <span class={`zyma zyma-${b}`}>{BUSENOS[b].trumpai}</span>;

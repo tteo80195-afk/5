@@ -51,7 +51,8 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
   );
   const s = p.situacija;
   const visi = ivykiai(b, p);
-  const artimiausias = p.terminai.find((t) => t.tipas === 'data' && !t.aprasas.kito && !b.atlikta.includes(`t:${t.aprasas.id}`));
+  /** Tolimas terminas (metai banko klaidai ginčyti) prie „skambink dabar“ tik klaidintų, kad laiko yra. */
+  const artimiausias = p.terminai.find((t) => t.tipas === 'data' && !t.aprasas.kito && !b.atlikta.includes(`t:${t.aprasas.id}`) && terminoBukle(t.rezultatas!.data, siandien()).liko <= 100);
   const skyriai: [string, string][] = [['terminai', 'Terminai'], ['dokumentai', 'Dokumentai'], ['telefonu', 'Ką sakyti telefonu'], ['klaidos', 'Dažnos klaidos'], ['teisininkas', 'Ar reikia teisininko'], ['saltiniai', 'Šaltiniai']];
   return (
     <article class="planas">
@@ -70,7 +71,7 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
           </a>
         )}
       </header>
-      {s.pavojus && <p class="pavojus"><Ikona v="ispejimas" /><span>{s.pavojus} <a href="tel:112"><strong>Skambinti 112</strong></a></span></p>}
+      {p.pavojus && <p class="pavojus"><Ikona v="ispejimas" /><span>{p.pavojus} <a href="tel:112"><strong>Skambinti 112</strong></a></span></p>}
       <nav class="skyriai" aria-label="Plano dalys">
         {skyriai.map(([id, t]) => <a key={id} href={`#/byla/${b.id}`} onClick={slink(id)}>{t}</a>)}
         <button type="button" onClick={() => print()}><Ikona v="spausdinti" />Spausdinti</button>
@@ -93,7 +94,7 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
 
         <section id="terminai" tabIndex={-1} class="terminai" aria-labelledby="t-h">
           <h2 id="t-h">Terminai</h2>
-          {!p.terminai.length && <p>Griežto termino šiuo atveju neradome. Vis tiek neatidėliok.</p>}
+          {!p.terminai.length && <p>Tikslios datos suskaičiuoti negalime. Neatidėliok, o jei plane parašyta, per kiek laiko ką padaryti, laikykis to.</p>}
           <ul>{p.terminai.map((t) => <TerminoKortele key={t.aprasas.id} t={t} b={b} />)}</ul>
           <Priminimai b={b} />
           {visi.length > 0 && (

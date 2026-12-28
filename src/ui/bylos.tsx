@@ -9,7 +9,7 @@ import { Ikona } from './ikonos.tsx';
 /** Duomenims atsinaujinus senos bylos atsakymai gali nebetikti – tada plano nėra. */
 export function bylosPlanas(b: Byla): Planas | undefined {
   const s = situacija(b.situacija);
-  try { return s && sudarykPlana(s, b.atsakymai, duomenys, siandien()); } catch { return undefined; }
+  try { return s && sudarykPlana(s, b.atsakymai, duomenys, b.sukurta); } catch { return undefined; }
 }
 
 export interface Artimas { raktas: string; byla: Byla; situacija: string; pavadinimas: string; data: string; liko: number; bukle: TerminoBukle }

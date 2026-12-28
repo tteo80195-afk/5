@@ -178,7 +178,7 @@ telefonai:
 klaidos:
   - {tekstas: "Visai nemokėti, kol aiškiniesi. Skola auga, o paslaugą gali sustabdyti.", teiginiai: [saskaita-moketi-gincijant]}
   - {tekstas: "Kompensacijos prašyti tik pavasarį. Pavėlavus gali negauti pinigų už dalį žiemos.", teiginiai: [saskaita-kompensacija-po-sezono]}
-  - {tekstas: "Pačiam atsijungti radiatorius ar liesti skaitiklio plombas. Už tai gali tekti mokėti daugiau."}
+  - {tekstas: "Savavališkai atjungti radiatorius ar liesti skaitiklio plombas. Už tai gali tekti mokėti daugiau."}
 teisininkas:
   - {tekstas: "Tau priskaičiavo didelę sumą už kelerius praėjusius metus."}
   - {tekstas: "Kaltina, kad gadinai skaitiklį ar vogei elektrą."}

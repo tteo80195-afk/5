@@ -27,3 +27,9 @@ Būsena 2026-12-28. Šakos `uzduotys` su UZDUOTYS.md ir DUOMENYS dar nėra, tod�
 - Tamsioje temoje šaltinių tekstas buvo neįskaitomas.
 - Didžiausias tekstas siaurame ekrane išlįsdavo į šoną.
 - PDF tyliai praleisdavo kirilicos raides varduose.
+- Skubiame plane („skambink dabar“) ryškiausiai buvo rodoma „liko 395 dienos“. Dabar tolimi terminai matomi tik terminų sąraše.
+- Tvarkantiems palikimą buvo rodomas įspėjimas „jei nesi tikras, ar žmogus mirė“. Dabar jis rodomas tik ten, kur tinka.
+- Nuo „šiandien“ skaičiuojamas terminas išsaugotame plane kasdien slinko pirmyn. Dabar skaičiuojama nuo dienos, kai atsakyta.
+- Avarijos vietoje ir ką tik mirus artimajam nebuvo rodoma suskaičiuota data. Dabar yra.
+- Skundas dėl antstolio visada teigė „paduodu laiku“. Dabar prašo atnaujinti terminą, jei jis praleistas.
+- Tekstai kreipėsi tik į vyrus („prieš siųsdamas“). Perrašyta neutraliai, tai tikrina testas.

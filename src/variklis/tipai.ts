@@ -80,7 +80,7 @@ export interface TerminoAprasas {
   id: string;
   kai?: Salyga;
   pavadinimas: string;
-  /** Datos klausimo id arba `siandien`. */
+  /** Datos klausimo id arba `siandien` – diena, kai žmogus atsakė į klausimus. */
   nuo: string;
   teiginys: string;
   /** Ką daryti, jei terminas jau praėjo. */
@@ -142,6 +142,8 @@ export interface Situacija {
   ikona: string;
   paieska: string[];
   pavojus?: string;
+  /** Kada įspėjimą rodyti plane (prieš pirmą klausimą rodomas visada). */
+  pavojus_kai?: Salyga;
   pradzia: string;
   klausimai: Record<string, Klausimas>;
   pabaigos: Record<string, Pabaiga>;

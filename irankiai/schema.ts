@@ -27,7 +27,7 @@ const klausimas = z.strictObject({
 }).refine((k) => (k.tipas === 'data' ? k.i && k.riba && !k.atsakymai : k.atsakymai && !k.i), 'datai reikia i+riba, pasirinkimui – atsakymų');
 
 export const situacijaSchema = z.strictObject({
-  id, pavadinimas: tekstas, trumpai: tekstas, ikona: tekstas, paieska: z.array(tekstas).min(8), pavojus: tekstas.optional(),
+  id, pavadinimas: tekstas, trumpai: tekstas, ikona: tekstas, paieska: z.array(tekstas).min(8), pavojus: tekstas.optional(), pavojus_kai: salyga.optional(),
   pradzia: id, klausimai: z.record(id, klausimas), pabaigos: z.record(id, z.strictObject({ antraste: tekstas, santrauka: tekstas })),
   veiksmai: z.array(z.strictObject({
     id, kai: salyga.optional(), kada: z.enum(['dabar', 'siandien', 'savaite', 'veliau']), tekstas,

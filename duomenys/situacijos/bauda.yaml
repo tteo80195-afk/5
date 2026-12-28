@@ -62,7 +62,7 @@ klausimai:
 pabaigos:
   protokolas:
     antraste: "Jei nesutinki, nemokėk pusės baudos ir parašyk paaiškinimą"
-    santrauka: "Sumokėjus pusę baudos byla baigiama ir ginčytis nebegalėsi. Nesumokėjęs lauksi nutarimo, o tada bauda gali būti didesnė. Įvertink, ar verta."
+    santrauka: "Sumokėjus pusę baudos byla baigiama ir ginčytis nebegalėsi. Jei nemokėsi, lauksi nutarimo, o tada bauda gali būti didesnė. Įvertink, ar verta."
   nutarimas:
     antraste: "Pateik skundą, laiko nedaug"
     santrauka: "Skųsti gali {t:bauda-skundas-20d} nuo nutarimo išsiuntimo ar įteikimo. Skundą paduodi per tą įstaigą, kuri skyrė baudą."
@@ -82,7 +82,7 @@ veiksmai:
   - id: nemokek
     kai: {pabaiga: [protokolas]}
     kada: dabar
-    tekstas: "Nuspręsk prieš mokėdamas. Sumokėjęs pusę baudos ją pripažįsti, o byla baigiama."
+    tekstas: "Nuspręsk prieš mokant. Kai sumoki pusę baudos, ją pripažįsti, o byla baigiama."
     teiginiai: [bauda-nurodymas-ivykdytas, bauda-nurodymas-neskundziamas, bauda-nurodymas-neivykdytas]
   - id: medziaga
     kai: {pabaiga: [protokolas, nutarimas]}
@@ -156,7 +156,7 @@ veiksmai:
   - id: patikrink-sukcius
     kai: {pabaiga: [issiaiskink, lapelis, privati]}
     kada: siandien
-    tekstas: "Patikrink, ar tai ne sukčiai. Nemokėk per nuorodą iš žinutės, pats atsidaryk oficialų puslapį."
+    tekstas: "Patikrink, ar tai ne sukčiai. Nemokėk per nuorodą iš žinutės, o atsidaryk oficialų puslapį."
     teiginiai: [bauda-mano-vmi]
   - id: grizk
     kai: {pabaiga: [issiaiskink]}

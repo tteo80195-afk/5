@@ -22,7 +22,7 @@ export function NustatymuEkranas() {
       {Grupe({ raktas: 'tekstas', legenda: 'Teksto dydis', variantai: TEKSTAS })}
       {Grupe({ raktas: 'tema', legenda: 'Spalvos', variantai: TEMA })}
       <h2>Tavo duomenys</h2>
-      <p>Atsakymai, planai ir dokumentų duomenys saugomi tik šiame įrenginyje. Mes jų nematome. Jei įrenginiu naudojasi ir kiti, baigęs juos ištrink.</p>
+      <p>Atsakymai, planai ir dokumentų duomenys saugomi tik šiame įrenginyje. Mes jų nematome. Jei įrenginiu naudojasi ir kiti, pabaigoje juos ištrink.</p>
       {!arSaugo && <p class="klaida">Naršyklė neleidžia saugoti duomenų. Uždarius langą planai dings.</p>}
       <button type="button" class="mygtukas pavojingas" onClick={() => {
         if (!confirm('Ištrinti visus planus, dokumentų duomenis ir tavo kontaktus? Atkurti nebus galima.')) return;

@@ -4,7 +4,7 @@ import { Antraste, InstitucijaKortele, Saltiniai } from './bendra.tsx';
 export const Pagalba = () => (
   <div class="siauras">
     <Antraste pavadinimas="Teisininkas">Kada reikia teisininko ir kaip jį gauti nemokamai</Antraste>
-    <p>Daug ką gali padaryti pats. Bet kai kada teisininkas būtinas:</p>
+    <p>Daug ką gali padaryti be pagalbos. Bet kai kada teisininkas būtinas:</p>
     <ul class="taskai">
       <li>gavai teismo dokumentą arba nori kreiptis į teismą;</li>
       <li>ginčas dėl vaikų, būsto ar didelės sumos;</li>

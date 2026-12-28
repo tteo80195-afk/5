@@ -10,7 +10,7 @@ klausimai:
     pagalba: Jei sukčius dar skambina ar rašo, baik pokalbį dabar.
     atsakymai:
       - {id: ne_as, tekstas: Dingo pinigai, paaiskinimas: "Mačiau mokėjimą, kurio nepatvirtinau", i: kada_ne_as}
-      - {id: pats, tekstas: Pats pervedžiau pinigus, paaiskinimas: "Mane įtikino, kad reikia pervesti", i: kada_pats}
+      - {id: pats, tekstas: Pinigus pervedžiau savo ranka, paaiskinimas: "Mane įtikino, kad reikia pervesti", i: kada_pats}
       - {id: kodai, tekstas: Atidaviau kodus ar duomenis, paaiskinimas: "Pinigai dar vietoje, bet bijau, kad dings", i: dokumentas}
       - {id: parduotuve, tekstas: "Sumokėjau, bet prekės negavau", paaiskinimas: Parduotuvė ar pardavėjas dingo, i: kaip_mokejai}
   kada_ne_as:
@@ -61,7 +61,7 @@ pabaigos:
     santrauka: Mokėjimo nepatvirtinai, todėl bankas paprastai turi pinigus grąžinti. Kuo greičiau praneši, tuo geriau.
   pats_pervede:
     antraste: Skambink bankui dabar, gal dar pavyks sustabdyti
-    santrauka: Kai pinigus pervedi pats, bankas paprastai neprivalo jų grąžinti. Bet kartais pavedimą dar galima sustabdyti, todėl svarbi kiekviena minutė.
+    santrauka: Kai pinigus pervedi savo ranka, bankas paprastai neprivalo jų grąžinti. Bet kartais pavedimą dar galima sustabdyti, todėl svarbi kiekviena minutė.
   gincas:
     antraste: Kreipkis į Lietuvos banką, tai nemokama
     santrauka: Banko „ne“ dar ne pabaiga. Lietuvos bankas gali patikrinti, ar atsisakyta teisingai.
@@ -154,7 +154,7 @@ veiksmai:
   - id: neatsargumas
     kai: {pabaiga: [gincas, neautorizuota]}
     kada: savaite
-    tekstas: "Aprašyk, kaip tave apgavo. Jei bankas sako, kad buvai labai neatsargus, tą turi įrodyti jis."
+    tekstas: "Aprašyk, kaip tave apgavo. Jei bankas sako, kad elgeisi labai neatsargiai, tą turi įrodyti jis."
     teiginiai: [sukciai-didelis-neatsargumas]
   - id: stop-kreditams
     kai: {pabaiga: [duomenys, neautorizuota, pats_pervede]}
@@ -206,14 +206,14 @@ dokumentai:
       - "Kaip tai įvyko: {{aplinkybes}}"
       - "Prašau:"
       - {sarasas: ["Grąžinti {{suma}} į mano sąskaitą {{str:sukciai-bankas-grazina}}.", "Užblokuoti kortelę ir prieigą prie sąskaitos, jei tai dar nepadaryta.", "Atsakyti man raštu ir paaiškinti sprendimą."]}
-      - {kai: {pabaiga: [neautorizuota]}, tekstas: "Jei manote, kad buvau labai neatsargus, prašau nurodyti, kokiais įrodymais remiatės {{str:sukciai-didelis-neatsargumas}}."}
+      - {kai: {pabaiga: [neautorizuota]}, tekstas: "Jei manote, kad elgiausi labai neatsargiai, prašau nurodyti, kokiais įrodymais remiatės {{str:sukciai-didelis-neatsargumas}}."}
       - "Jei prašymo netenkinsite, dėl ginčo kreipsiuosi į Lietuvos banką."
     priedai: [Sąskaitos išrašas, Žinučių ir pokalbių nuotraukos]
     kaip_pateikti: ["Siųsk per interneto banko žinutes arba el. paštu iš savo adreso.", "Galima ir atnešti į banko skyrių. Tada paprašyk antspaudo ar parašo ant tavo kopijos.", "Įsidėmėk išsiuntimo dieną. Nuo jos skaičiuojami kiti terminai."]
   - id: prasymas-bankui
     kai: {pabaiga: [pats_pervede, netikra_parduotuve]}
     pavadinimas: Prašymas bankui susigrąžinti mokėjimą
-    paaiskinimas: Raštas bankui, kai pinigus pervedei pats, bet dėl apgaulės.
+    paaiskinimas: Raštas bankui, kai pinigus pervedei savo ranka, bet dėl apgaulės.
     laukai:
       - {id: bankas, etikete: Banko pavadinimas, pvz: "AB „Mano bankas“"}
       - {id: saskaita, etikete: Tavo sąskaitos numeris, pvz: LT00 0000 0000 0000 0000}

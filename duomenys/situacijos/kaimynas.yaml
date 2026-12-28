@@ -80,7 +80,7 @@ veiksmai:
     teiginiai: [kaimynas-uzliejimas-avarine, kaimynas-uzliejimas-ne-112]
   - {id: fotografuok, kai: {pabaiga: [uzliejo]}, kada: dabar, tekstas: "Nufotografuok ir nufilmuok viską: lubas, sienas, baldus, vandenį. Tik tada valyk.", teiginiai: [kaimynas-uzliejimas-mazinti-zala]}
   - {id: draudikui, kai: {pabaiga: [uzliejo], draustas: [taip, nezinau]}, kada: siandien, tekstas: "Pranešk savo draudikui. Patikrink draudimo sutartyje, iki kada tai reikia padaryti.", kur: draudikas, teiginiai: [kaimynas-uzliejimas-pranesti-draudikui]}
-  - {id: aktas, kai: {pabaiga: [uzliejo]}, kada: siandien, tekstas: "Paprašyk administratoriaus ar bendrijos apžiūrėti butą ir surašyti aktą. Jei neatvyksta, surašyk pats su liudytojais.", dokumentas: aktas, kur: administratorius, teiginiai: [kaimynas-uzliejimas-aktas, kaimynas-uzliejimas-avarijos-aktas]}
+  - {id: aktas, kai: {pabaiga: [uzliejo]}, kada: siandien, tekstas: "Paprašyk administratoriaus ar bendrijos apžiūrėti butą ir surašyti aktą. Jei neatvyksta, surašyk su liudytojais.", dokumentas: aktas, kur: administratorius, teiginiai: [kaimynas-uzliejimas-aktas, kaimynas-uzliejimas-avarijos-aktas]}
   - {id: neremontuok, kai: {pabaiga: [uzliejo]}, kada: savaite, tekstas: "Nepradėk remonto ir neišmesk sugadintų daiktų, kol žalos neapžiūrėjo draudikas ar meistras.", teiginiai: [kaimynas-uzliejimas-neremontuoti]}
   - {id: samata, kai: {pabaiga: [uzliejo]}, kada: savaite, tekstas: "Sužinok, kiek kainuos remontas. Paprašyk meistro sąmatos raštu arba samdyk vertintoją.", teiginiai: [kaimynas-zala-visa]}
   - {id: pretenzija-kaimynui, kai: {pabaiga: [uzliejo], is_kur: [butas, neaisku]}, kada: savaite, tekstas: "Nusiųsk kaimynui pretenziją su suma. Paklausk, ar jo butas apdraustas.", dokumentas: pretenzija, teiginiai: [kaimynas-zala-kas-moka]}
@@ -130,11 +130,11 @@ dokumentai:
       - "Mano pasiūlymas: {{siulymas}}"
       - "Norėčiau susitarti gražiuoju. Prašau man paskambinti arba užeiti."
       - "Ačiū už supratimą."
-    kaip_pateikti: ["Įmesk į pašto dėžutę arba paduok ramiai pasikalbėjęs.", "Pasilik kopiją. Vėliau ji parodys, kad bandei susitarti."]
+    kaip_pateikti: ["Įmesk į pašto dėžutę arba paduok po ramaus pokalbio.", "Pasilik kopiją. Vėliau ji parodys, kad bandei susitarti."]
   - id: aktas
     kai: {pabaiga: [uzliejo]}
     pavadinimas: Buto užliejimo aktas
-    paaiskinimas: "Žalos aprašymas, kurį pasirašo liudytojai. Rašyk pats, jei niekas neatvyksta."
+    paaiskinimas: "Žalos aprašymas, kurį pasirašo liudytojai. Surašyk ir be jų, jei niekas neatvyksta."
     laukai:
       - {id: butas, etikete: Užlieto buto adresas, pvz: "Gatvės g. 1-5, Miestas"}
       - {id: data, etikete: Kada užliejo, tipas: data, is: uzliejimo_data}
@@ -148,7 +148,7 @@ dokumentai:
       - "Butas: {{butas}}. Užliejimo data: {{data}}."
       - "Iš kur bėgo vanduo: {{is_kur_vanduo}}."
       - "Apžiūros metu matyti: {{zala}}"
-      - "Viskas nufotografuota. Nuotraukos pridedamos."
+      - "Žalos nuotraukos pridedamos."
       - "Apžiūroje dalyvavusio asmens parašas: ______________________"
     priedai: [Nuotraukos ir vaizdo įrašai]
     kaip_pateikti: ["Pakviesk administratorių, kaimyną iš viršaus ir dar vieną liudytoją.", "Atspausdink ir visi pasirašykite. Jei kaimynas atsisako, tai ir parašyk."]
@@ -185,7 +185,7 @@ telefonai:
 klaidos:
   - {kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat, triuksmas_diena, pavojus]}, tekstas: "Atsakyti triukšmu ar grasinimais. Tada nubausti gali ir tave."}
   - {kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat, triuksmas_diena, pavojus]}, tekstas: "Skųstis be datų ir liudytojų. „Jis visada triukšmauja“ nėra įrodymas."}
-  - {kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat, triuksmas_diena, pavojus]}, tekstas: "Eiti aiškintis vienam pas girtą ar agresyvų žmogų."}
+  - {kai: {pabaiga: [triuksmas_dabar, triuksmas_nuolat, triuksmas_diena, pavojus]}, tekstas: "Eiti be palydos aiškintis pas girtą ar agresyvų žmogų."}
   - {kai: {pabaiga: [uzliejo]}, tekstas: "Pradėti remontą prieš nuotraukas ir apžiūrą. Tada žalos neįrodysi.", teiginiai: [kaimynas-uzliejimas-neremontuoti]}
   - {kai: {pabaiga: [uzliejo]}, tekstas: "Paimti kelis šimtus grynais ir pasirašyti, kad pretenzijų neturi. Tikra žala gali paaiškėti išdžiūvus."}
   - {kai: {pabaiga: [uzliejo]}, tekstas: "Pranešti draudikui po kelių savaičių. Vėluojant išmoką gali sumažinti.", teiginiai: [kaimynas-uzliejimas-pranesti-draudikui]}

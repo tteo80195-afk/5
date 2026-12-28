@@ -98,3 +98,16 @@ test('spausdinant matosi ir „Vėliau“, o mygtukų nėra', async ({ page }) =
   await expect(page.locator('.planas .mygtukas:visible')).toHaveCount(0);
   await expect(page.locator('.virsus')).toBeHidden();
 });
+
+test('tolimas terminas nerodomas šalia „skambink dabar“, o išsaugoto plano data neslenka', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-30T10:00:00+02:00'));
+  await suBusena(page, { bylos: [
+    { situacija: 'sukciai', atsakymai: { kas: 'ne_as', kada_ne_as: '2026-12-27', bankas_ne_as: 'nesikreipiau' }, sukurta: '2026-12-28' },
+    { situacija: 'eismo-ivykis', atsakymai: { kada: 'vietoje', suzeisti: 'taip' }, sukurta: '2026-12-23' },
+  ] });
+  await page.goto('/#/byla/t0');
+  await expect(page.locator('#terminai time').first()).toBeVisible();
+  await expect(page.locator('.artimiausias')).toHaveCount(0);
+  await page.goto('/#/byla/t1');
+  await expect(page.locator('#terminai time[datetime="2026-12-30"]')).toBeVisible();
+});

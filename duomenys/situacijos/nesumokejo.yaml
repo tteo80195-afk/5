@@ -83,7 +83,7 @@ veiksmai:
     kai: {kiek: [nuo2]}
     kada: veliau
     tekstas: "Gali išeiti dėl svarbios priežasties ir gauti išeitinę. Įspėk raštu prieš 5 darbo dienas ir parašyk tikslią priežastį."
-    kaip: ["Prieš rašydamas paskambink darbo inspekcijai.", "Jei dalį algos sumokėjo, ši galimybė gali netikti."]
+    kaip: ["Prieš rašant paskambink darbo inspekcijai.", "Jei dalį algos sumokėjo, ši galimybė gali netikti."]
     dokumentas: isejimas
     kur: vdi
     teiginiai: [nesumokejo-56-svarbi-priezastis, nesumokejo-56-iseitine, nesumokejo-56-pareiskimas]
@@ -179,7 +179,7 @@ dokumentai:
   - id: isejimas
     kai: {kiek: [nuo2]}
     pavadinimas: Pareiškimas išeiti dėl nemokamos algos
-    paaiskinimas: "Raštas, kai algos negauni 2 mėnesius iš eilės ar ilgiau. Prieš siųsdamas pasitark su darbo inspekcija."
+    paaiskinimas: "Raštas, kai algos negauni 2 mėnesius iš eilės ar ilgiau. Prieš siunčiant pasitark su darbo inspekcija."
     laukai:
       - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
       - {id: pareigos, etikete: Tavo pareigos, pvz: pardavėja}

@@ -21,6 +21,7 @@ export interface Planas {
   pabaigosId: string;
   antraste: string;
   santrauka: string;
+  pavojus?: string;
   veiksmai: Record<Kada, Veiksmas[]>;
   terminai: PlanoTerminas[];
   dokumentai: Dokumentas[];
@@ -44,7 +45,8 @@ export function irasykTerminus(tekstas: string, teiginiai: Record<string, Teigin
 
 export const teiginiaiTekste = (tekstas: string) => [...tekstas.matchAll(NUORODA)].map((m) => m[1]!);
 
-export function sudarykPlana(s: Situacija, atsakymai: Atsakymai, d: Duomenys, siandiena: string): Planas | undefined {
+/** `atsakyta` – diena, kai žmogus atsakė. Ne šiandiena: antraip išsaugoto plano terminas kasdien slinktų pirmyn. */
+export function sudarykPlana(s: Situacija, atsakymai: Atsakymai, d: Duomenys, atsakyta: string): Planas | undefined {
   const p = pabaiga(s, atsakymai);
   if (!p) return undefined;
   const ar = <T extends { kai?: Veiksmas['kai'] }>(x: T) => tinka(x.kai, atsakymai, p.id);
@@ -66,7 +68,7 @@ export function sudarykPlana(s: Situacija, atsakymai: Atsakymai, d: Duomenys, si
     if (!teiginys) throw new Error(`${s.id}: nėra teiginio „${aprasas.teiginys}“`);
     panaudoti.add(teiginys.id);
     if (!arRodytiData(teiginys)) return { aprasas, teiginys, tipas: 'nepatikrinta' };
-    const nuo = aprasas.nuo === 'siandien' ? siandiena : atsakymai[aprasas.nuo];
+    const nuo = aprasas.nuo === 'siandien' ? atsakyta : atsakymai[aprasas.nuo];
     if (!nuo || !arData(nuo)) return { aprasas, teiginys, tipas: 'be_datos' };
     return { aprasas, teiginys, tipas: 'data', nuo, rezultatas: skaiciuokTermina(nuo, teiginys.terminas!, !aprasas.neperkelti) };
   });
@@ -81,6 +83,7 @@ export function sudarykPlana(s: Situacija, atsakymai: Atsakymai, d: Duomenys, si
 
   return {
     situacija: s, pabaigosId: p.id, antraste: p.antraste, santrauka: rodyk(p.santrauka),
+    pavojus: s.pavojus && tinka(s.pavojus_kai, atsakymai, p.id) ? s.pavojus : undefined,
     veiksmai, terminai, klaidos, teisininkas,
     dokumentai: s.dokumentai.filter(ar),
     telefonai: s.telefonai.filter(ar),

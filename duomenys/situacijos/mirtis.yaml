@@ -3,7 +3,8 @@ pavadinimas: Mirė artimas žmogus
 trumpai: "Ką daryti pirmą dieną, pašalpa, palikimas"
 ikona: zvake
 paieska: [mirė artimas, mirė mama, mirė tėtis, mirė vyras, mirė žmona, mirė močiutė, mirė senelis, numirė, mirtis namuose, laidotuvės, laidojimo pašalpa, palikimas, paveldėjimas, skolos po mirties, testamentas, notaras palikimas, mirties liudijimas, našlių pensija, paveldėjau skolas, paveldėti butą, mirė brolis sesuo, velionis, numirė artimas, kremavimas, kapinės, mirusio tėvo skolos, mirusio žmogaus butas]
-pavojus: "Jei nesi tikras, ar žmogus mirė, tuoj pat skambink 112 ir daryk, ką sako operatorius."
+pavojus: "Jei abejoji, ar žmogus mirė, tuoj pat skambink 112 ir daryk, ką sako operatorius."
+pavojus_kai: {pabaiga: [namuose, neaisku]}
 pradzia: kada
 klausimai:
   kada:
@@ -81,10 +82,12 @@ veiksmai:
   - {id: antstolis-apyrasas, kai: {pabaiga: [palikimas_skolos]}, kada: savaite, tekstas: "Jei notaras davė pavedimą dėl apyrašo, nunešk jį antstoliui {t:mirtis-apyrasas-antstolis}.", kur: antstolis}
   - {id: bankas, kai: {pabaiga: [palikimas, palikimas_skolos, laidotuves]}, kada: savaite, tekstas: "Pranešk bankui apie mirtį. Paklausk, ar iš sąskaitos galima apmokėti laidotuves.", kur: bankas, teiginiai: [mirtis-pinigai-banke]}
   - {id: sodra, kada: veliau, tekstas: "Paklausk Sodros dėl našlių ar našlaičių pensijos ir neišmokėtų mirusiojo pinigų.", kur: sodra, teiginiai: [mirtis-nasliu-pensija, mirtis-naslaiciu-pensija, mirtis-mirusiojo-pensija, mirtis-neismoketos-sodros]}
-  - {id: palikimas-veliau, kai: {pabaiga: [namuose, ligonineje, neaisku, uzsienyje, laidotuves]}, kada: veliau, tekstas: "Dėl palikimo pas notarą reikia nueiti {t:mirtis-palikimas-3-menesiai} nuo mirties. Kai būsi pasirengęs, čia atsakyk iš naujo.", kur: notaras, teiginiai: [mirtis-palikimas-kaip]}
+  - {id: palikimas-veliau, kai: {pabaiga: [namuose, ligonineje, neaisku, uzsienyje, laidotuves]}, kada: veliau, tekstas: "Dėl palikimo pas notarą reikia nueiti {t:mirtis-palikimas-3-menesiai} nuo mirties. Kai galėsi, čia atsakyk iš naujo.", kur: notaras, teiginiai: [mirtis-palikimas-kaip]}
   - {id: mokestis, kai: {pabaiga: [palikimas, palikimas_skolos]}, kada: veliau, tekstas: "Pasitikrink, ar reikės paveldimo turto mokesčio. Sutuoktinis, vaikai, tėvai, seneliai, broliai ir seserys jo nemoka.", kur: vmi, teiginiai: [mirtis-mokestis-atleisti, mirtis-mokestis-tarifai, mirtis-mokestis-lengvata]}
   - {id: automobilis, kai: {pabaiga: [palikimas, palikimas_skolos]}, kada: veliau, tekstas: "Jei naudosi mirusiojo automobilį, pranešk draudikui {t:mirtis-automobilio-draudimas} nuo tada, kai pradėjai juo naudotis.", kur: draudikas}
 terminai:
+  - {id: greita-pasalpa-siandien, kai: {pabaiga: [namuose, ligonineje, neaisku]}, pavadinimas: "Prašyti pašalpos, kad išmokėtų greitai", nuo: siandien, teiginys: mirtis-pasalpa-kada-ismoka, praleidus: "Pašalpos dar neprarandi. Tik lauksi ilgiau."}
+  - {id: palikimas-siandien, kai: {pabaiga: [namuose, ligonineje, neaisku, uzsienyje]}, pavadinimas: Nueiti pas notarą dėl palikimo, nuo: siandien, teiginys: mirtis-palikimas-3-menesiai, praleidus: "Terminą gali pratęsti teismas. Kartais užtenka, kad sutiktų kiti įpėdiniai. Pasitark su teisininku."}
   - {id: greita-pasalpa, kai: {pabaiga: [laidotuves, palikimas, palikimas_skolos]}, pavadinimas: "Prašyti pašalpos, kad išmokėtų greitai", nuo: mirties_data, teiginys: mirtis-pasalpa-kada-ismoka, praleidus: "Pašalpos dar neprarandi. Tik lauksi ilgiau."}
   - {id: palikimas, kai: {pabaiga: [laidotuves, palikimas, palikimas_skolos]}, pavadinimas: Nueiti pas notarą dėl palikimo, nuo: mirties_data, teiginys: mirtis-palikimas-3-menesiai, praleidus: "Terminą gali pratęsti teismas. Kartais užtenka, kad sutiktų kiti įpėdiniai. Pasitark su teisininku."}
   - {id: pasalpa, kai: {pabaiga: [laidotuves, palikimas, palikimas_skolos]}, pavadinimas: Vėliausiai prašyti laidojimo pašalpos, nuo: mirties_data, teiginys: mirtis-pasalpa-terminas, praleidus: "Paskambink savivaldybei ir paklausk, ar yra išimčių."}
@@ -172,7 +175,7 @@ dokumentai:
       - {sarasas: ["Ar yra testamentas?", "Ar man geriau priimti palikimą su turto apyrašu, ar jo atsisakyti?", "Kokių dokumentų dar trūksta ir kiek viskas kainuos?", "Ar turėsiu mokėti paveldimo turto mokestį?"]}
     kaip_pateikti: ["Atspausdink ir pasiimk pas notarą.", "Kartu pasiimk asmens dokumentą, mirties įrašo išrašą ir giminystės dokumentus."]
 telefonai:
-  - {id: t112, kai: {pabaiga: [namuose, neaisku]}, kam: "112", tikslas: Skambutis 112, sakyk: ["Mirė žmogus arba jis nekvėpuoja. Adresas toks.", "Pasakyk žmogaus amžių ir ar jis sirgo.", "Jei nesi tikras, ar jis mirė, taip ir sakyk. Tau padės gaivinti."], klausk: ["Kas atvyks ir kada?", "Ką man daryti dabar?"], uzsirasyk: [Skambučio laikas, Atvykusio mediko vardas]}
+  - {id: t112, kai: {pabaiga: [namuose, neaisku]}, kam: "112", tikslas: Skambutis 112, sakyk: ["Mirė žmogus arba jis nekvėpuoja. Adresas toks.", "Pasakyk žmogaus amžių ir ar jis sirgo.", "Jei abejoji, ar jis mirė, taip ir sakyk. Tau padės gaivinti."], klausk: ["Kas atvyks ir kada?", "Ką man daryti dabar?"], uzsirasyk: [Skambučio laikas, Atvykusio mediko vardas]}
   - {id: laidojimo, kai: {pabaiga: [ligonineje, laidotuves, uzsienyje]}, kam: laidojimo-namai, tikslas: Skambutis į laidojimo namus, sakyk: ["Laba diena. Mirė artimasis. Noriu sužinoti kainas ir tvarką.", "Kol kas tik klausiu. Atsakymą duosiu vėliau."], klausk: ["Kiek kainuos viskas kartu? Ar atsiųsite kainą raštu?", "Kokius dokumentus sutvarkysite jūs, o kokius aš?", "Ar pašalpą tvarkote jūs?"], uzsirasyk: [Bendra kaina, Kas į ją įeina, Kontaktinis žmogus]}
   - {id: notarui, kai: {pabaiga: [palikimas, palikimas_skolos]}, kam: notaras, tikslas: Skambutis notarui, sakyk: ["Laba diena. Mirė artimasis, noriu tvarkyti palikimą.", "Paskutinė jo gyvenamoji vieta tokia. Mirties data tokia."], klausk: ["Ar mano atvejį tvarkote jūs?", "Kada galiu ateiti ir ką atsinešti?", "Kiek kainuos?"], uzsirasyk: [Vizito diena, Reikalingi dokumentai, Kaina]}
 klaidos:
