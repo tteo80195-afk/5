@@ -17,6 +17,9 @@ import { IslaikymoSkaiciuokle } from './islaikymas.tsx';
 import { MokescioSkaiciuokle } from './mokestis.tsx';
 import { Ikona } from './ikonos.tsx';
 import { KitaPuse } from './atsakas.tsx';
+import { LangelioKortele } from './langelis.tsx';
+import { ArNutikoIrTai } from './susije.tsx';
+import { vizitai } from '../variklis/langelis.ts';
 import { UzKita } from './uz.tsx';
 import { NeraEkrano } from './programa.tsx';
 
@@ -114,6 +117,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
   const baigti = pradek.every((v) => b.atlikta.includes(v.id));
   const surinkta = p.irodymai.filter((x) => b.atlikta.includes(`i:${x.id}`)).length;
   const dgk = [...p.dokumentai, ...p.ankstesni].some((x) => x.id === 'dgk-prasymas');
+  const langeliai = vizitai(p, duomenys.langelis, duomenys.institucijos);
   return (
     <article class={`planas ${suSaltiniais ? 'spausdinti-saltinius' : ''}`}>
       <p class="kelrodis">
@@ -135,6 +139,7 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
       {seniausias && <p class="senas">Šio plano faktus tikrinome {dataZodziais(seniausias)} Nuo tada taisyklės galėjo pasikeisti. Prieš rimtą žingsnį pasitikrink šaltinyje.</p>}
       {p.pavojus && <p class="pavojus"><Ikona v="ispejimas" /><span>{p.pavojus} <a href="tel:112"><strong>Skambinti 112</strong></a></span></p>}
 
+      {b.perkelta?.pastaba && <p class="patikrink">{b.perkelta.pastaba}</p>}
       <div class="plano-tinklelis">
         <div>
           <section class="pradek" aria-labelledby="m-h">
@@ -175,7 +180,9 @@ export function PlanoEkranas({ bylosId, atsakas = false }: { bylosId: string; at
         </Skyrius>
       </div>
 
+      <ArNutikoIrTai b={b} p={p} />
       <div class="kiti-skyriai">
+        {langeliai.length > 0 && <Skyrius id="langelis" pavadinimas="Einu į įstaigą" {...(Object.values(b.langelis ?? {}).some((x) => Object.values(x).some((y) => y.trim())) ? { kiek: 'yra užrašų' } : {})}><LangelioKortele b={b} p={p} vizitai={langeliai} /></Skyrius>}
         {yra.atleidimas && <Skyrius id="skaiciuokle" pavadinimas={SKAICIUOKLES.atleidimas.skyrius}><AtleidimoSkaiciuokle atsakymai={b.atsakymai} /></Skyrius>}
         {yra.islaikymas && <Skyrius id="islaikymas-sk" pavadinimas={SKAICIUOKLES.islaikymas.skyrius}><IslaikymoSkaiciuokle /></Skyrius>}
         {yra.mokestis && Object.values(p.veiksmai).flat().some((v) => v.skaiciuokle === 'mokestis') && <Skyrius id="mokestis" pavadinimas={SKAICIUOKLES.mokestis.skyrius}><MokescioSkaiciuokle /></Skyrius>}

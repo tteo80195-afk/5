@@ -18,13 +18,13 @@ export interface Artimas { raktas: string; byla: Byla; situacija: string; pavadi
 export function artimiausi(bylos: Byla[]): Artimas[] {
   const dabar = siandien();
   return bylos.flatMap((byla) => {
-    const p = bylosPlanas(byla);
+    const p = bylosPlanas(byla), uz = byla.uz?.vardas?.trim();
     const vardas = situacija(byla.situacija)?.pavadinimas ?? 'Byla';
     const visi = [
       ...(p?.terminai ?? []).filter((t) => t.tipas === 'data' && !byla.atlikta.includes(`t:${t.aprasas.id}`)).map((t) => ({ raktas: byla.id + t.aprasas.id, pavadinimas: t.aprasas.pavadinimas, data: t.rezultatas!.data })),
       ...byla.priminimai.filter((x) => !byla.atlikta.includes(`p:${x.id}`)).map((x) => ({ raktas: byla.id + x.id, pavadinimas: x.tekstas, data: x.data })),
     ];
-    return visi.map((x) => ({ ...x, byla, situacija: vardas, ...terminoBukle(x.data, dabar) }));
+    return visi.map((x) => ({ ...x, byla, situacija: uz ? `${vardas}. Kam: ${uz}` : vardas, ...terminoBukle(x.data, dabar) }));
   }).sort((a, b) => a.data.localeCompare(b.data));
 }
 
@@ -53,7 +53,7 @@ export function Bylos() {
       )}
       {terminai.length > 0 && (
         <section class="priminimai" aria-labelledby="bt-h">
-          <h2 id="bt-h">Terminai</h2>
+          <h2 id="bt-h">{new Set(terminai.map((t) => t.byla.id)).size > 1 ? 'Visų planų terminai pagal dieną' : 'Terminai'}</h2>
           <ul>{terminai.map((t) => <TerminoEilute key={t.raktas} t={t} />)}</ul>
           <p class="smulku">Kai programėlė uždaryta, ji priminti negali. Atsidaryk planą ir įsidėk terminus į telefono kalendorių, jis primins pats.</p>
         </section>

@@ -12,12 +12,20 @@ export interface Byla {
   priminimai: SavasPriminimas[];
   /** Pildoma už kitą žmogų: jo duomenys dokumentams ir padėjėjo kontaktas (`padejejas`, `padejejo_tel`). */
   uz?: Record<string, string> | undefined;
+  /** Ką žmogus užsirašė prie langelio: įstaigos id → laukai. */
+  langelis?: Record<string, Record<string, string>> | undefined;
+  /** Kas perkelta iš kitos šio žmogaus bylos. */
+  perkelta?: Perkelta | undefined;
 }
+export interface Perkelta { is: string; klausimai: string[]; laukai: Record<string, string>; pastaba?: string | undefined }
 
 const ZYME = 'ka-daryti-kai';
 export const DIDZIAUSIA_KOPIJA = 2_000_000;
 
 const arObjektas = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const zodynai = (v: unknown) => Object.fromEntries(Object.entries(arObjektas(v) ? v : {}).map(([k, d]) => [k, tikTekstai(d)]));
+export const tvarkykPerkelta = (v: unknown): Perkelta | undefined => (arObjektas(v) && typeof v.is === 'string'
+  ? { is: v.is, klausimai: Array.isArray(v.klausimai) ? v.klausimai.filter((x): x is string => typeof x === 'string') : [], laukai: tikTekstai(v.laukai), ...(typeof v.pastaba === 'string' ? { pastaba: v.pastaba } : {}) } : undefined);
 const arData = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
 /** Paliekame tik tekstines reikšmes: kitokių programa neįrašo, o jos sulaužytų planą. */
 export const tikTekstai = (v: unknown): Record<string, string> =>
@@ -30,8 +38,10 @@ export function tvarkykBylas(v: unknown): Byla[] {
     return [{
       id: b.id, situacija: b.situacija, sukurta: b.sukurta, atsakymai: tikTekstai(b.atsakymai),
       ...(arObjektas(b.uz) ? { uz: tikTekstai(b.uz) } : {}),
+      ...(arObjektas(b.langelis) ? { langelis: zodynai(b.langelis) } : {}),
+      ...(tvarkykPerkelta(b.perkelta) ? { perkelta: tvarkykPerkelta(b.perkelta) } : {}),
       atlikta: Array.isArray(b.atlikta) ? b.atlikta.filter((x): x is string => typeof x === 'string') : [],
-      dokumentai: Object.fromEntries(Object.entries(arObjektas(b.dokumentai) ? b.dokumentai : {}).map(([k, d]) => [k, tikTekstai(d)])),
+      dokumentai: zodynai(b.dokumentai),
       priminimai: (Array.isArray(b.priminimai) ? b.priminimai : []).filter((x: unknown): x is SavasPriminimas =>
         arObjektas(x) && typeof x.id === 'string' && arData(x.data) && typeof x.tekstas === 'string').map(({ id, data, tekstas }) => ({ id, data, tekstas })),
     }];

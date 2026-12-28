@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
 import { siandien } from '../variklis/datos.ts';
-import { datosKlaida, kaipTekstas, perkelti, SIUNTEJAS, siuntejoLaukai, trukstami, uzpildyk, type ParuostasDokumentas } from '../variklis/dokumentas.ts';
+import { datosKlaida, kaipTekstas, rastoReiksmes, SIUNTEJAS, siuntejoLaukai, trukstami, uzpildyk, type ParuostasDokumentas } from '../variklis/dokumentas.ts';
 import { laukoPastaba } from '../variklis/laukai.ts';
 import { dokumentoPlanas } from '../variklis/planas.ts';
 import type { Laukas } from '../variklis/tipai.ts';
 import { keisk, keiskByla, useBusena } from '../saugykla.ts';
-import { Antraste, atsisiusk } from './bendra.tsx';
+import { Antraste, atsisiusk, situacija } from './bendra.tsx';
 import { bylosPlanas } from './bylos.tsx';
 import { Ikona } from './ikonos.tsx';
 import { NeraEkrano } from './programa.tsx';
@@ -35,9 +35,9 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
   if (!b || !planas || !p || !d) return <NeraEkrano />;
 
   // Kas jau parašyta kitame šios bylos rašte (gavėjas, suma, sąskaita), antrą kartą nerašoma.
-  const pradines = perkelti(d, [...planas.dokumentai, ...planas.ankstesni], b.dokumentai, p.padetis);
   const zmogus = b.uz ?? siuntejas;
-  const reiksmes = { ...pradines, ...b.dokumentai[dokId], ...zmogus, ...jautrus };
+  const reiksmes = { ...rastoReiksmes(d, [...planas.dokumentai, ...planas.ankstesni], b, p.padetis, zmogus), ...jautrus };
+  const perkelta = d.laukai.filter((l) => b.perkelta?.laukai[l.id] && reiksmes[l.id] === b.perkelta.laukai[l.id]);
   const paruostas = uzpildyk(d, reiksmes, p.atsakymai, p.pabaigosId, duomenys.teiginiai, siandien());
   const truksta = trukstami(d, reiksmes);
   const blogos = d.laukai.filter((l) => datosKlaida(l, reiksmes[l.id], siandien()));
@@ -81,6 +81,7 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
       <div class="dok-tinklelis">
         <form class="dok-forma" onSubmit={(e) => e.preventDefault()}>
           <h2>Įrašyk duomenis</h2>
+          {perkelta.length > 0 && <p class="patikrink">Iš plano „{situacija(b.perkelta!.is)?.pavadinimas}“ perkėlėme: {perkelta.map((l) => l.etikete[0]!.toLowerCase() + l.etikete.slice(1)).join(', ')}. Patikrink ir pataisyk, jei netinka.</p>}
           <p class="smulku">Tekstas dokumente keičiasi iškart. Duomenys lieka tik šiame įrenginyje.</p>
           <fieldset><legend>{b.uz ? 'Apie žmogų, kuriam padedi' : 'Apie tave'}</legend>{[...siuntejoLaukai(d).map((l) => ({ ...l, ...(d.butini?.includes(l.id) ? { neprivalomas: false } : {}) })), ...d.laukai.filter((l) => l.apie_tave)].map((l) => (b.uz ? uzKita(l) : l)).map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} pastaba={l.id === rasomas ? undefined : laukoPastaba(l, reiksmes[l.id])} baigta={() => setRasomas(undefined)} />)}</fieldset>
           <fieldset><legend>Apie tai, kas nutiko</legend>{d.laukai.filter((l) => !l.apie_tave).map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} pastaba={l.id === rasomas ? undefined : laukoPastaba(l, reiksmes[l.id])} baigta={() => setRasomas(undefined)} />)}</fieldset>
