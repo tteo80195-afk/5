@@ -59,6 +59,19 @@ Siūlomas sakinys skundui bankui: „Prašau nedelsiant, ne vėliau kaip iki kit
 |---|---|---|
 | Triukšmas bute baudžiamas 19–22 ir 22–7 val.; dieną ANK 488 str. taikomas tik viešose vietose. Baudos 80–200, pakartotinai 200–300 Eur | perskaityta (redakcija nuo 2023-06-24) | https://www.infolex.lt/ta/336765:str488 |
 
+## Gimė vaikas
+
+| Kas | Patikra | Šaltinis |
+|---|---|---|
+| Registruoti per 3 mėn. nuo gimimo; internetu per Registrų centro savitarną | ištrauka | https://mepis.registrucentras.lt/web/mepis/duk ; https://vrsa.lt/gyventojams/paslaugos/jusu-vaikas/214 |
+| Kur registruoti: Elektroniniai valdžios vartai rašo „bet kurioje tėvų pasirinktoje“ įstaigoje, metrikacijos portalo DUK – gimimo ar tėvų gyvenamojoje vietoje | **šaltiniai skiriasi** | https://spp.epaslaugos.lt/lt/search/7f2fdde0-f38b-41b2-8943-fc55d88d6bca . Rašyti: „Patogiausia internetu. Jei eini pats, paskambink į metrikacijos skyrių.“ |
+| Nesusituokę tėvai: bendras tėvystės pripažinimo pareiškimas, patvirtintas notaro | ištrauka | https://www.siauliai.lt/list/view/civilines-bukles-irasai/88 |
+
+## Nedarbo išmoka (atleidimo planui)
+
+Bedarbio statusas nuo 2026-07-01: 12 mėn. stažo per 24 mėn.; pastovioji dalis 15 % MMA; kintamoji 45 % (1–3 mėn.), 35 % (4–6), 25 % (7–9); mažiausia 370 Eur, didžiausia 1 618,51 Eur per mėn. Šaltinis: https://sodra.lt/naujienos/nuo-liepos-naujos-sodros-ismoku-ribos-ir-svarbios-nedarbo-ismoku-naujoves (ištrauka).
+**Ar išeitinė atideda išmoką – nepatikrinta**, šaltiniai prieštarauja vienas kitam. Vartotojui nerašyti nei taip, nei ne, o siūlyti paklausti „Sodros“.
+
 ## Sumos po Naujųjų (nuo 2027-01-01)
 
 MMA 1 245 Eur; BSI 78; VRP 245; išmoka gimus vaikui 1 092 (14 BSI); vaiko pinigai 136,50; laidojimo pašalpa 624 (8 BSI). Šaltinis: https://socmin.lrv.lt/lt/naujienos/kaip-gyvensime-2027-metais-dides-dirbanciuju-pajamos-pensijos-ir-socialines-ismokos-stipres-parama-seimoms-YAY/ (ištrauka). Programoje šios sumos jau teisingos.
