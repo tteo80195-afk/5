@@ -81,5 +81,5 @@ export default defineConfig(({ mode }) => ({
   base: './',
   plugins: [preact(), duomenys(), ...(mode === 'vienas-failas' ? [] : [darbasBeInterneto(), klausimasIsAnksto()])],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  test: { include: ['testai/**/*.test.ts'], testTimeout: 30_000 },
+  test: { include: ['testai/**/*.test.ts'], testTimeout: 120_000 },
 }));

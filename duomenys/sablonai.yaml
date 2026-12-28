@@ -814,8 +814,8 @@ pralaimejau:
   numatyta:
     antraste: "Pralaimėjai? Šiandien sužinok, iki kada gali skųsti"
     santrauka: "Skųsti verta tik tada, kai turi aiškią klaidą arba naują įrodymą. Pirma suskaičiuok, kiek gali kainuoti."
-    kainos: ["Paklausk, koks mokestis už skundą ir ar gali jo nemokėti ar sumokėti vėliau.", "Paklausk, kiek reikėtų sumokėti kitai pusei, jei pralaimėtum dar kartą.", "Palygink su suma, dėl kurios ginčijiesi."]
-    kainos_teiginiai: []
+    kainos: ["Ieškinio mokestis paprastai yra 3 procentai sumos, bet ne mažiau kaip 20 eurų. Paklausk teismo, kiek mokėtum už skundą.", "Paklausk, ar gali nemokėti arba sumokėti vėliau, jei pajamos mažos.", "Paklausk, kiek reikėtų sumokėti kitai pusei, jei pralaimėtum dar kartą.", "Palygink su suma, dėl kurios ginčijiesi."]
+    kainos_teiginiai: [teismas-mokestis]
     kiti_keliai: "Jei skųsti neverta, pasiūlyk kitai pusei susitarti: mokėti dalimis arba mažesnę sumą."
   pabaiga:
     antraste: "[[antraste]]"
@@ -824,7 +824,7 @@ pralaimejau:
     - id: "[[id]]-terminas"
       kada: siandien
       tekstas: "Surask sprendimo gale sakinį, kaip ir iki kada jį skųsti. Pažymėk tą dieną kalendoriuje."
-      kaip: ["Jei tokio sakinio nėra, paskambink ten, kur priėmė sprendimą, ir paklausk.", "Skaičiuok nuo dienos, kurią nurodo pats sprendimas."]
+      kaip: ["Jei tokio sakinio nėra, paskambink ten, kur priėmė sprendimą, ir paklausk.", "Teismo sprendimą civilinėje byloje paprastai gali skųsti {t:teismas-apeliacija}. Skaičiuok nuo priėmimo, ne nuo gavimo dienos."]
     - id: "[[id]]-santrauka"
       kada: siandien
       tekstas: "Paruošk vieno lapo santrauką ir šiandien užsirašyk pas teisininką. Pirma konsultacija nemokama."
