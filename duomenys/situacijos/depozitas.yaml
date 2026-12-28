@@ -42,6 +42,9 @@ pabaigos:
     santrauka: "Pirma pažiūrėk, kas parašyta sutartyje. Jei apie depozitą nieko neparašyta, pareikalauk raštu. Tada nuomotojas turi sumokėti {t:depozitas-7d}."
   toliau:
     antraste: "Raštas nepadėjo? Laikas kreiptis toliau"
+    terminas: [vvtat]
+    skubu: "Kreipkis į vartotojų teisių tarnybą dabar, laikas baigiasi"
+    praejo: "Tarnybos laikas galėjo praeiti. Pasitark dėl teismo"
     santrauka: "Jei nuomotojo laikas sumokėti jau baigėsi, kreipkis toliau. Jei nuomojo įmonė, į vartotojų teisių tarnybą. Jei privatus žmogus, į teismą."
 veiksmai:
   - id: sutartis
@@ -96,6 +99,7 @@ veiksmai:
     kada: siandien
     tekstas: "Paprašyk sąskaitų kopijų. Jei skola tikra, siūlyk ją atimti iš depozito ir grąžinti likutį."
   - id: vvtat
+    iki: [vvtat]
     kai: {pabaiga: [toliau], nuomotojas: [imone]}
     kada: savaite
     tekstas: "Pateik prašymą vartotojų teisių apsaugos tarnybai. Ji padeda, kai nuomotojas yra verslininkas."

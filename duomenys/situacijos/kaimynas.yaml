@@ -48,6 +48,9 @@ pabaigos:
     santrauka: "Dėl dieninio triukšmo pirmiausia padeda pokalbis ir aiškus raštas su siūlomu laiku."
   uzliejo:
     antraste: "Sustabdyk vandenį, fotografuok viską ir reikalauk atlyginti žalą"
+    terminas: [senatis]
+    skubu: "Laikas kreiptis į teismą baigiasi. Skambink teisininkui"
+    praejo: "Laikas kreiptis į teismą praėjo. Pasitark su teisininku"
     santrauka: "Žalą paprastai atlygina tas, iš kurio buto ar vamzdžio atbėgo vanduo. Tau reikia įrodymų."
   pavojus:
     antraste: "Pirmiausia saugumas: skambink 112"
@@ -89,7 +92,7 @@ veiksmai:
   - {id: pretenzija-neaisku, kai: {pabaiga: [uzliejo], is_kur: [neaisku]}, kada: savaite, tekstas: "Kai žinosi, iš kur bėgo vanduo, nusiųsk pretenziją su suma tam, kas atsako.", kaip: ["Jei iš kito buto, atsako jo savininkas. Jei iš bendro vamzdžio ar stogo, rašyk administratoriui ar bendrijai."], dokumentas: pretenzija, teiginiai: [kaimynas-zala-kas-moka, kaimynas-zala-bendri-vamzdziai]}
   - {id: pretenzija-adm, kai: {pabaiga: [uzliejo], is_kur: [bendras]}, kada: savaite, tekstas: "Nusiųsk pretenziją namo administratoriui ar bendrijai.", dokumentas: pretenzija, kur: administratorius, teiginiai: [kaimynas-zala-bendri-vamzdziai]}
   - {id: draudiko-gincas, kai: {pabaiga: [uzliejo], draustas: [taip, nezinau]}, kada: veliau, tekstas: "Jei tavo draudikas moka per mažai, rašyk jam skundą. Po to gali kreiptis į Lietuvos banką {t:kaimynas-lb-terminas} nuo tavo skundo draudikui.", kur: lietuvos-bankas, teiginiai: [kaimynas-draudiko-atsakymas]}
-  - {id: teismas, kai: {pabaiga: [uzliejo]}, kada: veliau, tekstas: "Jei kaltininkas nemoka, kreipkis į teismą {t:kaimynas-zala-senatis} nuo dienos, kai sužinojai apie žalą. Pirma pasitark su teisininku.", kur: teisine-pagalba}
+  - {id: teismas, iki: [senatis], kai: {pabaiga: [uzliejo]}, kada: veliau, tekstas: "Jei kaltininkas nemoka, kreipkis į teismą {t:kaimynas-zala-senatis} nuo dienos, kai sužinojai apie žalą. Pirma pasitark su teisininku.", kur: teisine-pagalba}
 terminai:
   - {id: senatis, kai: {pabaiga: [uzliejo]}, pavadinimas: Vėliausia diena kreiptis į teismą dėl žalos, nuo: uzliejimo_data, teiginys: kaimynas-zala-senatis, praleidus: "Pasitark su teisininku, ar terminą dar galima atnaujinti."}
 dokumentai:

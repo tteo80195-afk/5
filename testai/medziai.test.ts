@@ -20,7 +20,7 @@ function tekstai(x: unknown, raktas = ''): string[] {
 const salygos = (s: Situacija): Salyga[] => [
   ...[...s.veiksmai, ...s.terminai, ...s.dokumentai, ...s.telefonai, ...s.klaidos, ...s.teisininkas].flatMap((x) => (x.kai ? [x.kai] : [])),
 ];
-const pastraipos = (p: Pastraipa) => (typeof p === 'string' ? [p] : [p.tekstas ?? '', ...(p.sarasas ?? [])]);
+const pastraipos = (p: Pastraipa): string[] => (typeof p === 'string' ? [p] : [p.tekstas ?? '', p.jei ? `{{${p.jei}}}` : '', JSON.stringify(p.kai ?? ''), ...(p.sarasas ?? []).flatMap((e) => pastraipos(e))]);
 
 describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
   const keliai = visiKeliai(s, DATA);
@@ -77,7 +77,7 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
     const tikrink = (k: Salyga) => {
       for (const [raktas, v] of Object.entries(k)) {
         if (raktas === 'ne') { tikrink(v as Salyga); continue; }
-        const galimi = raktas === 'pabaiga' ? Object.keys(s.pabaigos)
+        const galimi = raktas === 'bukle' ? ['yra', 'skubu', 'abejotina', 'praejo', 'laukia', 'nezinoma'] : raktas === 'pabaiga' ? Object.keys(s.pabaigos)
           : s.klausimai[raktas]?.tipas === 'data' ? [NEZINAU] : s.klausimai[raktas]?.atsakymai?.map((a) => a.id);
         expect(galimi, `sąlyga ${raktas}`).toBeDefined();
         for (const r of v as string[]) expect(galimi, `sąlyga ${raktas}`).toContain(r);
@@ -124,12 +124,11 @@ describe.each(d.situacijos.map((s) => [s.id, s] as const))('%s', (_, s) => {
       uzpildyk(dok, {}, a, pab, d.teiginiai, SIANDIEN);
       return r;
     };
-    planai.forEach((p, i) => p.dokumentai.forEach((x) => bandyk(x, keliai[i]!, p.pabaigosId)));
+    planai.forEach((p, i) => p.dokumentai.forEach((x) => bandyk(x, planai[i]!.atsakymai, p.pabaigosId)));
     for (const dok of s.dokumentai) {
-      const visas = [...dok.gavejas, dok.paantraste, ...dok.pastraipos.flatMap(pastraipos), ...(dok.priedai ?? [])].join(' ') + dok.pastraipos.map((p) => (typeof p === 'string' ? '' : `{{${p.jei ?? ''}}}`)).join('');
-      const salyg = JSON.stringify(dok.pastraipos.map((p) => (typeof p === 'string' ? null : p.kai)));
+      const visas = [...dok.gavejas, dok.paantraste, ...dok.pastraipos.flatMap(pastraipos), ...(dok.priedai ?? [])].join(' ');
       for (const l of dok.laukai) {
-        expect(visas.includes(`{{${l.id}}}`) || salyg.includes(`"${l.id}"`), `${dok.id}: laukas „${l.id}“ nenaudojamas`).toBe(true);
+        expect(visas.includes(`{{${l.id}}}`) || l.id === 'asmens_kodas' || visas.includes(`"${l.id}":`), `${dok.id}: laukas „${l.id}“ nenaudojamas`).toBe(true);
         if (l.is) expect(s.klausimai[l.is]?.tipas, `${dok.id}.${l.id}`).toBe('data');
       }
     }

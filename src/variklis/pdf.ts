@@ -58,7 +58,7 @@ export async function kaipPdf(p: ParuostasDokumentas, sriftai: Sriftai): Promise
   rasyk(p.antraste, { f: b, centras: true });
   rasyk(p.paantraste, { f: b, centras: true, po: 6 });
   rasyk(p.data, { centras: true, po: 16 });
-  for (const x of p.turinys) x.tipas === 'pastraipa' ? rasyk(x.tekstas, { po: 8 }) : sarasas(x.eilutes);
+  for (const x of p.turinys) if (x.tipas === 'skyrius') { vieta(EILUTE * 3); rasyk(x.tekstas, { f: b, po: 3 }); } else x.tipas === 'pastraipa' ? rasyk(x.tekstas, { po: 8 }) : sarasas(x.eilutes);
   if (p.priedai.length) { vieta(EILUTE * 2); rasyk('PRIDEDAMA:', { po: 3 }); sarasas(p.priedai); }
   vieta(60); y -= 30;
   rasyk(`${p.parasas}        ______________________ (parašas)`);

@@ -58,12 +58,18 @@ klausimai:
 pabaigos:
   neautorizuota:
     antraste: Skambink bankui dabar ir raštu prašyk grąžinti pinigus
+    terminas: [pranesti-bankui]
+    skubu: "Skambink bankui dabar, laikas pranešti baigiasi"
+    praejo: "Pranešk bankui šiandien, nors laikas jau praėjo"
     santrauka: Mokėjimo nepatvirtinai, todėl bankas paprastai turi pinigus grąžinti. Kuo greičiau praneši, tuo geriau.
   pats_pervede:
     antraste: Skambink bankui dabar, gal dar pavyks sustabdyti
     santrauka: Kai pinigus pervedi savo ranka, bankas paprastai neprivalo jų grąžinti. Bet kartais pavedimą dar galima sustabdyti, todėl svarbi kiekviena minutė.
   gincas:
     antraste: Kreipkis į Lietuvos banką, tai nemokama
+    terminas: [lb-gincas]
+    skubu: "Kreipkis į Lietuvos banką dabar, laikas baigiasi"
+    praejo: "Lietuvos banko laikas galėjo praeiti. Pasitark su teisininku"
     santrauka: Banko „ne“ dar ne pabaiga. Lietuvos bankas gali patikrinti, ar atsisakyta teisingai.
   gincas_pirma:
     antraste: "Pirma parašyk skundą bankui, tada Lietuvos bankui"
@@ -76,6 +82,7 @@ pabaigos:
     santrauka: Jei mokėjai kortele, bankas gali bandyti susigrąžinti pinigus. Jei pavedimu, tai sunkiau, bet pabandyti verta.
 veiksmai:
   - id: skambink-bankui
+    iki: [pranesti-bankui]
     kai: {pabaiga: [neautorizuota, pats_pervede, duomenys, netikra_parduotuve]}
     kada: dabar
     tekstas: "Skambink į savo banką. Numerį imk nuo kortelės, ne iš gautos žinutės."
@@ -110,6 +117,7 @@ veiksmai:
     kur: policija
     teiginiai: [sukciai-pranesti-bandyma]
   - id: skundas-bankui
+    iki: [pranesti-bankui]
     kai: {pabaiga: [neautorizuota]}
     kada: siandien
     tekstas: "Nusiųsk bankui rašytinį prašymą grąžinti pinigus. Skambučio neužtenka, reikia rašto."
@@ -154,6 +162,7 @@ veiksmai:
     kur: lietuvos-bankas
     teiginiai: [sukciai-bankas-atsako, sukciai-lb-gincas-terminas, sukciai-lb-gincas-nemokamai]
   - id: lb
+    iki: [lb-gincas]
     kai: {pabaiga: [gincas]}
     kada: savaite
     tekstas: "Pateik prašymą Lietuvos bankui {t:sukciai-lb-gincas-terminas} nuo tada, kai parašei skundą bankui."
@@ -224,7 +233,7 @@ dokumentai:
     paantraste: DĖL PINIGŲ GRĄŽINIMO
     pastraipos:
       - "{{data}} iš mano sąskaitos {{saskaita}} nurašyta {{suma}}."
-      - {kai: {kas: [pats]}, tekstas: "Pavedimą patvirtinau pats arba pati, nes mane apgavo sukčiai."}
+      - {kai: {kas: [pats]}, tekstas: "Pavedimą patvirtinau, nes mane apgavo sukčiai."}
       - {jei: gavejas, tekstas: "Pinigų gavėjas: {{gavejas}}."}
       - {kai: {kas: [ne_as]}, tekstas: "Šio mokėjimo aš nepatvirtinau ir sutikimo jam nedaviau."}
       - "Kaip tai įvyko: {{aplinkybes}}"

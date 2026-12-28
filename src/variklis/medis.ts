@@ -12,9 +12,13 @@ export function zingsnis(nuoroda: string): Zingsnis {
     : { tipas: 'klausimas', id: nuoroda };
 }
 
+/** Kelių atsakymų klausimo reikšmė „a,b“ → [„a“, „b“]. */
+export const pasirinkti = (reiksme: string) => reiksme.split(',');
+
 /** Kur veda atsakymas; `undefined`, jei atsakymas klausimui netinka. */
 export function kitas(k: Klausimas, atsakymas: string): string | undefined {
   if (k.tipas === 'data') return atsakymas === NEZINAU ? k.nezinau : k.i;
+  if (k.tipas === 'keli') return pasirinkti(atsakymas).every((x) => k.atsakymai!.some((a) => a.id === x)) ? k.i : undefined;
   return k.atsakymai?.find((a) => a.id === atsakymas)?.i;
 }
 
@@ -60,14 +64,14 @@ export function tinka(kai: Salyga | undefined, atsakymai: Atsakymai, pabaigosId:
     if (reiksme === undefined) return true;
     if (raktas === 'ne') return !tinka(reiksme as Salyga, atsakymai, pabaigosId);
     const tikra = raktas === 'pabaiga' ? pabaigosId : atsakymai[raktas];
-    return tikra !== undefined && (reiksme as string[]).includes(tikra);
+    return tikra !== undefined && pasirinkti(tikra).some((x) => (reiksme as string[]).includes(x));
   });
 }
 
 /** Klausimai ir atsakymai žodžiais: žmogus mato, kuo remiasi planas, ir pastebi klaidą. */
 export const atsakymaiZodziais = (s: Situacija, atsakymai: Atsakymai): [string, string][] => eik(s, atsakymai).kelias.map((id) => {
   const k = s.klausimai[id]!, a = atsakymai[id]!;
-  return [k.klausimas, k.tipas === 'data' ? (a === NEZINAU ? 'Tikslios dienos nežinau' : dataZodziais(a)) : k.atsakymai!.find((x) => x.id === a)!.tekstas];
+  return [k.klausimas, k.tipas === 'data' ? (a === NEZINAU ? 'Tikslios dienos nežinau' : dataZodziais(a)) : k.atsakymai!.filter((x) => pasirinkti(a).includes(x.id)).map((x) => x.tekstas).join('; ')];
 });
 
 /** Kiek daugiausia klausimų dar liko – sąžiningam pažangos rodikliui. */
@@ -85,7 +89,11 @@ export function iseigos(k: Klausimas, pavyzdineData = '2026-12-01'): [string, st
     if (k.nezinau) r.push([NEZINAU, k.nezinau]);
     return r;
   }
-  return (k.atsakymai ?? []).map((a) => [a.id, a.i]);
+  if (k.tipas === 'keli') {
+    const visi = k.atsakymai!.map((a) => a.id);
+    return [...visi, visi.filter((x) => x !== 'ne').join(',')].map((a) => [a, k.i!]);
+  }
+  return (k.atsakymai ?? []).map((a) => [a.id, a.i!]);
 }
 
 /** Visi medžio keliai – testams ir duomenų patikrai. */

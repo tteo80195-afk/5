@@ -21,29 +21,42 @@ export const institucijosSchema = z.array(z.strictObject({
 
 const salyginis = z.strictObject({ kai: salyga.optional(), tekstas, teiginiai: z.array(id).optional() });
 const klausimas = z.strictObject({
-  klausimas: tekstas, pagalba: tekstas.optional(), tipas: z.enum(['pasirinkimas', 'data']).optional(),
-  atsakymai: z.array(z.strictObject({ id, tekstas, paaiskinimas: tekstas.optional(), i: tekstas })).min(2).optional(),
+  klausimas: tekstas, pagalba: tekstas.optional(), tipas: z.enum(['pasirinkimas', 'data', 'keli']).optional(),
+  atsakymai: z.array(z.strictObject({ id, tekstas, paaiskinimas: tekstas.optional(), i: tekstas.optional() })).min(2).optional(),
   riba: z.enum(['praeitis', 'ateitis', 'bet_kokia']).optional(), i: tekstas.optional(), nezinau: tekstas.optional(),
-}).refine((k) => (k.tipas === 'data' ? k.i && k.riba && !k.atsakymai : k.atsakymai && !k.i), 'datai reikia i+riba, pasirinkimui – atsakymų');
+}).refine((k) => {
+  if (k.tipas === 'data') return k.i && k.riba && !k.atsakymai;
+  return k.tipas === 'keli' ? k.i && k.atsakymai?.at(-1)?.id === 'ne' && k.atsakymai.every((a) => !a.i) : !k.i && k.atsakymai?.every((a) => a.i);
+}, 'datai reikia i+riba; pasirinkimui – atsakymų su i; keliems – bendro i ir paskutinio atsakymo „ne“');
 
 export const situacijaSchema = z.strictObject({
   id, pavadinimas: tekstas, trumpai: tekstas, ikona: tekstas, paieska: z.array(tekstas).min(8), pavojus: tekstas.optional(), pavojus_kai: salyga.optional(),
-  pradzia: id, klausimai: z.record(id, klausimas), pabaigos: z.record(id, z.strictObject({ antraste: tekstas, santrauka: tekstas })),
+  pradzia: id, klausimai: z.record(id, klausimas), pabaigos: z.record(id, z.strictObject({
+    antraste: tekstas, santrauka: tekstas, terminas: z.array(id).min(1).optional(), skubu: tekstas.optional(), praejo: tekstas.optional(), abejotina: tekstas.optional(),
+    laukia: z.strictObject({ terminas: id, kai: salyga.optional(), antraste: tekstas, santrauka: tekstas }).optional(),
+  }).refine((p) => !p.terminas || (p.skubu && p.praejo), 'pabaigai su terminu reikia antraščių skubu ir praejo')),
   veiksmai: z.array(z.strictObject({
     id, kai: salyga.optional(), kada: z.enum(['dabar', 'siandien', 'savaite', 'veliau']), tekstas,
-    kaip: z.array(tekstas).optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
+    kaip: z.array(tekstas).optional(), iki: z.array(id).min(1).optional(), praejus: tekstas.optional(), palauk: z.boolean().optional(), skaiciuokle: z.boolean().optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
   })),
-  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: id, teiginys: id, praleidus: tekstas, neperkelti: z.boolean().optional(), kito: z.boolean().optional() })),
+  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: id, teiginys: id, praleidus: tekstas, atsarga: z.strictObject({ nuo: id, tekstas }).optional(), neperkelti: z.boolean().optional(), kito: z.boolean().optional() })),
   dokumentai: z.array(z.strictObject({
     id, kai: salyga.optional(), pavadinimas: tekstas, paaiskinimas: tekstas,
+    siuntejo_vaidmuo: tekstas.optional(), butini: z.array(id).optional(),
     laukai: z.array(z.strictObject({
-      id, etikete: tekstas, tipas: z.enum(['tekstas', 'ilgas', 'data', 'suma', 'pasirinkimas']).optional(), pvz: tekstas.optional(), pagalba: tekstas.optional(),
-      neprivalomas: z.boolean().optional(), is: id.optional(), variantai: z.array(z.strictObject({ id, tekstas })).min(2).optional(),
+      id, kai: salyga.optional(), nesaugoti: z.boolean().optional(), etikete: tekstas, tipas: z.enum(['tekstas', 'ilgas', 'data', 'suma', 'pasirinkimas']).optional(), pvz: tekstas.optional(), pagalba: tekstas.optional(),
+      neprivalomas: z.union([z.boolean(), salyga]).optional(), is: id.optional(), variantai: z.array(z.strictObject({ id, tekstas })).min(2).optional(),
     }).refine((l) => (l.tipas === 'pasirinkimas') === !!l.variantai, 'variantai tik pasirinkimui')),
     gavejas: z.array(tekstas).min(1), antraste: tekstas, paantraste: tekstas,
-    pastraipos: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), tekstas: tekstas.optional(), sarasas: z.array(tekstas).optional() })])).min(2),
+    pastraipos: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), skyrius: tekstas.optional(), tekstas: tekstas.optional(),
+      sarasas: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), tekstas })])).optional() })])).min(2),
     priedai: z.array(tekstas).optional(), kaip_pateikti: z.array(tekstas).min(1),
   })),
   telefonai: z.array(z.strictObject({ id, kai: salyga.optional(), kam: id, tikslas: tekstas, sakyk: z.array(tekstas).min(1), klausk: z.array(tekstas).min(1), uzsirasyk: z.array(tekstas).min(1) })),
   klaidos: z.array(salyginis).min(3), teisininkas: z.array(salyginis).min(1),
 });
+
+export const krizesSchema = z.array(z.strictObject({
+  id: z.enum(['gyvybe', 'smurtas', 'netektis']), antraste: tekstas, tekstas, dabar: tekstas, sms: z.boolean().optional(), situacija: id.optional(),
+  kontaktai: z.array(z.strictObject({ vardas: tekstas, tel: z.string().regex(/^\+?\d+$/), rodyti: tekstas, kada: tekstas, teiginys: id })).min(2),
+})).length(3);

@@ -6,6 +6,8 @@ Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
 
 - **Trys būsenos.** `patikrinta`: puslapį atidariau ir perskaičiau. `is_istraukos`: mačiau tik oficialaus šaltinio ištrauką paieškos rezultatuose. `nepatikrinta`: patvirtinti nepavyko. Vartotojas mato žymas „patikrinta“, „pasitikrink“ ir „nepatikrinta“.
 - **Kodėl tiek daug „pasitikrink“.** e-seimas.lrs.lt, e-tar.lt, *.lrv.lt, sodra.lt, lb.lt, vert.lt ir uzt.lt automatinėms užklausoms grąžina 403. Apsaugos neapeidinėjau. infolex.lt ir lrvalstybe.lt robotams skaityti draudžia, todėl jų neskaičiau ir necituoju.
+- **temidy.lt.** Gruodžio 28 d. atidariau penkis Darbo kodekso straipsnius (57, 59, 61, 220, 223), prieš tai tinkamai neperskaitęs `robots.txt`. Jame `ClaudeBot` prašoma kodeksų neskaityti. Daugiau šios svetainės nenaudoju ir ja nesiremiu. Tie patys straipsniai yra DUOMENYS/01, juos perskaitė projekto vadovas, todėl teiginiai remiasi juo.
+- **Vadovo perskaityti straipsniai** kol kas pažymėti „pasitikrink“, nes skaityti ne oficialiame registre. Ar kelti į „patikrinta“, sprendžiama užduotyje U12.
 - **Kada rodoma data.** Tik kai teiginys `patikrinta` arba kai `is_istraukos` turi tikslią citatą. Antruoju atveju rašoma „Preliminari data“. Kitaip vietoj datos rašoma, kad termino nepatikrinome, ir siūloma veikti kuo greičiau.
 - **Terminų skaičiai tekstuose neįrašyti ranka.** Jie ateina iš teiginio per `{t:id}`. Testas neleidžia rašyti termino be šaltinio.
 - **Nepatikrintas straipsnis nepatenka į dokumentą**, kurį žmogus siunčia.
@@ -25,6 +27,10 @@ Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
 - Ar VERT ginčas nemokamas, ar uždrausta atjungti elektrą žiemą, nuo kokios skolos galima išieškoti iš vienintelio būsto: nepatvirtinta, vartotojui kaip taisyklė nerodoma.
 
 ## Produktas
+
+- **Pavojaus kortelė svarbiau už tikslumą.** Jei frazė dviprasmė („man grasina“), rodome numerius, bet paliekame mygtuką „Ieškau kitko“.
+- **„Įspėjo laiku“ skaičiuojama nuo dienos, kai žmogus sužinojo.** Trys darbo dienos skaičiuojamos nuo kitos dienos po įspėjimo, paskutinė darbo diena įskaitoma. Ar komisija skaičiuoja lygiai taip, nepatikrinta.
+- **Įspėjimo laikas priklauso nuo stažo įspėjimo dieną, išeitinė – nuo viso stažo.** Įstatyme tai tiesiai nepasakyta. Kai metai sueina kaip tik tarp šių dienų, plane siūlome paklausti inspekcijos.
 
 - **Kreipinys „tu“.** Trumpiau ir paprasčiau. Dokumentuose, kuriuos žmogus siunčia, rašoma „jūs“.
 - **Ne daugiau kaip 6 klausimai** iki plano. Tai tikrina testas.

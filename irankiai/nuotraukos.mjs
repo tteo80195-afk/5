@@ -7,11 +7,13 @@ const U = 'http://localhost:4173/';
 const n = await chromium.launch();
 const byla = (o) => ({ id: 'x1', sukurta: '2026-12-28', atlikta: [], dokumentai: {}, priminimai: [], ...o });
 const BYLOS = {
-  atleido: byla({ situacija: 'atleido', atsakymai: { kaip: 'kalte', kada: '2026-12-21', apsauga: 'ne', paskutine: '2026-12-30', tikslas: 'gincyti' }, atlikta: ['rastas'], priminimai: [{ id: '1', data: '2027-01-04', tekstas: 'Patikrinti, ar atsakė' }] }),
+  atleido: byla({ situacija: 'atleido', atsakymai: { kaip: 'kalte', kada: '2026-12-21', pradzia_darbo: '2021-03-01', apsauga: 'ne', paskutine: '2026-12-30', tikslas: 'gincyti' }, atlikta: ['rastas'], priminimai: [{ id: '1', data: '2027-01-04', tekstas: 'Patikrinti, ar atsakė' }] }),
   sukciai: byla({ id: 'x2', situacija: 'sukciai', atsakymai: { kas: 'ne_as', kada_ne_as: '2026-12-27', bankas_ne_as: 'nesikreipiau' } }),
   kaimynas: byla({ situacija: 'kaimynas', atsakymai: { kas: 'uzliejo', is_kur: 'butas', uzliejimo_data: '2026-12-26', draustas: 'taip' } }),
   avarija: byla({ situacija: 'eismo-ivykis', atsakymai: { kada: 'vietoje', suzeisti: 'taip' } }),
   mirtis: byla({ situacija: 'mirtis', atsakymai: { kada: 'anksciau', mirties_data: '2026-12-22', rupestis: 'palikimas', skolos: 'nezinau' } }),
+  praejo: byla({ situacija: 'atleido', atsakymai: { kaip: 'nera_darbo', kada: '2026-11-20', pradzia_darbo: '2019-05-06', apsauga: 'nestumas,vaikas14,sergu', paskutine: '2026-12-21', tikslas: 'gincyti' } }),
+  valia: byla({ situacija: 'atleido', atsakymai: { kaip: 'valia', kada: '2026-11-24', pradzia_darbo: 'nezinau', apsauga: 'vaikas3', paskutine: '2026-12-31', tikslas: 'gincyti' } }),
   gime: byla({ situacija: 'gime', atsakymai: { ar_gime: 'taip', gimimo_data: '2026-12-20', santuoka: 'ne', kas_tu: 'tetis', darbas: 'taip' } }),
   saskaita: byla({ situacija: 'saskaita', atsakymai: { beda: 'atjunge' } }),
   bauda: byla({ situacija: 'bauda', atsakymai: { kas: 'valstybe', ka_gavai: 'protokolas', kaip_gavai: 'iteike', protokolo_data: '2026-12-20', kodel_protokolas: 'per_didele' } }),
@@ -23,11 +25,15 @@ const BYLOS = {
   depozitas: byla({ situacija: 'depozitas', atsakymai: { issikraustei: 'taip', nuomotojas: 'imone', priezastis: 'zala', rasei: 'taip', reikalavimo_data: '2026-12-15' } }),
   antstolis: byla({ situacija: 'antstolis', atsakymai: { kas: 'saskaita', ar_data: 'nezinau' } }),
 };
+const ieskok = (t) => ['', [], async (p) => { await p.getByRole('searchbox').fill(t); }];
 const ekranai = {
+  'krize-gyvybe': ieskok('nebenoriu gyventi'), 'krize-smurtas': ieskok('smurtas namuose'), 'krize-netektis': ieskok('nusizude brolis'),
+  keli: ['#/s/atleido/3', [], null, { atleido: { atsakymai: { kaip: 'nera_darbo', kada: '2026-12-21', pradzia_darbo: '2020-01-01', apsauga: 'nestumas,sergu' } } }],
+  'dokumentas-praejo': ['#/byla/x1/dok/dgk-prasymas', ['praejo']],
   pradzia: [''], paieska: ['', [], async (p) => { await p.getByRole('searchbox').fill('ismete is darbo'); }],
   'pradzia-terminai': ['', ['atleido']], klausimas: ['#/s/atleido'], data: ['#/s/atleido/1', [], null, { atleido: { atsakymai: { kaip: 'kalte' } } }],
   pavojus: ['#/s/sukciai'], planas: ['#/byla/x1', ['atleido']], 'planas-sukciai': ['#/byla/x2', ['sukciai']],
-  ...Object.fromEntries(['kaimynas', 'avarija', 'mirtis', 'gime', 'saskaita', 'antstolis', 'bauda', 'laukiu', 'gincas', 'susitarimas', 'bankrotas', 'toli', 'depozitas'].map((k) => [`planas-${k}`, ['#/byla/x1', [k]]])),
+  ...Object.fromEntries(['praejo', 'valia', 'kaimynas', 'avarija', 'mirtis', 'gime', 'saskaita', 'antstolis', 'bauda', 'laukiu', 'gincas', 'susitarimas', 'bankrotas', 'toli', 'depozitas'].map((k) => [`planas-${k}`, ['#/byla/x1', [k]]])),
   'dokumentas-antstolis': ['#/byla/x1/dok/skundas', ['antstolis']],
   dokumentas: ['#/byla/x1/dok/dgk-prasymas', ['atleido']], bylos: ['#/bylos', ['atleido', 'sukciai']], pagalba: ['#/pagalba'], saltiniai: ['#/saltiniai'], nustatymai: ['#/nustatymai'],
 };

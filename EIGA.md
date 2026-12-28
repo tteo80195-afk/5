@@ -1,13 +1,27 @@
 # Eiga
 
-Būsena 2026-12-28. Šakos `uzduotys` su UZDUOTYS.md ir DUOMENYS dar nėra, todėl dirbu pagal PLANAS.md.
+Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal PLANAS.md.
+
+## Užduotys
+
+| Nr. | Būklė | Pastabos |
+|---|---|---|
+| U0 | padaryta | Pavojaus kortelė vietoj situacijų. 45 frazės, kurioms ji rodoma, ir 19, kurioms ne, plius visi situacijų raktažodžiai. „Nusižudė brolis“ rodo ir numerius, ir mirties situaciją. Neatpažins visko: pvz., vien „nebegaliu“ kortelės nerodo. Numerių neskambinau. |
+| U1 | padaryta | Testas eina per visų situacijų visus kelius su −1, 0, 1, 3, 10 likusių dienų. Kai plane yra pavojus gyvybei, pirmas lieka 112, terminas po jo. |
+| U2 | padaryta | Keturios būsenos: yra laiko, skubu, abejotina, praėjo. |
+| U3 | padaryta | DGK prašymas dviejose situacijose. Asmens kodas neišsaugomas. Darbdavio telefono lauko nėra. |
+| U5 | padaryta | Pridėtas ir atsakymas apie vaiko priežiūros atostogas. |
+| U6 | padaryta | 10 ranka suskaičiuotų atvejų. Atlyginimas neišsaugomas. |
+| U8 | padaryta | Argumentas į prašymą patenka tik pažymėjus. |
+| U9 | padaryta | Atostogos klausiamos kaip atskiras langelis, ne atskiras klausimas. |
+| U10 | iš dalies | Teiginys pataisytas, netesybos įrašytos į prašymą. Skaičiuoklės dar nėra. |
 
 ## Veikia ir patikrinta testais
 
 - 12 situacijų nuo klausimo iki dokumento. Kiekvienas medžio kelias baigiasi planu, kuriame yra veiksmų šiandien, dokumentas, telefono scenarijus, klaidos ir patarimas dėl teisininko.
 - Terminų skaičiuoklė: darbo dienos, šventės, Velykos, mėnesio pabaiga. `.ics` failas su priminimais.
 - Dokumentai į `.docx` ir PDF. Failus atidariau ir peržiūrėjau akimis.
-- Paieška be nosinių ir su klaidomis: 112 sakinių testas.
+- Paieška be nosinių ir su klaidomis: daugiau kaip 100 sakinių testas.
 - Mano bylos: atlikti darbai, savi priminimai, trynimas. Spausdinimas.
 - Darbas be interneto, įskaitant PDF ir Word.
 - Automatinė WCAG AA patikra (axe) šviesioje ir tamsioje temoje, 320 px plotis su didžiausiu tekstu, valdymas klaviatūra.

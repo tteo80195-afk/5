@@ -141,3 +141,63 @@ test('po pusmečio programa pati prašo pasitikrinti iš naujo', async ({ page }
   await expect(page.getByText('Šio plano faktus tikrinome 2026 m. gruodžio 28 d.')).toBeVisible();
   await expect(page.locator('.zyma-patikrinta')).toHaveCount(0);
 });
+
+test('atleidimo plane pirmas darbas tas, kurio terminas šiandien; pažymimos kelios apsaugos', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-28T10:00:00+02:00'));
+  await page.goto('/#/s/atleido');
+  await page.getByRole('button', { name: /Darbdavio valia/ }).click();
+  const data = async (d: string) => { await page.getByLabel('Arba pasirink dieną').fill(d); await page.getByRole('button', { name: 'Toliau' }).click(); };
+  await data('2026-11-24');
+  await data('2020-01-06');
+  await page.getByRole('button', { name: 'Toliau' }).click();
+  await expect(page.getByRole('alert')).toContainText('Pažymėk bent vieną');
+  await page.getByLabel('Niekas netinka').check();
+  await page.getByLabel(/Auginu vaiką iki 3 metų/).check();
+  await expect(page.getByLabel('Niekas netinka')).not.toBeChecked();
+  await page.getByLabel(/nedarbingumą/).check();
+  await page.getByRole('button', { name: 'Toliau' }).click();
+  await data('2026-12-31');
+  await page.getByRole('button', { name: /Atleido neteisingai/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ginčyti atleidimą dar gali, bet laiko mažai');
+  const pirmas = page.locator('li:has(> .veiksmo-kunas), :has(> .veiksmo-kunas)').first();
+  await expect(pirmas).toContainText('Pateik prašymą darbo ginčų komisijai');
+  await expect(pirmas).toContainText('Paskutinė diena – šiandien');
+  await expect(page.locator('#skaiciuokle')).toContainText('Įspėjo laiku');
+  await page.getByLabel(/Vidutinis mėnesio atlyginimas/).fill('1500');
+  await expect(page.locator('#skaiciuokle')).toContainText('bent 9\u00a0000,00\u00a0Eur');
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('1500');
+});
+
+test('asmens kodas patenka į dokumentą, bet ne į įrenginio atmintį', async ({ page }) => {
+  await suBusena(page, { bylos: [ATLEIDO] });
+  await page.goto('/#/byla/t0/dok/dgk-prasymas');
+  const lapas = page.getByRole('region', { name: 'Dokumento peržiūra' });
+  await expect(page.locator('.truksta')).toContainText('tavo asmens kodas');
+  await page.getByLabel('Tavo asmens kodas').fill('00000000000');
+  await page.getByLabel('Įmonės kodas').fill('123000321');
+  await expect(lapas).toContainText('Asmens kodas arba gimimo data: 00000000000');
+  await expect(lapas).toContainText('Ieškovas (-ė)');
+  const atmintis = await page.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage));
+  expect(atmintis).toContain('123000321');
+  expect(atmintis).not.toContain('00000000000');
+  await page.reload();
+  await expect(page.getByLabel('Tavo asmens kodas')).toHaveValue('');
+});
+
+test('pavojaus paieška rodo numerius vietoj situacijų', async ({ page }) => {
+  await page.goto('/');
+  const laukas = page.getByRole('searchbox');
+  await laukas.fill('nebenoriu gyventi');
+  await expect(page.getByRole('link', { name: /Vilties linija/ })).toHaveAttribute('href', 'tel:116123');
+  await expect(page.getByRole('link', { name: 'Skambinti 112' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Situacijos' })).toHaveCount(0);
+  await laukas.press('Enter');
+  await expect(page).not.toHaveURL(/#\/s\//);
+  await laukas.fill('smurtas namuose');
+  await expect(page.getByRole('link', { name: /pagalbos centras/ })).toBeVisible();
+  await expect(page.locator('main')).not.toContainText('Mirė artimas');
+  await page.getByRole('button', { name: 'Ieškau kitko' }).click();
+  await expect(page.getByRole('navigation', { name: 'Situacijos' })).toBeVisible();
+  await laukas.fill('ismete is darbo');
+  await expect(page.locator('.lenta a').first()).toContainText('Atleido iš darbo');
+});

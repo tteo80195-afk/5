@@ -20,6 +20,8 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
   const { bylos, siuntejas } = useBusena();
   const [pranesimas, setPranesimas] = useState<{ tekstas: string; klaida?: boolean }>({ tekstas: '' });
   const [ruosiama, setRuosiama] = useState(false);
+  /** Asmens kodas gyvena tik šiame ekrane: į saugyklą jo nerašome. */
+  const [jautrus, setJautrus] = useState<Record<string, string>>({});
   const b = bylos.find((x) => x.id === bylosId);
   const p = useMemo(() => b && bylosPlanas(b), [b]);
   const d = p?.dokumentai.find((x) => x.id === dokId);
@@ -29,12 +31,13 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
     const a = l.is && b.atsakymai[l.is];
     return a && a !== NEZINAU ? [[l.id, a]] : [];
   }));
-  const reiksmes = { ...pradines, ...b.dokumentai[dokId], ...siuntejas };
-  const paruostas = uzpildyk(d, reiksmes, b.atsakymai, p.pabaigosId, duomenys.teiginiai, siandien());
+  const reiksmes = { ...pradines, ...b.dokumentai[dokId], ...siuntejas, ...jautrus };
+  const paruostas = uzpildyk(d, reiksmes, p.atsakymai, p.pabaigosId, duomenys.teiginiai, siandien());
   const truksta = trukstami(d, reiksmes);
 
   const rasyk = (l: Laukas, v: string) => {
-    if (SIUNTEJAS.includes(l)) keisk((x) => ({ siuntejas: { ...x.siuntejas, [l.id]: v } }));
+    if (l.nesaugoti) setJautrus((x) => ({ ...x, [l.id]: v }));
+    else if (SIUNTEJAS.some((x) => x.id === l.id)) keisk((x) => ({ siuntejas: { ...x.siuntejas, [l.id]: v } }));
     else keiskByla(b.id, (x) => ({ dokumentai: { ...x.dokumentai, [dokId]: { ...x.dokumentai[dokId], [l.id]: v } } }));
   };
   const eksportuok = async (tipas: 'docx' | 'pdf') => {
@@ -66,8 +69,8 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
         <form class="dok-forma" onSubmit={(e) => e.preventDefault()}>
           <h2>Įrašyk duomenis</h2>
           <p class="smulku">Tekstas dokumente keičiasi iškart. Duomenys lieka tik šiame įrenginyje.</p>
-          <fieldset><legend>Apie tave</legend>{SIUNTEJAS.map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
-          <fieldset><legend>Apie tai, kas nutiko</legend>{d.laukai.map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
+          <fieldset><legend>Apie tave</legend>{[...SIUNTEJAS.map((l) => (d.butini?.includes(l.id) ? { ...l, neprivalomas: false } : l)), ...d.laukai.filter((l) => l.nesaugoti)].map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
+          <fieldset><legend>Apie tai, kas nutiko</legend>{d.laukai.filter((l) => !l.nesaugoti).map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
         </form>
         <div class="dok-puse">
           <h2>Tavo dokumentas</h2>
@@ -126,7 +129,7 @@ export const Lapas = ({ p }: { p: ParuostasDokumentas }) => (
     <p>{p.gavejas.map((x) => <span key={x}>{x}<br /></span>)}</p>
     <p class="centras"><strong>{p.antraste}<br />{p.paantraste}</strong></p>
     <p class="centras">{p.data}</p>
-    {p.turinys.map((b, i) => (b.tipas === 'pastraipa' ? <p key={i}>{b.tekstas}</p> : <ol key={i}>{b.eilutes.map((e) => <li key={e}>{e}</li>)}</ol>))}
+    {p.turinys.map((b, i) => (b.tipas === 'skyrius' ? <p key={i} class="dok-skyrius"><strong>{b.tekstas}</strong></p> : b.tipas === 'pastraipa' ? <p key={i}>{b.tekstas}</p> : <ol key={i}>{b.eilutes.map((e) => <li key={e}>{e}</li>)}</ol>))}
     {p.priedai.length > 0 && <><p>PRIDEDAMA:</p><ol>{p.priedai.map((x) => <li key={x}>{x}</li>)}</ol></>}
     <p class="parasas">{p.parasas} ______________________ (parašas)</p>
   </div>

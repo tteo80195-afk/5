@@ -1,0 +1,26 @@
+# Pavojus žmogui: rodoma vietoj paieškos rezultatų. Atpažinimo taisyklės – src/variklis/krize.ts.
+- id: gyvybe
+  antraste: Gerai, kad tai parašei
+  tekstas: "Dabar gali būti labai sunku. Yra žmonių, kurie nori tave išklausyti. Paskambink, kalbėti gali apie viską."
+  dabar: "Jei gyvybei gresia pavojus dabar, skambink 112."
+  kontaktai:
+    - {vardas: Vilties linija, tel: "116123", rodyti: "116 123", kada: "Suaugusiems. Visą parą, nemokamai", teiginys: bendra-krize-vilties}
+    - {vardas: Jaunimo linija, tel: "+37080028888", rodyti: "0 800 28888", kada: "Visą parą, nemokamai", teiginys: bendra-krize-jaunimo}
+    - {vardas: Vaikų linija, tel: "116111", rodyti: "116 111", kada: "Vaikams ir paaugliams. Kasdien 11–23 val.", teiginys: bendra-krize-vaiku}
+- id: smurtas
+  antraste: Tai ne tavo kaltė
+  tekstas: "Niekas neturi teisės tavęs mušti, gąsdinti ar versti. Yra žmonių, kurie padės ramiai nuspręsti, ką daryti toliau."
+  dabar: "Jei pavojus dabar, skambink 112. Jei kalbėti pavojinga, parašyk 112 SMS žinutę: kur esi ir kas vyksta."
+  sms: true
+  kontaktai:
+    - {vardas: Specializuotos pagalbos centras, tel: "+37070055516", rodyti: "0 700 55516", kada: "Visiems, patyrusiems smurtą artimoje aplinkoje. Darbo dienomis 8–17 val.", teiginys: bendra-krize-skpc}
+    - {vardas: Pagalbos moterims linija, tel: "+37080066366", rodyti: "0 800 66366", kada: Visą parą, teiginys: bendra-krize-moterims}
+    - {vardas: Vaikų linija, tel: "116111", rodyti: "116 111", kada: "Vaikams ir paaugliams. Kasdien 11–23 val.", teiginys: bendra-krize-vaiku}
+- id: netektis
+  antraste: Užjaučiame
+  tekstas: "Po tokios netekties gali būti labai sunku. Paskambink, jei nori pasikalbėti. Apie dokumentus galvok tada, kai galėsi."
+  dabar: "Jei gyvybei gresia pavojus dabar, skambink 112."
+  situacija: mirtis
+  kontaktai:
+    - {vardas: Vilties linija, tel: "116123", rodyti: "116 123", kada: "Suaugusiems. Visą parą, nemokamai", teiginys: bendra-krize-vilties}
+    - {vardas: Jaunimo linija, tel: "+37080028888", rodyti: "0 800 28888", kada: "Visą parą, nemokamai", teiginys: bendra-krize-jaunimo}

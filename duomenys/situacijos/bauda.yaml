@@ -65,9 +65,15 @@ pabaigos:
     santrauka: "Sumokėjus pusę baudos byla baigiama ir ginčytis nebegalėsi. Jei nemokėsi, lauksi nutarimo, o tada bauda gali būti didesnė. Įvertink, ar verta."
   protokolas_didele:
     antraste: "Pasverk: pusė mažiausios baudos gali būti pigiausia"
+    terminas: [puse-iteikta, puse-atsiusta]
+    skubu: "Nuspręsk dabar: pusės baudos laikas baigiasi"
+    praejo: "Pusės baudos laikas praėjo. Rašyk paaiškinimą ir lauk nutarimo"
     santrauka: "Jei nesumokėsi laiku, gausi nutarimą, o jame bauda gali būti didesnė. Nutarimą galėsi skųsti."
   nutarimas:
-    antraste: "Pateik skundą, laiko nedaug"
+    antraste: "Pateik skundą dėl baudos"
+    terminas: [skundas]
+    skubu: "Pateik skundą dabar, laikas baigiasi"
+    praejo: "Skundo laikas praėjo, bet dar prašyk jį atnaujinti"
     santrauka: "Skųsti gali {t:bauda-skundas-20d} nuo nutarimo išsiuntimo ar įteikimo. Skundą paduodi per tą įstaigą, kuri skyrė baudą."
   issiaiskink:
     antraste: "Pirma sužinok, ką tiksliai gavai"
@@ -80,6 +86,9 @@ pabaigos:
     santrauka: "Privati įmonė prašo mokesčio pagal savo taisykles. Jei nesutinki, parašyk jai pretenziją."
   privati_gincas:
     antraste: Kreipkis į vartotojų teisių tarnybą
+    terminas: [aikstele-vvtat]
+    skubu: "Kreipkis į vartotojų teisių tarnybą dabar, laikas baigiasi"
+    praejo: "Tarnybos laikas galėjo praeiti. Paskambink ir paklausk"
     santrauka: "Įmonei jau parašei, todėl gali prašyti nemokamos pagalbos."
 veiksmai:
   - id: nemokek
@@ -114,6 +123,8 @@ veiksmai:
     kur: anr
     teiginiai: [bauda-paaiskinimas]
   - id: apsispresk
+    iki: [puse-iteikta, puse-atsiusta]
+    praejus: "Pusės baudos laikas greičiausiai praėjo. Nemokėk jos, kol portale nepasitikrinai, ar dar galima."
     kai: {pabaiga: [protokolas, protokolas_didele]}
     kada: savaite
     tekstas: "Jei vis dėlto nusprendi mokėti pusę baudos, suspėk iki protokole parašytos dienos."
@@ -126,6 +137,7 @@ veiksmai:
     tekstas: "Kas savaitę tikrink, ar priėmė nutarimą. Kai priims, skųsti galėsi {t:bauda-skundas-20d}."
     kur: anr
   - id: skundas
+    iki: [skundas]
     kai: {pabaiga: [nutarimas]}
     kada: siandien
     tekstas: "Paruošk ir pateik skundą. Rašyk teismui, bet paduok per įstaigą, kuri skyrė baudą."
@@ -145,6 +157,7 @@ veiksmai:
     kur: vmi
     teiginiai: [bauda-skundas-stabdo]
   - id: isdestymas
+    iki: [moketi]
     kai: {pabaiga: [nutarimas]}
     kada: savaite
     tekstas: "Jei baudą teks mokėti, o pinigų trūksta, prašyk mokesčių inspekcijos leisti mokėti dalimis. Kai skolą perduos antstoliui, to prašyti nebegalėsi."
@@ -218,6 +231,7 @@ veiksmai:
     kur: vvtat
     teiginiai: [bauda-privati-aikstele-vvtat, pardavejas-vvtat-nemokamai]
   - id: privati-vvtat
+    iki: [aikstele-vvtat]
     kai: {pabaiga: [privati_gincas]}
     kada: siandien
     tekstas: "Pateik prašymą vartotojų teisių apsaugos tarnybai {t:pardavejas-vvtat-1m} nuo pirmo laiško įmonei."
@@ -253,7 +267,7 @@ dokumentai:
       - {id: data, etikete: Nutarimo data, tipas: data, is: nutarimo_data}
       - {id: gavau, etikete: Kada jį gavai, tipas: data}
       - {id: kodel, etikete: "Kodėl nesutinki, savais žodžiais", tipas: ilgas, pvz: "Tuo metu automobilis stovėjo servise. Pridedu serviso sąskaitą."}
-      - {id: velavimas, etikete: "Jei vėluoji skųsti, kodėl", tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", neprivalomas: true}
+      - {id: velavimas, kai: {bukle: [praejo, nezinoma]}, etikete: Kodėl nespėjai skųsti laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą, pavyzdžiui, gydytojo pažymą.", neprivalomas: {bukle: [nezinoma]}}
     gavejas: ["{{teismas}}", "Per: {{istaiga}}"]
     antraste: SKUNDAS
     paantraste: DĖL NUTARIMO ADMINISTRACINIO NUSIŽENGIMO BYLOJE
@@ -263,10 +277,14 @@ dokumentai:
       - {kai: {kodel_nutarimas: [klaida]}, tekstas: "Nusižengimo, dėl kurio nubaudė, nepadariau arba aplinkybės nustatytos neteisingai."}
       - {kai: {kodel_nutarimas: [per_didele]}, tekstas: "Pažeidimą pripažįstu, bet paskirta bauda per didelė."}
       - "Paaiškinimas: {{kodel}}"
-      - {jei: velavimas, tekstas: "Terminą skųsti praleidau dėl svarbios priežasties: {{velavimas}} Prašau terminą atnaujinti {{str:bauda-terminas-praleistas}}."}
       - "Prašau:"
-      - {kai: {kodel_nutarimas: [ne_as, klaida]}, sarasas: ["Panaikinti nutarimą ir nutraukti bylą.", "Išreikalauti visą bylos medžiagą."]}
-      - {kai: {kodel_nutarimas: [per_didele]}, sarasas: ["Pakeisti nutarimą ir skirti mažesnę arba švelnesnę nuobaudą.", "Įvertinti mano aplinkybes ir pridėtus dokumentus."]}
+      - sarasas:
+          - {kai: {bukle: [praejo]}, tekstas: "Atnaujinti terminą skųsti nutarimą {{str:bauda-terminas-praleistas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
+          - {kai: {bukle: [nezinoma]}, jei: velavimas, tekstas: "Atnaujinti terminą skųsti nutarimą {{str:bauda-terminas-praleistas}}, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
+          - {kai: {kodel_nutarimas: [ne_as, klaida]}, tekstas: "Panaikinti nutarimą ir nutraukti bylą."}
+          - {kai: {kodel_nutarimas: [ne_as, klaida]}, tekstas: "Išreikalauti visą bylos medžiagą."}
+          - {kai: {kodel_nutarimas: [per_didele]}, tekstas: "Pakeisti nutarimą ir skirti mažesnę arba švelnesnę nuobaudą."}
+          - {kai: {kodel_nutarimas: [per_didele]}, tekstas: "Įvertinti mano aplinkybes ir pridėtus dokumentus."}
     priedai: [Nutarimo kopija, "Įrodymai: nuotraukos, dokumentai, liudytojų vardai"]
     kaip_pateikti: ["Patogiausia internetu: epaslaugos.ird.lt, „Skundo teikimas“. Paruoštą failą gali prisegti.", "Jei siunti paštu, siųsk registruotu laišku įstaigai, kuri skyrė baudą.", "Paklausk įstaigos ar teismo raštinės, ar reikia mokėti mokestį. Mes to nepatvirtinome."]
   - id: paaiskinimas

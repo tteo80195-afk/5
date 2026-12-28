@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { eik, likoDaugiausia, NEZINAU } from '../variklis/medis.ts';
+import { eik, likoDaugiausia, NEZINAU, pasirinkti } from '../variklis/medis.ts';
 import { arData, dataZodziais, pridekDienu, siandien } from '../variklis/datos.ts';
 import type { Atsakymai, Klausimas } from '../variklis/tipai.ts';
 import { gauk, keisk, type Byla } from '../saugykla.ts';
@@ -51,6 +51,7 @@ export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number
       {k.pagalba && <p class="paaiskinimas">{k.pagalba}</p>}
       {k.tipas === 'data'
         ? <DatosKlausimas key={klId} k={k} pradine={juodrastis.atsakymai[klId]} atsakyk={atsakyk} />
+        : k.tipas === 'keli' ? <KeliuKlausimas key={klId} k={k} pradine={juodrastis.atsakymai[klId]} atsakyk={atsakyk} />
         : (
           <ul class="atsakymai">
             {k.atsakymai!.map((a) => (
@@ -66,6 +67,22 @@ export function Vedlys({ id, zingsnis: norimas }: { id: string; zingsnis: number
         )}
       <p class="pazanga">{liko === 1 ? 'Tai paskutinis klausimas.' : `Liko daugiausia ${liko} ${liko < 10 ? 'klausimai' : 'klausimų'}.`}</p>
     </div>
+  );
+}
+
+function KeliuKlausimas({ k, pradine, atsakyk }: { k: Klausimas; pradine: string | undefined; atsakyk: (d: string) => void }) {
+  const [v, setV] = useState<string[]>(pradine ? pasirinkti(pradine) : []);
+  const [klaida, setKlaida] = useState('');
+  // „Niekas netinka“ ir kiti atsakymai vienas kitą panaikina.
+  const zymek = (id: string) => { setKlaida(''); setV((x) => (x.includes(id) ? x.filter((y) => y !== id) : id === 'ne' ? ['ne'] : [...x.filter((y) => y !== 'ne'), id])); };
+  return (
+    <form noValidate onSubmit={(e) => { e.preventDefault(); if (!v.length) return setKlaida('Pažymėk bent vieną. Jei niekas netinka, pažymėk paskutinį.'); atsakyk(k.atsakymai!.map((a) => a.id).filter((id) => v.includes(id)).join(',')); }}>
+      <fieldset class="keli"><legend class="sr">{k.klausimas}</legend>
+        {k.atsakymai!.map((a) => <label key={a.id}><input type="checkbox" checked={v.includes(a.id)} onChange={() => zymek(a.id)} /><span>{a.tekstas}</span></label>)}
+      </fieldset>
+      <p class="klaida" role="alert">{klaida}</p>
+      <button type="submit" class="mygtukas">Toliau</button>
+    </form>
   );
 }
 

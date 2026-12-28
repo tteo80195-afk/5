@@ -40,9 +40,15 @@ klausimai:
 pabaigos:
   gime_dirba:
     antraste: "Užregistruok vaiką, tada prašyk išmokų"
+    terminas: [registracija]
+    skubu: "Užregistruok vaiką dabar, laikas baigiasi"
+    praejo: "Užregistruok vaiką šiandien, nors laikas jau praėjo"
     santrauka: "Pirmiausia registracija. Tada savivaldybės išmokos ir prašymai darbdaviui bei Sodrai."
   gime_nedirba:
     antraste: "Užregistruok vaiką ir prašyk savivaldybės išmokų"
+    terminas: [registracija]
+    skubu: "Užregistruok vaiką dabar, laikas baigiasi"
+    praejo: "Užregistruok vaiką šiandien, nors laikas jau praėjo"
     santrauka: "Net jei nedirbai, priklauso vienkartinė išmoka, vaiko pinigai ir gali priklausyti išmoka vaikui prižiūrėti."
   laukia_mama:
     antraste: Pasiruošk iš anksto trims dalykams
@@ -51,9 +57,10 @@ pabaigos:
     antraste: Suplanuok tėvystės atostogas
     santrauka: "Tėčiui priklauso atskiros atostogos. Kai vaikas gims, čia grįžk dar kartą."
 veiksmai:
-  - {id: registruok, kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [taip]}, kada: siandien, tekstas: "Užregistruok gimimą internetu arba metrikacijos skyriuje. Kartu deklaruok vaiko gyvenamąją vietą.", kur: metrikacija, teiginiai: [gime-registravimo-terminas, gime-registravimas-internetu, gime-registravimas-dokumentas-deklaravimas]}
-  - {id: registruok-ne, kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [ne]}, kada: siandien, tekstas: "Paskambink į metrikacijos skyrių. Paklausk, kaip kartu užregistruoti gimimą ir pripažinti tėvystę.", kaip: ["Paprastai turi dalyvauti abu tėvai su asmens dokumentais.", "Kai kur prašo pareiškimo iš notaro, todėl pirma pasitikslink.", "Jei tėvystės kol kas nepripažįstate, gimimą vis tiek užregistruok laiku. Tai galima padaryti ir internetu."], kur: metrikacija, teiginiai: [gime-registravimas-internetu, gime-registravimo-terminas, gime-tevyste-nesusituoke, gime-tevyste-internetu]}
+  - {id: registruok, iki: [registracija], kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [taip]}, kada: siandien, tekstas: "Užregistruok gimimą internetu arba metrikacijos skyriuje. Kartu deklaruok vaiko gyvenamąją vietą.", kur: metrikacija, teiginiai: [gime-registravimo-terminas, gime-registravimas-internetu, gime-registravimas-dokumentas-deklaravimas]}
+  - {id: registruok-ne, iki: [registracija], kai: {pabaiga: [gime_dirba, gime_nedirba], santuoka: [ne]}, kada: siandien, tekstas: "Paskambink į metrikacijos skyrių. Paklausk, kaip kartu užregistruoti gimimą ir pripažinti tėvystę.", kaip: ["Paprastai turi dalyvauti abu tėvai su asmens dokumentais.", "Kai kur prašo pareiškimo iš notaro, todėl pirma pasitikslink.", "Jei tėvystės kol kas nepripažįstate, gimimą vis tiek užregistruok laiku. Tai galima padaryti ir internetu."], kur: metrikacija, teiginiai: [gime-registravimas-internetu, gime-registravimo-terminas, gime-tevyste-nesusituoke, gime-tevyste-internetu]}
   - id: ismokos
+    iki: [vienkartine]
     kai: {pabaiga: [gime_dirba, gime_nedirba]}
     kada: siandien
     tekstas: "Paprašyk vienkartinės išmokos ir vaiko pinigų. Tai gali padaryti per spis.lt."
@@ -62,7 +69,7 @@ veiksmai:
     kur: savivaldybe
     teiginiai: [gime-vienkartine-dydis-2026, gime-vienkartine-dydis-2027, gime-vaiko-pinigai-dydis-2026, gime-vaiko-pinigai-dydis-2027, gime-vaiko-pinigai-prasymas, gime-vaiko-pinigai-atgaline]
   - {id: gydytojas, kai: {pabaiga: [gime_dirba, gime_nedirba]}, kada: savaite, tekstas: "Užrašyk kūdikį pas šeimos ar vaikų gydytoją savo poliklinikoje.", teiginiai: [gime-gydytojas, gime-psd-vaikas]}
-  - {id: tevystes, kai: {pabaiga: [gime_dirba, gime_nedirba], kas_tu: [tetis]}, kada: savaite, tekstas: "Jei dirbi, paprašyk darbdavio tėvystės atostogų. Priklauso iki 30 dienų. Jas galima dalyti į dvi dalis.", dokumentas: atostogos-tevystes, kur: darbdavys, teiginiai: [gime-tevystes-atostogos-trukme, gime-tevystes-atostogos-iki]}
+  - {id: tevystes, iki: [tevystes], praejus: "Laikas tėvystės atostogoms praėjo. Paklausk darbdavio apie vaiko priežiūros atostogas, jas gali imti ir tėtis.", kai: {pabaiga: [gime_dirba, gime_nedirba], kas_tu: [tetis]}, kada: savaite, tekstas: "Jei dirbi, paprašyk darbdavio tėvystės atostogų. Priklauso iki 30 dienų. Jas galima dalyti į dvi dalis.", dokumentas: atostogos-tevystes, kur: darbdavys, teiginiai: [gime-tevystes-atostogos-trukme, gime-tevystes-atostogos-iki]}
   - {id: tevystes-ismoka, kai: {pabaiga: [gime_dirba, gime_nedirba], kas_tu: [tetis]}, kada: savaite, tekstas: "Paprašyk Sodros tėvystės išmokos. Jai užtenka 6 mėnesių stažo per 2 metus.", kur: sodra, teiginiai: [gime-tevystes-ismoka-stazas, gime-tevystes-ismoka-kreiptis]}
   - {id: motinystes-ismoka, kai: {pabaiga: [gime_dirba], kas_tu: [mama]}, kada: savaite, tekstas: "Patikrink Sodros paskyroje, ar jau paprašei motinystės išmokos.", kur: sodra, teiginiai: [gime-motinystes-kreiptis, gime-motinystes-stazas]}
   - {id: prieziura, kai: {pabaiga: [gime_dirba]}, kada: savaite, tekstas: "Nuspręskite, kas ir kada prižiūrės vaiką. Išmoką galima rinktis iki 18 arba iki 24 mėnesių.", kaip: ["Mama ir tėtis turi po 2 mėnesius, kurių negalima perleisti kitam.", "Apie šias atostogas darbdaviui pranešk raštu bent prieš 14 dienų."], dokumentas: atostogos-prieziuros, kur: darbdavys, teiginiai: [gime-prieziuros-trukme, gime-prieziuros-neperleidziami, gime-prieziuros-atostogos-ispejimas, gime-prieziuros-atostogos]}
@@ -96,7 +103,7 @@ dokumentai:
     pastraipos:
       - "Gimė mano vaikas. Vardas ir pavardė: {{vaikas}}. Gimimo data: {{data}}."
       - "Prašau skirti:"
-      - {sarasas: ["vienkartinę išmoką vaikui {{str:gime-vienkartine-terminas}};", "vaiko pinigus nuo gimimo dienos."]}
+      - {sarasas: ["Vienkartinę išmoką vaikui {{str:gime-vienkartine-terminas}}.", "Vaiko pinigus nuo gimimo dienos."]}
       - {kai: {pabaiga: [gime_nedirba]}, tekstas: "Taip pat prašau įvertinti, ar man priklauso išmoka vaikui prižiūrėti, nes neturiu reikiamo darbo stažo."}
       - "Pinigus prašau pervesti į sąskaitą {{saskaita}}."
       - "Prašau raštu pranešti, jei trūksta dokumentų ar duomenų."

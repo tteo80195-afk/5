@@ -1,4 +1,4 @@
-import type { Atsakymai, Dokumentas, Laukas, Teiginys } from './tipai.ts';
+import type { Atsakymai, Dokumentas, Laukas, Salyga, Teiginys } from './tipai.ts';
 import { tinka } from './medis.ts';
 import { arData, dataZodziais } from './datos.ts';
 
@@ -16,7 +16,7 @@ export interface ParuostasDokumentas {
   antraste: string;
   paantraste: string;
   data: string;
-  turinys: ({ tipas: 'pastraipa'; tekstas: string } | { tipas: 'sarasas'; eilutes: string[] })[];
+  turinys: ({ tipas: 'pastraipa'; tekstas: string } | { tipas: 'skyrius'; tekstas: string } | { tipas: 'sarasas'; eilutes: string[] })[];
   priedai: string[];
   parasas: string;
 }
@@ -30,6 +30,17 @@ export function suformatuok(laukas: Laukas, reiksme: string | undefined): string
   if (laukas.tipas === 'suma') return suma(r);
   if (laukas.tipas === 'pasirinkimas') return laukas.variantai?.find((v) => v.id === r)?.tekstas ?? r;
   return r;
+}
+
+/** „Darbo kodeksas“, „220 str. 2 d.“ → „Darbo kodekso 220 straipsnio 2 dalis“; neįprastą įrašą palieka sutrumpintą. */
+export function aktoNuoroda(aktas: string, straipsnis?: string | null): string {
+  if (!straipsnis) return aktas;
+  const m = /^([\d.()]+) str\.(?: (\d+) d\.)?(?: (\d+) p\.)?$/.exec(straipsnis);
+  const kilm = aktas.replace(/kodeksas$/, 'kodekso').replace(/įstatymas$/, 'įstatymo').replace(/aprašas$/, 'aprašo').replace(/taisyklės$/, 'taisyklių');
+  if (!m || kilm === aktas) return `${aktas}, ${straipsnis}`;
+  const [, str, d, p] = m;
+  const zodziai = p && d ? `${str} straipsnio ${d} dalies ${p} punktas` : d ? `${str} straipsnio ${d} dalis` : p ? `${str} straipsnio ${p} punktas` : `${str} straipsnis`;
+  return `${kilm} ${zodziai}`;
 }
 
 /** „1234.5“ → „1 234,50 Eur“; netikėtą įrašą palieka tokį, kokį parašė žmogus. */
@@ -48,29 +59,37 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
   teiginiai: Record<string, Teiginys>, siandiena: string): ParuostasDokumentas {
   const laukai = new Map([...SIUNTEJAS, ...d.laukai].map((l) => [l.id, l]));
   /** Data („5 d.“) ar žmogaus sakinys jau baigiasi tašku, tad šablono taškas būtų antras. */
-  const t = (tekstas: string) => tekstas.replace(/\s?\{\{([^}]+)\}\}/g, (visas, raktas: string) => {
+  const t = (tekstas: string) => tekstas.replace(/\s?\{\{([^}]+)\}\}/g, (visas, raktas: string, vieta: number) => {
     const tarpas = /^\s/.test(visas) ? visas[0]! : '';
     if (raktas.startsWith('str:')) {
       const teig = teiginiai[raktas.slice(4)];
       if (!teig) throw new Error(`${d.id}: nėra teiginio „${raktas.slice(4)}“`);
       if (teig.busena === 'nepatikrinta' || !teig.aktas) return '';
-      return `${tarpas}(${[teig.aktas, teig.straipsnis].filter(Boolean).join(', ')})`;
+      return `${tarpas}(${aktoNuoroda(teig.aktas, teig.straipsnis)})`;
     }
     const laukas = laukai.get(raktas);
     if (!laukas) throw new Error(`${d.id}: nėra lauko „${raktas}“`);
-    return tarpas + suformatuok(laukas, reiksmes[raktas]);
+    const r = suformatuok(laukas, reiksmes[raktas]);
+    // Žmogus sakinio gale tašką dažnai pamiršta.
+    const galas = laukas.tipas === 'ilgas' && r !== TUSCIA && /^(\s|$)/.test(tekstas.slice(vieta + visas.length)) && !/[.!?…:;]$/.test(r);
+    return tarpas + r + (galas ? '.' : '');
   }).replace(/(?<!\.)([.!?])\.(?!\.)/g, '$1');
+  // Lauko šiam planui gali nebūti (pvz., pavėlavimo priežasties, kol terminas nepraėjo), nors reikšmė anksčiau įrašyta.
+  const rodyti = (x: { kai?: Salyga; jei?: string }) =>
+    tinka(x.kai, { ...atsakymai, ...reiksmes }, pabaigosId) && (!x.jei || (laukai.has(x.jei) && !!reiksmes[x.jei]?.trim()));
   const turinys: ParuostasDokumentas['turinys'] = [];
   for (const p of d.pastraipos) {
     if (typeof p === 'string') { turinys.push({ tipas: 'pastraipa', tekstas: t(p) }); continue; }
-    if (!tinka(p.kai, { ...atsakymai, ...reiksmes }, pabaigosId)) continue;
-    if (p.jei && !reiksmes[p.jei]?.trim()) continue;
+    if (!rodyti(p)) continue;
+    if (p.skyrius) turinys.push({ tipas: 'skyrius', tekstas: p.skyrius });
     if (p.tekstas) turinys.push({ tipas: 'pastraipa', tekstas: t(p.tekstas) });
-    if (p.sarasas) turinys.push({ tipas: 'sarasas', eilutes: p.sarasas.map(t) });
+    if (p.sarasas) turinys.push({ tipas: 'sarasas', eilutes: p.sarasas.filter((e) => typeof e === 'string' || rodyti(e)).map((e) => t(typeof e === 'string' ? e : e.tekstas)) });
   }
   const yra = (id: string) => reiksmes[id]?.trim();
   return {
-    siuntejas: [yra('vardas') ?? TUSCIA, yra('adresas') ?? TUSCIA,
+    siuntejas: [`${d.siuntejo_vaidmuo ? `${d.siuntejo_vaidmuo}: ` : ''}${yra('vardas') ?? TUSCIA}`,
+      ...(laukai.has('asmens_kodas') ? [`Asmens kodas arba gimimo data: ${yra('asmens_kodas') ?? TUSCIA}`] : []),
+      `${d.siuntejo_vaidmuo ? 'Adresas: ' : ''}${yra('adresas') ?? TUSCIA}`,
       ...[yra('telefonas') && `Tel. ${yra('telefonas')}`, yra('pastas') && `El. paštas ${yra('pastas')}`].filter((x): x is string => !!x)],
     gavejas: d.gavejas.map(t), antraste: d.antraste, paantraste: t(d.paantraste), data: dataZodziais(siandiena),
     turinys, priedai: (d.priedai ?? []).map(t), parasas: yra('vardas') ?? TUSCIA,
@@ -79,12 +98,12 @@ export function uzpildyk(d: Dokumentas, reiksmes: Record<string, string>, atsaky
 
 /** Kurių privalomų laukų dar trūksta. */
 export const trukstami = (d: Dokumentas, reiksmes: Record<string, string>) =>
-  [...SIUNTEJAS, ...d.laukai].filter((l) => !l.neprivalomas && !reiksmes[l.id]?.trim());
+  [...SIUNTEJAS, ...d.laukai].filter((l) => (!l.neprivalomas || d.butini?.includes(l.id)) && !reiksmes[l.id]?.trim());
 
 export function kaipTekstas(p: ParuostasDokumentas): string {
   return [
     p.siuntejas.join('\n'), p.gavejas.join('\n'), `${p.antraste}\n${p.paantraste}\n${p.data}`,
-    ...p.turinys.map((b) => (b.tipas === 'pastraipa' ? b.tekstas : b.eilutes.map((e, i) => `${i + 1}. ${e}`).join('\n'))),
+    ...p.turinys.map((b) => (b.tipas === 'skyrius' ? b.tekstas.toUpperCase() : b.tipas === 'pastraipa' ? b.tekstas : b.eilutes.map((e, i) => `${i + 1}. ${e}`).join('\n'))),
     ...(p.priedai.length ? [`PRIDEDAMA:\n${p.priedai.map((e, i) => `${i + 1}. ${e}`).join('\n')}`] : []),
     p.parasas,
   ].join('\n\n');

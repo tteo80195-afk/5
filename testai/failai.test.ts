@@ -25,7 +25,7 @@ describe('dokumento šablonas', () => {
   it('įrašo reikšmes, datą ir sumą lietuviškai', () => {
     const t = kaipTekstas(pildyk({ vardas: 'Vardenė Žąsytė', adresas: 'A', kam: 'UAB „Ėjimas“', kiek: '1234,5', kada: '2026-11-30' }, { atsakymas: 'taip' }));
     expect(t).toContain('1\u00a0234,50\u00a0Eur');
-    expect(t).toContain('2026 m. lapkričio 30 d. (Darbo kodeksas, 146 str.).');
+    expect(t).toContain('2026 m. lapkričio 30 d. (Darbo kodekso 146 straipsnis).');
     expect(t).toContain('Tik jei taip.');
   });
   it('nepatikrintas straipsnis į dokumentą nepatenka, tuščias laukas lieka brūkšniu', () => {

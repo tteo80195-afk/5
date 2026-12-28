@@ -32,7 +32,7 @@ export interface Institucija {
   data: string;
 }
 
-/** Visi raktai turi tikti (IR); rakto reikšmių sąraše pakanka vienos (ARBA). Raktas `pabaiga` tikrina medžio pabaigą. */
+/** Visi raktai turi tikti (IR); rakto reikšmių sąraše pakanka vienos (ARBA). Raktas `pabaiga` tikrina medžio pabaigą, `bukle` – plano termino būseną. */
 export interface Salyga {
   [raktas: string]: string[] | Salyga | undefined;
   ne?: Salyga;
@@ -42,24 +42,39 @@ export interface Atsakymas {
   id: string;
   tekstas: string;
   paaiskinimas?: string;
-  /** Kitas klausimas arba `pabaiga:<id>`. */
-  i: string;
+  /** Kitas klausimas arba `pabaiga:<id>`. Kai galima žymėti kelis, kryptį nurodo pats klausimas. */
+  i?: string;
 }
 
 export interface Klausimas {
   klausimas: string;
   pagalba?: string;
-  tipas?: 'pasirinkimas' | 'data';
+  /** `keli` – galima pažymėti kelis; atsakymas saugomas kaip „a,b“. */
+  tipas?: 'pasirinkimas' | 'data' | 'keli';
   atsakymai?: Atsakymas[];
-  /** Tik datai. */
   riba?: 'praeitis' | 'ateitis' | 'bet_kokia';
   i?: string;
   nezinau?: string;
 }
 
+/**
+ * Kokia šiandien svarbiausio plano termino būsena:
+ * yra – laiko pakanka; skubu – liko iki 7 dienų; abejotina – saugus terminas praėjo, bet pagal kitą dieną dar ne;
+ * praejo; laukia – dar turi atsakyti kita pusė; nezinoma – datos nėra arba termino nepatikrinome.
+ */
+export type PlanoBukle = 'yra' | 'skubu' | 'abejotina' | 'praejo' | 'laukia' | 'nezinoma';
+
 export interface Pabaiga {
   antraste: string;
   santrauka: string;
+  /** Svarbiausio termino id. Jei jų keli, imamas pirmas, kuris šiam keliui tinka. */
+  terminas?: string[];
+  /** Antraštės pagal termino būseną; nenurodyta – lieka įprasta. */
+  skubu?: string;
+  praejo?: string;
+  abejotina?: string;
+  /** Kol nepraėjo kitos pusės terminas, pirmiausia reikia palaukti. `{data}` – paskutinė jos diena. */
+  laukia?: { terminas: string; kai?: Salyga; antraste: string; santrauka: string };
 }
 
 export type Kada = 'dabar' | 'siandien' | 'savaite' | 'veliau';
@@ -70,6 +85,14 @@ export interface Veiksmas {
   kada: Kada;
   tekstas: string;
   kaip?: string[];
+  /** Terminai, iki kurių tai reikia padaryti: artėjant dienai veiksmas pats pakyla į viršų. */
+  iki?: string[];
+  /** Kitas tekstas, kai terminas jau praėjo. */
+  praejus?: string;
+  /** Kol plano būsena „laukia“, veiksmas atidedamas. */
+  /** Atsakymą jau suskaičiavome: rodoma nuoroda į skaičiuoklę tame pačiame plane. */
+  skaiciuokle?: boolean;
+  palauk?: boolean;
   kur?: string;
   dokumentas?: string;
   telefonas?: string;
@@ -85,6 +108,8 @@ export interface TerminoAprasas {
   teiginys: string;
   /** Ką daryti, jei terminas jau praėjo. */
   praleidus: string;
+  /** Kita galima skaičiavimo pradžia. Kol pagal ją terminas nepraėjęs, vilties dar yra. */
+  atsarga?: { nuo: string; tekstas: string };
   /** Teisės normos terminas, kuriam netaikomas perkėlimas į darbo dieną. */
   neperkelti?: boolean;
   /** Terminas kitai pusei (pvz., pardavėjui atsakyti): žmogus tik laukia ir pasitikrina. */
@@ -97,19 +122,27 @@ export interface Laukas {
   tipas?: 'tekstas' | 'ilgas' | 'data' | 'suma' | 'pasirinkimas';
   pvz?: string;
   pagalba?: string;
-  neprivalomas?: boolean;
+  neprivalomas?: boolean | Salyga;
+  kai?: Salyga;
+  /** Jautrus laukas (asmens kodas): į įrenginio atmintį nerašomas. */
+  nesaugoti?: boolean;
   /** Datos klausimo id, iš kurio paimti pradinę reikšmę. */
   is?: string;
   variantai?: { id: string; tekstas: string }[];
 }
 
-export type Pastraipa = string | { kai?: Salyga; jei?: string; tekstas?: string; sarasas?: string[] };
+export type SarasoEilute = string | { kai?: Salyga; jei?: string; tekstas: string };
+export type Pastraipa = string | { kai?: Salyga; jei?: string; skyrius?: string; tekstas?: string; sarasas?: SarasoEilute[] };
 
 export interface Dokumentas {
   id: string;
   kai?: Salyga;
   pavadinimas: string;
   paaiskinimas: string;
+  /** Kaip dokumente vadinamas rašantis žmogus, pvz., „Ieškovas (-ė)“. */
+  siuntejo_vaidmuo?: string;
+  /** Siuntėjo laukai, kurie šiame dokumente būtini. */
+  butini?: string[];
   laukai: Laukas[];
   gavejas: string[];
   antraste: string;
@@ -158,7 +191,20 @@ export interface Situacija {
 /** Klausimo id → atsakymo id, data (YYYY-MM-DD) arba `nezinau`. */
 export type Atsakymai = Record<string, string>;
 
+/** Žmogui gali grėsti pavojus: vietoj situacijų rodome, kam paskambinti. */
+export interface Krize {
+  id: 'gyvybe' | 'smurtas' | 'netektis';
+  antraste: string;
+  tekstas: string;
+  dabar: string;
+  sms?: boolean;
+  /** Situacija, kurią vis tiek verta parodyti po kortele. */
+  situacija?: string;
+  kontaktai: { vardas: string; tel: string; rodyti: string; kada: string; teiginys: string }[];
+}
+
 export interface Duomenys {
+  krizes: Krize[];
   situacijos: Situacija[];
   teiginiai: Record<string, Teiginys>;
   institucijos: Record<string, Institucija>;

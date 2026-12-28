@@ -104,7 +104,7 @@
   citata: dvigubinami darbuotojams, kuriems iki įstatymų nustatyto senatvės pensijos amžiaus likę mažiau kaip penkeri metai
   pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. '
 - id: atleido-57-ispejimas-trigubas
-  teiginys: Įspėjimo laikas trigubas (3 mėnesiai arba 6 savaitės), jei augini vaiką iki 14 metų arba vaiką su negalia iki 18 metų, jei pats turi negalią arba jei iki pensijos liko mažiau kaip 2 metai.
+  teiginys: "Įspėjimo laikas trigubas (3 mėnesiai arba 6 savaitės), jei augini vaiką iki 14 metų arba vaiką su negalia iki 18 metų, laukiesi, turi negalią, turi išrašą dėl sunkios ligos arba iki pensijos liko mažiau kaip 2 metai."
   aktas: Darbo kodeksas
   straipsnis: 57 str. 7 d.
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=bdfd74cf-df31-4106-8d8e-9e278a8270a3
@@ -245,7 +245,7 @@
   citata: nuo darbdavio sužinojimo apie darbuotojos nėštumą dienos
   pastaba: 'Išimtys: šalių susitarimas, pačios darbuotojos noras, išbandymas, terminuotos sutarties pabaiga, darbdavio pabaiga.'
 - id: atleido-61-vaikas-iki-3
-  teiginys: Jei augini vaiką iki 3 metų, darbdavys negali atleisti savo iniciatyva, kai tu nekaltas.
+  teiginys: Jei augini vaiką iki 3 metų, darbdavys negali atleisti dėl to, kad nebėra darbo, kai tavo kaltės nėra. Darbdavio valia atleisti draudžia tik per nėštumo, tėvystės ar vaiko priežiūros atostogas.
   aktas: Darbo kodeksas
   straipsnis: 61 str. 3 d.
   nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/darbo-rinka-uzimtumas/darbo-teise/garantijos/
@@ -391,3 +391,51 @@
   data: 2026-12-28
   citata: null
   pastaba: Trumpasis numeris 1883 pagal „Sodros“ naujieną veikė tik iki 2025 m. rugsėjo pabaigos – nenaudoti.
+- id: atleido-57-trigubas-placiau
+  teiginys: Trigubas įspėjimo laikas priklauso ir nėščioms darbuotojoms bei tiems, kas pateikė išrašą dėl sunkios ligos iš ministro patvirtinto sąrašo.
+  aktas: Darbo kodeksas
+  straipsnis: 57 str. 7 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: nėščioms darbuotojoms, darbuotojams su negalia ir darbuotojams, pateikusiems išrašą dėl ligos, įtrauktos į sveikatos apsaugos ministro įsakymu patvirtintą sunkių ligų sąrašą
+  pastaba: Straipsnį perskaitė projekto vadovas (DUOMENYS/01, redakcija nuo 2026-11-01), bet ne oficialiame registre.
+- id: atleido-59-kam-negalima
+  teiginys: Darbdavio valia negali atleisti biudžetinės įstaigos, valstybės ar savivaldybės įmonės, valstybei ar savivaldybei priklausančios viešosios įstaigos ir Lietuvos bankas.
+  aktas: Darbo kodeksas
+  straipsnis: 59 str. 1 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Darbdavys, išskyrus biudžetines įstaigas, valstybės ar savivaldybės įmones, viešąsias įstaigas, kurių savininkė yra valstybė ar savivaldybė, ir Lietuvos banką, turi teisę darbdavio valia nutraukti darbo sutartį
+  pastaba: Straipsnį perskaitė projekto vadovas (DUOMENYS/01, redakcija nuo 2026-11-01), bet ne oficialiame registre. Ankstesnę redakciją cituoja ir Vilniaus universiteto straipsnis https://epublications.vu.lt/object/elaba:85997003/85997003.pdf
+- id: atleido-61-atostogos-valia
+  teiginys: Kol esi nėštumo ir gimdymo, tėvystės ar vaiko priežiūros atostogose, darbdavio valia tavęs atleisti negali.
+  aktas: Darbo kodeksas
+  straipsnis: 61 str. 3 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Su darbuotojais, esančiais nėštumo ir gimdymo, tėvystės ar vaiko priežiūros atostogose, darbo sutartis negali būti nutraukta darbdavio valia
+  pastaba: Straipsnį perskaitė projekto vadovas (DUOMENYS/01, redakcija nuo 2026-11-01), bet ne oficialiame registre.
+- id: atleido-dgk-rekvizitai
+  teiginys: "Prašyme komisijai turi būti: tavo vardas, pavardė, asmens kodas (jei jo nėra, gimimo data), adresas, telefonas ir sąskaitos numeris; darbdavio pavadinimas, įmonės kodas ir adresas; reikalavimas, aplinkybės, įrodymai ir priedų sąrašas."
+  aktas: Darbo kodeksas
+  straipsnis: 223 str. 2 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: darbo ginčą inicijuojančios šalies (ieškovo) vardas, pavardė, asmens kodas, o jeigu jo nėra, − gimimo data, gyvenamosios vietos adresas
+  pastaba: Straipsnį perskaitė projekto vadovas (DUOMENYS/01, redakcija nuo 2026-11-01), bet ne oficialiame registre.
+- id: atleido-dgk-trukumai
+  teiginys: Jei prašyme ko nors trūksta, komisija praneša ir duoda 5 darbo dienas ištaisyti. Neištaisius prašymas laikomas nepateiktu ir grąžinamas.
+  aktas: Darbo kodeksas
+  straipsnis: 223 str. 4 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: nustato penkių darbo dienų terminą pranešime išvardytiems trūkumams pašalinti
+  terminas:
+    kiek: 5
+    vienetas: darbo_dienos
+  pastaba: Straipsnį perskaitė projekto vadovas (DUOMENYS/01, redakcija nuo 2026-11-01), bet ne oficialiame registre.

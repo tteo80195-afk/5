@@ -271,3 +271,48 @@
     kiek: 10
     vienetas: darbo_dienos
   pastaba: Ištrauka iš 2022 m. suvestinės redakcijos. Apie pratęsimą turi pranešti per 5 darbo dienas.
+- id: bendra-krize-vilties
+  teiginys: Vilties linija, tel. 116 123, suaugusius išklauso visą parą, nemokamai.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.hi.lt/uploads/Institutas/Psichikos_sveikatos_centras/2026/Atnaujinta_2026_04_02_pagalbos_kontaktu_lentele.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Numerį surinko projekto vadovas (DUOMENYS/04), matyta paieškos ištrauka. Pats numeris neskambintas.
+- id: bendra-krize-jaunimo
+  teiginys: Jaunimo linija, tel. 0 800 28888, dirba visą parą, nemokamai.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.hi.lt/uploads/Institutas/Psichikos_sveikatos_centras/2026/Atnaujinta_2026_04_02_pagalbos_kontaktu_lentele.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Numerį surinko projekto vadovas (DUOMENYS/04), matyta paieškos ištrauka. Pats numeris neskambintas.
+- id: bendra-krize-vaiku
+  teiginys: Vaikų linija, tel. 116 111, dirba nuo 11 iki 23 val.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.hi.lt/uploads/Institutas/Psichikos_sveikatos_centras/2026/Atnaujinta_2026_04_02_pagalbos_kontaktu_lentele.pdf
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Numerį surinko projekto vadovas (DUOMENYS/04), matyta paieškos ištrauka. Pats numeris neskambintas.
+- id: bendra-krize-moterims
+  teiginys: Pagalbos moterims linija, tel. 0 800 66366, dirba visą parą.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://tuesi.lt/en/who-provides-the-help/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Numerį surinko projekto vadovas (DUOMENYS/04), matyta paieškos ištrauka. Pats numeris neskambintas.
+- id: bendra-krize-skpc
+  teiginys: Specializuotos pagalbos centrai padeda patyrusiems smurtą artimoje aplinkoje, tel. 0 700 55516, darbo dienomis nuo 8 iki 17 val.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.specializuotospagalboscentras.lt/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Numerį surinko projekto vadovas (DUOMENYS/04), matyta paieškos ištrauka. Pats numeris neskambintas.
