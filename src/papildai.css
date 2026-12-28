@@ -42,6 +42,13 @@
 .susije ul { display: flex; flex-wrap: wrap; column-gap: 2rem; list-style: none; margin: 0; padding: 0; }
 .susije li { margin: 0; }
 .susije .tekstinis { text-align: left; }
+/* Telefone planas turi likti trumpas (U24), todėl eilutės tankesnės, bet ne žemesnės nei 44 px. */
+@media (max-width: 61.99rem) {
+  .skyrius:not(.irodymai) > details > summary { min-height: 2.75rem; padding-block: .45rem; }
+  .susije { margin: 0; padding: .4rem 0 .1rem; border-top: 1px solid var(--linija); }
+  .susije h2 { margin: 0; }
+  .susije .tekstinis { min-height: max(44px, 2.45rem); }
+}
 .perkelta { margin: 0 0 1.25rem; padding: .2rem 1rem; background: var(--plotas); border-radius: var(--kampas); }
 .perkelta summary { font-weight: 700; }
 .perkelta li a { display: inline-block; padding: .55rem .3rem; }
