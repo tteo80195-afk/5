@@ -51,6 +51,12 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 - **Kaip tikrinsiu:** ne daugiau 5 klausimų iki plano, su 0 žinomų datų planas vis tiek naudingas; „atgal“ ir vėl pirmyn – atsakymai liko.
 - **Svarba:** vidutinė. **Būsena:** nauja
 
+### U48. Aštuoni „nepatikrinta“ teiginiai jau turi atsakymus
+- **Kodėl:** `DUOMENYS/08-nepatikrintu-teiginiu-atsakymai.md`. Dabar žmogus skaito „neradome“, nors radome. Per šventes ypač svarbu, kad mirus namuose liudijimą rašo budintis gydytojas ir kad bankų paieška gali rūpintis notaras.
+- **Ką padaryti:** pakeisti tekstus pagal lentelę, žyma „pasitikrink“. Kortelės ginčui pridėti preliminarią datą.
+- **Kaip tikrinsiu:** pavyzdys su 2026-11-20; mirties planas gruodžio 26 d. mini budintį gydytoją.
+- **Svarba:** aukšta. **Būsena:** nauja
+
 ## 3 ratas, 15:26, šaka 5146218: NAUJOS UŽDUOTYS (imk iš čia, paskui likusias U25–U27, U29, U30, U32)
 
 Didelis žingsnis: planas telefone sutrumpėjo daugiau nei tris kartus, atsirado „ką atsakė kita pusė“ ir vieno lapo planas. 523 vienetų testai praeina. Naršyklės testai: 85 iš 86, vienas nestabilus (U37).
@@ -84,7 +90,7 @@ Didelis žingsnis: planas telefone sutrumpėjo daugiau nei tris kartus, atsirado
 - **Kodėl:** `prieinamumas.spec.ts:27` krito 1 kartą visame rinkinyje ir 4 kartus iš 12 kartojant: `#/byla/t0/lapas` 320 px ekrane kartais 708 px pločio. Tai ne testo, o programos lenktynės: kol mastelis nesuskaičiuotas, A4 lapas rodomas tikro dydžio.
 - **Ką padaryti:** kol mastelis nežinomas, lapą slėpti arba rėmui duoti `overflow: hidden`; mastelį skaičiuoti `useLayoutEffect`. Testų nekartoti „kol praeis“.
 - **Kaip tikrinsiu:** `--repeat-each=20` – 0 kritimų.
-- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 4 rate, 1234dac: 114 naršyklės testų praėjo; 20 kartojimų dar nedariau)
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 4 rate, 1234dac: d48fd0c: 20 kartojimų abiejuose dydžiuose, 0 kritimų)
 
 ### U38. Kai atsisako ar tyli įstaiga: skundas LAGK arba „Sodros“ valdybai
 - **Kodėl:** mirties, gimimo ir sąskaitų keliai baigiasi prašymu „peržiūrėti“ tai pačiai įstaigai ir patarimu eiti pas teisininką. Yra greitas kelias be teismo, o terminas trumpas ir programa jo neskaičiuoja. Kartotinis prašymas gali kainuoti praleistą terminą.
@@ -96,7 +102,7 @@ Didelis žingsnis: planas telefone sutrumpėjo daugiau nei tris kartus, atsirado
 - **Kodėl:** „Pildau už kitą žmogų“ yra puiki mintis, bet niekur nepasakyta, kad pasirašyti turi pats žmogus arba atstovas, turintis įgaliojimą. Anūkas pasirašys pats ir prašymo gali nepriimti.
 - **Ką padaryti:** prie dokumento ir pateikimo žingsnio: „Pasirašyti turi {vardas}. Jei pasirašai tu, reikia įgaliojimo, jį pridėk.“ Mirties situacijoje šio režimo nesiūlyti mirusiojo vardu.
 - **Kaip tikrinsiu:** 3 situacijos su režimu ir be jo.
-- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 4 rate, 1234dac: tekstas kode yra, ekrane dar nežiūrėjau)
+- **Svarba:** vidutinė. **Būsena:** atlikta (patikrinta 4 rate, 1234dac: ekrane rodoma, kas pasirašo ir kad reikia įgaliojimo)
 
 ### U40. Šešios naujos situacijos (def04fd): pirma tikslumas, paskui kiekis
 - **Kodėl:** skrydis, skyrybos, išlaikymas, skola, nedarbas ir dokumentai naudingi, bet jų beveik visi teiginiai yra tik iš ištraukų, o svarbiausi atsakymai pažymėti „neradome“. Situacijų daugiau **nebepridėk**, kol neatliktos U33–U38 ir U25–U27.
