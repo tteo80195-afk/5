@@ -1,0 +1,87 @@
+# Skundai dėl valstybės ir savivaldybių įstaigų. Surinko projekto vadovas (DUOMENYS/05).
+- id: lagk-terminas
+  teiginys: Savivaldybės ar kitos įstaigos sprendimą gali skųsti Lietuvos administracinių ginčų komisijai per 1 mėnesį nuo sprendimo gavimo.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://lagk.lrv.lt/lt/naudinga-informacija/kaip-pateikti-skunda-prasyma/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: {kiek: 1, vienetas: menesiai}
+  pastaba: Komisijos puslapį perskaitė projekto vadovas (DUOMENYS/05). Yra projektas terminą pailginti, bet kad jis priimtas, neradome. Todėl skaičiuojame 1 mėnesį.
+- id: lagk-tyli
+  teiginys: Jei įstaiga laiku neatsakė, dėl jos tylėjimo gali skųstis komisijai per 2 mėnesius nuo dienos, kai baigėsi laikas atsakyti.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://lagk.lrv.lt/lt/naudinga-informacija/kaip-pateikti-skunda-prasyma/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: {kiek: 2, vienetas: menesiai}
+  pastaba: Komisijos puslapį perskaitė projekto vadovas (DUOMENYS/05).
+- id: lagk-kaip
+  teiginys: Skundą komisijai gali atnešti, siųsti paštu arba per E. pristatymą. Siunčiant el. paštu reikia kvalifikuoto elektroninio parašo.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://lagk.lrv.lt/lt/naudinga-informacija/kaip-pateikti-skunda-prasyma/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: null
+  pastaba: Komisijos puslapį perskaitė projekto vadovas (DUOMENYS/05).
+- id: lagk-praleistas
+  teiginys: Praleistą skundo terminą komisija gali atnaujinti. Reikia prašymo su priežastimis, įrodymų ir paties skundo.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://lagk.lrv.lt/lt/naudinga-informacija/kaip-pateikti-skunda-prasyma/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: null
+  pastaba: Komisijos puslapį perskaitė projekto vadovas (DUOMENYS/05).
+- id: lagk-nemokamai
+  teiginys: Komisija skundus nagrinėja nemokamai, dažniausiai per 20 darbo dienų.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://motieka.com/lt/naujienos/ikiteisminis-administraciniu-gincu-nagrinejimas-greitas-ir-nemokamas-kelias-kurio-verslas-vis-dar-neisnaudoja/
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Matyta advokatų kontoros straipsnio ištrauka (DUOMENYS/05). Komisijos puslapyje to nepatvirtinome.
+- id: sodra-skundas-terminas
+  teiginys: „Sodros“ skyriaus sprendimą pirma reikia skųsti „Sodros“ valdybai per 20 darbo dienų nuo tada, kai apie jį sužinojai.
+  aktas: Valstybinio socialinio draudimo įstatymas
+  straipsnis: 41 str. 2 d.
+  nuoroda: https://www.kodeksai.lt/valstybinio-socialinio-draudimo-istatymas/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: {kiek: 20, vienetas: darbo_dienos}
+  pastaba: Redakciją nuo 2026-07-01 perskaitė projekto vadovas neoficialioje svetainėje (DUOMENYS/05). Internete dažnai rašoma „per vieną mėnesį“, bet įstatyme yra 20 darbo dienų. Dėl pensijų ir kai kurių kitų išmokų terminas ilgesnis.
+- id: sodra-skundas-tyli
+  teiginys: Jei „Sodra“ laiku nepriėmė sprendimo, valdybai skųstis gali per 20 darbo dienų nuo tada, kai baigėsi laikas jį priimti.
+  aktas: Valstybinio socialinio draudimo įstatymas
+  straipsnis: 41 str. 2 d.
+  nuoroda: https://www.kodeksai.lt/valstybinio-socialinio-draudimo-istatymas/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: {kiek: 20, vienetas: darbo_dienos}
+  pastaba: Redakciją nuo 2026-07-01 perskaitė projekto vadovas neoficialioje svetainėje (DUOMENYS/05).
+- id: sodra-valdyba-atsako
+  teiginys: „Sodros“ valdyba į skundą atsako per 20 darbo dienų, bet gali šį laiką pratęsti dar tiek pat.
+  aktas: Valstybinio socialinio draudimo įstatymas
+  straipsnis: 41 str. 3 d.
+  nuoroda: https://www.kodeksai.lt/valstybinio-socialinio-draudimo-istatymas/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: null
+  terminas: {kiek: 20, vienetas: darbo_dienos}
+  pastaba: Redakciją nuo 2026-07-01 perskaitė projekto vadovas neoficialioje svetainėje (DUOMENYS/05).
+- id: sodra-valdyba-teismas
+  teiginys: Valdybos sprendimą gali skųsti teismui. Teismų svetainė nurodo 20 dienų, bet kada tai rašyta, nematėme.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://administracinis.teismas.lt/asmenu-aptarnavimas/ka-reiketu-zinoti-kreipiantis-i-teisma/gincu-nagrinejimas-ne-teismo-tvarka/114
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Ištrauka iš DUOMENYS/05.

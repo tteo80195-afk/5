@@ -53,14 +53,33 @@ eiga:
   - kai: {pabaiga: [prasyk, be_stazo]}
     klausimas: Ką atsakė „Sodra“ ar Užimtumo tarnyba?
     atsakymai:
-      - {id: atsisake, tekstas: Atsisakė, paaiskinimas: "Neskyrė išmokos arba nesuteikė statuso", diena: "Kurią dieną gavai sprendimą?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: sodra, tekstas: "„Sodra“ atsisakė skirti išmoką", diena: "Kurią dieną gavai atsisakymą?", i: skundas_sodra, dokumentas: skundas-istaigai}
+      - {id: atsisake, tekstas: "Užimtumo tarnyba atsisakė", diena: "Kurią dieną gavai atsisakymą?", i: skundas_lagk, dokumentas: skundas-istaigai}
       - {id: tyli, tekstas: "Tyli arba pinigų vis nėra", diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [istaiga]}
-    klausimas: Ar įstaiga pakeitė sprendimą?
+    klausimas: Ką įstaiga atsakė į pakartotinį prašymą?
     atsakymai:
-      - {id: atsisake, tekstas: "Ne, vis tiek atsisakė", diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: sodra, tekstas: "Atsisakė „Sodra“", diena: "Kurią dieną gavai atsisakymą?", i: skundas_sodra, dokumentas: skundas-istaigai}
+      - {id: atsisake, tekstas: "Atsisakė Užimtumo tarnyba", diena: "Kurią dieną gavai atsisakymą?", i: skundas_lagk, dokumentas: skundas-istaigai}
+  - kai: {pabaiga: [skundas_sodra, skundas_lagk]}
+    klausimas: Kuo baigėsi skundas?
+    atsakymai:
+      - {id: atsisake, tekstas: Skundą atmetė, diena: "Kurią dieną gavai atsakymą?", i: teismas, dokumentas: santrauka-teisininkui}
 sablonai:
+  skundas_lagk:
+    inst: uzt
+    istaiga_pvz: Užimtumo tarnyba
+    ko_pvz: "skirti nedarbo išmoką"
+    atsake_pvz: "Trūksta stažo."
+    kodel_pvz: "Per paskutinius 2 metus dirbau 14 mėnesių, darbo sutartis pridedu."
+  skundas_sodra:
+    inst: sodra
+    ko_pvz: "skirti nedarbo išmoką"
+    atsake_pvz: "Trūksta stažo."
+    kodel_pvz: "Per paskutinius 2 metus dirbau 14 mėnesių, darbo sutartis pridedu."
   istaiga:
+    tylai: "Jei laikas atsakyti baigėsi, dėl tylėjimo gali skųstis Administracinių ginčų komisijai, o dėl „Sodros“ jos valdybai."
+    tylos_teiginiai: [lagk-tyli, sodra-skundas-tyli]
     inst: sodra
     lauko_id: istaiga
     laukas: {id: istaiga, etikete: Kas atsisakė ar tyli, pvz: "„Sodros“ skyrius"}
@@ -74,9 +93,9 @@ sablonai:
     antraste: "Vėl atsisakė? Paklausk teisininko, kur skųsti toliau"
     santrauka: "Laikas skųsti gali būti trumpas. Jis turi būti parašytas pačiame sprendime."
     sprendimo_etikete: Kada gavai paskutinį sprendimą
-    padaryta: "Prašiau skirti išmoką, o gavus atsisakymą raštu prašiau jį peržiūrėti."
+    padaryta: "Prašiau skirti išmoką, o gavus atsisakymą jį apskundžiau."
     termino_veiksmas: "Surask sprendime sakinį, kaip ir iki kada jį skųsti. Jei jo nėra, paskambink ir paklausk."
-    termino_teiginiai: [nedarbas-apskusti]
+    termino_teiginiai: [sodra-valdyba-teismas]
     kodel_pvz: "Prašiau nedarbo išmokos, bet neįskaičiavo dviejų darbo mėnesių."
     atsake_pvz: "Stažas per trumpas."
     prasau_pvz: "Gauti nedarbo išmoką nuo registracijos dienos."

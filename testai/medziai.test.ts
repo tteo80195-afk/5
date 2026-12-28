@@ -10,7 +10,7 @@ const SIANDIEN = '2026-12-28';
 const DATA = '2026-12-15';
 
 /** Suskaičiuojami faktai (`src/variklis/faktai.ts`). */
-const FAKTAI: Record<string, string[]> = { atsakas: ['atsisake', 'tyli', 'puse', 'atmete'], atsakas_data: ['nezinau'], ispejo: ['veluota', 'laiku'], gincytina: ['taip', 'ne'], nukelta: ['taip'] };
+const FAKTAI: Record<string, string[]> = { atsakas: ['atsisake', 'tyli', 'puse', 'atmete', 'sodra'], atsakas_data: ['nezinau'], ispejo: ['veluota', 'laiku'], gincytina: ['taip', 'ne'], nukelta: ['taip'] };
 
 /** Visi naudotojui rodomi situacijos tekstai. */
 function tekstai(x: unknown, raktas = ''): string[] {

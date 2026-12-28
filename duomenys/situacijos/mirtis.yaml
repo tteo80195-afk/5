@@ -74,10 +74,22 @@ eiga:
   - kai: {pabaiga: [laidotuves, palikimas, palikimas_skolos, uzsienyje]}
     klausimas: Ką atsakė įstaiga dėl pašalpos ar dokumentų?
     atsakymai:
-      - {id: atsisake, tekstas: Atsisakė, diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: atsisake, tekstas: "Atsisakė", diena: "Kurią dieną gavai atsisakymą?", i: skundas_lagk, dokumentas: skundas-istaigai}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
+  - kai: {pabaiga: [istaiga]}
+    klausimas: Ką įstaiga atsakė į pakartotinį prašymą?
+    atsakymai:
+      - {id: atsisake, tekstas: "Atsisakė", diena: "Kurią dieną gavai atsisakymą?", i: skundas_lagk, dokumentas: skundas-istaigai}
 sablonai:
+  skundas_lagk:
+    inst: savivaldybe
+    istaiga_pvz: Šiaulių miesto savivaldybė
+    ko_pvz: "skirti laidojimo pašalpą"
+    atsake_pvz: "Trūksta mirties įrašo."
+    kodel_pvz: "Laidotuves organizavau aš, sąskaitas pridedu."
   istaiga:
+    tylai: "Jei laikas atsakyti baigėsi, dėl tylėjimo gali skųstis Administracinių ginčų komisijai."
+    tylos_teiginiai: [lagk-tyli]
     inst: savivaldybe
     lauko_id: savivaldybe
     laukas: {id: savivaldybe, etikete: Įstaigos pavadinimas, pvz: Šiaulių miesto savivaldybė}

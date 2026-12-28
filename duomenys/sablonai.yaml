@@ -335,7 +335,9 @@ teismas:
 
 # Atsisakė valstybės ar savivaldybės įstaiga.
 istaiga:
-  numatyta: {}
+  numatyta:
+    tylai: "Jei neatsakys ir toliau, paklausk teisininko, kam skųstis dėl tylėjimo."
+    tylos_teiginiai: []
   pabaiga:
     kartu: true
     antraste: "Įstaiga atsisakė ar tyli? Prašyk sprendimo raštu"
@@ -355,6 +357,12 @@ istaiga:
       tekstas: "Paprašyk sprendimą peržiūrėti ir atsakyti raštu."
       dokumentas: prasymas-perziureti
       kur: "[[inst]]"
+    - id: "[[id]]-tylai"
+      kai: {atsakas: [tyli]}
+      kada: savaite
+      tekstas: "[[tylai]]"
+      kur: teisine-pagalba
+      teiginiai: "[[tylos_teiginiai]]"
     - id: "[[id]]-trukumai"
       kada: savaite
       tekstas: "Jei trūko dokumento, nelauk ginčo. Pristatyk jį ir paprašyk nagrinėti iš naujo."
@@ -408,3 +416,182 @@ istaiga:
   teisininkas:
     - {tekstas: "Įstaiga raštu atsisakė antrą kartą."}
     - {tekstas: "Skundo laikas baigiasi, o tu nežinai, kam rašyti."}
+
+# Skundas dėl savivaldybės ar kitos įstaigos sprendimo (LAGK). DUOMENYS/05.
+skundas_lagk:
+  numatyta: {}
+  pabaiga:
+    kartu: true
+    terminas: ["[[id]]-iki"]
+    antraste: "Atsisakė? Skųskis administracinių ginčų komisijai"
+    santrauka: "Advokatas nebūtinas. Laikas skųsti trumpas, todėl antro prašymo tai pačiai įstaigai nerašyk vietoj skundo."
+    skubu: "Skundą išsiųsk dabar: laikas baigiasi"
+    praejo: "Skundo laikas praėjo, bet paprašyk jį atnaujinti"
+  veiksmai:
+    - id: "[[id]]-rasyk"
+      kada: siandien
+      iki: ["[[id]]-iki"]
+      praejus: "Vis tiek parašyk skundą ir paprašyk atnaujinti terminą. Paaiškink svarbią priežastį ir pridėk įrodymų."
+      tekstas: "Parašyk ir išsiųsk skundą komisijai."
+      kaip: ["Nunešk pats, siųsk paštu arba per E. pristatymą.", "Paprasto el. laiško neužtenka: skundas turi būti pasirašytas kvalifikuotu elektroniniu parašu."]
+      dokumentas: skundas-istaigai
+      kur: lagk
+      teiginiai: [lagk-terminas, lagk-kaip, lagk-nemokamai, lagk-praleistas]
+    - id: "[[id]]-sprendimas"
+      kada: siandien
+      tekstas: "Susirask atsisakymą: jo datą, numerį ir priežastį. Jei atsisakė tik žodžiu, šiandien paprašyk sprendimo raštu."
+      kaip: ["Skundo laiką skaičiuok nuo pirmo sprendimo. Pakartotinis prašymas jo gali nestabdyti."]
+      kur: "[[inst]]"
+    - id: "[[id]]-trukumai"
+      kada: savaite
+      tekstas: "Jei trūko tik dokumento, atnešk jį įstaigai. Skundą vis tiek pateik laiku."
+      kur: "[[inst]]"
+    - id: "[[id]]-konsultacija"
+      kada: savaite
+      tekstas: "Parodyk skundą teisininkui nemokamoje konsultacijoje savivaldybėje."
+      kur: teisine-pagalba
+      teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur]
+  terminai:
+    - id: "[[id]]-iki"
+      pavadinimas: "Skundas administracinių ginčų komisijai"
+      nuo: atsakas_data
+      teiginys: lagk-terminas
+      neperkelti: true
+      istaigoje: true
+      praleidus: "Pateik skundą kartu su prašymu atnaujinti terminą. Nurodyk svarbią priežastį."
+  dokumentai:
+    - id: skundas-istaigai
+      pavadinimas: "Skundas komisijai"
+      paaiskinimas: "Raštas, kuriuo prašai panaikinti įstaigos atsisakymą."
+      siuntejo_vaidmuo: Pareiškėjas (-a)
+      butini: [telefonas]
+      laukai:
+        - {id: asmens_kodas, nesaugoti: true, apie_tave: true, etikete: Tavo asmens kodas, pvz: "00000000000", pagalba: "Skunde jis reikalingas. Šioje programoje jo neišsaugome. Gali palikti tuščią ir įrašyti ranka."}
+        - {id: istaiga, etikete: Kas atsisakė, pvz: "[[istaiga_pvz]]"}
+        - {id: istaigos_adresas, etikete: Įstaigos adresas, pvz: "Gatvės g. 1, Miestas"}
+        - {id: numeris, etikete: Sprendimo numeris ir data, pvz: "Nr. 000, 2026 m. gruodžio 8 d.", pagalba: "Jei atsisakė žodžiu, parašyk: „žodinis atsisakymas“ ir dieną."}
+        - {id: atsakas_data, etikete: Kada gavai sprendimą, tipas: data, is: atsakas_data}
+        - {id: ko_prasei, etikete: Ko prašei, pvz: "[[ko_pvz]]"}
+        - {id: ka_atsake, etikete: Kokią priežastį nurodė, tipas: ilgas, pvz: "[[atsake_pvz]]"}
+        - {id: kodel_nesutinku, etikete: Kodėl sprendimas neteisingas ir kas tai rodo, tipas: ilgas, pvz: "[[kodel_pvz]]"}
+        - {id: nagrinejimas, etikete: Kaip nori nagrinėjimo, tipas: pasirinkimas, variantai: [{id: rasytinis, tekstas: "Raštu, dalyvauti nereikia"}, {id: dalyvausiu, tekstas: "Noriu dalyvauti, gali būti nuotoliu"}]}
+        - {id: velavimas, kai: {bukle: [praejo]}, etikete: Kodėl nespėjai laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą."}
+      gavejas: ["Lietuvos administracinių ginčų komisijai", "Atsakovas: {{istaiga}}, {{istaigos_adresas}}"]
+      antraste: SKUNDAS
+      paantraste: "DĖL SPRENDIMO PANAIKINIMO"
+      pastraipos:
+        - "Skundžiu sprendimą {{numeris}}. Jį priėmė {{istaiga}}. Sprendimą gavau {{atsakas_data}}."
+        - "Prašiau: {{ko_prasei}}. Mano prašymo netenkino."
+        - "Nurodyta priežastis: {{ka_atsake}}"
+        - "Su sprendimu nesutinku: {{kodel_nesutinku}}"
+        - "Prašau:"
+        - sarasas:
+            - {kai: {bukle: [praejo]}, tekstas: "Atnaujinti skundo terminą, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
+            - "Panaikinti šį sprendimą."
+            - "Įpareigoti įstaigą mano prašymą išnagrinėti iš naujo ir priimti naują sprendimą."
+            - {kai: {ne: {nagrinejimas: [dalyvausiu]}}, tekstas: "Bylą nagrinėti rašytiniu būdu."}
+            - {kai: {nagrinejimas: [dalyvausiu]}, tekstas: "Bylą nagrinėti man dalyvaujant, jei galima, nuotoliniu būdu."}
+      priedai: ["Skundžiamas sprendimas", "Mano prašymo kopija", "Įrodymai, kuriais remiuosi", {kai: {bukle: [praejo]}, tekstas: "Vėlavimo priežasties įrodymai"}]
+      kaip_pateikti: ["Nunešk, siųsk paštu arba per E. pristatymą. Siunčiant el. paštu reikia kvalifikuoto elektroninio parašo.", "Jei pasirašo atstovas, pridėk įgaliojimą.", "Pasilik kopiją ir išsiuntimo įrodymą."]
+  telefonai:
+    - id: "[[id]]"
+      kam: "[[inst]]"
+      tikslas: Skambutis įstaigai dėl atsisakymo
+      sakyk: ["Laba diena. Gavau atsisakymą. Noriu sužinoti sprendimo datą, numerį ir kokiu straipsniu rėmėtės. Prašau tai atsiųsti raštu."]
+      klausk: ["Kam ir iki kurios dienos galiu skųsti?", "Kokio dokumento trūko?"]
+      uzsirasyk: [Sprendimo data ir numeris, Darbuotojo vardas]
+  klaidos:
+    - {tekstas: "Antrą kartą rašyti tai pačiai įstaigai ir laukti. Skundo laikas per tą laiką gali baigtis."}
+    - {tekstas: "Siųsti paprastą el. laišką be elektroninio parašo."}
+    - {tekstas: "Parašyti tik „neteisinga“ ir nepridėti paties sprendimo."}
+  teisininkas:
+    - {tekstas: "Suma tau didelė arba sprendimo priežasties nesupranti."}
+    - {tekstas: "Skundą jau atmetė ir galvoji apie teismą."}
+
+# Skundas dėl „Sodros“ skyriaus sprendimo. DUOMENYS/05.
+skundas_sodra:
+  numatyta: {}
+  pabaiga:
+    kartu: true
+    terminas: ["[[id]]-iki"]
+    antraste: "„Sodra“ atsisakė? Skųskis jos valdybai"
+    santrauka: "Pirma skųskis valdybai, tik paskui teismui. Laikas trumpas, todėl antro prašymo skyriui nerašyk vietoj skundo."
+    skubu: "Skundą išsiųsk dabar: laikas baigiasi"
+    praejo: "Skundo laikas praėjo, bet paprašyk jį atnaujinti"
+  veiksmai:
+    - id: "[[id]]-rasyk"
+      kada: siandien
+      iki: ["[[id]]-iki"]
+      praejus: "Vis tiek parašyk skundą ir paprašyk atnaujinti terminą. Paaiškink svarbią priežastį ir pridėk įrodymų."
+      tekstas: "Parašyk ir išsiųsk skundą „Sodros“ valdybai."
+      kaip: ["Siųsk taip, kad liktų įrodymas: per „Sodros“ paskyrą, paštu arba atnešk į skyrių.", "Paprašyk registracijos numerio."]
+      dokumentas: skundas-istaigai
+      kur: sodros-valdyba
+      teiginiai: [sodra-skundas-terminas, sodra-valdyba-atsako]
+    - id: "[[id]]-sprendimas"
+      kada: siandien
+      tekstas: "Susirask atsisakymą: jo datą, numerį ir priežastį. Jei atsisakė tik žodžiu, šiandien paprašyk sprendimo raštu."
+      kaip: ["Skundo laiką skaičiuok nuo pirmo sprendimo. Pakartotinis prašymas jo gali nestabdyti."]
+      kur: "[[inst]]"
+    - id: "[[id]]-trukumai"
+      kada: savaite
+      tekstas: "Jei trūko tik dokumento, atnešk jį įstaigai. Skundą vis tiek pateik laiku."
+      kur: "[[inst]]"
+    - id: "[[id]]-konsultacija"
+      kada: savaite
+      tekstas: "Parodyk skundą teisininkui nemokamoje konsultacijoje savivaldybėje."
+      kur: teisine-pagalba
+      teiginiai: [bendra-tp-pirmine-kas, bendra-tp-pirmine-kur, sodra-valdyba-teismas]
+  terminai:
+    - id: "[[id]]-iki"
+      pavadinimas: "Skundas „Sodros“ valdybai"
+      nuo: atsakas_data
+      teiginys: sodra-skundas-terminas
+      paaiskinimas: "Skaičiuojame darbo dienas nuo dienos, kai gavai atsisakymą."
+      praleidus: "Pateik skundą kartu su prašymu atnaujinti terminą. Nurodyk svarbią priežastį."
+  dokumentai:
+    - id: skundas-istaigai
+      pavadinimas: "Skundas „Sodros“ valdybai"
+      paaiskinimas: "Raštas, kuriuo prašai panaikinti įstaigos atsisakymą."
+      siuntejo_vaidmuo: Pareiškėjas (-a)
+      butini: [telefonas]
+      laukai:
+        - {id: asmens_kodas, nesaugoti: true, apie_tave: true, etikete: Tavo asmens kodas, pvz: "00000000000", pagalba: "Skunde jis reikalingas. Šioje programoje jo neišsaugome. Gali palikti tuščią ir įrašyti ranka."}
+        - {id: istaiga, etikete: Kas atsisakė, pvz: "„Sodros“ Vilniaus skyrius"}
+        - {id: istaigos_adresas, etikete: Įstaigos adresas, pvz: "Gatvės g. 1, Miestas"}
+        - {id: numeris, etikete: Sprendimo numeris ir data, pvz: "Nr. 000, 2026 m. gruodžio 8 d.", pagalba: "Jei atsisakė žodžiu, parašyk: „žodinis atsisakymas“ ir dieną."}
+        - {id: atsakas_data, etikete: Kada gavai sprendimą, tipas: data, is: atsakas_data}
+        - {id: ko_prasei, etikete: Ko prašei, pvz: "[[ko_pvz]]"}
+        - {id: ka_atsake, etikete: Kokią priežastį nurodė, tipas: ilgas, pvz: "[[atsake_pvz]]"}
+        - {id: kodel_nesutinku, etikete: Kodėl sprendimas neteisingas ir kas tai rodo, tipas: ilgas, pvz: "[[kodel_pvz]]"}
+        - {id: velavimas, kai: {bukle: [praejo]}, etikete: Kodėl nespėjai laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą."}
+      gavejas: ["Valstybinio socialinio draudimo fondo valdybai", "Atsakovas: {{istaiga}}, {{istaigos_adresas}}"]
+      antraste: SKUNDAS
+      paantraste: "DĖL SPRENDIMO PANAIKINIMO"
+      pastraipos:
+        - "Skundžiu sprendimą {{numeris}}. Jį priėmė {{istaiga}}. Sprendimą gavau {{atsakas_data}}."
+        - "Prašiau: {{ko_prasei}}. Mano prašymo netenkino."
+        - "Nurodyta priežastis: {{ka_atsake}}"
+        - "Su sprendimu nesutinku: {{kodel_nesutinku}}"
+        - "Prašau:"
+        - sarasas:
+            - {kai: {bukle: [praejo]}, tekstas: "Atnaujinti skundo terminą, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
+            - "Panaikinti šį sprendimą."
+            - "Įpareigoti įstaigą mano prašymą išnagrinėti iš naujo ir priimti naują sprendimą."
+            - "Atsakymą atsiųsti raštu ir nurodyti, kam jį galiu skųsti."
+      priedai: ["Skundžiamas sprendimas", "Mano prašymo kopija", "Įrodymai, kuriais remiuosi", {kai: {bukle: [praejo]}, tekstas: "Vėlavimo priežasties įrodymai"}]
+      kaip_pateikti: ["Pateik per „Sodros“ paskyrą, paštu arba skyriuje. Paprašyk registracijos numerio.", "Jei pasirašo atstovas, pridėk įgaliojimą."]
+  telefonai:
+    - id: "[[id]]"
+      kam: "[[inst]]"
+      tikslas: Skambutis įstaigai dėl atsisakymo
+      sakyk: ["Laba diena. Gavau atsisakymą. Noriu sužinoti sprendimo datą, numerį ir kokiu straipsniu rėmėtės. Prašau tai atsiųsti raštu."]
+      klausk: ["Kam ir iki kurios dienos galiu skųsti?", "Kokio dokumento trūko?"]
+      uzsirasyk: [Sprendimo data ir numeris, Darbuotojo vardas]
+  klaidos:
+    - {tekstas: "Antrą kartą rašyti tai pačiai įstaigai ir laukti. Skundo laikas per tą laiką gali baigtis."}
+    - {tekstas: "Iškart eiti į teismą. Pirma skundą turi išnagrinėti „Sodros“ valdyba."}
+    - {tekstas: "Parašyti tik „neteisinga“ ir nepridėti paties sprendimo."}
+  teisininkas:
+    - {tekstas: "Suma tau didelė arba sprendimo priežasties nesupranti."}
+    - {tekstas: "Skundą jau atmetė ir galvoji apie teismą."}

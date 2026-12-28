@@ -372,8 +372,8 @@ describe('U33: atsakius kitai pusei pirmo žingsnio terminas nebegąsdina', () =
     const s = duomenys.situacijos.find((x) => x.id === 'mirtis')!;
     const a = visiKeliai(s, '2026-12-14').find((x) => plan('mirtis', x).pabaigosId === 'laidotuves')!;
     const p = plan('mirtis', { ...a, atsakas: 'atsisake', atsakas_data: '2026-12-20' });
-    expect(p.terminai.map((t) => t.aprasas.id)).toEqual(['palikimas']);
-    expect(p.dokumentai[0]!.id).toBe('prasymas-perziureti');
+    expect(p.terminai.map((t) => t.aprasas.id)).toEqual(['skundas_lagk-iki', 'palikimas']);
+    expect(p.dokumentai[0]!.id).toBe('skundas-istaigai');
     expect(visi(p).filter((v) => v.dokumentas === 'pasalpa')).toEqual([]);
   });
 });
@@ -413,4 +413,26 @@ describe('U36: jau atleistam sakoma kaip atleistam', () => {
     expect(visi(plan('atleido', a)).find((v) => v.id === 'ismoka-kalte')!.tekstas).toContain('apie 2027 m. kovo 28 d., jei užsiregistruosi šiandien');
     expect(visi(plan('atleido', a, '2027-01-04', DABAR)).find((v) => v.id === 'ismoka-kalte')!.tekstas).toContain('2027 m. balandžio 4 d.');
   });
+});
+
+describe('U38: skundas dėl įstaigos atsisakymo', () => {
+  const pirmas = (id: string, pab: string, data = '2026-12-01') => visiKeliai(duomenys.situacijos.find((s) => s.id === id)!, data).find((x) => plan(id, x).pabaigosId === pab && !x.atsakas)!;
+  it('savivaldybė atsisakė: 1 mėnuo, bet spėk iki penktadienio', () => {
+    for (const [id, pab] of [['gime', 'gime_dirba'], ['mirtis', 'laidotuves'], ['saskaita', 'sunku']] as const) {
+      const p = plan(id, { ...pirmas(id, pab), atsakas: 'atsisake', atsakas_data: '2026-12-10' });
+      const t = p.terminai.find((x) => x.aprasas.id === 'skundas_lagk-iki')!;
+      expect([p.pabaigosId, t.rezultatas!.data, t.rezultatas!.pradine], id).toEqual(['skundas_lagk', '2027-01-08', '2027-01-10']);
+      const { d, tekstas } = dok(p, 'skundas-istaigai', { istaiga: 'Šiaulių miesto savivaldybė', istaigos_adresas: 'Gatvės g. 1', numeris: 'Nr. 5', asmens_kodas: '00000000000', ko_prasei: 'pašalpos', ka_atsake: 'Trūksta pažymos.', kodel_nesutinku: 'Pažymą pridėjau.' });
+      expect(d.pavadinimas).toContain('komisijai');
+      for (const x of ['Lietuvos administracinių ginčų komisijai', 'Atsakovas: Šiaulių miesto savivaldybė, Gatvės g. 1', '00000000000', 'Nr. 5', 'Panaikinti šį sprendimą', 'rašytiniu būdu', 'Skundžiamas sprendimas']) expect(tekstas).toContain(x);
+    }
+  });
+  it('„Sodra“ atsisakė: 20 darbo dienų valdybai', () => {
+    for (const [id, pab] of [['gime', 'gime_dirba'], ['nedarbas', 'prasyk'], ['islaikymas', 'sodra']] as const) {
+      const p = plan(id, { ...pirmas(id, pab), atsakas: 'sodra', atsakas_data: '2026-12-10' });
+      expect(p.terminai.find((x) => x.aprasas.id === 'skundas_sodra-iki')!.rezultatas!.data, id).toBe('2027-01-12');
+      expect(dok(p, 'skundas-istaigai').tekstas).toContain('Valstybinio socialinio draudimo fondo valdybai');
+    }
+  });
+  it('niekur nežadami du mėnesiai skųsti atsisakymą', () => expect(duomenys.teiginiai['lagk-terminas']!.terminas).toEqual({ kiek: 1, vienetas: 'menesiai' }));
 });

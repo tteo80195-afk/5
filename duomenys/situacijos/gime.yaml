@@ -61,15 +61,34 @@ eiga:
   - kai: {pabaiga: [gime_dirba, gime_nedirba]}
     klausimas: Ką atsakė įstaiga?
     atsakymai:
-      - {id: atsisake, tekstas: "Atsisakė, sako, kad nepriklauso", diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: atsisake, tekstas: "Atsisakė savivaldybė ar kita įstaiga", diena: "Kurią dieną gavai atsisakymą?", i: skundas_lagk, dokumentas: skundas-istaigai}
+      - {id: sodra, tekstas: "Atsisakė „Sodra“", diena: "Kurią dieną gavai atsisakymą?", i: skundas_sodra, dokumentas: skundas-istaigai}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [laukia_mama, laukia_tetis]}
     klausimas: Ką atsakė darbdavys?
     atsakymai:
       - {id: atsisake, tekstas: Atsisakė išleisti atostogų, diena: "Kurią dieną atsisakė?", i: paskutinis, dokumentas: antras-rastas}
       - {id: tyli, tekstas: Tyli, diena: "Kurią dieną išsiuntei raštą?", i: paskutinis, dokumentas: antras-rastas}
+  - kai: {pabaiga: [istaiga]}
+    klausimas: Ką įstaiga atsakė į pakartotinį prašymą?
+    atsakymai:
+      - {id: atsisake, tekstas: "Atsisakė savivaldybė ar kita įstaiga", diena: "Kurią dieną gavai atsisakymą?", i: skundas_lagk, dokumentas: skundas-istaigai}
+      - {id: sodra, tekstas: "Atsisakė „Sodra“", diena: "Kurią dieną gavai atsisakymą?", i: skundas_sodra, dokumentas: skundas-istaigai}
 sablonai:
+  skundas_lagk:
+    inst: savivaldybe
+    istaiga_pvz: Šiaulių miesto savivaldybė
+    ko_pvz: "skirti išmoką gimus vaikui"
+    atsake_pvz: "Trūksta pažymos."
+    kodel_pvz: "Vaikas ir aš čia deklaruoti, visus dokumentus pridėjau."
+  skundas_sodra:
+    inst: sodra
+    ko_pvz: "skirti išmoką gimus vaikui"
+    atsake_pvz: "Trūksta pažymos."
+    kodel_pvz: "Vaikas ir aš čia deklaruoti, visus dokumentus pridėjau."
   istaiga:
+    tylai: "Jei laikas atsakyti baigėsi, dėl tylėjimo gali skųstis Administracinių ginčų komisijai, o dėl „Sodros“ jos valdybai."
+    tylos_teiginiai: [lagk-tyli, sodra-skundas-tyli]
     inst: savivaldybe
     lauko_id: savivaldybe
     laukas: {id: savivaldybe, etikete: "Įstaiga (savivaldybė ar „Sodra“)", pvz: Šiaulių miesto savivaldybė}

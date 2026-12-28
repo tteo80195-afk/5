@@ -56,13 +56,23 @@ eiga:
   - kai: {pabaiga: [antstoliui, sodra]}
     klausimas: Ką atsakė antstolis ar „Sodra“?
     atsakymai:
-      - {id: atsisake, tekstas: Atsisakė, diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: atsisake, tekstas: Atsisakė antstolis, diena: "Kurią dieną atsisakė?", i: istaiga, dokumentas: prasymas-perziureti}
+      - {id: sodra, tekstas: "Atsisakė „Sodra“", diena: "Kurią dieną gavai atsisakymą?", i: skundas_sodra, dokumentas: skundas-istaigai}
       - {id: tyli, tekstas: "Tyli arba pinigų nėra", diena: "Kurią dieną kreipeisi?", i: istaiga, dokumentas: prasymas-perziureti}
   - kai: {pabaiga: [tevyste, mazinti, ieskinys]}
     klausimas: Kas nutiko toliau?
     atsakymai:
       - {id: atsisake, tekstas: "Kita pusė nesutinka arba teismas atsisakė", diena: "Kurią dieną tai sužinojai?", i: teismas, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [istaiga]}
+    klausimas: Ką įstaiga atsakė į pakartotinį prašymą?
+    atsakymai:
+      - {id: sodra, tekstas: "Atsisakė „Sodra“", diena: "Kurią dieną gavai atsisakymą?", i: skundas_sodra, dokumentas: skundas-istaigai}
 sablonai:
+  skundas_sodra:
+    inst: sodra
+    ko_pvz: "skirti vaiko išlaikymo išmoką, nes išlaikymo negaunu tris mėnesius"
+    atsake_pvz: "Trūksta antstolio pažymos."
+    kodel_pvz: "Antstolio pažymą pridedu, tėvas nesumokėjo nė vienos įmokos."
   paskutinis:
     inst: kitas-tevas
     lauko_id: kitas
@@ -77,6 +87,8 @@ sablonai:
     toliau_kur: teismas
     toliau_teiginiai: [skyrybos-isl-nemokamai, islaikymas-kur]
   istaiga:
+    tylai: "Jei „Sodra“ laiku nepriėmė sprendimo, dėl to gali skųstis jos valdybai."
+    tylos_teiginiai: [sodra-skundas-tyli]
     inst: sodra
     lauko_id: istaiga
     laukas: {id: istaiga, etikete: "Kam rašai: „Sodrai“ ar antstoliui", pvz: "„Sodros“ skyrius"}
