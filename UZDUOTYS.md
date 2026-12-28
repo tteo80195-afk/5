@@ -76,6 +76,12 @@ Puikus tempas: visos U20–U40 padarytos, 13 362 antro žingsnio planuose klaidi
 - **Kaip tikrinsiu:** tas pats atvejis PDF, ne daugiau 4 lapų, žodžio „Keisti“ nėra.
 - **Svarba:** vidutinė. **Būsena:** nauja
 
+### U52. Klaidos laukuose, kurios kainuoja pinigus
+- **Kodėl:** į sąskaitos numerį, asmens kodą ir telefoną įrašiau vardą, o programa nieko nepasakė ir padarė dokumentą. Vienas supainiotas sąskaitos skaitmuo – pinigai negrįžta laiku, prašymą teks taisyti. (Pats dokumentas atlaikė: 4 lapai, lenkiškos ir kirilicos raidės, ilgas tekstas; PDF ir Word sutampa.)
+- **Ką padaryti:** švelnus patikrinimas išėjus iš lauko, eksporto neblokuoti: IBAN (LT + 18 skaitmenų, kontrolė mod 97), asmens kodas (11 skaitmenų ir kontrolinis skaitmuo) arba data, įmonės kodas (9 skaitmenys), el. paštas, telefonas. Tekstas: „Patikrink: sąskaitos numeryje turi būti LT ir 18 skaitmenų.“ Tarpus leisti. Reikšmių niekur nerašyti į konsolę. Kelių lapų dokumente apačioje „1 iš 4“.
+- **Kaip tikrinsiu:** LT12 1000 0111 0100 1000 tinka, LT13 1000 0111 0100 1000 netinka; asmens kodas su klaidingu paskutiniu skaitmeniu; tuščias laukas nebaramas.
+- **Svarba:** aukšta. **Būsena:** nauja
+
 ## 3 ratas, 15:26, šaka 5146218: NAUJOS UŽDUOTYS (imk iš čia, paskui likusias U25–U27, U29, U30, U32)
 
 Didelis žingsnis: planas telefone sutrumpėjo daugiau nei tris kartus, atsirado „ką atsakė kita pusė“ ir vieno lapo planas. 523 vienetų testai praeina. Naršyklės testai: 85 iš 86, vienas nestabilus (U37).
