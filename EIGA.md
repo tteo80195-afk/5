@@ -60,6 +60,8 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | U56 | padaryta | Data skaitoma iš paties lauko, todėl greitai paspaudus nedingsta. |
 | U57 | padaryta | Pavojaus frazės atpažįstamos pagal žodžių šaknis. Po „Neatpažinome“ visada rodoma „116 123 arba 112“. |
 | U58 | padaryta | Atskiras failas turi kodo ir duomenų kontrolinę sumą. Jei failas pasenęs, testas griūva. |
+| U59 | nepadaryta | Nauja Darbo kodekso redakcija nuo 2027-01-01 nepatikrinta: puslapis neatsidarė. Nuo sausio 1 d. visi planai patys rodo „Preliminari data, pasitikrink“. Gruodį šios žymos dar nėra, net jei terminas baigiasi sausį. |
+| U60 | iš dalies | Abu sąrašai yra PERZIUROS.md. Pačių peržiūrų dar niekas nedarė. |
 
 ## Užduotys iš 15:30 žinutės
 
@@ -73,6 +75,8 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | Teisininko akis | padaryta | Lentelė „silpna vieta ir pataisymas“ yra SPRENDIMAI.md. Tikras teisininkas raštų neskaitė. |
 
 ## Užduotys iš 16:55 žinutės
+
+Paskutinė pilna patikra 17:52: praėjo 1268 programos ir 161 naršyklės testas.
 
 | Kas | Būsena | Pastaba |
 |---|---|---|
