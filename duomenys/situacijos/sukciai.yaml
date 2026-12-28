@@ -61,7 +61,7 @@ pabaigos:
     terminas: [pranesti-bankui]
     skubu: "Skambink bankui dabar, laikas pranešti baigiasi"
     praejo: "Pranešk bankui šiandien, nors laikas jau praėjo"
-    santrauka: Mokėjimo nepatvirtinai, todėl bankas paprastai turi pinigus grąžinti. Kuo greičiau praneši, tuo geriau.
+    santrauka: Mokėjimo nepatvirtinai, todėl bankas turi grąžinti pinigus iškart. Vien dėl tavo neatsargumo atsisakyti jis negali. Kuo greičiau praneši, tuo geriau.
   pats_pervede:
     antraste: Skambink bankui dabar, gal dar pavyks sustabdyti
     santrauka: Kai pinigus pervedi savo ranka, bankas paprastai neprivalo jų grąžinti. Bet kartais pavedimą dar galima sustabdyti, todėl svarbi kiekviena minutė.
@@ -173,8 +173,9 @@ veiksmai:
   - id: neatsargumas
     kai: {kas: [ne_as], pabaiga: [gincas, gincas_pirma, neautorizuota]}
     kada: savaite
-    tekstas: "Aprašyk, kaip tave apgavo. Jei bankas sako, kad elgeisi labai neatsargiai, tą turi įrodyti jis."
-    teiginiai: [sukciai-didelis-neatsargumas]
+    tekstas: "Jei bankas sako, kad elgeisi labai neatsargiai, nurodyk Europos Sąjungos teismo bylą C-70/25. Pirma bankas turi grąžinti pinigus."
+    kaip: ["Šią nuorodą jau įrašėme į raštą.", "Vėliau bankas gali reikalauti pinigų atgal, bet tavo neatsargumą turi įrodyti jis."]
+    teiginiai: [sukciai-teismas-c70, sukciai-didelis-neatsargumas]
   - id: pats-gincas
     kai: {kas: [pats], pabaiga: [gincas, gincas_pirma]}
     kada: siandien
@@ -185,9 +186,9 @@ veiksmai:
     kai: {pabaiga: [neautorizuota], bankas_ne_as: [laukiu]}
     kada: siandien
     tekstas: "Paklausk banko, kada grąžins pinigus. Nepatvirtintą mokėjimą jis turi grąžinti {t:sukciai-bankas-grazina} nuo tada, kai sužinojo."
-    kaip: ["Bankas gali negrąžinti, jei įtaria sukčiavimą arba įrodo, kad elgeisi labai neatsargiai.", "Tokiu atveju paprašyk paaiškinti raštu."]
+    kaip: ["Vien dėl neatsargumo atsisakyti jis negali.", "Jei atsisako, paprašyk paaiškinti raštu."]
     kur: bankas
-    teiginiai: [sukciai-bankas-grazina, sukciai-didelis-neatsargumas]
+    teiginiai: [sukciai-bankas-grazina, sukciai-teismas-c70]
   - id: stop-kreditams
     kai: {pabaiga: [duomenys, neautorizuota, pats_pervede]}
     kada: siandien
@@ -240,6 +241,7 @@ dokumentai:
       - "Prašau:"
       - {kai: {kas: [ne_as]}, sarasas: ["Grąžinti {{suma}} į mano sąskaitą {{str:sukciai-bankas-grazina}}.", "Užblokuoti kortelę ir prieigą prie sąskaitos, jei tai dar nepadaryta.", "Atsakyti man raštu ir paaiškinti sprendimą."]}
       - {kai: {kas: [pats]}, sarasas: ["Dar kartą įvertinti, ar galite grąžinti {{suma}}.", "Paaiškinti, ką ir kada padarėte, kad sustabdytumėte pavedimą.", "Atsakyti man raštu."]}
+      - {kai: {kas: [ne_as]}, tekstas: "Prašau nedelsiant, ne vėliau kaip iki kitos darbo dienos pabaigos, grąžinti neautorizuotos mokėjimo operacijos sumą. Remiuosi Europos Sąjungos Teisingumo Teismo 2026 m. spalio 15 d. sprendimu byloje C-70/25. Pagal jį bankas negali atsisakyti grąžinti pinigų vien teigdamas, kad mokėtojas buvo labai neatsargus."}
       - {kai: {kas: [ne_as]}, tekstas: "Jei manote, kad elgiausi labai neatsargiai, prašau nurodyti, kokiais įrodymais remiatės {{str:sukciai-didelis-neatsargumas}}."}
       - "Jei prašymo netenkinsite, dėl ginčo kreipsiuosi į Lietuvos banką."
     priedai: [Sąskaitos išrašas, Žinučių ir pokalbių nuotraukos]
@@ -304,6 +306,7 @@ dokumentai:
       - "Kas nutiko: {{aplinkybes}}"
       - "Skundą bankui pateikiau {{skundas}}."
       - "Banko atsakymas: {{atsakymas}}"
+      - {kai: {kas: [ne_as]}, tekstas: "Mokėjimo aš nepatvirtinau. Remiuosi Europos Sąjungos Teisingumo Teismo 2026 m. spalio 15 d. sprendimu byloje C-70/25. Pagal jį bankas negali atsisakyti grąžinti pinigų vien teigdamas, kad mokėtojas buvo labai neatsargus."}
       - "Su atsakymu nesutinku. Prašau rekomenduoti bankui grąžinti man {{suma}}."
     priedai: [Mano skundas bankui, Banko atsakymas, Sąskaitos išrašas]
     kaip_pateikti: ["Lietuvos banko puslapyje pasirink ginčų sprendimą ir užpildyk formą. Šį tekstą gali įklijuoti.", "Pridėk skundą bankui ir jo atsakymą."]

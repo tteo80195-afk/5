@@ -69,14 +69,14 @@ export function DokumentoEkranas({ bylosId, dokId }: { bylosId: string; dokId: s
         <form class="dok-forma" onSubmit={(e) => e.preventDefault()}>
           <h2>Įrašyk duomenis</h2>
           <p class="smulku">Tekstas dokumente keičiasi iškart. Duomenys lieka tik šiame įrenginyje.</p>
-          <fieldset><legend>Apie tave</legend>{[...SIUNTEJAS.map((l) => (d.butini?.includes(l.id) ? { ...l, neprivalomas: false } : l)), ...d.laukai.filter((l) => l.nesaugoti)].map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
-          <fieldset><legend>Apie tai, kas nutiko</legend>{d.laukai.filter((l) => !l.nesaugoti).map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
+          <fieldset><legend>Apie tave</legend>{[...SIUNTEJAS.map((l) => (d.butini?.includes(l.id) ? { ...l, neprivalomas: false } : l)), ...d.laukai.filter((l) => l.apie_tave)].map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
+          <fieldset><legend>Apie tai, kas nutiko</legend>{d.laukai.filter((l) => !l.apie_tave).map((l) => <LaukoIvestis key={l.id} l={l} v={reiksmes[l.id] ?? ''} rasyk={rasyk} />)}</fieldset>
         </form>
         <div class="dok-puse">
           <h2>Tavo dokumentas</h2>
           <Lapas p={paruostas} />
           <p class={truksta.length ? 'truksta' : 'viskas'} role="status">
-            {truksta.length ? `Dar neįrašyta: ${truksta.map((l) => l.etikete.toLowerCase()).join(', ')}. Tuščios vietos liks brūkšniais, galėsi įrašyti ranka.` : 'Viskas įrašyta. Perskaityk dar kartą ir pasirašyk.'}
+            {truksta.length ? `Dar neįrašyta: ${truksta.map((l) => l.etikete[0]!.toLowerCase() + l.etikete.slice(1)).join(', ')}. Tuščios vietos liks brūkšniais, galėsi įrašyti ranka.` : 'Viskas įrašyta. Perskaityk dar kartą ir pasirašyk.'}
           </p>
           <div class="mygtukai">
             <button type="button" class="mygtukas" disabled={ruosiama} onClick={() => eksportuok('docx')}>Atsisiųsti Word (.docx)</button>

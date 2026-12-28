@@ -91,9 +91,9 @@
   pastaba: null
 
 - id: bauda-skundas-20d
-  teiginys: Nutarimą gali apskųsti per 20 kalendorinių dienų nuo jo išdavimo.
+  teiginys: Nutarimą gali apskųsti per 20 kalendorinių dienų nuo jo išsiuntimo arba įteikimo.
   aktas: Administracinių nusižengimų kodeksas (ANK)
-  straipsnis: 621 str.
+  straipsnis: 623 str.
   nuoroda: https://www.vmi.lt/evmi/5257
   busena: patikrinta
   data: 2026-12-28
@@ -106,7 +106,7 @@
 - id: bauda-skundas-20d-pradzia
   teiginys: 20 dienų skaičiuojamos nuo dienos, kai nutarimo kopija išsiųsta arba įteikta tau, o ne nuo tada, kai laišką perskaitei.
   aktas: Administracinių nusižengimų kodeksas (ANK)
-  straipsnis: 621 str.
+  straipsnis: 623 str.
   nuoroda: https://ltsa.lrv.lt/lt/teisine-informacija/administracinio-nusizengimo-bylos/
   busena: is_istraukos
   data: 2026-12-28
@@ -119,7 +119,7 @@
 - id: bauda-skundas-kam
   teiginys: Skundas skirtas apylinkės teismui, bet paduodamas per tą instituciją, kuri skyrė baudą.
   aktas: Administracinių nusižengimų kodeksas (ANK)
-  straipsnis: 621 str.
+  straipsnis: 622 str.
   nuoroda: https://ltsa.lrv.lt/lt/teisine-informacija/administracinio-nusizengimo-bylos/
   busena: is_istraukos
   data: 2026-12-28
@@ -139,20 +139,20 @@
   pastaba: Teksto laukelyje telpa 2000 ženklų; galima prisegti jau parengtą skundo failą.
 
 - id: bauda-skundas-turinys
-  teiginys: Skunde parašyk, kuriam teismui jis skirtas, kurį nutarimą skundi, kodėl nesutinki, ir pridėk įrodymus. Pasirašyk.
+  teiginys: "Skunde parašyk, kuriam teismui jis skirtas ir kokia įstaiga skyrė baudą, kurį nutarimą skundi, bylos kodą ROIK, kodėl nesutinki ir ko prašai. Įrašyk datą ir pasirašyk."
   aktas: Administracinių nusižengimų kodeksas (ANK)
-  straipsnis: 621 str.
+  straipsnis: 624 str.
   nuoroda: https://ltsa.lrv.lt/lt/teisine-informacija/administracinio-nusizengimo-bylos/
   busena: is_istraukos
   data: 2026-12-28
   citata: null
   terminas: null
-  pastaba: null
+  pastaba: 'Privalomus dalykus pagal advokatų svetainę surašė projekto vadovas (DUOMENYS/03).'
 
 - id: bauda-skundas-5dd
   teiginys: Gavusi skundą, institucija gali su juo sutikti ir pakeisti nutarimą arba per 5 darbo dienas persiųsti skundą teismui.
   aktas: Administracinių nusižengimų kodeksas (ANK)
-  straipsnis: 621 str.
+  straipsnis: 622 str.
   nuoroda: https://ltsa.lrv.lt/lt/teisine-informacija/administracinio-nusizengimo-bylos/
   busena: is_istraukos
   data: 2026-12-28
@@ -165,13 +165,13 @@
 - id: bauda-terminas-praleistas
   teiginys: Jei praleidai 20 dienų, skunde nurodyk svarbias priežastis ir prašyk atnaujinti terminą. Sprendžia apylinkės teismas.
   aktas: Administracinių nusižengimų kodeksas (ANK)
-  straipsnis: 622 str.
+  straipsnis: null
   nuoroda: https://ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos/administraciniu-nusizengimu-registro-anr-paslaugos/duk-2
   busena: patikrinta
   data: 2026-12-28
   citata: Skundo padavimo terminą rašytinio proceso tvarka gali atnaujinti apylinkės teismas.
   terminas: null
-  pastaba: Straipsnio numeris – iš mokymo medžiagos ištraukos.
+  pastaba: Straipsnio numerio tiksliai nepatvirtinome, todėl jo nerašome.
 
 - id: bauda-skundas-stabdo
   teiginys: Apskundus nutarimą, baudos išieškojimas sustabdomas, kol teismas nuspręs.
@@ -266,15 +266,15 @@
   pastaba: null
 
 - id: bauda-vairavo-kitas-terminas
-  teiginys: Iki kada privatus savininkas turi pranešti, kas vairavo, parašyta gautame pranešime.
+  teiginys: Jei vairavo kitas žmogus, pranešk apie tai per 30 kalendorinių dienų nuo protokolo išsiuntimo.
   aktas: Administracinių nusižengimų kodeksas (ANK)
   straipsnis: null
-  nuoroda: null
-  busena: nepatikrinta
+  nuoroda: https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/eismo-saugumas/
+  busena: patikrinta
   data: 2026-12-28
   citata: null
-  terminas: null
-  pastaba: Konkretaus termino fiziniam asmeniui nerasta. Įmonėms policijos DUK nurodo 5 darbo dienas. Vartotojui rodyti tik „žiūrėk datą pranešime“.
+  terminas: {kiek: 30, vienetas: dienos}
+  pastaba: 'Policijos puslapį perskaitė projekto vadovas (DUOMENYS/03). Reikia vairuotojo vardo, pavardės, asmens kodo arba gimimo datos, adreso, pažymėjimo duomenų ir ROIK. Įmonėms terminas kitas.'
 
 - id: bauda-bylos-medziaga
   teiginys: Nuotraukų ir kitos bylos medžiagos prašyk įstaigos, kuri skyrė baudą. Jos pavadinimas parašytas protokole ar nutarime.
@@ -404,7 +404,7 @@
 - id: bauda-transportas-skundas
   teiginys: 'Jei už važiavimą be bilieto surašė protokolą, galioja tos pačios taisyklės: nurodymas neskundžiamas, o nutarimą skųsk per 20 kalendorinių dienų.'
   aktas: Administracinių nusižengimų kodeksas (ANK)
-  straipsnis: 610, 621 str.
+  straipsnis: 610, 623 str.
   nuoroda: https://ird.lt/lt/tvarkomu-valdomu-registru-ir-informaciniu-sistemu-paslaugos/administraciniu-nusizengimu-registro-anr-paslaugos/duk-2
   busena: patikrinta
   data: 2026-12-28
@@ -457,3 +457,15 @@
   citata: null
   terminas: null
   pastaba: null
+- id: bauda-nuotrauka-15dd
+  teiginys: 'Nuotrauką gali gauti per epolicija.lt: „Administraciniai nusižengimai“, supažindinimas su medžiaga, „Vaizdinė medžiaga“. Gali tekti laukti iki 15 darbo dienų.'
+  aktas: null
+  straipsnis: null
+  nuoroda: https://policija.lrv.lt/lt/dazniausiai-uzduodami-klausimai-1/eismo-saugumas/
+  busena: patikrinta
+  data: 2026-12-28
+  citata: null
+  terminas:
+    kiek: 15
+    vienetas: darbo_dienos
+  pastaba: Terminas policijai, ne tau. Policijos puslapį perskaitė projekto vadovas (DUOMENYS/03).

@@ -33,18 +33,18 @@ export const situacijaSchema = z.strictObject({
   id, pavadinimas: tekstas, trumpai: tekstas, ikona: tekstas, paieska: z.array(tekstas).min(8), pavojus: tekstas.optional(), pavojus_kai: salyga.optional(),
   pradzia: id, klausimai: z.record(id, klausimas), pabaigos: z.record(id, z.strictObject({
     antraste: tekstas, santrauka: tekstas, terminas: z.array(id).min(1).optional(), skubu: tekstas.optional(), praejo: tekstas.optional(), abejotina: tekstas.optional(),
-    laukia: z.strictObject({ terminas: id, kai: salyga.optional(), antraste: tekstas, santrauka: tekstas }).optional(),
+    laukia: z.strictObject({ terminas: z.union([id, z.array(id).min(1)]), kai: salyga.optional(), antraste: tekstas, santrauka: tekstas }).optional(),
   }).refine((p) => !p.terminas || (p.skubu && p.praejo), 'pabaigai su terminu reikia antraščių skubu ir praejo')),
   veiksmai: z.array(z.strictObject({
     id, kai: salyga.optional(), kada: z.enum(['dabar', 'siandien', 'savaite', 'veliau']), tekstas,
     kaip: z.array(tekstas).optional(), iki: z.array(id).min(1).optional(), praejus: tekstas.optional(), palauk: z.boolean().optional(), skaiciuokle: z.boolean().optional(), kur: id.optional(), dokumentas: id.optional(), telefonas: id.optional(), teiginiai: z.array(id).optional(),
   })),
-  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: id, teiginys: id, praleidus: tekstas, atsarga: z.strictObject({ nuo: id, tekstas }).optional(), neperkelti: z.boolean().optional(), kito: z.boolean().optional() })),
+  terminai: z.array(z.strictObject({ id, kai: salyga.optional(), pavadinimas: tekstas, nuo: id, teiginys: id, praleidus: tekstas, atsarga: z.strictObject({ nuo: id, tekstas }).optional(), neperkelti: z.boolean().optional(), istaigoje: z.boolean().optional(), kito: z.boolean().optional() })),
   dokumentai: z.array(z.strictObject({
     id, kai: salyga.optional(), pavadinimas: tekstas, paaiskinimas: tekstas,
     siuntejo_vaidmuo: tekstas.optional(), butini: z.array(id).optional(),
     laukai: z.array(z.strictObject({
-      id, kai: salyga.optional(), nesaugoti: z.boolean().optional(), etikete: tekstas, tipas: z.enum(['tekstas', 'ilgas', 'data', 'suma', 'pasirinkimas']).optional(), pvz: tekstas.optional(), pagalba: tekstas.optional(),
+      id, kai: salyga.optional(), nesaugoti: z.boolean().optional(), apie_tave: z.boolean().optional(), etikete: tekstas, tipas: z.enum(['tekstas', 'ilgas', 'data', 'suma', 'pasirinkimas']).optional(), pvz: tekstas.optional(), pagalba: tekstas.optional(),
       neprivalomas: z.union([z.boolean(), salyga]).optional(), is: id.optional(), variantai: z.array(z.strictObject({ id, tekstas })).min(2).optional(),
     }).refine((l) => (l.tipas === 'pasirinkimas') === !!l.variantai, 'variantai tik pasirinkimui')),
     gavejas: z.array(tekstas).min(1), antraste: tekstas, paantraste: tekstas,
@@ -60,3 +60,8 @@ export const krizesSchema = z.array(z.strictObject({
   id: z.enum(['gyvybe', 'smurtas', 'netektis']), antraste: tekstas, tekstas, dabar: tekstas, sms: z.boolean().optional(), situacija: id.optional(),
   kontaktai: z.array(z.strictObject({ vardas: tekstas, tel: z.string().regex(/^\+?\d+$/), rodyti: tekstas, kada: tekstas, teiginys: id })).min(2),
 })).length(3);
+
+export const kalbosSchema = z.array(z.strictObject({
+  id: z.enum(['ru', 'uk', 'pl', 'en']), rasta: tekstas.includes('{n}'), eilute: tekstas, krize: tekstas,
+  situacijos: z.record(z.string(), z.array(tekstas).min(5).max(9)),
+})).length(4);

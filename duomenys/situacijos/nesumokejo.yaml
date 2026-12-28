@@ -89,6 +89,7 @@ veiksmai:
     kai: {padetis: [isejau]}
     kada: savaite
     tekstas: "Paprašyk ir netesybų. Jei išėjai, o su tavimi neatsiskaitė, priklauso papildomi pinigai už uždelstą laiką."
+    skaiciuokle: true
     teiginiai: [nesumokejo-147-netesybos, nesumokejo-147-netesybos-maza-suma]
   - id: sustabdyk
     kai: {kiek: [nuo2]}
@@ -175,7 +176,7 @@ dokumentai:
     siuntejo_vaidmuo: Ieškovas (-ė)
     butini: [telefonas]
     laukai:
-      - {id: asmens_kodas, nesaugoti: true, etikete: Tavo asmens kodas, pvz: "00000000000", pagalba: "Komisijai jis būtinas. Šioje programoje jo neišsaugome: uždarius langą jis dings. Gali palikti tuščią ir įrašyti ranka. Jei kodo neturi, rašyk gimimo datą."}
+      - {id: asmens_kodas, nesaugoti: true, apie_tave: true, etikete: Tavo asmens kodas, pvz: "00000000000", pagalba: "Komisijai jis būtinas. Šioje programoje jo neišsaugome: uždarius langą jis dings. Gali palikti tuščią ir įrašyti ranka. Jei kodo neturi, rašyk gimimo datą."}
       - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
       - {id: darbdavio_adresas, etikete: Darbdavio adresas, pvz: "Gatvės g. 1, Miestas"}
       - {id: darbdavio_kodas, etikete: Įmonės kodas, pvz: "000000000", pagalba: "Rasi darbo sutartyje, svetainėje rekvizitai.lt arba Registrų centro puslapyje."}
@@ -184,6 +185,7 @@ dokumentai:
       - {id: uz_ka, etikete: Už kurį laiką nesumokėjo, pvz: 2026 m. spalį ir lapkritį}
       - {id: suma, etikete: Kiek skolingas (eurais), tipas: suma, pvz: "850"}
       - {id: turejo, etikete: Kada turėjo sumokėti, tipas: data, is: diena}
+      - {id: netesybos, kai: {padetis: [isejau]}, etikete: Kiek netesybų susidarė (eurais), tipas: suma, neprivalomas: true, pvz: "1500", pagalba: "Sumą parodys plano skaičiuoklė „Kiek dar priklauso už vėlavimą“."}
       - {id: aplinkybes, etikete: "Kas nutiko, savais žodžiais", tipas: ilgas, pvz: "Vadovas kelis kartus žadėjo sumokėti, bet nesumokėjo."}
       - {id: velavimas, kai: {bukle: [praejo, abejotina, nezinoma]}, etikete: Kodėl nespėjai kreiptis laiku, tipas: ilgas, pvz: "Gulėjau ligoninėje nuo... iki...", pagalba: "Rašyk tikrą priežastį ir pridėk įrodymą, pavyzdžiui, gydytojo pažymą.", neprivalomas: {bukle: [nezinoma]}}
       - {id: saskaita, etikete: Sąskaita pinigams, pvz: LT00 0000 0000 0000 0000, pagalba: "Komisija prašo ją nurodyti."}
@@ -207,6 +209,7 @@ dokumentai:
           - {kai: {padetis: [dirbu, bankrotas]}, tekstas: "Priteisti delspinigius už pavėluotą mokėjimą {{str:nesumokejo-147-delspinigiai}}."}
           - {kai: {padetis: [isejau, be_sutarties]}, tekstas: "Priteisti nesumokėtas sumas: {{suma}}."}
           - {kai: {padetis: [isejau, be_sutarties]}, tekstas: "Priteisti netesybas už uždelstą atsiskaitymą {{str:nesumokejo-147-netesybos}}."}
+          - {kai: {padetis: [isejau]}, jei: netesybos, tekstas: "Netesybas skaičiuoti iki visiško atsiskaitymo. Šio prašymo dieną jos sudaro {{netesybos}}."}
           - "Įpareigoti darbdavį pateikti darbo laiko ir darbo užmokesčio dokumentus."
       - "Pinigus prašau pervesti į sąskaitą {{saskaita}}."
       - {skyrius: Kiti prašymai}

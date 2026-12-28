@@ -206,3 +206,25 @@ test('pavojaus paieška rodo numerius vietoj situacijų', async ({ page }) => {
   await laukas.fill('ismete is darbo');
   await expect(page.locator('.lenta a').first()).toContainText('Atleido iš darbo');
 });
+
+test('paieška rusiškai: randa situaciją ir ta kalba pasako, kad planas lietuviškas', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('меня уволили');
+  await expect(page.getByRole('status')).toContainText('на литовском языке');
+  await expect(page.getByRole('navigation', { name: 'Situacijos' }).getByRole('link').first()).toContainText('Меня уволили с работы');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(page).toHaveURL(/#\/s\/atleido/);
+});
+
+test('netesybų skaičiuoklė: suma iškart, klaidos paaiškinamos, sumos neišsaugomos', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-28T10:00:00+02:00'));
+  await suBusena(page, { bylos: [{ situacija: 'nesumokejo', atsakymai: { padetis: 'isejau', diena: '2026-10-28', prasei: 'atsisake' } }] });
+  await page.goto('/#/byla/t0');
+  const sk = page.locator('#skaiciuokle');
+  await sk.getByLabel(/Vidutinis mėnesio atlyginimas/).fill('2000');
+  await sk.getByLabel('Kiek liko skolingi').fill('500');
+  await expect(sk).toContainText('Apie 1\u00a0000,00\u00a0Eur');
+  await sk.getByLabel('Kiek liko skolingi').fill('daug');
+  await expect(sk).toContainText('Sumą rašyk skaičiais');
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('2000');
+});

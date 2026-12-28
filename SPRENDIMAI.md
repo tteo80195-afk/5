@@ -49,3 +49,11 @@ Ką nusprendžiau pats ir kodėl. Naujausi sprendimai yra gale.
 - **U12, „patikrinta“.** Pakėliau tik teiginius, kuriuos DUOMENYS/01 ir /02 žymi „perskaityta“. Juos skaitė projekto vadovas, dalį neoficialioje svetainėje, ir tai parašyta teiginio pastaboje. Užduotis prašo nuorodos iš lentelės, bet žmogui rodau oficialų aktą (e-tar, VVTAT, VDI): to prašo pradinė užduotis, o temidy ir infolex nusprendžiau necituoti.
 - **Kuponas vietoj pinigų.** Sakinys apie tą patį mokėjimo būdą yra DUOMENYS/02 medyje, bet ne lentelėje, todėl lieka „pasitikrink“.
 - **Laukimas atsižvelgia į atsakymą.** Jei pardavėjas atsisakė arba siūlo kuponą, tarnyba siūloma iškart. Jei tyli arba tik žada, laukiama 14 dienų. Pradžia skaičiuojama nuo rašto išsiuntimo, nors įstatymas skaičiuoja nuo gavimo. Todėl pardavėjui laiškas gali ateiti diena kita vėliau.
+- **Byla C-70/25.** Projekto vadovas perskaitė teisės firmos santrauką, paties sprendimo neskaitėme, todėl teiginys lieka „pasitikrink“. Į raštus įdėtas tik tada, kai žmogus mokėjimo nepatvirtino. Vieną ilgą sakinį padalijau į du, prasmė ta pati.
+- **Atjungimas per šventes.** Vadovas skaitė 2026-01-01 redakciją, vėliau įstatymas keistas, todėl „pasitikrink“. Jei žmogus pašalpos negauna, programa nieko nežada.
+- **Bauda, termino atnaujinimas.** Straipsnio numerio nepatvirtinau, todėl skunde jo nebėra, prašymas atnaujinti terminą lieka.
+- **Vairuotojo duomenys** yra kito žmogaus duomenys, todėl naršyklėje jų neišsaugome.
+- **Netesybos** skaičiuojamos tik tam, kas jau nedirba ir turėjo sutartį. Dirbusiems be sutarties sumos nerodau: ar taisyklė jiems tinka taip pat, šaltinyje nemačiau.
+- **Notaras sekmadienį (U18).** Kai nenukeliamas terminas baigiasi nedarbo dieną, rodoma paskutinė darbo diena prieš ją, o tikroji parašyta smulkiai. Jei ta darbo diena jau praėjo, rodoma tikroji.
+- **Kitos kalbos (U19).** Lietuviška paieška turi pirmenybę. Kita kalba įsijungia tik tada, kai tinka aiškiai geriau. Kokiomis kalbomis konsultuoja įstaigos, nežinome, todėl siūlome paklausti telefonu.
+- **Pavojaus frazės kitomis kalbomis.** Užduotis to neprašė, bet be jų „my husband hits me“ nieko nerastų. Atpažįstamos tik aiškiausios frazės.

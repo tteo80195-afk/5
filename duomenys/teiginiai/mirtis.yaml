@@ -189,17 +189,17 @@
   pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
     atsidaryti nepavyko (403). Buvo įstatymo projektas, pagal kurį teismas termino nebegalėtų pratęsti praėjus 3
     metams nuo mirties; ar tai galioja, nepatvirtinau. Reikia teisininko.
-- id: mirtis-palikimas-velesnes-eiles
-  teiginys: Jei paveldi tik todėl, kad kiti įpėdiniai palikimo nepriėmė, 3 mėnesiai skaičiuojami nuo dienos, kai tau atsirado teisė paveldėti.
+- id: mirtis-palikimas-ne-pirmas
+  teiginys: "Net jei esi ne pirmas eilėje, neteisk laiko: pareiškimą notarui paduok per 3 mėnesius nuo mirties."
   aktas: Civilinis kodeksas
-  straipsnis: 5.50 str. 4 d.
-  nuoroda: https://e-justice.europa.eu/topics/family-matters-inheritance/inheritance/succession/lt_lt
-  busena: nepatikrinta
+  straipsnis: 5.50 str. 3 d.
+  nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.8A39C83848CB/asr
+  busena: patikrinta
   data: *id001
-  citata: per tris mėnesius nuo teisės priimti palikimą atsiradimo dienos
-  pastaba: ES e. teisingumo portalas, tekstą teikia Lietuvos institucijos; puslapio data 2020-12-15. CK teksto e-tar
-    atsidaryti nepavyko (403). Buvo siūloma visiems įpėdiniams skaičiuoti nuo mirties dienos (CK 5.50, 5.57, 5.63
-    str. pakeitimas), todėl rodyti tik „pasitarkite su notaru“.
+  citata: null
+  pastaba: 'Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/03). Atskiro termino vėlesnės eilės įpėdiniams nebėra nuo 2016 m. Kai kurios svetainės dar rodo seną taisyklę. Vaikui, gimusiam po mirties, 3 mėnesiai skaičiuojami nuo jo gimimo.'
+  terminas: {kiek: 3, vienetas: menesiai}
+
 - id: mirtis-skolos-visu-turtu
   teiginys: Priėmęs palikimą be apyrašo, už mirusiojo skolas atsakai visu savo turtu.
   aktas: Civilinis kodeksas

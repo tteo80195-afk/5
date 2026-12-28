@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import duomenys from 'virtual:duomenys';
-import { atpazinkKrize } from '../variklis/krize.ts';
-import { sukurkPaieska } from '../variklis/paieska.ts';
+import { atpazinkKrize, krizesKalba } from '../variklis/krize.ts';
+import { sukurkKalbuPaieska, sukurkPaieska } from '../variklis/paieska.ts';
 import { useBusena } from '../saugykla.ts';
 import { Antraste } from './bendra.tsx';
 import { KrizesKortele } from './krize.tsx';
@@ -9,11 +9,15 @@ import { Ikona } from './ikonos.tsx';
 import { artimiausi, TerminoEilute } from './bylos.tsx';
 
 const ieskok = sukurkPaieska(duomenys.situacijos);
+const ieskokKitaip = sukurkKalbuPaieska(duomenys.situacijos, duomenys.kalbos);
 
 export function Pradzia() {
   const [q, setQ] = useState('');
   const { bylos } = useBusena();
-  const rasta = useMemo(() => ieskok(q), [q]);
+  const { rasta, kalba } = useMemo(() => {
+    const lt = ieskok(q), kita = ieskokKitaip(q, lt);
+    return { rasta: kita?.rasta ?? lt, kalba: kita?.kalba };
+  }, [q]);
   const ieskoma = q.trim().length >= 2;
   // „Ieškau kitko“ galioja tik tai pačiai temai: parašius ką nors naujo vėl tikriname.
   const [atmesta, setAtmesta] = useState<string>();
@@ -33,10 +37,10 @@ export function Pradzia() {
           </div>
         </form>
         <p class="rezultatas" role="status">
-          {krize ? 'Žemiau yra numeriai, kuriais gali paskambinti.' : ieskoma && (rasta.length ? `Tinka: ${rasta.length}. Pasirink, kas arčiausiai.` : 'Tokios situacijos dar neturime. Žemiau yra visos, kurias turime. Dėl kitų klausimų padės nemokama teisinė pagalba (meniu „Teisininkas“).')}
+          {!krize && kalba && ieskoma ? <span lang={kalba.id}>{kalba.rasta.replace('{n}', String(rasta.length))} {kalba.eilute}</span> : krize ? 'Žemiau yra numeriai, kuriais gali paskambinti.' : ieskoma && (rasta.length ? `Tinka: ${rasta.length}. Pasirink, kas arčiausiai.` : 'Tokios situacijos dar neturime. Žemiau yra visos, kurias turime. Dėl kitų klausimų padės nemokama teisinė pagalba (meniu „Teisininkas“).')}
         </p>
       </section>
-      {krize && <KrizesKortele k={krize} kitka={() => setAtmesta(krize.id)} />}
+      {krize && <KrizesKortele k={krize} kalba={duomenys.kalbos.find((x) => x.id === krizesKalba(q))} kitka={() => setAtmesta(krize.id)} />}
       {!ieskoma && skubus.length > 0 && (
         <section class="priminimai" aria-labelledby="art-h">
           <h2 id="art-h">Tavo artimiausi terminai</h2>
@@ -49,7 +53,7 @@ export function Pradzia() {
             <li key={s.id}>
               <a href={`#/s/${s.id}`}>
                 <Ikona v={s.ikona} />
-                <span><strong>{s.pavadinimas}</strong><small>{s.trumpai}</small></span>
+                <span><strong>{s.pavadinimas}</strong>{kalba && ieskoma ? <small lang={kalba.id}>{kalba.situacijos[s.id]![0]}</small> : <small>{s.trumpai}</small>}</span>
                 <Ikona v="rodykle" />
               </a>
             </li>

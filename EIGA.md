@@ -14,7 +14,18 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 | U6 | padaryta | 10 ranka suskaičiuotų atvejų. Atlyginimas neišsaugomas. |
 | U8 | padaryta | Argumentas į prašymą patenka tik pažymėjus. |
 | U9 | padaryta | Atostogos klausiamos kaip atskiras langelis, ne atskiras klausimas. |
-| U10 | iš dalies | Teiginys pataisytas, netesybos įrašytos į prašymą. Skaičiuoklės dar nėra. |
+| U4 | padaryta | Klausiama, ką atsakė pardavėjas. Jei tyli ar tik žada, plane rašoma, iki kada laukti, ir tarnyba perkelta į „Vėliau“. Jei atsisakė, į ją galima iškart. Pardavėjo terminas grąžinti pinigus rodomas. |
+| U7 | padaryta | Nauji keliai: ne ES parduotuvė, paslauga, dingęs ar bankrutavęs pardavėjas. Ne ES pirkėjui ECC pagalba nežadama. |
+| U10 | padaryta | Teiginys pataisytas. Skaičiuoklė yra abiejų situacijų planuose, sumą į prašymą žmogus įrašo pats. Skaičiuoklėje įrašytos sumos neišsaugomos. |
+| U11 | padaryta | Klausiama, kada pastebėtas gedimas. 2 mėnesių terminas yra plane, data patenka į pretenziją. |
+| U12 | padaryta | „Patikrinta“ gavo tik teiginiai, kuriuos vadovas pažymėjo perskaitytais. Nuorodos veda į oficialius aktus, ne į vadovo skaitytas svetaines (žr. SPRENDIMAI.md). |
+| U13 | padaryta | VVTAT prašyme yra telefonas, pardavėjo adresas, ginčo suma ir sakinys, kad ginčas nenagrinėjamas kitur. |
+| U14 | padaryta | Raštas bankui remiasi byla C-70/25. Paties sprendimo neskaitėme, todėl „pasitikrink“. |
+| U15 | padaryta | Panaikintos taisyklės nebėra. Vietoj jos patarimas nelaukti ir spėti per 3 mėnesius. |
+| U16 | padaryta | Klausiama apie paramą ar negalią. Tik atsakius „taip“ rodomos dienos, kai atjungti negalima, ir sakinys rašte. Naujausios redakcijos nematėme, todėl „pasitikrink“. |
+| U17 | padaryta | Straipsniai pataisyti. Pridėtas 30 dienų terminas ir raštas, kai vairavo kitas. ROIK yra lauke, bet neprivalomas eksportui: tuščia vieta lieka brūkšniu. |
+| U18 | padaryta | Jei terminas baigiasi, kai įstaiga nedirba, rodoma paskutinė darbo diena prieš jį. |
+| U19 | padaryta | Paieška rusiškai, ukrainietiškai, lenkiškai, angliškai. 36 frazės, kurių duomenyse nėra. Atpažįstamos ir pavojaus frazės. Vertimų gimtakalbis neskaitė. |
 
 ## Veikia ir patikrinta testais
 
@@ -30,10 +41,11 @@ Būsena 2026-12-28. Dirbu pagal UZDUOTYS.md iš šakos `uzduotys`, paskui pagal 
 
 - Kai programa uždaryta, ji pati neprimena. Reikia įsidėti `.ics` į kalendorių.
 - Didžiosios dalies įstatymų tekstų tiesiogiai atidaryti nepavyko. Tokie teiginiai pažymėti „pasitikrink“, o jų datos vadinamos preliminariomis.
-- 36 teiginiai liko „nepatikrinta“. Jų terminai datomis nerodomi.
+- 32 teiginiai liko „nepatikrinta“. Jų terminai datomis nerodomi.
 - Turinio nepatvirtino teisininkas.
 - Neišbandyta tikrame telefone, „Safari“ ir su tikru ekrano skaitytuvu. Tikrinta tik su „Chromium“.
 - Programa niekur nepublikuota.
+- Kitomis kalbomis veikia tik paieška. Klausimai, planai ir dokumentai yra lietuviški.
 
 ## Rastos ir pataisytos klaidos
 

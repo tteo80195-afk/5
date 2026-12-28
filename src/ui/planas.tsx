@@ -11,6 +11,7 @@ import { Antraste, atsisiusk, dataEkranui, InstitucijaKortele, KontaktasSpaudai,
 import { bylosPlanas } from './bylos.tsx';
 import { atleidimoDuomenys } from '../variklis/atleidimas.ts';
 import { AtleidimoSkaiciuokle } from './atleidimas.tsx';
+import { NetesybuSkaiciuokle } from './netesybos.tsx';
 import { Ikona } from './ikonos.tsx';
 import { NeraEkrano } from './programa.tsx';
 
@@ -36,13 +37,17 @@ function ivykiai(b: Byla, p: Planas): IcsIvykis[] {
   return [
     ...p.terminai.filter((t) => t.tipas === 'data').map((t) => ({
       uid: `${b.id}-${t.aprasas.id}`, data: t.rezultatas!.data, pavadinimas: `${t.aprasas.kito ? 'Pasitikrink' : 'Paskutinė diena'}: ${t.aprasas.pavadinimas}`,
-      aprasymas: `${t.teiginys.teiginys}${pastaba(t)}${t.teiginys.nuoroda ? `\n${t.teiginys.nuoroda}` : ''}`, priminti: t.aprasas.kito ? [0] : [7, 1, 0],
+      aprasymas: `${t.rezultatas!.anksciau ? `Tikroji paskutinė diena yra ${dataZodziais(t.rezultatas!.pradine)}, bet tada įstaigos nedirba. ` : ''}${t.teiginys.teiginys}${pastaba(t)}${t.teiginys.nuoroda ? `\n${t.teiginys.nuoroda}` : ''}`, priminti: t.aprasas.kito ? [0] : [7, 1, 0],
     })),
     ...b.priminimai.map((x) => ({ uid: `${b.id}-${x.id}`, data: x.data, pavadinimas: x.tekstas, aprasymas: p.situacija.pavadinimas, priminti: [0] })),
   ].filter((i) => i.data >= siandien());
 }
 const iKalendoriu = (i: IcsIvykis[], vardas: string) =>
   atsisiusk(new Blob([icsKalendorius(i)], { type: 'text/calendar;charset=utf-8' }), `${vardas}.ics`);
+
+/** Kuri skaičiuoklė tinka šiai bylai. */
+const kuriSkaiciuokle = (b: Byla): 'atleidimas' | 'netesybos' | undefined =>
+  b.situacija === 'atleido' ? (atleidimoDuomenys(b.atsakymai) && 'atleidimas') : b.situacija === 'nesumokejo' && b.atsakymai.padetis === 'isejau' ? 'netesybos' : undefined;
 
 export function PlanoEkranas({ bylosId }: { bylosId: string }) {
   const b = useBusena().bylos.find((x) => x.id === bylosId);
@@ -60,8 +65,8 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
   /** Tolimas terminas (metai banko klaidai ginčyti) prie „skambink dabar“ tik klaidintų, kad laiko yra. */
   const artimiausias = p.terminai.find((t) => t.tipas === 'data' && !t.aprasas.kito && !b.atlikta.includes(`t:${t.aprasas.id}`) && terminoBukle(t.rezultatas!.data, siandien()).liko <= 100);
   const seniausias = p.teiginiai.filter((t) => arSenas(t, siandien())).map((t) => t.data).sort()[0];
-  const yraSkaiciuokle = s.id === 'atleido' && !!atleidimoDuomenys(b.atsakymai);
-  const skyriai: [string, string][] = [['terminai', 'Terminai'], ...(yraSkaiciuokle ? [['skaiciuokle', 'Įspėjimas ir išeitinė'] as [string, string]] : []), ['dokumentai', 'Dokumentai'], ['telefonu', 'Ką sakyti telefonu'], ['klaidos', 'Dažnos klaidos'], ['teisininkas', 'Ar reikia teisininko'], ['saltiniai', 'Šaltiniai']];
+  const skaiciuokle = kuriSkaiciuokle(b);
+  const skyriai: [string, string][] = [['terminai', 'Terminai'], ...(skaiciuokle ? [['skaiciuokle', skaiciuokle === 'atleidimas' ? 'Įspėjimas ir išeitinė' : 'Kiek priklauso už vėlavimą'] as [string, string]] : []), ['dokumentai', 'Dokumentai'], ['telefonu', 'Ką sakyti telefonu'], ['klaidos', 'Dažnos klaidos'], ['teisininkas', 'Ar reikia teisininko'], ['saltiniai', 'Šaltiniai']];
   return (
     <article class="planas">
       <p class="kelrodis">
@@ -121,7 +126,8 @@ export function PlanoEkranas({ bylosId }: { bylosId: string }) {
         </section>
       </div>
 
-      {yraSkaiciuokle && <AtleidimoSkaiciuokle atsakymai={b.atsakymai} />}
+      {skaiciuokle === 'atleidimas' && <AtleidimoSkaiciuokle atsakymai={b.atsakymai} />}
+      {skaiciuokle === 'netesybos' && <NetesybuSkaiciuokle diena={b.atsakymai.diena} />}
 
       <section id="dokumentai" tabIndex={-1} aria-labelledby="d-h">
         <h2 id="d-h">Dokumentai</h2>
@@ -187,7 +193,7 @@ function VeiksmoEilute({ v, b, p }: { v: PlanoVeiksmas; b: Byla; p: Planas }) {
         {v.pastaba && <p class="veiksmo-terminas">{v.pastaba}</p>}
         {i && <KontaktasSpaudai i={i} vardas />}
         {v.kaip && (v.kaip.length > 1 ? <ol>{v.kaip.map((x) => <li key={x}>{x}</li>)}</ol> : <p class="kaip">{v.kaip[0]}</p>)}
-        {v.skaiciuokle && atleidimoDuomenys(b.atsakymai) && <p class="kaip"><a href={`#/byla/${b.id}`} onClick={slink('skaiciuokle')}>Mes jau suskaičiavome: žiūrėk rezultatą</a></p>}
+        {v.skaiciuokle && kuriSkaiciuokle(b) && <p class="kaip"><a href={`#/byla/${b.id}`} onClick={slink('skaiciuokle')}>{kuriSkaiciuokle(b) === 'atleidimas' ? 'Mes jau suskaičiavome: žiūrėk rezultatą' : 'Suskaičiuok, kiek priklauso'}</a></p>}
         {(dok || v.telefonas) && (
           <div class="mygtukai">
             {dok && <a class="mygtukas" href={`#/byla/${b.id}/dok/${dok.id}`}><Ikona v="dokumentas" />Paruošti: {dok.pavadinimas}</a>}
@@ -222,6 +228,7 @@ function TerminoKortele({ t, b }: { t: PlanoTerminas; b: Byla }) {
       <p class="liko">{atlikta ? 'Padaryta' : aprasas.kito && liko === 0 ? 'Tai šiandien' : likoZodziais(liko)}</p>
       {aprasas.kito && <p class="smulku">Tai terminas kitai pusei. Tau reikia tik pasitikrinti.</p>}
       {busenaDabar(teiginys, siandien()) === 'is_istraukos' && <p class="smulku"><strong>Preliminari data.</strong> Pasitikrink įstaigoje ir nelauk paskutinės dienos.</p>}
+      {r.anksciau && <p class="smulku">Tikroji paskutinė diena yra {dataEkranui(r.pradine)}, {dienosPavadinimas(r.pradine)}. Tada įstaigos nedirba, todėl spėk anksčiau.</p>}
       {r.perkelta && <p class="smulku">Terminas baigtųsi {dataEkranui(r.pradine)} ({r.priezastis}), todėl nukėlėme į kitą darbo dieną.</p>}
       {bukle === 'praejo' && !atlikta && <p>{t.abejotina ? aprasas.atsarga!.tekstas : aprasas.praleidus}</p>}
       <p class="smulku">Skaičiuota: {trukmeZodziais(teiginys.terminas!)} nuo {dataEkranui(t.nuo!)}</p>

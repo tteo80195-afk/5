@@ -2,8 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { load } from 'js-yaml';
 import type { ZodType } from 'zod';
-import type { Duomenys, Institucija, Krize, Situacija, Teiginys } from '../src/variklis/tipai.ts';
-import { institucijosSchema, krizesSchema, situacijaSchema, teiginiaiSchema } from './schema.ts';
+import type { Duomenys, Institucija, Kalba, Krize, Situacija, Teiginys } from '../src/variklis/tipai.ts';
+import { institucijosSchema, kalbosSchema, krizesSchema, situacijaSchema, teiginiaiSchema } from './schema.ts';
 
 export const APLANKAS = join(import.meta.dirname, '..', 'duomenys');
 /** Tvarka pirmame ekrane. */
@@ -26,5 +26,6 @@ export function ikelkDuomenis(): Duomenys {
   const situacijos = yaml('situacijos').map((f) => skaityk<Situacija>(f, situacijaSchema));
   situacijos.sort((a, b) => TVARKA.indexOf(a.id) - TVARKA.indexOf(b.id));
   const krizes = skaityk<Krize[]>(join(APLANKAS, 'krize.yaml'), krizesSchema);
-  return { krizes, situacijos, teiginiai, institucijos: Object.fromEntries(inst.map((i) => [i.id, i])) };
+  const kalbos = skaityk<Kalba[]>(join(APLANKAS, 'kalbos.yaml'), kalbosSchema);
+  return { kalbos, krizes, situacijos, teiginiai, institucijos: Object.fromEntries(inst.map((i) => [i.id, i])) };
 }

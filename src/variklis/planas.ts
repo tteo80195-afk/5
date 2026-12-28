@@ -1,7 +1,7 @@
 import type { Atsakymai, Dokumentas, Duomenys, Kada, PlanoBukle, SalyginisTekstas, Situacija, Teiginys, Telefonas, TerminoAprasas, Veiksmas } from './tipai.ts';
 import { pabaiga, tinka } from './medis.ts';
 import { arRodytiData, likoZodziais, skaiciuokTermina, terminoBukle, trukmeZodziais, type TerminoRezultatas } from './terminai.ts';
-import { arData, dataZodziais } from './datos.ts';
+import { ankstesneDarboDiena, arData, dataZodziais } from './datos.ts';
 
 export interface PlanoTerminas {
   aprasas: TerminoAprasas;
@@ -82,7 +82,10 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
     const nuo = aprasas.nuo === 'siandien' ? atsakyta : atsakymai[aprasas.nuo];
     if (!nuo || !arData(nuo)) return { aprasas, teiginys, tipas: 'be_datos' };
     const iki = (x: string) => skaiciuokTermina(x, teiginys.terminas!, !aprasas.neperkelti);
-    const rezultatas = iki(nuo);
+    const tikras = iki(nuo);
+    // Nenukeliamas terminas sekmadienį, o įstaiga nedirba: kviečiame anksčiau, kol ta diena dar neatėjo.
+    const anksciau = aprasas.istaigoje && aprasas.neperkelti ? ankstesneDarboDiena(tikras.data) : tikras.data;
+    const rezultatas = anksciau < tikras.data && liko(anksciau) >= 0 ? { ...tikras, data: anksciau, anksciau: true } : tikras;
     const kitaDiena = aprasas.atsarga && atsakymai[aprasas.atsarga.nuo];
     const abejotina = liko(rezultatas.data) < 0 && !!kitaDiena && arData(kitaDiena) && liko(iki(kitaDiena).data) >= 0;
     return { aprasas, teiginys, tipas: 'data', nuo, rezultatas, abejotina };
@@ -93,7 +96,7 @@ export function sudarykPlana(s: Situacija, isAtsakymu: Atsakymai, d: Duomenys, a
 
   // Plano būsena: nuo jos priklauso antraštė, veiksmų eilė ir tai, ko prašoma dokumente.
   const pagrindinis = p.terminas?.map((id) => terminai.find((t) => t.aprasas.id === id)).find((t) => t);
-  const kitos = p.laukia && tinka(p.laukia.kai, atsakymai, p.id) ? datuoti([p.laukia.terminas])[0] : undefined;
+  const kitos = p.laukia && tinka(p.laukia.kai, atsakymai, p.id) ? datuoti([p.laukia.terminas].flat()).at(-1) : undefined;
   const laukiamaIki = kitos && liko(kitos.rezultatas!.data) >= 0 ? kitos.rezultatas!.data : undefined;
   const bukle = ((): PlanoBukle => {
     if (laukiamaIki) return 'laukia';

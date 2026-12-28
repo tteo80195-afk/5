@@ -194,14 +194,14 @@
     vienetas: darbo_dienos
   pastaba: ESO puslapyje nurodyta iki 5 darbo dienų. Terminas įmonei.
 - id: saskaita-elektra-ziema-sventes
-  teiginys: Per didelius šalčius, savaitgalius ar šventes elektros dėl skolos atjungti negalima.
-  aktas: null
-  straipsnis: null
-  nuoroda: https://e-seimas.lrs.lt/rs/actualedition/f3575c72bb0911ea9a12d0dada3ca61b/EleDyIoxSo/
-  busena: nepatikrinta
+  teiginys: "Jei gauni paramą arba esi pažeidžiamas vartotojas, elektros dėl skolos negali atjungti penktadienį, savaitgalį, per šventes ir prieš jas. Negali ir tada, kai paros vidurkis šaltesnis nei −15 °C arba karštesnis nei +30 °C."
+  aktas: Elektros energetikos įstatymas
+  straipsnis: 52 str. 2 p.
+  nuoroda: https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.106350/asr
+  busena: is_istraukos
   data: *id001
   citata: null
-  pastaba: Tokio draudimo oficialiuose šaltiniuose neradau. Vartotojui nerodyti.
+  pastaba: 'Redakciją nuo 2026-01-01 perskaitė projekto vadovas (DUOMENYS/03). Galioja pažeidžiamiems vartotojams ir patiriantiems energijos nepriteklių. Vėliau 2026 m. įstatymas dar keistas, tų redakcijų nematėme. Ar galioja visiems gyventojams, nepatvirtinome.'
 - id: saskaita-siluma-atjungimas
   teiginys: Šilumos tiekėjas gali sustabdyti tiekimą, jei sąskaita neapmokėta ilgiau kaip 30 dienų po paskutinės mokėjimo dienos.
   aktas: Šilumos ūkio įstatymas

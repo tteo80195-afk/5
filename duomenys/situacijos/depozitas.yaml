@@ -46,6 +46,11 @@ pabaigos:
     skubu: "Kreipkis į vartotojų teisių tarnybą dabar, laikas baigiasi"
     praejo: "Tarnybos laikas galėjo praeiti. Pasitark dėl teismo"
     santrauka: "Jei nuomotojo laikas sumokėti jau baigėsi, kreipkis toliau. Jei nuomojo įmonė, į vartotojų teisių tarnybą. Jei privatus žmogus, į teismą."
+    laukia:
+      terminas: [sumoketi, atsakyti]
+      kai: {priezastis: [tyli]}
+      antraste: "Palauk iki {data}"
+      santrauka: "Nuomotojas dar turi laiko sumokėti arba atsakyti. Dokumentus gali pasiruošti jau dabar."
 veiksmai:
   - id: sutartis
     kada: siandien
@@ -99,6 +104,7 @@ veiksmai:
     kada: siandien
     tekstas: "Paprašyk sąskaitų kopijų. Jei skola tikra, siūlyk ją atimti iš depozito ir grąžinti likutį."
   - id: vvtat
+    palauk: true
     iki: [vvtat]
     kai: {pabaiga: [toliau], nuomotojas: [imone]}
     kada: savaite
@@ -108,6 +114,7 @@ veiksmai:
     kur: vvtat
     teiginiai: [depozitas-vvtat-verslininkas, depozitas-vvtat-pirmiausia-14d, pardavejas-vvtat-nemokamai]
   - id: isakymas
+    palauk: true
     kai: {pabaiga: [toliau]}
     kada: savaite
     tekstas: "Pasiruošk prašyti teismo įsakymo. Tai pigesnis ir greitesnis kelias, dažniausiai be posėdžio."
@@ -140,6 +147,7 @@ veiksmai:
     tekstas: "Sumokėk visas sąskaitas iki išsikraustymo dienos ir pasilik kvitus."
 terminai:
   - {id: sumoketi, kito: true, kai: {pabaiga: [toliau]}, pavadinimas: Nuomotojas turi sumokėti, nuo: reikalavimo_data, teiginys: depozitas-7d, praleidus: "Jei sutartyje kito termino nėra, nuomotojas jau vėluoja. Gali kreiptis toliau."}
+  - {id: atsakyti, kito: true, kai: {pabaiga: [toliau], nuomotojas: [imone], priezastis: [tyli]}, pavadinimas: Įmonė turi atsakyti, nuo: reikalavimo_data, teiginys: pardavejas-atsakymas-14d, praleidus: "Jei neatsakė, jau gali kreiptis į tarnybą."}
   - {id: vvtat, kai: {pabaiga: [toliau], nuomotojas: [imone]}, pavadinimas: Kreiptis į vartotojų teisių tarnybą, nuo: reikalavimo_data, teiginys: pardavejas-vvtat-1m, praleidus: "Tarnyba gali prašymo nebepriimti. Pasitark su teisininku dėl teismo."}
 dokumentai:
   - id: reikalavimas

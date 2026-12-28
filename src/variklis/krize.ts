@@ -1,4 +1,4 @@
-import type { Krize } from './tipai.ts';
+import type { Kalba, Krize } from './tipai.ts';
 import { atstumas, paprastink } from './paieska.ts';
 
 /** Žodis prasideda ieškoma šaknimi; ilgose šaknyse leidžiama viena klaida. */
@@ -37,9 +37,34 @@ function smurtas(t: string, zodziai: string[]): boolean {
   return /\b(neisleidzia is namu|uzrakin\w* namuose|kelia (pries mane )?ranka|(dauzo|spardo|stumdo) mane|mane (dauzo|spardo|stumdo))\b/.test(t);
 }
 
+type KalbosId = Kalba['id'];
+const SAVAS_RU = '(?:муж|жена|отец|отчим|мать|мама|папа|парень|партнер|сын|брат|он|она)', SAVAS_UK = '(?:чоловік|дружина|батько|вітчим|мати|мама|тато|хлопець|партнер|син|брат|він|вона)';
+const SAVAS_PL = '(?:maz|zona|ojciec|ojczym|matka|chlopak|partner\\w*|syn|brat|on|ona)', SAVAS_EN = '(?:husband|wife|father|stepfather|mother|boyfriend|girlfriend|partner|son|brother|dad|he|she)';
+/** Kitomis kalbomis atpažįstame aiškiausias frazes. Tekstas jau supaprastintas: „й“ virsta „и“, „ї“ – „і“, „ё“ – „е“. */
+const KITOS_KALBOS: [KalbosId, Krize['id'], RegExp][] = [
+  ['ru', 'netektis', /покончил[аи]? (жизнь|с собо)|повесил(ся|ась)/],
+  ['uk', 'netektis', /покінчи(в|ла|ли) (життя|з собо)|повіси(вся|лася)/],
+  ['pl', 'netektis', /popelnil[ai]? samoboj|powiesil[ai]? sie/],
+  ['en', 'netektis', /(committed|died by) suicide|(killed|hanged) (himself|herself)/],
+  ['ru', 'gyvybe', /не (хочу|могу|хочется)( больше)? жить(?! (в|с|у|тут|здесь|рядом|на) ?)|жить( больше)? не (хочу|хочется)|покончить (жизнь|с собо)|хочу умереть|суицид|самоубииств|убить себя|повеситься|нет смысла жить|режу себя/],
+  ['uk', 'gyvybe', /не (хочу|можу)( більше)? жити(?! (в|у|з|тут|поруч|на) ?)|жити( більше)? не хочу|покінчити (життя|з собо)|хочу померти|самогубств|суіцид|вбити себе|повіситися|нема[єе]? сенсу жити|ріжу себе/],
+  ['pl', 'gyvybe', /nie chce( juz| mi sie)*( juz)? zyc(?! (w|z|tu|tutaj|obok|na) ?)|chce umrzec|chce sie zabic|samoboj|odebrac sobie zycie|nie mam po co zyc|tne sie/],
+  ['en', 'gyvybe', /kill(ing)? myself|(want|wanna|going) (to )?die\b|end my (own )?life|(dont|don t|do not) want to (live|be alive)(?! (in|with|here|there|next|near|at) ?)|no reason to live|(hurt|harm|cut)(ing|ting)? myself/],
+  ['ru', 'smurtas', new RegExp(`(^| )${SAVAS_RU} (?:меня |нас |детеи )?(?:бьет|избил|избивает|избила|душит|ударил|угрожает)|(?:бьет|бьют|избил|избивает|насилует|изнасиловал)[аи]? меня|меня (?:бьет|бьют|избил|избивает|насилует|изнасиловал)|домашнее насилие|изнасилов`)],
+  ['uk', 'smurtas', new RegExp(`(^| )${SAVAS_UK} (?:мене |нас |дітеи )?(?:б є|бє|побив|побила|душить|вдарив|погрожує)|мене (?:б є|бє|б ють|бють|побив|побили|зґвалтував)|домашнє насильство|домашне насильство|зґвалтув`)],
+  ['pl', 'smurtas', new RegExp(`(^| )${SAVAS_PL} (?:mnie |nas |dzieci )?(?:bije|pobil|pobila|dusi|uderzyl|grozi)|(?:bije|pobil|zgwalcil)[aio]? mnie|przemoc domow|przemoc w domu|zgwalc`)],
+  ['en', 'smurtas', new RegExp(`(^| )${SAVAS_EN} (?:is |keeps )?(?:beat|beats|beating|hit|hits|hitting|chokes?|choking|threatens?|threatening|abuses?|abusing) (?:me|us|the kids|my (?:kids|children|son|daughter|mother|mum|mom))|domestic (?:violence|abuse)|raped`)],
+];
+
+const kitaKalba = (t: string) => KITOS_KALBOS.find(([, , r]) => r.test(t));
+/** Kalba, kuria žmogus parašė apie pavojų; lietuviškai – undefined. */
+export const krizesKalba = (uzklausa: string): KalbosId | undefined => kitaKalba(paprastink(uzklausa))?.[0];
+
 /** Tema, kurią reikia rodyti vietoj paieškos rezultatų. Tekstas niekur nesaugomas ir nesiunčiamas. */
 export function atpazinkKrize(uzklausa: string): Krize['id'] | undefined {
   const t = paprastink(uzklausa), zodziai = t.split(' ');
+  const kita = kitaKalba(t);
+  if (kita) return kita[1];
   // Kažkas jau mirė: žmogui reikia ir užuojautos, ir plano.
   if (/\bnusizud(e|ziusi\w*|zius\w*)\b/.test(t) && !/\b(noriu|galiu|bandau|bandz|bande)/.test(t)) return 'netektis';
   if (gyvybe(t, zodziai)) return 'gyvybe';

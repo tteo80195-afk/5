@@ -87,6 +87,12 @@ export function artimiausiaDarboDiena(data: string): string {
   return d;
 }
 
+export function ankstesneDarboDiena(data: string): string {
+  let d = data;
+  while (!arDarboDiena(d)) d = pridekDienu(d, -1);
+  return d;
+}
+
 /** Skaičiuojama nuo kitos dienos: 1 darbo diena nuo penktadienio = pirmadienis. */
 export function pridekDarboDienu(data: string, n: number): string {
   let d = data;

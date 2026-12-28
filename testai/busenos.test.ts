@@ -188,3 +188,77 @@ describe('U12: būsenos', () => {
     for (const t of Object.values(duomenys.teiginiai)) expect(t.nuoroda ?? '', t.id).not.toMatch(/temidy|infolex|lrvalstybe/);
   });
 });
+
+describe('U14: sukčiai ir Europos Sąjungos teismo byla C-70/25', () => {
+  const visiDok = (p: Planas) => p.dokumentai.map((x) => dok(p, x.id).tekstas).join('\n');
+  it('nepatvirtintas mokėjimas: byla yra ir skunde bankui, ir Lietuvos bankui', () => {
+    const p = plan('sukciai', { kas: 'ne_as', kada_ne_as: '2026-12-20', bankas_ne_as: 'atsisake', skundo_data: '2026-12-21' });
+    for (const id of ['pretenzija-bankui', 'kreipimasis-lb']) expect(dok(p, id).tekstas, id).toContain('C-70/25');
+    expect(dok(p, 'pretenzija-bankui').tekstas).toContain('ne vėliau kaip iki kitos darbo dienos pabaigos');
+  });
+  it('pats pervedė: bylos niekur nėra', () => {
+    for (const a of [{ bankas_pats: 'atsisake', skundo_data: '2026-12-21' }, { bankas_pats: 'nesikreipiau' }] as Record<string, string>[]) {
+      const p = plan('sukciai', { kas: 'pats', kada_pats: '2026-12-20', ...a });
+      expect(visiDok(p)).not.toContain('C-70/25');
+      expect(p.teiginiai.map((t) => t.id)).not.toContain('sukciai-teismas-c70');
+    }
+  });
+});
+
+it('U15: panaikintos palikimo taisyklės duomenyse nebėra', () => {
+  for (const t of Object.values(duomenys.teiginiai)) {
+    expect(`${t.straipsnis}`, t.id).not.toMatch(/5\.50 str\. 4 d/);
+    expect(t.teiginys, t.id).not.toContain('kai tau atsirado teisė paveldėti');
+  }
+  expect(JSON.stringify(duomenys.situacijos.find((s) => s.id === 'mirtis'))).not.toContain('kiti atsisakė');
+});
+
+describe('U16: apsaugotos dienos', () => {
+  it.each([['atjungs', 'parama'], ['atjunge', 'parama_a']])('%s: straipsnis rašte tik gaunant paramą', (beda, kl) => {
+    const p = (x: string) => plan('saskaita', { beda, ispejimo_data: '2026-12-20', [kl]: x });
+    expect(dok(p('taip'), 'dalimis').tekstas).toContain('Elektros energetikos įstatymo 52 straipsnio 2 punktas');
+    expect(dok(p('ne'), 'dalimis').tekstas).not.toContain('Elektros energetikos');
+    expect(p('ne').teiginiai.map((t) => t.id)).not.toContain('saskaita-elektra-ziema-sventes');
+  });
+});
+
+describe('U17: bauda', () => {
+  it('vairavo kitas: 30 kalendorinių dienų nuo išsiuntimo ir paruoštas pranešimas', () => {
+    const p = plan('bauda', { kas: 'valstybe', ka_gavai: 'protokolas', kaip_gavai: 'atsiunte', protokolo_data: '2026-12-01', kodel_protokolas: 'ne_as' });
+    expect(p.terminai.map((t) => [t.aprasas.id, t.rezultatas?.data])).toEqual([['vairavo-kitas', '2026-12-31']]);
+    expect(p.veiksmai.siandien.find((v) => v.id === 'vairavo-kitas')!.dokumentas).toBe('vairavo-kitas');
+    expect(p.dokumentai.find((d) => d.id === 'vairavo-kitas')!.laukai.filter((l) => l.nesaugoti).map((l) => l.id)).toEqual(['vairuotojas', 'vairuotojo_kodas', 'vairuotojo_adresas', 'pazymejimas']);
+  });
+  it('skunde yra visi privalomi dalykai ir nėra klaidingo 621 straipsnio', () => {
+    const p = plan('bauda', { kas: 'valstybe', ka_gavai: 'nutarimas', nutarimo_data: '2026-12-20', kodel_nutarimas: 'klaida' });
+    const { d, tekstas } = dok(p, 'skundas', { teismas: 'Vilniaus miesto apylinkės teismas', istaiga: 'Kelių policija', numeris: '12345678901', data: '2026-12-20' });
+    for (const x of ['Vilniaus miesto apylinkės teismas', 'Per: Kelių policija', 'ROIK 12345678901', 'Panaikinti nutarimą ir nutraukti bylą.']) expect(tekstas).toContain(x);
+    expect(tekstas).not.toMatch(/62[1-4] str/);
+    expect(trukstami(d, {}).map((l) => l.id)).toContain('numeris');
+    expect(duomenys.teiginiai['bauda-skundas-20d']!.straipsnis).toBe('623 str.');
+  });
+});
+
+describe('U18: nenukeliama diena, kai įstaiga nedirba', () => {
+  const t = (mirties_data: string, dabar = DABAR) => plan('mirtis', { kada: 'anksciau', mirties_data, rupestis: 'palikimas', skolos: 'ne' }, dabar).terminai.find((x) => x.aprasas.id === 'palikimas')!.rezultatas!;
+  it('sekmadienis: kviečiame penktadienį, tikra data lieka', () => expect(t('2026-12-14')).toMatchObject({ data: '2027-03-12', pradine: '2027-03-14', anksciau: true }));
+  it('trečiadienis: be pakeitimo', () => { expect(t('2026-12-24').data).toBe('2027-03-24'); expect(t('2026-12-24').anksciau).toBeUndefined(); });
+  it('penktadienis jau praėjo, bet terminas dar ne: rodome tikrą datą', () => expect(t('2026-12-14', '2027-03-13').data).toBe('2027-03-14'));
+});
+
+describe('laukimas ir kitose situacijose', () => {
+  it('aikštelė, sąskaita ir depozitas: tylint laukiame, atsisakius ne', () => {
+    const poros = [
+      ['bauda', { kas: 'privati', aiksteles_data: '2026-12-20' }, 'rasei_aikstelei', '2027 m. sausio 4 d.'],
+      ['saskaita', { beda: 'klaida', uz_ka: 'elektra', rasei_data: '2026-12-10' }, 'ar_rasei', '2027 m. sausio 11 d.'],
+    ] as const;
+    for (const [s, a, kl, data] of poros) {
+      expect(plan(s, { ...a, [kl]: 'tyli' }).antraste).toBe(`Palauk atsakymo iki ${data}`);
+      expect(plan(s, { ...a, [kl]: 'atsisake' }).bukle).not.toBe('laukia');
+    }
+    const dep = (nuomotojas: string, priezastis: string) => plan('depozitas', { issikraustei: 'taip', nuomotojas, priezastis, rasei: 'taip', reikalavimo_data: '2026-12-24' });
+    expect(dep('zmogus', 'tyli').antraste).toBe('Palauk iki 2026 m. gruodžio 31 d.');
+    expect(dep('imone', 'tyli').antraste).toBe('Palauk iki 2027 m. sausio 7 d.');
+    expect(dep('imone', 'zala').bukle).not.toBe('laukia');
+  });
+});

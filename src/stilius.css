@@ -110,6 +110,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .skaiciai > div { padding: 1.1rem 1.25rem; background: var(--plotas); border-radius: var(--kampas); }
 .skaiciai .blogai { background: var(--raudona-svelni); }
 .skaiciai h3 { margin-top: 0; }
+.skaiciai input + label { display: block; margin-top: 1rem; }
 .skaiciai .isvada { font-size: 1.25rem; font-weight: 700; margin: .4rem 0; }
 .skaiciai .isvada:empty { display: none; }
 .veiksmo-terminas { margin: 0 0 .5rem; padding: .35rem .75rem; background: var(--geltona); color: var(--ant-geltonos); border-radius: var(--kampas); font-weight: 700; }

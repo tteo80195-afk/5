@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { atleidimoDuomenys, skaiciuokAtleidima, type Atleidimas } from '../src/variklis/atleidimas.ts';
+import { skaiciuokNetesybas } from '../src/variklis/netesybos.ts';
 
 /** Atsakymai suskaičiuoti ranka pagal kalendorių. */
 const b = (x: Partial<Atleidimas>) => {
@@ -28,4 +29,17 @@ it('apsaugos iš atsakymų: kelios grupės, ilgiausia laimi', () => {
   expect(atleidimoDuomenys({ ...a, apsauga: 'nestumas,vaikas14,sergu' })?.kartai).toBe(3);
   expect(atleidimoDuomenys({ ...a, apsauga: 'ne' })).toMatchObject({ kartai: 1, pradzia: undefined });
   expect(atleidimoDuomenys({ ...a, apsauga: 'ne', kaip: 'kalte' })).toBeUndefined();
+});
+
+describe('netesybos (147 str. 2 d.)', () => {
+  const n = (vdu: number, skola: number, turejo: string, iki: string) => { const r = skaiciuokNetesybas({ vdu, skola, turejo, iki }); return [r.suma, r.menesiai, r.dienos, r.riba]; };
+  it('skola lygi atlyginimui, 7 mėnesiai', () => expect(n(2000, 2000, '2026-06-10', '2027-01-10')).toEqual([14000, 7, 0, false]));
+  it('skola mažesnė už atlyginimą: skaičiuojama nuo skolos', () => expect(n(2000, 500, '2026-10-28', '2026-12-28')).toEqual([1000, 2, 0, false]));
+  it('skola didesnė už atlyginimą: vis tiek nuo atlyginimo', () => expect(n(2000, 5000, '2026-10-28', '2026-12-28')[0]).toBe(4000));
+  it('atsiskaityti turėjo gegužę: ne daugiau kaip 6 mėnesiai', () => expect(n(2000, 2000, '2026-05-31', '2027-01-31')).toEqual([12000, 8, 0, true]));
+  it('ribos kraštas: birželio 6 d. riba yra, 7 d. nebėra', () => {
+    expect(n(1000, 1000, '2026-06-06', '2027-01-06').slice(0, 1)).toEqual([6000]);
+    expect(n(1000, 1000, '2026-06-07', '2027-01-07').slice(0, 1)).toEqual([7000]);
+  });
+  it('nepilnas mėnuo proporcingai: 14 iš 28 vasario dienų', () => expect(n(1000, 1000, '2027-02-01', '2027-02-15')).toEqual([500, 0, 14, false]));
 });

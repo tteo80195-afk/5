@@ -74,7 +74,7 @@ export interface Pabaiga {
   praejo?: string;
   abejotina?: string;
   /** Kol nepraėjo kitos pusės terminas, pirmiausia reikia palaukti. `{data}` – paskutinė jos diena. */
-  laukia?: { terminas: string; kai?: Salyga; antraste: string; santrauka: string };
+  laukia?: { terminas: string | string[]; kai?: Salyga; antraste: string; santrauka: string };
 }
 
 export type Kada = 'dabar' | 'siandien' | 'savaite' | 'veliau';
@@ -112,6 +112,8 @@ export interface TerminoAprasas {
   atsarga?: { nuo: string; tekstas: string };
   /** Teisės normos terminas, kuriam netaikomas perkėlimas į darbo dieną. */
   neperkelti?: boolean;
+  /** Darbas atliekamas įstaigoje: jei nenukeliama diena nedarbo, rodoma ankstesnė darbo diena. */
+  istaigoje?: boolean;
   /** Terminas kitai pusei (pvz., pardavėjui atsakyti): žmogus tik laukia ir pasitikrina. */
   kito?: boolean;
 }
@@ -126,6 +128,8 @@ export interface Laukas {
   kai?: Salyga;
   /** Jautrus laukas (asmens kodas): į įrenginio atmintį nerašomas. */
   nesaugoti?: boolean;
+  /** Lauką rodyti prie žmogaus duomenų, ne prie įvykio. */
+  apie_tave?: boolean;
   /** Datos klausimo id, iš kurio paimti pradinę reikšmę. */
   is?: string;
   variantai?: { id: string; tekstas: string }[];
@@ -203,7 +207,18 @@ export interface Krize {
   kontaktai: { vardas: string; tel: string; rodyti: string; kada: string; teiginys: string }[];
 }
 
+/** Paieška kita kalba: rašantis lietuviškai nemokantis žmogus vis tiek randa savo situaciją. */
+export interface Kalba {
+  id: 'ru' | 'uk' | 'pl' | 'en';
+  rasta: string;
+  eilute: string;
+  krize: string;
+  /** Situacijos id → frazės; pirmoji rodoma kaip pavadinimas. */
+  situacijos: Record<string, string[]>;
+}
+
 export interface Duomenys {
+  kalbos: Kalba[];
   krizes: Krize[];
   situacijos: Situacija[];
   teiginiai: Record<string, Teiginys>;

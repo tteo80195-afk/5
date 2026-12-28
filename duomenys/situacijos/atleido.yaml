@@ -326,7 +326,7 @@ dokumentai:
     siuntejo_vaidmuo: Ieškovas (-ė)
     butini: [telefonas]
     laukai:
-      - {id: asmens_kodas, nesaugoti: true, etikete: Tavo asmens kodas, pvz: "00000000000", pagalba: "Komisijai jis būtinas. Šioje programoje jo neišsaugome: uždarius langą jis dings. Gali palikti tuščią ir įrašyti ranka. Jei kodo neturi, rašyk gimimo datą."}
+      - {id: asmens_kodas, nesaugoti: true, apie_tave: true, etikete: Tavo asmens kodas, pvz: "00000000000", pagalba: "Komisijai jis būtinas. Šioje programoje jo neišsaugome: uždarius langą jis dings. Gali palikti tuščią ir įrašyti ranka. Jei kodo neturi, rašyk gimimo datą."}
       - {id: darbdavys, etikete: Darbdavio pavadinimas, pvz: "UAB „Pavyzdys“"}
       - {id: darbdavio_adresas, etikete: Darbdavio adresas, pvz: "Gatvės g. 1, Miestas", pagalba: Rasi darbo sutartyje.}
       - {id: darbdavio_kodas, etikete: Įmonės kodas, pvz: "000000000", pagalba: "Rasi darbo sutartyje, svetainėje rekvizitai.lt arba Registrų centro puslapyje."}

@@ -1,0 +1,69 @@
+# Paieška kitomis kalbomis. Pirma frazė rodoma kaip situacijos pavadinimas ta kalba, visos kartu – paieškos žodžiai.
+- id: ru
+  rasta: "Найдено: {n}. Выберите самое похожее."
+  eilute: "Вопросы, планы и документы на литовском языке. На каком языке вам ответит инспекция труда (VDI) или бесплатная юридическая помощь, спросите по телефону."
+  krize: "Если жизни угрожает опасность, звоните 112. Ниже номера, по которым можно поговорить."
+  situacijos:
+    atleido: [Меня уволили с работы, увольняют, увольнение, сократили, сокращение на работе, потерял работу, незаконно уволили, начальник выгоняет с работы]
+    nesumokejo: [Работодатель не заплатил зарплату, не платят зарплату, задерживают зарплату, долг по зарплате, работал без договора, нелегально работал, начальник не платит, не заплатили за работу]
+    pardavejas: [Продавец не возвращает деньги, вернуть товар, магазин не возвращает деньги, товар сломался, посылка не пришла, купил в интернете, возврат денег, бракованный товар]
+    bauda: [Получил штраф и не согласен, штраф, оштрафовали, штраф за скорость, штраф за парковку, обжаловать штраф, штраф полиции, протокол]
+    depozitas: [Хозяин квартиры не возвращает залог, залог за квартиру, депозит, аренда квартиры, съехал с квартиры, не отдает залог, арендодатель]
+    kaimynas: [Сосед шумит или затопил, соседи шумят, шум ночью, громкая музыка, затопили соседи, залил сосед, потоп сверху]
+    eismo-ivykis: [Попал в аварию, дтп, авария на дороге, столкновение машин, разбил машину, виновник скрылся, страховая не платит]
+    mirtis: [Умер близкий человек, умерла мама, умер отец, умер муж, похороны, наследство, пособие на похороны, свидетельство о смерти]
+    gime: [Родился ребенок, рождение ребенка, пособие на ребенка, зарегистрировать ребенка, декрет, беременность, новорожденный]
+    sukciai: [Меня обманули мошенники, мошенники, украли деньги с карты, обман в интернете, перевел деньги мошенникам, списали деньги, взломали банк]
+    saskaita: [Большой счет за отопление или электричество, счет за отопление, счет за электричество, отключили свет, отключат электричество, нечем платить за коммунальные, компенсация за отопление]
+    antstolis: [Судебный пристав или долг, пристав, арестовали счет, долги, взыскание долга, коллекторы, списывают с зарплаты, банкротство человека]
+- id: uk
+  rasta: "Знайдено: {n}. Виберіть найближче."
+  eilute: "Запитання, плани й документи литовською мовою. Якою мовою вам відповість інспекція праці (VDI) або безоплатна юридична допомога, запитайте телефоном."
+  krize: "Якщо життю загрожує небезпека, дзвоніть 112. Нижче номери, за якими можна поговорити."
+  situacijos:
+    atleido: [Мене звільнили з роботи, звільняють, звільнення, скоротили, скорочення на роботі, втратив роботу, незаконно звільнили]
+    nesumokejo: [Роботодавець не заплатив зарплату, не платять зарплату, затримують зарплату, борг із зарплати, працював без договору, не заплатили за роботу]
+    pardavejas: [Продавець не повертає гроші, повернути товар, магазин не повертає гроші, товар зламався, посилка не прийшла, купив в інтернеті, повернення грошей]
+    bauda: [Отримав штраф і не згоден, штраф, оштрафували, штраф за швидкість, штраф за паркування, оскаржити штраф, штраф поліції, протокол]
+    depozitas: [Власник квартири не повертає заставу, застава за квартиру, депозит, оренда квартири, виїхав з квартири, не віддає заставу, орендодавець]
+    kaimynas: [Сусід шумить або затопив, сусіди шумлять, шум вночі, гучна музика, затопили сусіди, залив сусід, потоп згори]
+    eismo-ivykis: [Потрапив в аварію, дтп, аварія на дорозі, зіткнення машин, розбив машину, винуватець втік, страхова не платить]
+    mirtis: [Померла близька людина, померла мама, помер батько, помер чоловік, похорон, спадщина, допомога на поховання, свідоцтво про смерть]
+    gime: [Народилася дитина, народження дитини, допомога на дитину, зареєструвати дитину, декрет, вагітність, новонароджений]
+    sukciai: [Мене обманули шахраї, шахраї, вкрали гроші з картки, обман в інтернеті, переказав гроші шахраям, списали гроші, зламали банк]
+    saskaita: [Великий рахунок за опалення або електрику, рахунок за опалення, рахунок за світло, відключили світло, відключать електрику, нема чим платити за комунальні, компенсація за опалення]
+    antstolis: [Судовий виконавець або борг, виконавець, арештували рахунок, борги, стягнення боргу, колектори, вираховують із зарплати]
+- id: pl
+  rasta: "Znaleziono: {n}. Wybierz najbliższe."
+  eilute: "Pytania, plany i dokumenty są po litewsku. W jakim języku odpowie inspekcja pracy (VDI) albo bezpłatna pomoc prawna, zapytaj przez telefon."
+  krize: "Jeśli życie jest zagrożone, dzwoń pod 112. Poniżej są numery, pod którymi można porozmawiać."
+  situacijos:
+    atleido: [Zwolnili mnie z pracy, zwolnienie z pracy, wypowiedzenie, zostałem zwolniony, straciłem pracę, zwalniają mnie, szef wyrzucił mnie z pracy]
+    nesumokejo: [Pracodawca nie zapłacił wypłaty, nie płacą pensji, opóźniona wypłata, zaległe wynagrodzenie, praca bez umowy, nie zapłacili za pracę, praca na czarno]
+    pardavejas: [Sprzedawca nie oddaje pieniędzy, zwrot towaru, sklep nie zwraca pieniędzy, reklamacja, zepsuty towar, paczka nie przyszła, zakupy przez internet]
+    bauda: [Dostałem mandat i się nie zgadzam, mandat, mandat za prędkość, mandat za parkowanie, odwołanie od mandatu, kara od policji, fotoradar]
+    depozitas: [Właściciel mieszkania nie oddaje kaucji, kaucja, zwrot kaucji, wynajem mieszkania, wyprowadziłem się, wynajmujący]
+    kaimynas: [Sąsiad hałasuje albo zalał mieszkanie, hałas w nocy, głośna muzyka, sąsiedzi hałasują, zalanie mieszkania, sąsiad zalał]
+    eismo-ivykis: [Miałem wypadek samochodowy, wypadek, stłuczka, kolizja, rozbity samochód, sprawca uciekł, ubezpieczyciel nie płaci]
+    mirtis: [Zmarł ktoś bliski, zmarła mama, zmarł ojciec, zmarł mąż, pogrzeb, spadek, zasiłek pogrzebowy, akt zgonu]
+    gime: [Urodziło się dziecko, urodzenie dziecka, zasiłek na dziecko, zarejestrować dziecko, urlop macierzyński, ciąża, noworodek]
+    sukciai: [Oszukali mnie w internecie, oszust, oszustwo, ukradli pieniądze z karty, przelałem pieniądze oszustom, włamanie na konto, wyłudzenie]
+    saskaita: [Za wysoki rachunek za ogrzewanie lub prąd, rachunek za prąd, rachunek za ogrzewanie, odcięli prąd, odetną prąd, nie mam na rachunki, dopłata do ogrzewania]
+    antstolis: [Komornik albo dług, komornik, zajęcie konta, długi, windykacja, egzekucja długu, potrącenia z pensji, upadłość konsumencka]
+- id: en
+  rasta: "Found: {n}. Choose the closest one."
+  eilute: "The questions, plans and documents are in Lithuanian. Ask by phone which languages the labour inspectorate (VDI) or free legal aid can answer in."
+  krize: "If someone's life is in danger, call 112. Below are numbers you can call to talk."
+  situacijos:
+    atleido: [I was fired from my job, fired, dismissed from work, laid off, lost my job, redundancy, unfair dismissal, my boss fired me]
+    nesumokejo: [My employer has not paid me, unpaid wages, salary not paid, late salary, employer owes me money, worked without contract, unpaid work]
+    pardavejas: [The seller will not refund me, refund, return an item, shop refuses refund, broken product, parcel not delivered, bought online, faulty product]
+    bauda: [I got a fine and disagree, fine, speeding ticket, parking ticket, parking fine, appeal a fine, police fine]
+    depozitas: [The landlord will not return my deposit, rental deposit, landlord keeps deposit, moved out of flat, rent apartment, security deposit]
+    kaimynas: [My neighbour is noisy or flooded my flat, noisy neighbours, neighbor noise, loud music at night, water leak from upstairs, flooded my apartment]
+    eismo-ivykis: [I had a car accident, car crash, traffic accident, hit and run, damaged car, driver ran away, insurance will not pay]
+    mirtis: [Someone close to me died, my mother died, my father died, husband died, funeral, inheritance, funeral benefit, death certificate]
+    gime: [A baby was born, newborn, register a baby, child benefit, maternity leave, birth registration, pregnant]
+    sukciai: [I was scammed online, scam, scammed, money stolen from my card, fraud, sent money to a scammer, hacked bank account, phishing]
+    saskaita: [My heating or electricity bill is too high, heating bill, electricity bill, power cut off, cannot pay bills, heating compensation, energy bill]
+    antstolis: [A bailiff or a debt, bailiff, debt, frozen bank account, debt collector, account seized, wage deduction, personal bankruptcy]

@@ -7,6 +7,8 @@ export interface TerminoRezultatas {
   /** Data prieš perkeliant iš nedarbo dienos. */
   pradine: string;
   perkelta: boolean;
+  /** Rodoma ankstesnė darbo diena, nes tikroji (`pradine`) – nedarbo, o terminas nenukeliamas. */
+  anksciau?: boolean;
   /** Kodėl perkelta: šventės pavadinimas arba „savaitgalis“. */
   priezastis?: string;
 }

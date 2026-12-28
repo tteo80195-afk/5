@@ -50,14 +50,14 @@
   citata: gali tekti dėl neautorizuotų mokėjimo operacijų atsiradę nuostoliai iki 50 Eur
   pastaba: Riba negalioja, jei žmogus veikė tyčia ar buvo labai neatsargus. Iš Lietuvos banko sprendimų ir vartotojų puslapio. Naujausia įstatymo redakcija galioja nuo 2026-07-02 (XV-858, pagal e-TAR keitė tik 76, 80 str. ir priedą); viso teksto neatsidariau.
 - id: sukciai-didelis-neatsargumas
-  teiginys: Jei žmogus buvo labai neatsargus (pvz., pats atidavė PIN kodus), visi nuostoliai gali tekti jam. Tai turi įrodyti bankas, ir kiekvienas atvejis vertinamas atskirai.
+  teiginys: 'Jei buvai labai neatsargus (pvz., pats atidavei PIN kodus), nuostoliai galiausiai gali tekti tau. Tai turi įrodyti bankas, ir kiekvienas atvejis vertinamas atskirai.'
   aktas: Mokėjimų įstatymas
-  straipsnis: 39 str. 3 d., 37 str. 3 d.
+  straipsnis: 39 str. 3 d.
   nuoroda: https://www.lb.lt/lt/frd-gincai-su-vartotojais/view_dispute?id=6334
   busena: is_istraukos
   data: *id001
   citata: pareiga įrodyti mokėtojo sukčiavimą arba didelį neatsargumą tenka mokėtojo mokėjimo paslaugų teikėjui
-  pastaba: Yra Lietuvos banko sprendimų ir žmonių, ir bankų naudai. Nerašyti, kad PIN įvedimas savaime reiškia pralaimėjimą.
+  pastaba: 'Yra Lietuvos banko sprendimų ir žmonių, ir bankų naudai. Nuo 2026-10-15 bankas dėl to negali atsisakyti grąžinti pinigų iškart (žr. bylą C-70/25).'
 - id: sukciai-pin-nereiskia-sutikimo
   teiginys: Net jei buvo panaudoti tavo „Smart-ID“ kodai, mokėjimas gali būti pripažintas neautorizuotu, jei tu jam nedavei sutikimo.
   aktas: Mokėjimų įstatymas
@@ -271,3 +271,12 @@
   data: *id001
   citata: null
   pastaba: Senajame sb.lt puslapyje dar nurodytas 1813.
+- id: sukciai-teismas-c70
+  teiginys: Bankas negali atsisakyti grąžinti nepatvirtinto mokėjimo vien todėl, kad buvai labai neatsargus. Pirma jis turi grąžinti pinigus, o dėl neatsargumo ginčytis vėliau.
+  aktas: Europos Sąjungos Teisingumo Teismo 2026 m. spalio 15 d. sprendimas byloje C-70/25
+  straipsnis: null
+  nuoroda: https://www.dlapiper.com/en/insights/publications/2026/10/the-duty-to-immediately-refund-unauthorised-payment-transactions
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: null
+  pastaba: Projekto vadovas perskaitė teisės firmos santrauką, paties sprendimo neskaitėme. Bankas gali palaukti tik tada, jei pagrįstai įtaria tavo sukčiavimą ir apie tai raštu praneša priežiūros įstaigai. Netaikoma, kai pavedimą patvirtini pats.
