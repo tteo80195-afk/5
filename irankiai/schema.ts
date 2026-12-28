@@ -64,7 +64,7 @@ export const situacijaSchema = z.strictObject({
     slepti: salyga.optional(), gavejas: z.array(z.union([tekstas, z.strictObject({ kai: salyga, tekstas })])).min(1), antraste: tekstas, paantraste: tekstas,
     pastraipos: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), skyrius: tekstas.optional(), tekstas: tekstas.optional(),
       sarasas: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), tekstas })])).optional() })])).min(2),
-    priedai: z.array(z.union([tekstas, z.strictObject({ kai: salyga, tekstas })])).optional(), kaip_pateikti: z.array(tekstas).min(1),
+    priedai: z.array(z.union([tekstas, z.strictObject({ kai: salyga.optional(), jei: id.optional(), tekstas })])).optional(), kaip_pateikti: z.array(tekstas).min(1),
   })),
   telefonai: z.array(z.strictObject({ id, kai: salyga.optional(), kam: id, tikslas: tekstas, sakyk: z.array(tekstas).min(1), klausk: z.array(tekstas).min(1), uzsirasyk: z.array(tekstas).min(1) })),
   klaidos: z.array(salyginis).min(3), teisininkas: z.array(salyginis).min(1),
