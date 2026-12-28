@@ -4,7 +4,7 @@ import duomenys from 'virtual:duomenys';
 import type { Busena, Institucija, Teiginys } from '../variklis/tipai.ts';
 import { dataZodziais, siandien } from '../variklis/datos.ts';
 import { arDirba, vilniausMinutes } from '../variklis/darbolaikas.ts';
-import { arSenas, busenaDabar, terminoBukle } from '../variklis/terminai.ts';
+import { arSenas, busenaDabar, nebegalioja, terminoBukle } from '../variklis/terminai.ts';
 import type { Planas } from '../variklis/planas.ts';
 import type { Byla } from '../saugykla.ts';
 import { Ikona } from './ikonos.tsx';
@@ -46,7 +46,7 @@ export const TeiginioTekstas = ({ t }: { t: Teiginys }) => (
     <p class="smulku">
       {t.nuoroda ? <Isorine href={t.nuoroda}>{[t.aktas, t.straipsnis].filter(Boolean).join(', ') || 'Oficialus puslapis'}</Isorine> : [t.aktas, t.straipsnis].filter(Boolean).join(', ')}
       {' '}<Zyma b={busenaDabar(t, siandien())} /><span class="tik-ekranui"><br />
-      {BUSENOS[t.busena].ilgai} ({dataZodziais(t.data)}).{arSenas(t, siandien()) && ' Tai buvo seniai, todėl pasitikrink iš naujo.'}</span>
+      {BUSENOS[t.busena].ilgai} ({dataZodziais(t.data)}).{nebegalioja(t, siandien()) ? ` Tikrinome taisykles, kurios galiojo iki ${dataZodziais(t.galioja_iki!)} Ar jos nepasikeitė, pasitikrink.` : arSenas(t, siandien()) && ' Tai buvo seniai, todėl pasitikrink iš naujo.'}</span>
     </p>
   </>
 );

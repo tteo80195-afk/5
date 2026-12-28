@@ -244,3 +244,40 @@ test('ne mūsų tema: programa nespėlioja, o parodo įstaigą', async ({ page }
   await expect(page.getByRole('link', { name: '+370 707 67000' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Visos situacijos, kurioms turime planą' })).toBeVisible();
 });
+
+test('metų sandūra: išsaugotas planas sausį lieka teisingas (U27)', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-31T23:55:00+02:00'));
+  await suBusena(page, { bylos: [
+    { situacija: 'mirtis', atsakymai: { kada: 'anksciau', mirties_data: '2026-12-30', rupestis: 'laidotuves' } },
+    { situacija: 'antstolis', atsakymai: { kas: 'saskaita', ar_data: '2026-12-28' } },
+    { situacija: 'gime', atsakymai: { ar_gime: 'taip', gimimo_data: '2027-01-02', santuoka: 'taip', kas_tu: 'mama', darbas: 'taip' } },
+    ATLEIDO,
+  ] });
+  const planas = page.locator('.planas');
+  await page.goto('/#/byla/t1'); await atverk(page);
+  await expect(planas).toContainText('dabar yra bent 468 eurai');
+  await page.goto('/#/byla/t3'); await atverk(page);
+  const data = await page.locator('.artimiausias strong').innerText();
+  await expect(page.locator('.artimiausias')).not.toContainText('Preliminari');
+  await page.clock.setFixedTime(new Date('2027-01-02T09:00:00+02:00'));
+  await page.reload(); await atverk(page);
+  await expect(page.locator('.artimiausias strong')).toHaveText(data);
+  await expect(page.locator('.artimiausias')).toContainText('Preliminari data, pasitikrink');
+  await page.goto('/#/byla/t1'); await atverk(page);
+  await expect(planas).toContainText('yra bent 488 eurai');
+  await page.clock.setFixedTime(new Date('2027-01-05T09:00:00+02:00'));
+  await page.goto('/#/byla/t0'); await page.reload(); await atverk(page);
+  await expect(planas).toContainText('Pašalpa yra 592 eurai');
+  await page.goto('/#/byla/t2'); await atverk(page);
+  await expect(planas).toContainText('1092 eurai, nes vaikas gimė 2027 metais');
+});
+
+for (const [laikas, tekstas] of [['2026-12-28T14:30', 'Dabar dirba iki 15.00.'], ['2026-12-28T16:00', 'Skambink rytoj nuo 9.00.'], ['2026-12-31T14:30', 'Skambink sausio 4 d. nuo 9.00.'], ['2027-01-01T10:00', 'Skambink sausio 4 d. nuo 9.00.']] as const) {
+  test(`prie telefono matyti, ar komisija dabar dirba: ${laikas} (U25)`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date(`${laikas}:00+02:00`));
+    await suBusena(page, { bylos: [{ ...ATLEIDO, atsakymai: { ...ATLEIDO.atsakymai, kada: '2026-11-27', paskutine: '2026-11-28' } }] });
+    await page.goto('/#/byla/t0'); await atverk(page);
+    await expect(page.locator('#telefonu .darbo-laikas').first()).toContainText(tekstas);
+    if (laikas.startsWith('2026-12-28')) await expect(page.locator('.artimiausias')).toContainText('Internetu iki 24.00');
+  });
+}

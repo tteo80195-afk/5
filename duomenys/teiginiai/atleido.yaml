@@ -5,6 +5,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=ac851326-a4a6-4cb1-87e2-45aadd1e6d43
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: neteisėto nušalinimo, neteisėto atleidimo iš darbo ir kolektyvinės sutarties pažeidimo atvejais, – per vieną mėnesį nuo tada, kai sužinojo ar turėjo sužinoti
   terminas:
     kiek: 1
@@ -17,6 +18,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/gavus-ispejima-apie-atleidima-svarbu-zinoti-savo-teises-ir-pareigas-H8r/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: pats įspėjimas apie atleidimą nėra ginčijamas darbo ginčų komisijoje
   pastaba: VDI paaiškinimas matytas paieškos ištraukoje. Todėl terminą skaičiuojame nuo vėlesnės iš dviejų dienų – kai žmogus sužinojo ir kai baigėsi darbas.
 - id: atleido-dgk-terminas-kiti
@@ -26,6 +28,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=ac851326-a4a6-4cb1-87e2-45aadd1e6d43
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: į darbo ginčų komisiją su prašymu išnagrinėti darbo ginčą dėl teisės privalo kreiptis per tris mėnesius
   terminas:
     kiek: 3
@@ -38,6 +41,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=ac851326-a4a6-4cb1-87e2-45aadd1e6d43
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: praleistas prašymo pateikimo terminas gali būti atnaujintas darbo ginčų komisijos sprendimu; tokiu atveju teikiamame prašyme turi būti nurodytos termino praleidimo priežastys
   pastaba: 'Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. '
 - id: atleido-dgk-kaip
@@ -77,6 +81,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=288198a6-60a6-4373-ba6e-02c07eadb6d3
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: darbo ginčo šalis per vieną mėnesį nuo darbo ginčų komisijos sprendimo priėmimo dienos turi teisę pareikšti ieškinį
   terminas:
     kiek: 1
@@ -89,6 +94,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: priteisiamas vidutinis darbo užmokestis už priverstinės pravaikštos laiką nuo atleidimo iš darbo dienos iki teismo sprendimo įvykdymo dienos, bet ne ilgiau kaip už vienerius metus
   pastaba: 'Kompensacija už stažą: 1 vidutinis atlyginimas už kiekvienus 2 darbo metus, ne daugiau kaip 6. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: atleido-57-ispejimas
@@ -98,6 +104,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: darbo sutartis nutraukiama įspėjus darbuotoją prieš vieną mėnesį, o jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – prieš dvi savaites
   terminas:
     kiek: 1
@@ -110,6 +117,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: dvigubinami darbuotojams, kuriems iki įstatymų nustatyto senatvės pensijos amžiaus likę mažiau kaip penkeri metai
   pastaba: Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).
 - id: atleido-57-ispejimas-trigubas
@@ -119,6 +127,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: trigubinami darbuotojams, kurie augina vaiką (įvaikį) iki keturiolikos metų
   pastaba: Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).
 - id: atleido-57-iseitine
@@ -128,6 +137,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: dviejų jo vidutinių darbo užmokesčių dydžio išeitinė išmoka, o jeigu darbo santykiai tęsiasi trumpiau negu vienus metus, – pusės jo vidutinio darbo užmokesčio dydžio
   pastaba: Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).
 - id: atleido-59-darbdavio-valia
@@ -137,6 +147,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/nuo-lapkricio-1-osios-keiciasi-darbo-kodeksas-ka-svarbu-zinoti-darbuotojams-ir-darbdaviams-Wd4/
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: Nuo lapkričio 1 d. darbdavys, turintis teisę taikyti šį darbo sutarties nutraukimo pagrindą, galės nutraukti darbo sutartį tik dėl pagrįstos priežasties.
   terminas:
     kiek: 3
@@ -149,6 +160,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/nuo-lapkricio-1-osios-keiciasi-darbo-kodeksas-ka-svarbu-zinoti-darbuotojams-ir-darbdaviams-Wd4/
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: Išlieka pareiga darbuotoją įspėti prieš tris darbo dienas ir išmokėti ne mažesnę kaip šešių jo vidutinių darbo užmokesčių dydžio išeitinę išmoką.
   pastaba: Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).
 - id: atleido-58-kalte-iseitine
@@ -158,6 +170,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=2b3f78bd-5d10-4a1f-ad68-0e21759677e5
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: darbdavys turi teisę nutraukti darbo sutartį be įspėjimo ir nemokėti išeitinės išmokos
   pastaba: Perskaityta teismo sprendime cituota ANKSTESNĖ redakcija; straipsnis keistas nuo 2026-11-01 (XV-1058), naujo teksto viso nemačiau, todėl ne „patikrinta“. 58 str. keistas nuo 2026-11-01, bet šią taisyklę tebenurodo ir VDI atmintinė.
 - id: atleido-58-pasiaiskinimas
@@ -167,6 +180,7 @@
   nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/9a5e38e0708a11f1a305c23ba1643967
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: Prieš priimdamas sprendimą nutraukti darbo sutartį, darbdavys privalo pareikalauti darbuotojo rašytinio paaiškinimo
   pastaba: 'Vien tai, kad pasiaiškinimo neprašė, dar nebūtinai daro atleidimą neteisėtą. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: atleido-58-terminai
@@ -176,6 +190,7 @@
   nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/9a5e38e0708a11f1a305c23ba1643967
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: ne vėliau kaip per vieną mėnesį nuo pažeidimo paaiškėjimo dienos ir ne vėliau kaip per šešis mėnesius nuo jo padarymo dienos
   pastaba: 'Pasikeitė nuo 2026-11-01. Pažeidimams iki 2026-10-31 taikomos senos taisyklės. Terminas galioja darbdaviui, ne tau. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: atleido-36-isbandymas
@@ -185,6 +200,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/atleidimas-neislaikius-isbandymo-ka-turi-zinoti-darbdaviai-ir-darbuotojai/?lang=lt
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: prieš 3 darbo dienas iki darbo sutarties pasibaigimo, ir nemokėti išeitinės išmokos
   terminas:
     kiek: 3
@@ -197,6 +213,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/nuo-lapkricio-1-osios-keiciasi-darbo-kodeksas-ka-svarbu-zinoti-darbuotojams-ir-darbdaviams-Wd4/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: Darbuotojams, kurių mėnesinis darbo užmokestis yra ne mažesnis nei 2 VDU, galės būti taikomas ilgesnis – iki šešių mėnesių – išbandymo terminas.
   pastaba: PASIKEITĖ nuo 2026-11-01 (XV-1058). Terminuotoms trumpesnėms sutartims riba proporcingai mažesnė.
 - id: atleido-54-susitarimas
@@ -206,6 +223,7 @@
   nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/?lang=lt
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   terminas:
     kiek: 5
@@ -218,6 +236,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/parasas-dar-negarantuoja-teisetumo-ka-vertina-teismai-nutraukiant-sutarti-saliu-susitarimu-kKp/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: 'Palyginimui: darbdavio iniciatyva – 2, darbdavio valia – 6 vidutiniai atlyginimai.'
 - id: atleido-55-savo-noru
@@ -227,6 +246,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: neterminuota darbo sutartis gali būti nutraukta darbuotojo rašytiniu pareiškimu, apie tai įspėjus darbdavį ne vėliau kaip prieš dvidešimt kalendorinių dienų
   terminas:
     kiek: 20
@@ -239,6 +259,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: 'jis turi teisę atšaukti prašymą nutraukti darbo sutartį ne vėliau kaip per 3 darbo dienas nuo jo įteikimo dienos (išskyrus atvejus, kai terminas yra sutrumpintas ir darbo sutartis jau nutraukta). Vėliau jis gali atšaukti pareiškimą tik darbdaviui sutikus.'
   terminas:
     kiek: 3
@@ -251,6 +272,7 @@
   nuoroda: https://vdi.lrv.lt/public/canonical/1744024363/2111/Atminitn%C4%97_DS_nutraukimo%20pagrindai.pdf
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: nuo darbdavio sužinojimo apie darbuotojos nėštumą dienos
   pastaba: 'Išimtys: šalių susitarimas, pačios darbuotojos noras, išbandymas, terminuotos sutarties pabaiga, darbdavio pabaiga. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: atleido-61-vaikas-iki-3
@@ -260,6 +282,7 @@
   nuoroda: https://socmin.lrv.lt/lt/veiklos-sritys/darbo-rinka-uzimtumas/darbo-teise/garantijos/
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: Su darbuotojais, auginančiais vaiką (vaikus) iki trejų metų amžiaus, darbo sutartis negali būti nutraukta darbdavio iniciatyva, nesant darbuotojo kaltės
   pastaba: 'Taikoma 57 straipsnio 1 dalies 1–3 punktų atvejams. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: atleido-65-liga
@@ -269,6 +292,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=4c958d2c-4e90-416d-8158-14ca1caa68ce
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: darbuotojas yra laikinai nedarbingas arba išėjęs jam suteiktų atostogų, darbo santykių pasibaigimo diena nukeliama iki laikinojo nedarbingumo arba atostogų pabaigos
   pastaba: Teisės akto tekstą perskaičiau cituojamą teismo sprendime (nuoroda), ne pačiame registre. Bankroto išimtis – iš VDI puslapio.
 - id: atleido-146-atsiskaitymas
@@ -278,6 +302,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: neviršijanti darbuotojo vieno mėnesio vidutinio darbo užmokesčio dydžio, visais atvejais turi būti sumokama ne vėliau kaip darbo santykių pasibaigimo dieną
   pastaba: Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).
 - id: atleido-146-virs-vdu
@@ -287,6 +312,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/nuo-lapkricio-1-osios-keiciasi-darbo-kodeksas-ka-svarbu-zinoti-darbuotojams-ir-darbdaviams-Wd4/
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: likusi suma turės būti išmokėta ne vėliau kaip per tris mėnesius nuo darbo santykių pasibaigimo
   terminas:
     kiek: 3
@@ -299,6 +325,7 @@
   nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/?lang=lt
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: Išimties atleistiems dėl kaltės neradau, bet dabartinio DK teksto viso nemačiau.
 - id: atleido-atostogos-3-metai
@@ -308,6 +335,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/vdi-primena-nepanaudotos-kasmetines-atostogos-gali-buti-prarastos-nuo-2027-m-sausio-1-d-dalis-darbuotoju-neteks-teises-i-sukauptas-atostogas-ROo/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   terminas:
     kiek: 3
@@ -407,6 +435,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: nėščioms darbuotojoms, darbuotojams su negalia ir darbuotojams, pateikusiems išrašą dėl ligos, įtrauktos į sveikatos apsaugos ministro įsakymu patvirtintą sunkių ligų sąrašą
   pastaba: Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).
 - id: atleido-59-kam-negalima
@@ -416,6 +445,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: Darbdavys, išskyrus biudžetines įstaigas, valstybės ar savivaldybės įmones, viešąsias įstaigas, kurių savininkė yra valstybė ar savivaldybė, ir Lietuvos banką, turi teisę darbdavio valia nutraukti darbo sutartį
   pastaba: Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).
 - id: atleido-61-atostogos-valia
@@ -425,6 +455,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: Su darbuotojais, esančiais nėštumo ir gimdymo, tėvystės ar vaiko priežiūros atostogose, darbo sutartis negali būti nutraukta darbdavio valia
   pastaba: Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).
 - id: atleido-dgk-rekvizitai
@@ -434,6 +465,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: darbo ginčą inicijuojančios šalies (ieškovo) vardas, pavardė, asmens kodas, o jeigu jo nėra, − gimimo data, gyvenamosios vietos adresas
   pastaba: Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).
 - id: atleido-dgk-trukumai
@@ -443,6 +475,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: nustato penkių darbo dienų terminą pranešime išvardytiems trūkumams pašalinti
   terminas:
     kiek: 5

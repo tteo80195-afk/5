@@ -1,3 +1,4 @@
+import { busenaDabar } from '../src/variklis/terminai.ts';
 import { arDirba, vilniausMinutes } from '../src/variklis/darbolaikas.ts';
 import { describe, expect, it } from 'vitest';
 import { ikelkDuomenis } from '../irankiai/duomenys.ts';
@@ -514,4 +515,32 @@ describe('U25: ar įstaiga dabar dirba', () => {
   });
   it('kita įstaiga gruodžio 31 d. dar dirba', () => expect(arDirba(vvtat, '2026-12-31', 14 * 60 + 30)).toEqual({ dirba: true, tekstas: 'Dabar dirba iki 16.00. Prieš šventę dirba trumpiau.' }));
   it('laikas Vilniaus, ne įrenginio', () => expect(vilniausMinutes(new Date('2026-12-28T12:30:00Z'))).toBe(14 * 60 + 30));
+});
+
+describe('U27: metų sandūra', () => {
+  const kaip = (p: Planas) => visi(p).flatMap((v) => v.kaip ?? []).join(' ');
+  it('pašalpa pagal mirties metus, ne pagal šiandieną', () => {
+    const p = (d: string, dabar: string) => kaip(plan('mirtis', { kada: 'anksciau', mirties_data: d, rupestis: 'laidotuves' }, dabar));
+    expect(p('2026-12-30', '2027-01-05')).toMatch(/592 eurai/);
+    expect(p('2026-12-30', '2027-01-05')).not.toContain('624');
+    expect(p('2027-01-02', '2027-01-05')).toMatch(/624 eurai/);
+    expect(p('nezinau', '2027-01-05')).toMatch(/592[\s\S]*624/);
+  });
+  it('vienkartinė pagal gimimo metus, mėnesinės pagal šiandieną', () => {
+    const p = (d: string, dabar: string) => kaip(plan('gime', { ar_gime: 'taip', gimimo_data: d, santuoka: 'taip', kas_tu: 'mama', darbas: 'ne' }, dabar));
+    expect(p('2027-01-02', '2027-01-05')).toMatch(/1092 eurai, nes[\s\S]*136,50 euro per mėnesį\./);
+    expect(p('2026-12-30', '2027-01-05')).toMatch(/1036 eurai, nes/);
+    expect(p('2027-01-02', '2027-01-05')).toContain('Dabar tai 468 eurai');
+    expect(p('2026-03-01', '2026-12-28')).toContain('sumos paklausk savivaldybės');
+  });
+  it('antstolio neliečiama suma nuo sausio 488', () => {
+    const p = (dabar: string) => kaip(plan('antstolis', { kas: 'saskaita', ar_data: '2026-12-28' }, dabar));
+    expect(p('2026-12-31')).toMatch(/bent 468[\s\S]*sausio bent 488/);
+    expect(p('2027-01-02')).toContain('yra bent 488');
+    expect(p('2027-01-02')).not.toContain('468');
+  });
+  it('gruodžio redakcija po Naujųjų virsta „pasitikrink“', () => {
+    const t = duomenys.teiginiai['atleido-dgk-terminas-1m'] ?? Object.values(duomenys.teiginiai).find((x) => x.aktas === 'Darbo kodeksas' && x.busena === 'patikrinta')!;
+    expect([busenaDabar(t, '2026-12-31'), busenaDabar(t, '2027-01-01')]).toEqual(['patikrinta', 'is_istraukos']);
+  });
 });

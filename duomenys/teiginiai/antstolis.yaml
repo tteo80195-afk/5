@@ -149,6 +149,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.2E7C18F61454/asr
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: Projekto vadovas matė kodekso teksto ištrauką, redakcija nuo 2024-07-01 (DUOMENYS/03). Skaičiuojama pagal minimalią algą varžytynių skelbimo dieną. Mes registro neatsidarėme. Seni teismų sprendimai dar mini 2 030 Eur.
 - id: antstolis-bustas-isimtys
@@ -158,6 +159,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.2E7C18F61454/asr
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: Pirmą išimtį mini ir teismų sprendimai. Antrą projekto vadovas matė ne valstybės svetainėje (DUOMENYS/03).
 - id: antstolis-bustas-36
@@ -167,6 +169,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.2E7C18F61454/asr
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: Projekto vadovas matė kodekso teksto ištrauką (DUOMENYS/03). Kitam turtui galioja trumpesnis, 12 mėnesių, laikas.
 - id: antstolis-suma-saskaitoje-2026
@@ -176,6 +179,7 @@
   nuoroda: https://www.antstoliurumai.lt/lt/daznai-uzduodami-klausimai
   busena: patikrinta
   data: *id001
+  galioja_iki: 2026-12-31
   citata: 2026 metams nustatytas minimalus vartojimo poreikių dydis – 468 eurai
   pastaba: Neišnaudota suma kitą mėnesį skiriama skolai. Netaikoma, kai išskaitas daro darbdavys ar „Sodra“.
 - id: antstolis-suma-saskaitoje-2027

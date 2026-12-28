@@ -227,6 +227,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/TAR.8A39C83848CB/asr
   busena: is_istraukos
   data: *id001
+  galioja_iki: 2026-12-31
   citata: Sutrumpintas trejų metų ieškinio senaties terminas taikomas reikalavimams dėl padarytos žalos atlyginimo
   terminas:
     kiek: 3

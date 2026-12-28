@@ -110,6 +110,7 @@
   nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/
   busena: is_istraukos
   data: *id001
+  galioja_iki: 2026-12-31
   citata: gali būti skaidomos į ne daugiau kaip dvi dalis
   pastaba: Trukmę kartoja ir „Sodra“. Tai atostogų trukmė, ne terminas.
 - id: gime-tevystes-atostogos-iki
@@ -119,6 +120,7 @@
   nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/
   busena: is_istraukos
   data: *id001
+  galioja_iki: 2026-12-31
   citata: Suėjus šiam terminui, tėvystės atostogų suteikimas ar tolesnis naudojimasis šiomis atostogomis nėra galimas
   terminas:
     kiek: 1
@@ -161,6 +163,7 @@
   nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/
   busena: is_istraukos
   data: *id001
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: Trečiaisiais metais „Sodros“ išmoka nemokama.
 - id: gime-prieziuros-atostogos-ispejimas
@@ -170,6 +173,7 @@
   nuoroda: https://vdi.lrv.lt/lt/dazniausiai-uzduodami-klausimai/
   busena: is_istraukos
   data: *id001
+  galioja_iki: 2026-12-31
   citata: null
   terminas:
     kiek: 14
@@ -227,6 +231,7 @@
   nuoroda: https://socmin.lrv.lt/lt/naujienos/nuo-siandien-net-ir-neturintiems-socialinio-draudimo-stazo-tevams-bus-mokama-kasmenesine-444-euru-ismoka-vaiko-prieziurai-CF1/
   busena: is_istraukos
   data: *id001
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: 'Nauja nuo 2026-06-01 (anksčiau tik studijuojantiems). 2027 m. dydis kitas: žr. gime-prieziura-be-stazo-2027.'
 - id: gime-prieziura-be-stazo-2027
@@ -284,6 +289,7 @@
   nuoroda: https://socmin.lrv.lt/lt/duk/?q=&cats=15&pv=12
   busena: is_istraukos
   data: *id001
+  galioja_iki: 2026-12-31
   citata: nuo 2026 m. sausio 1 d. kiekvienam vaikui skiriama ir mokama 129,5 Eur
   pastaba: null
 - id: gime-vaiko-pinigai-dydis-2027

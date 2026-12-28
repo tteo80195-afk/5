@@ -59,6 +59,7 @@
   nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAK/6e89cc20e69911e99f05bdf72918ad4e/format/ISO_PDF/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: 'Viso dabartinio 123 str. teksto viename šaltinyje nemačiau: sąrašas sudėtas iš senesnės DK redakcijos, 2019 m. įstatymo Nr. XIII-2415 (pridėta lapkričio 2 d.) ir Seimo aiškinamojo rašto (iš viso 14 švenčių). Lapkričio 2 d. ir gegužės 1 d. žr. atskirai. Kodeksas: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr'
 - id: bendra-sventes-lapkricio-2
@@ -68,6 +69,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/vdi-darbas-lapkricio-12-dienomis-turi-buti-apmokamas-bent-dvigubai-mrB/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: Lapkričio 2-oji yra savarankiška švenčių diena – Vėlinės.
   pastaba: 2026 m. VDI pranešimas. Įstatymas Nr. XIII-2415, galioja nuo 2020-01-01.
 - id: bendra-sventes-geguzes-1
@@ -77,6 +79,7 @@
   nuoroda: https://www.lrt.lt/naujienos/verslas/4/2717087/lrt-trumpai-2026-ieji-lepins-darbuotojus-laukia-net-sesi-ilgieji-savaitgaliai
   busena: nepatikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: 2026 m. nedarbo dieną patvirtina tik LRT (neoficialus šaltinis). Seime buvo siūlymų ją išbraukti (2019 m., 2025 m.), bet priimto tokio įstatymo neradau.
 - id: bendra-sventes-nekeliamos
@@ -86,6 +89,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/vdi-darbas-lapkricio-12-dienomis-turi-buti-apmokamas-bent-dvigubai-mrB/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: 2026 m. VDI pranešimas (2026-11-01 buvo sekmadienis). Svarbu skaičiuoklei.
 - id: bendra-sventes-2027
@@ -95,6 +99,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: nepatikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: Neradau nei priimto pakeitimo, nei oficialaus 2027 m. kalendoriaus. Projektas XVP-97 (2025 m., DK 123 str.) svarstytas komitetuose, baigties nepavyko nustatyti. Velykų data apskaičiuota, ne iš šaltinio.
 - id: bendra-tp-pirmine-kas

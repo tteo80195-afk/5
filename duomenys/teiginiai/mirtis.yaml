@@ -149,6 +149,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/mire-artimasis-kada-darbuotojui-priklauso-ismoka-is-darbdavio-063/
   busena: is_istraukos
   data: *id001
+  galioja_iki: 2026-12-31
   citata: null
   terminas:
     kiek: 5

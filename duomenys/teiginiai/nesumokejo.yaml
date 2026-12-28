@@ -5,6 +5,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=adfc7bd7-7de1-4925-ae31-ebc5d0a4d65c
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: už darbą per kalendorinį mėnesį negali būti atsiskaitoma vėliau negu per dešimt darbo dienų nuo jo pabaigos, jeigu darbo teisės normos ar darbo sutartis nenustato kitaip
   terminas:
     kiek: 10
@@ -17,6 +18,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/veluoja-darbo-uzmokestis-zinokite-savo-teises/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: delspinigiai pradedami skaičiuoti nuo kitos dienos po to
   pastaba: Galioja, kol dar dirbi. Jei jau atleistas – žr. nesumokejo-147-netesybos.
 - id: nesumokejo-147-dydis-iki-lapkricio
@@ -26,6 +28,7 @@
   nuoroda: https://socmin.lrv.lt/lt/naujienos/dideja-delspinigiai-darbdaviams-laiku-nesumokantiems-atlyginimo-darbuotojams/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: 0,1 proc. nuo 2023-02-01 (SADM); VDI nurodo kaip tebegaliojantį. Pagal XV-1058 mokėjimams iki 2026-10-31 taikomos senos taisyklės.
 - id: nesumokejo-147-dydis-dabar
@@ -35,6 +38,7 @@
   nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAD/9a5e38e0708a11f1a305c23ba1643967
   busena: nepatikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: 'PASIKEITĖ: ministras dydį tvirtina kasmet iki vasario 1 d. pagal praėjusių metų vartotojų kainų indeksą, padaugintą iš 5 (ištrauka iš XV-1058, SADM). Konkretaus procento, galiojančio nuo 2026-11-01, NERADAU. Skaičiuoklėje už laiką nuo 2026-11-01 sumos nerodyti kaip tikslios; po 2027-02-01 patikrinti iš naujo.'
 - id: nesumokejo-147-netesybos
@@ -44,6 +48,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: '6 mėnesių ribos nebėra, jei atsiskaityti turėjo 2026-06-07 ar vėliau. Komisija ar teismas gali sumą mažinti kaip neproporcingą. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: nesumokejo-147-netesybos-riba
@@ -53,6 +58,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=57a788a7-6e6d-48af-b78d-59696b3a87a0
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: darbuotojo vidutinis darbo užmokestis per mėnesį, padaugintas iš uždelstų mėnesių skaičiaus, tačiau ne daugiau kaip iš šešių
   pastaba: 'Pereinamojo laikotarpio datą nurodo advokatų svetainė, ne pats registras. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: nesumokejo-147-netesybos-maza-suma
@@ -62,6 +68,7 @@
   nuoroda: https://www.e-tar.lt/portal/lt/legalAct/f6d686707e7011e6b969d7ae07280e89/asr
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: Jeigu uždelsta suma yra mažesnė negu darbuotojo vieno mėnesio vidutinis darbo užmokestis, netesybų dydį sudaro darbdavio uždelsta suma, padauginta iš uždelstų mėnesių skaičiaus
   pastaba: 'Jei vėluoja trumpiau nei mėnesį, skaičiuojama proporcingai. Dabartinę redakciją perskaitė projekto vadovas (DUOMENYS/01).'
 - id: nesumokejo-50-sustabdymas
@@ -71,6 +78,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/darbdavio-bankrotas-ka-turi-zinoti-darbuotojas-zvb/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: darbuotojas turi teisę laikinai, iki trijų mėnesių, sustabdyti darbo sutarties vykdymą, apie tai raštu įspėjęs darbdavį prieš tris darbo dienas.
   terminas:
     kiek: 3
@@ -83,6 +91,7 @@
   nuoroda: https://e-seimas.lrs.lt/rs/legalact/TAP/c7e99d40fd7311e4a0edd66091ee4d78/
   busena: nepatikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: null
   pastaba: Matyta tik kodekso projektuose, dabartinės redakcijos nemačiau.
 - id: nesumokejo-56-svarbi-priezastis
@@ -92,6 +101,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=2b3f78bd-5d10-4a1f-ad68-0e21759677e5
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: įspėjus darbdavį ne vėliau kaip prieš penkias darbo dienas, jeigu darbuotojui du mėnesius iš eilės ir daugiau nemokamas visas jam priklausantis darbo užmokestis
   terminas:
     kiek: 5
@@ -104,6 +114,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/imonems-pritaikytos-sankcijos-keicia-ir-darbuotoju-situacija-ka-svarbu-zinoti-pxd/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: dviejų darbuotojo vidutinių darbo užmokesčių dydžio, o jeigu darbo santykiai tęsėsi trumpiau negu vienus metus – vieno darbuotojo vidutinio darbo užmokesčio dydžio
   pastaba: Skiriasi nuo 57 str. (ten dirbus iki metų – pusė atlyginimo).
 - id: nesumokejo-56-pareiskimas
@@ -113,6 +124,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/vdi-informuoja-ka-reikia-zinoti-nutraukiant-darbo-sutarti-darbuotojo-iniciatyva-del-svarbiu-priezasciu/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: jo atžvilgiu egzistuojančią konkrečią priežastį, įtvirtintą Darbo kodekso 56 str. 1 d.
   pastaba: null
 - id: nesumokejo-dgk-terminas
@@ -122,6 +134,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=ac851326-a4a6-4cb1-87e2-45aadd1e6d43
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: į darbo ginčų komisiją su prašymu išnagrinėti darbo ginčą dėl teisės privalo kreiptis per tris mėnesius
   terminas:
     kiek: 3
@@ -155,6 +168,7 @@
   nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=288198a6-60a6-4373-ba6e-02c07eadb6d3
   busena: patikrinta
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: darbo ginčų komisijos sprendimas įsiteisėja pasibaigus šio kodekso 231 straipsnyje nustatytam ieškinio pareiškimo teismui terminui, jeigu nė viena šalis jo metu nepareiškė ieškinio
   terminas:
     kiek: 1
@@ -167,6 +181,7 @@
   nuoroda: https://vdi.lrv.lt/lt/naujienos/ka-svarbu-zinoti-apie-darbo-gincu-komisijos-sprendimu-vykdyma-ir-nevykdymo-pasekmes-nzc/
   busena: is_istraukos
   data: 2026-12-28
+  galioja_iki: 2026-12-31
   citata: Vykdomųjų dokumentų priverstinio vykdymo funkciją atlieka antstoliai.
   pastaba: 'VDI: komisijos sprendimas pats yra vykdomasis dokumentas. Antstolių išlaidas žr. antstolio situacijoje.'
 - id: nesumokejo-nelegalus-teise

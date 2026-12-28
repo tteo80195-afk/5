@@ -10,7 +10,7 @@ const url = z.string().url().startsWith('http');
 
 export const teiginiaiSchema = z.array(z.strictObject({
   id, teiginys: tekstas, aktas: tekstas.nullable(), straipsnis: z.preprocess((v) => (typeof v === 'number' ? String(v) : v), tekstas.nullable()),
-  nuoroda: url.nullable(), busena, data, citata: tekstas.nullish(),
+  nuoroda: url.nullable(), busena, data, galioja_iki: data.optional(), citata: tekstas.nullish(),
   terminas: z.strictObject({ kiek: z.number().int().positive(), vienetas: z.enum(['valandos', 'dienos', 'darbo_dienos', 'menesiai', 'metai']) }).nullish(),
   pastaba: tekstas.nullish(),
 }).refine((t) => t.busena === 'nepatikrinta' || t.nuoroda, 'patikrintas teiginys privalo turėti nuorodą'));

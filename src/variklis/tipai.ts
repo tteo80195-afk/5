@@ -17,6 +17,8 @@ export interface Teiginys {
   busena: Busena;
   /** Kada paskutinį kartą tikrinta (YYYY-MM-DD). */
   data: string;
+  /** Paskutinė diena, kurią galioja perskaityta redakcija ar suma. Vėliau teiginys virsta „pasitikrink“. */
+  galioja_iki?: string;
   citata?: string | null;
   terminas?: Trukme | null;
   pastaba?: string | null;
