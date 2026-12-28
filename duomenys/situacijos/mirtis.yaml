@@ -55,8 +55,10 @@ pabaigos:
     pirmas: uzsienis-dok
     santrauka: "Mirtį įregistruos ta šalis. Paskui tai reikės įrašyti ir Lietuvoje."
   laidotuves:
-    antraste: Pasiimk laidojimo pašalpą ir paprašyk laisvų dienų
+    antraste: "Pateik savivaldybei prašymą dėl laidojimo pašalpos"
     pirmas: pasalpa
+    skubu_pirmas: pasalpa
+    praejo_pirmas: pasalpa
     terminas: [pasalpa]
     skubu: "Prašyk laidojimo pašalpos dabar, laikas baigiasi"
     praejo: "Pašalpos laikas praėjo, bet paklausk savivaldybės"
@@ -71,8 +73,8 @@ pabaigos:
     praejo: "Palikimo laikas praėjo. Skambink notarui šiandien"
     santrauka: "Tai reikia padaryti {t:mirtis-palikimas-3-menesiai} nuo mirties. Pas notarą eik, net jei palikimo atsisakai."
   palikimas_skolos:
-    antraste: "Pirma sužinok apie skolas, tada eik pas notarą"
-    pirmas: skolu-pazyma
+    antraste: "Užsirašyk pas notarą. Skolas aiškinkis tuo pat metu"
+    pirmas: notaras-apyrasas
     skubu_pirmas: notaras-apyrasas
     praejo_pirmas: notaras-apyrasas
     terminas: [palikimas]
@@ -100,6 +102,8 @@ pabaigos:
     antraste: "Teismas tavo pusėje. Gauk sprendimo kopiją notarui"
     pirmas: tp-isigaliojo
     santrauka: "Pirma sužinok, ar sprendimas jau įsigaliojo. Tada paklausk notaro, ką jis dabar gali užbaigti."
+    kitaip:
+      - {kai: {gincas: [skola]}, antraste: "Teismas tavo pusėje. Nusiųsk sprendimą tam, kas reikalavo skolos", pirmas: tp-skolos, santrauka: "Prašyk raštu patvirtinti, kad iš tavęs daugiau nereikalaus. Sprendimo kopiją pasilik."}
 eiga:
   - kai: {pabaiga: [uzsienyje]}
     klausimas: Ką atsakė įstaiga dėl pašalpos ar dokumentų?
@@ -117,7 +121,7 @@ eiga:
     klausimas: Kas nutiko pas notarą ar dėl pašalpos?
     atsakymai:
       - {id: laimejau, tekstas: Gavau paveldėjimo dokumentą, diena: "Kurią dieną gavai?", i: paveldejau, dokumentas: rastas-bankui}
-      - {id: puse, tekstas: Palikimo atsisakiau, diena: "Kurią dieną atsisakei?", i: atsisakiau, dokumentas: atsakymas-kreditoriui}
+      - {id: puse, tekstas: Palikimo atsisakiau, diena: "Kurią dieną atsisakei?", irasyk: {atsisake_palikimo: taip}, i: atsisakiau, dokumentas: atsakymas-kreditoriui}
       - {id: atmete, tekstas: "Notaras nepriėmė: praėjo laikas arba yra ginčas", diena: "Kurią dieną tai sužinojai?", i: teismas, dokumentas: santrauka-teisininkui}
       - {id: atsisake, tekstas: "Atsisakė skirti pašalpą", diena: "Kurią dieną gavai atsisakymą?", i: skundas_lagk, dokumentas: skundas-istaigai}
       - {id: tyli, tekstas: "Dėl pašalpos neatsako", diena: "Kurią dieną pateikei prašymą?", i: istaiga, dokumentas: prasymas-perziureti}
@@ -130,20 +134,27 @@ eiga:
     klausimas: Ką nusprendė komisija?
     atsakymai:
       - {id: laimejau, tekstas: Mano naudai, diena: "Kurią dieną gavai sprendimą?", i: pasalpa_laimeta, dokumentas: patvirtinimas-pasalpai}
-      - {id: pralaimejau, tekstas: Skundą atmetė, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Skundą atmetė, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau_pasalpa, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [paveldejau]}
     klausimas: Ar viskas pavyko sutvarkyti?
     atsakymai:
       - {id: atsisake, tekstas: "Ne, atsirado skolų ar ginčas su kitais įpėdiniais", diena: "Kurią dieną tai sužinojai?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: atmete, tekstas: "Gavau teismo raštą dėl mirusiojo skolos", diena: "Kurią dieną gavai raštą?", irasyk: {gincas: skola}, i: teismas_skola, dokumentas: santrauka-teisininkui}
   - kai: {pabaiga: [atsisakiau]}
     klausimas: Ar kas nors vis tiek reikalauja skolų?
     atsakymai:
-      - {id: atsisake, tekstas: "Taip, ir mano atsakymo nepriima", diena: "Kurią dieną gavai reikalavimą?", i: teismas, dokumentas: santrauka-teisininkui}
+      - {id: atsisake, tekstas: "Taip, ir mano atsakymo nepriima", diena: "Kurią dieną gavai reikalavimą?", irasyk: {gincas: skola}, i: teismas, antraste: "Vis tiek reikalauja skolos? Skambink teisininkui", pirmas: teismas-konsultacija, santrauka: "Tu palikimo atsisakei. Nemokėk ir nieko nepasirašyk, kol dokumentų nepamatė teisininkas.", dokumentas: santrauka-teisininkui}
+      - {id: atmete, tekstas: "Taip, gavau teismo raštą dėl skolos", diena: "Kurią dieną gavai raštą?", irasyk: {gincas: skola}, i: teismas_skola, dokumentas: santrauka-teisininkui}
+  - kai: {pabaiga: [teismas, teismas_skola], gincas: [skola]}
+    klausimas: Kuo baigėsi teismas?
+    atsakymai:
+      - {id: laimejau, tekstas: "Teismas mano pusėje, skolos mokėti neturiu", diena: "Kurią dieną priimtas sprendimas?", i: teismo_pabaiga, dokumentas: rastas-skolos-ginco}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [teismas]}
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: Teismas mano pusėje, diena: "Kurią dieną priimtas sprendimas?", i: teismo_pabaiga, dokumentas: rastas-notarui}
-      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
 sablonai:
   teismas:
     laukas: &kita {id: kita, etikete: "Kas kita pusė (įpėdinis, kreditorius ar įstaiga)", pvz: Vardenis Pavardenis}
@@ -154,20 +165,55 @@ sablonai:
     sprendimo_etikete: Kada tai sužinojai
     padaryta:
       - {kai: {atsakas: [atmete]}, tekstas: "Dėl palikimo kreipiausi į notarą, bet jis pareiškimo nepriėmė arba sustabdė reikalą."}
-      - {kai: {ne: {atsakas: [atmete]}}, tekstas: "Dėl palikimo jau kreipiausi į notarą. Dabar kilo ginčas."}
-    termino_veiksmas: "Paklausk notaro, ar užtektų kitų palikimą priėmusių įpėdinių sutikimo. Tada teismo gali nereikėti."
+      - {kai: {ne: [{atsakas: [atmete]}, {atsisake_palikimo: [taip]}]}, tekstas: "Dėl palikimo jau kreipiausi į notarą. Dabar kilo ginčas."}
+      - {kai: {atsisake_palikimo: [taip]}, tekstas: "Palikimo atsisakiau pas notarą. Iš manęs vis tiek reikalauja mirusiojo skolos."}
+    termino_veiksmas: "Praleidai laiką pas notarą? Paklausk jo, ar užtektų kitų palikimą priėmusių įpėdinių sutikimo. Tada teismo gali nereikėti."
+    termino_kur: notaras
     termino_teiginiai: [mirtis-palikimas-praleistas]
     klausimai: ["Ar mano priežastis pakankama praleistam laikui atnaujinti?", "Ar turiu mokėti mirusiojo skolas ir kiek daugiausia?", "Kaip dalijamas turtas, jei įpėdiniai nesutaria?", "Kiek kainuos ir kas mokės, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?"]
     kodel_pvz: "Mama mirė rugsėjo 10 d. Gulėjau ligoninėje ir pas notarą laiku nenuėjau."
     atsake_pvz: "Notaras sako, kad trys mėnesiai jau praėjo."
     prasau_pvz: "Priimti palikimą arba žinoti, kad skolų mokėti neturiu."
+  teismas_skola:
+    sablonas: teismas
+    laukas: *kita
+    lauko_id: kita
+    paantraste: DĖL MIRUSIO ŽMOGAUS SKOLOS
+    antraste: "Surask rašte, iki kada atsakyti, ir skambink teisininkui"
+    pirmas_veiksmas: terminas
+    santrauka: "Laikas atsakyti trumpas. Jei teismui neatsakysi, jis gali nuspręsti be tavęs."
+    termino_veiksmas: "Surask teismo rašte, iki kada turi atsakyti. Šiandien skambink teisininkui ir pasakyk tą dieną."
+    konsultacijos_klausk: "Pasakyk, kad gavai teismo raštą, kurią dieną jį gavai ir iki kada reikia atsakyti."
+    sprendimo_etikete: Kada gavai teismo raštą
+    atsakymo_sakinys: "Teismo raštą gavau {{atsakas_data}}. Ko reikalauja: {{ka_atsake}}"
+    termino_sakinys: "Prašau pirmiausia pažiūrėti teismo raštą ir pasakyti, iki kurios dienos turiu atsakyti."
+    padaryta:
+      - {kai: {atsisake_palikimo: [taip]}, tekstas: "Palikimo atsisakiau pas notarą. Dokumentą turiu."}
+      - {kai: {ne: {atsisake_palikimo: [taip]}}, tekstas: "Palikimą priėmiau. Paveldėjimo dokumentą turiu."}
+    klausimai: ["Iki kurios dienos ir kaip turiu atsakyti teismui?", "Ar turiu mokėti mirusiojo skolą ir kiek daugiausia?", "Kokius dokumentus pridėti prie atsakymo?", "Kiek kainuos ir kas mokės, jei pralaimėsiu?", "Ar man priklauso valstybės apmokamas advokatas?"]
+    kodel_pvz: "Mama mirė rugsėjo 10 d. Lapkritį gavau teismo raštą dėl jos paskolos."
+    atsake_pvz: "Bankas prašo priteisti 2000 eurų."
+    prasau_pvz: "Kad mirusiojo skolos iš manęs nereikalautų."
   pralaimejau:
     laukas: *kita
     lauko_id: kita
-    prasau_pvz: "Skirti laidojimo pašalpą arba atnaujinti laiką palikimui priimti."
+    prasau_pvz: "Atnaujinti laiką palikimui priimti."
     atsake_pvz: "Nusprendė, kad priežastis nesvarbi."
     kodel_pvz: "Neatsižvelgė į ligoninės pažymą."
-    kiti_keliai: "Jei skųsti neverta, paklausk notaro ar savivaldybės, ar liko kitas kelias: įpėdinių sutikimas arba kita parama."
+    kiti_keliai: "Jei skųsti neverta, paklausk notaro ir teisininko, ar liko kitas kelias: įpėdinių sutikimas arba skolos mokėjimas dalimis."
+  pralaimejau_pasalpa:
+    sablonas: pralaimejau
+    laukas: {id: istaiga, etikete: Įstaigos pavadinimas, pvz: Šiaulių miesto savivaldybė}
+    lauko_id: istaiga
+    antraste: "Pašalpos neskyrė? Šiandien sužinok, iki kada gali eiti į teismą"
+    skundo_terminas: []
+    skusti_sakinys: "Dėl komisijos sprendimo kreipiamasi į administracinį teismą. Iki kada, parašyta sprendimo gale."
+    kainos: ["Paklausk teisme, kiek kainuoja skundas dėl pašalpos ir ar gali nemokėti, jei pajamos mažos.", "Palygink su pašalpos suma."]
+    kainos_teiginiai: []
+    prasau_pvz: "Skirti laidojimo pašalpą."
+    atsake_pvz: "Trūksta mirties įrašo."
+    kodel_pvz: "Mirties įrašo išrašą pridėjau kartu su prašymu."
+    kiti_keliai: "Jei trūko tik dokumento, gauk jį ir pateik prašymą dar kartą. Paklausk savivaldybės ir apie kitą paramą."
   skundas_lagk:
     inst: savivaldybe
     istaiga_pvz: Šiaulių miesto savivaldybė
@@ -199,18 +245,20 @@ veiksmai:
   - {id: uzsienis-dok, kai: {pabaiga: [uzsienyje]}, kada: siandien, tekstas: "Paprašyk tos šalies tarnybų dokumento apie mirtį. Paklausk Lietuvos ambasados, kaip parvežti kūną.", teiginiai: [mirtis-mirtis-uzsienyje]}
   - {id: uzsienis-reg, kai: {pabaiga: [uzsienyje]}, kada: savaite, tekstas: "Su užsienio dokumentu kreipkis į metrikacijos skyrių Lietuvoje. Paklausk, ar reikia vertimo.", kur: metrikacija, teiginiai: [mirtis-mirtis-uzsienyje]}
   - {id: laidojimo-namai-n, kai: {pabaiga: [namuose, neaisku]}, kada: savaite, tekstas: "Kai medikai leis, paskambink bent dviem laidojimo namams. Visų paslaugų kainos prašyk raštu."}
-  - {id: laidojimo-namai, kai: {pabaiga: [ligonineje, laidotuves]}, kada: siandien, tekstas: "Paskambink bent dviem laidojimo namams. Visų paslaugų kainos prašyk raštu."}
+  - {id: laidojimo-namai, kai: {pabaiga: [ligonineje]}, kada: siandien, tekstas: "Paskambink bent dviem laidojimo namams. Visų paslaugų kainos prašyk raštu."}
+  - {id: laidojimo-namai-l, kai: {pabaiga: [laidotuves]}, kada: siandien, tekstas: "Jei laidotuvių dar nebuvo, paskambink bent dviem laidojimo namams. Visų paslaugų kainos prašyk raštu."}
   - {id: darbdavys-n, kai: {pabaiga: [namuose, neaisku]}, kada: savaite, tekstas: "Jei dirbi, paprašyk darbdavio nemokamų laisvų dienų laidotuvėms. Priklauso iki 5 kalendorinių dienų.", dokumentas: laisvos-dienos, kur: darbdavys, teiginiai: [mirtis-atostogos]}
-  - {id: darbdavys, kai: {pabaiga: [ligonineje, uzsienyje, laidotuves]}, kada: siandien, tekstas: "Jei dirbi, paprašyk darbdavio nemokamų laisvų dienų laidotuvėms. Priklauso iki 5 kalendorinių dienų.", dokumentas: laisvos-dienos, kur: darbdavys, teiginiai: [mirtis-atostogos]}
+  - {id: darbdavys, kai: {pabaiga: [ligonineje, uzsienyje]}, kada: siandien, tekstas: "Jei dirbi, paprašyk darbdavio nemokamų laisvų dienų laidotuvėms. Priklauso iki 5 kalendorinių dienų.", dokumentas: laisvos-dienos, kur: darbdavys, teiginiai: [mirtis-atostogos]}
+  - {id: darbdavys-l, kai: {pabaiga: [laidotuves]}, kada: siandien, tekstas: "Jei laidotuvių dar nebuvo ir dirbi, paprašyk darbdavio nemokamų laisvų dienų laidotuvėms. Priklauso iki 5 kalendorinių dienų.", dokumentas: laisvos-dienos, kur: darbdavys, teiginiai: [mirtis-atostogos]}
   - {id: pasalpa-greit, iki: [greita-pasalpa-siandien], praejus: "Prašyk laidojimo pašalpos. Greito išmokėjimo laikas praėjo, bet pašalpos dar neprarandi.", kai: {pabaiga: [namuose, ligonineje, neaisku]}, kada: savaite, tekstas: "Prašyk laidojimo pašalpos. Jei kreipsiesi per 10 darbo dienų nuo mirties, pinigus gausi greičiausiai.", kur: savivaldybe, teiginiai: [mirtis-pasalpa-kada-ismoka, mirtis-pasalpa-kur]}
   - {id: pasalpa, iki: [greita-pasalpa, pasalpa], kai: {pabaiga: [laidotuves]}, kada: siandien, tekstas: "Pateik savivaldybei prašymą dėl laidojimo pašalpos.", kaip: ["{f:pasalpa}", "Greičiausiai moka, kai kreipiesi per 10 darbo dienų nuo mirties."], dokumentas: pasalpa, kur: savivaldybe, teiginiai: [mirtis-pasalpa-dydis-2026, mirtis-pasalpa-dydis-2027, mirtis-pasalpa-kada-ismoka, mirtis-pasalpa-kam, mirtis-pasalpa-kur]}
   - {id: pasalpa-pal, iki: [greita-pasalpa, pasalpa], kai: {pabaiga: [palikimas, palikimas_skolos, uzsienyje]}, kada: savaite, tekstas: "Jei laidojai tu, prašyk savivaldybės laidojimo pašalpos.", dokumentas: pasalpa, kur: savivaldybe, teiginiai: [mirtis-pasalpa-dydis-2026, mirtis-pasalpa-dydis-2027, mirtis-pasalpa-kam]}
   - {id: israsas, kai: {pabaiga: [laidotuves, palikimas, palikimas_skolos]}, kada: siandien, tekstas: Užsakyk mirties įrašo išrašą. Jo prireiks bankui ir notarui., kaip: ["Jei žmogus mirė užsienyje, pirma su užsienio dokumentu kreipkis į metrikacijos skyrių, kad mirtį įrašytų Lietuvoje."], kur: metrikacija, teiginiai: [mirtis-israsas, mirtis-mirtis-uzsienyje]}
   - {id: nesinaudok, kai: {pabaiga: [palikimas_skolos]}, kada: siandien, tekstas: "Kol nežinai skolų, nesinaudok mirusiojo daiktais ir pinigais. Tai gali reikšti, kad palikimą jau priėmei.", teiginiai: [mirtis-palikimas-kaip, mirtis-skolos-visu-turtu]}
-  - {id: skolu-pazyma, kai: {pabaiga: [palikimas_skolos]}, kada: siandien, tekstas: "Paprašyk antstolių rūmų pažymos apie mirusiojo skolas. Ji kainuoja 30 eurų.", kaip: ["Rodo tik skolas, kurias jau išieško antstoliai.", "Peržiūrėk ir mirusiojo laiškus: bankai, greitieji kreditai, sąskaitos."], dokumentas: skolu-pazyma, kur: antstoliu-rumai, teiginiai: [mirtis-skolos-patikra]}
+  - {id: skolu-pazyma, kai: {pabaiga: [palikimas_skolos]}, kada: siandien, tekstas: "Paprašyk antstolių rūmų pažymos apie mirusiojo skolas. Ji kainuoja 30 eurų.", kaip: ["Pažymą rengia iki 15 darbo dienų. Vizito pas notarą dėl jos neatidėk.", "Rodo tik skolas, kurias jau išieško antstoliai.", "Peržiūrėk ir mirusiojo laiškus: bankai, greitieji kreditai, sąskaitos."], dokumentas: skolu-pazyma, kur: antstoliu-rumai, teiginiai: [mirtis-skolos-patikra]}
   - {id: sarasas, kai: {pabaiga: [palikimas, palikimas_skolos]}, kada: savaite, tekstas: "Surašyk, kokį turtą, sąskaitas ir skolas žinai. Šį lapą atsineši pas notarą.", dokumentas: lapas-notarui}
-  - {id: notaras, iki: [palikimas], kai: {pabaiga: [palikimas]}, kada: siandien, tekstas: "Paskambink ir užsirašyk pas notarą pagal paskutinę mirusiojo gyvenamąją vietą. Ten paduosi pareiškimą priimti palikimą.", kaip: ["Jei bent kiek abejoji dėl skolų, sakyk, kad priimi pagal turto apyrašą.", "Be apyrašo už skolas atsakysi visu savo turtu, o vėliau atsisakyti nebegalėsi."], kur: notaras, teiginiai: [mirtis-notaras-kuris, mirtis-palikimas-3-menesiai, mirtis-skolos-apyrasas, mirtis-skolos-visu-turtu, mirtis-atsisakyti-negalima]}
-  - {id: notaras-apyrasas, iki: [palikimas], kai: {pabaiga: [palikimas_skolos]}, kada: savaite, tekstas: "Užsirašyk pas notarą. Sakyk, kad palikimą priimsi pagal turto apyrašą arba jo atsisakysi.", kaip: ["Su apyrašu už skolas atsakai tik paveldėtu turtu. Išvardyk visą žinomą turtą ir skolas, kitaip apsaugos nebus.", "Atsisakyti tik skolų negalima. Atsisakai visko arba nieko.", "Ir apyrašui, ir atsisakymui turi tuos pačius 3 mėnesius nuo mirties."], kur: notaras, teiginiai: [mirtis-skolos-apyrasas, mirtis-atsisakyti, mirtis-atsisakyti-negalima, mirtis-palikimas-3-menesiai]}
+  - {id: notaras, iki: [palikimas], praejus: "Skambink notarui. Pasakyk, ar naudojaisi mirusiojo turtu, ir paklausk, kaip dabar priimti palikimą.", kai: {pabaiga: [palikimas]}, kada: siandien, tekstas: "Paskambink ir užsirašyk pas notarą pagal paskutinę mirusiojo gyvenamąją vietą. Ten paduosi pareiškimą priimti palikimą.", kaip: ["Jei bent kiek abejoji dėl skolų, sakyk, kad priimi pagal turto apyrašą.", "Be apyrašo už skolas atsakysi visu savo turtu, o vėliau atsisakyti nebegalėsi."], kur: notaras, teiginiai: [mirtis-notaras-kuris, mirtis-palikimas-3-menesiai, mirtis-skolos-apyrasas, mirtis-skolos-visu-turtu, mirtis-atsisakyti-negalima]}
+  - {id: notaras-apyrasas, iki: [palikimas], praejus: "Skambink notarui. Pasakyk, ar naudojaisi mirusiojo turtu, ir paklausk, ką dėl skolų dar turi daryti.", kai: {pabaiga: [palikimas_skolos]}, kada: siandien, tekstas: "Užsirašyk pas notarą. Sakyk, kad palikimą priimsi pagal turto apyrašą arba jo atsisakysi.", kaip: ["Su apyrašu už skolas atsakai tik paveldėtu turtu. Išvardyk visą žinomą turtą ir skolas, kitaip apsaugos nebus.", "Atsisakyti tik skolų negalima. Atsisakai visko arba nieko.", "Ir apyrašui, ir atsisakymui turi tuos pačius 3 mėnesius nuo mirties."], kur: notaras, teiginiai: [mirtis-skolos-apyrasas, mirtis-atsisakyti, mirtis-atsisakyti-negalima, mirtis-palikimas-3-menesiai]}
   - {id: antstolis-apyrasas, kai: {pabaiga: [palikimas_skolos]}, kada: savaite, tekstas: "Jei notaras davė pavedimą dėl apyrašo, nunešk jį antstoliui {t:mirtis-apyrasas-antstolis} nuo tada, kai jį gavai.", kur: antstolis}
   - {id: bankas-skolos, kai: {pabaiga: [palikimas_skolos]}, kada: savaite, tekstas: "Pranešk bankui apie mirtį. Pinigų iš sąskaitos neimk, kol nepasitarei su notaru.", kaip: ["Nežinai, kuriuose bankuose buvo sąskaitos? Pats ar pati neieškok, paprašyk notaro tai sužinoti."], kur: bankas, teiginiai: [mirtis-pinigai-banke, mirtis-palikimas-kaip]}
   - {id: bankas, kai: {pabaiga: [palikimas, laidotuves]}, kada: savaite, tekstas: "Pranešk bankui apie mirtį. Paklausk, ar iš sąskaitos galima apmokėti laidotuves.", kaip: ["Bankai tai sprendžia skirtingai, todėl pirma paklausk ir tik tada planuok.", "Nežinai, kuriuose bankuose buvo sąskaitos? Pats ar pati neieškok, paprašyk notaro tai sužinoti."], kur: bankas, teiginiai: [mirtis-pinigai-banke]}
@@ -222,7 +270,7 @@ veiksmai:
   - {id: automobilis, kai: {pabaiga: [palikimas]}, kada: veliau, tekstas: "Jei naudosi mirusiojo automobilį, pranešk draudikui {t:mirtis-automobilio-draudimas} nuo tada, kai pradėjai juo naudotis.", kur: draudikas}
   - {id: pl-saskaita, kai: {pabaiga: [pasalpa_laimeta]}, kada: siandien, tekstas: "Patikrink sąskaitą. Jei pinigų nėra, paskambink savivaldybei ir paklausk, kurią dieną juos perves.", kur: savivaldybe, teiginiai: [mirtis-pasalpa-kada-ismoka]}
   - {id: pl-suma, kai: {pabaiga: [pasalpa_laimeta]}, kada: siandien, tekstas: "Palygink sumą. Jei gavai mažiau, nei turėtum, paprašyk paaiškinti raštu.", dokumentas: patvirtinimas-pasalpai, kur: savivaldybe, teiginiai: [mirtis-pasalpa-dydis-2026, mirtis-pasalpa-dydis-2027]}
-  - {id: pl-palikimas, kai: {pabaiga: [pasalpa_laimeta]}, kada: savaite, tekstas: "Dėl palikimo pas notarą reikia nueiti {t:mirtis-palikimas-3-menesiai} nuo mirties. Eik, net jei palikimo atsisakai.", kaip: ["Kol nežinai skolų, nesinaudok mirusiojo daiktais ir pinigais."], kur: notaras, teiginiai: [mirtis-palikimas-3-menesiai, mirtis-palikimas-kaip]}
+  - {id: pl-palikimas, iki: [palikimas-siandien, palikimas], praejus: "Dėl palikimo skambink notarui šiandien. Įprastas laikas praėjo, bet jis pasakys, ką dar galima padaryti.", kai: {pabaiga: [pasalpa_laimeta, istaiga, skundas_lagk, pralaimejau_pasalpa]}, kada: savaite, tekstas: "Dėl palikimo pas notarą reikia nueiti {t:mirtis-palikimas-3-menesiai} nuo mirties. Eik, net jei palikimo atsisakai.", kaip: ["Kol nežinai skolų, nesinaudok mirusiojo daiktais ir pinigais."], kur: notaras, teiginiai: [mirtis-palikimas-3-menesiai, mirtis-palikimas-kaip]}
   - {id: pl-sodra, kai: {pabaiga: [pasalpa_laimeta]}, kada: savaite, tekstas: "Paklausk „Sodros“ apie našlių ar našlaičių pensiją ir neišmokėtus mirusiojo pinigus.", kur: sodra, teiginiai: [mirtis-nasliu-pensija, mirtis-naslaiciu-pensija, mirtis-mirusiojo-pensija]}
   - {id: pv-bankas, kai: {pabaiga: [paveldejau]}, kada: siandien, tekstas: "Nunešk paveldėjimo dokumentą į banką ir paprašyk pervesti mirusiojo pinigus.", kaip: ["Jei bankų keli, eik į kiekvieną."], dokumentas: rastas-bankui, kur: bankas, teiginiai: [mirtis-pinigai-banke]}
   - {id: pv-bustas, kai: {pabaiga: [paveldejau]}, kada: siandien, tekstas: "Paklausk notaro, ar būstą tavo vardu jau įregistravo, ar tai turi padaryti pats arba pati.", kaip: ["Paklausk ir kiek tai kainuoja."], kur: notaras}
@@ -235,14 +283,17 @@ veiksmai:
   - {id: at-kreditorius, kai: {pabaiga: [atsisakiau]}, kada: savaite, tekstas: "Jei kreditorius rašo tau, atsakyk raštu ir pridėk notaro dokumento kopiją.", dokumentas: atsakymas-kreditoriui, kur: teisine-pagalba, teiginiai: [mirtis-atsisakyti]}
   - {id: at-vaikai, kai: {pabaiga: [atsisakiau]}, kada: savaite, tekstas: "Paklausk notaro, kam dabar pereina palikimas. Ypač jei turi vaikų: gali tekti spręsti ir dėl jų.", kur: notaras}
   - {id: tp-isigaliojo, kai: {pabaiga: [teismo_pabaiga]}, kada: siandien, tekstas: "Teismo raštinėje paklausk, ar sprendimas įsigaliojo. Paprašyk kopijos su žyma.", kur: teismas}
-  - {id: tp-notaras, kai: {pabaiga: [teismo_pabaiga]}, kada: siandien, tekstas: "Užsirašyk pas tą patį notarą ir nusinešk sprendimą.", dokumentas: rastas-notarui, kur: notaras, teiginiai: [mirtis-palikimas-praleistas]}
-  - {id: tp-skolos, kai: {pabaiga: [teismo_pabaiga]}, kada: savaite, tekstas: "Jei ginčas buvo dėl skolos, nusiųsk sprendimo kopiją tam, kas jos reikalavo."}
-  - {id: tp-bankas, kai: {pabaiga: [teismo_pabaiga]}, kada: veliau, tekstas: "Kai notaras išduos paveldėjimo dokumentą, eik į banką dėl mirusiojo sąskaitų.", kur: bankas, teiginiai: [mirtis-pinigai-banke]}
+  - {id: tp-notaras, kai: {pabaiga: [teismo_pabaiga], ne: {gincas: [skola]}}, kada: siandien, tekstas: "Užsirašyk pas tą patį notarą ir nusinešk sprendimą.", dokumentas: rastas-notarui, kur: notaras, teiginiai: [mirtis-palikimas-praleistas]}
+  - {id: tp-skolos, kai: {pabaiga: [teismo_pabaiga], gincas: [skola]}, kada: siandien, tekstas: "Nusiųsk sprendimo kopiją tam, kas reikalavo skolos. Paprašyk raštu patvirtinti, kad daugiau nereikalaus.", dokumentas: rastas-skolos-ginco}
+  - {id: tp-kiti, kai: {pabaiga: [teismo_pabaiga], ne: {gincas: [skola]}}, kada: savaite, tekstas: "Jei ginčas buvo dėl skolos, nusiųsk sprendimo kopiją tam, kas jos reikalavo."}
+  - {id: tp-vel, kai: {pabaiga: [teismo_pabaiga], gincas: [skola]}, kada: veliau, tekstas: "Jei skolos reikalauja ir toliau, nemokėk ir nieko nepasirašyk. Parodyk raštą teisininkui.", kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas]}
+  - {id: tp-antstolis, kai: {pabaiga: [teismo_pabaiga], gincas: [skola]}, kada: siandien, tekstas: "Jei dėl tos skolos jau rašė antstolis, sprendimo kopiją nusiųsk ir jam.", kur: antstolis}
+  - {id: tp-bankas, kai: {pabaiga: [teismo_pabaiga], ne: {gincas: [skola]}}, kada: veliau, tekstas: "Kai notaras išduos paveldėjimo dokumentą, eik į banką dėl mirusiojo sąskaitų.", kur: bankas, teiginiai: [mirtis-pinigai-banke]}
 terminai:
   - {id: greita-pasalpa-siandien, kai: {pabaiga: [namuose, ligonineje, neaisku]}, pavadinimas: "Prašyti pašalpos, kad išmokėtų greitai", nuo: siandien, teiginys: mirtis-pasalpa-kada-ismoka, praleidus: "Pašalpos dar neprarandi. Tik lauksi ilgiau."}
-  - {id: palikimas-siandien, lieka: [uzsienyje], kai: {pabaiga: [namuose, ligonineje, neaisku, uzsienyje]}, pavadinimas: Nueiti pas notarą dėl palikimo, nuo: siandien, teiginys: mirtis-palikimas-3-menesiai, praleidus: "Terminą gali pratęsti teismas. Kartais užtenka, kad sutiktų kiti įpėdiniai. Kaip tai padaryti, paklausk notaro.", neperkelti: true, istaigoje: true}
+  - {id: palikimas-siandien, lieka: [uzsienyje], kai: {kada: [ka_tik], pabaiga: [namuose, ligonineje, neaisku, uzsienyje, istaiga, skundas_lagk, pralaimejau_pasalpa]}, pavadinimas: Nueiti pas notarą dėl palikimo, nuo: siandien, teiginys: mirtis-palikimas-3-menesiai, praleidus: "Terminą gali pratęsti teismas. Kartais užtenka, kad sutiktų kiti įpėdiniai. Kaip tai padaryti, paklausk notaro.", neperkelti: true, istaigoje: true}
   - {id: greita-pasalpa, kai: {pabaiga: [laidotuves, palikimas, palikimas_skolos]}, pavadinimas: "Prašyti pašalpos, kad išmokėtų greitai", nuo: mirties_data, teiginys: mirtis-pasalpa-kada-ismoka, praleidus: "Pašalpos dar neprarandi. Tik lauksi ilgiau."}
-  - {id: palikimas, lieka: [laidotuves, palikimas, palikimas_skolos], kai: {pabaiga: [laidotuves, palikimas, palikimas_skolos]}, pavadinimas: Nueiti pas notarą dėl palikimo, nuo: mirties_data, teiginys: mirtis-palikimas-3-menesiai, praleidus: "Terminą gali pratęsti teismas. Kartais užtenka, kad sutiktų kiti įpėdiniai. Kaip tai padaryti, paklausk notaro.", neperkelti: true, istaigoje: true}
+  - {id: palikimas, lieka: [laidotuves, palikimas, palikimas_skolos], kai: {kada: [anksciau], pabaiga: [laidotuves, palikimas, palikimas_skolos, istaiga, skundas_lagk, pralaimejau_pasalpa]}, pavadinimas: Nueiti pas notarą dėl palikimo, nuo: mirties_data, teiginys: mirtis-palikimas-3-menesiai, praleidus: "Terminą gali pratęsti teismas. Kartais užtenka, kad sutiktų kiti įpėdiniai. Kaip tai padaryti, paklausk notaro.", neperkelti: true, istaigoje: true}
   - {id: pasalpa, kai: {pabaiga: [laidotuves, palikimas, palikimas_skolos]}, pavadinimas: Vėliausiai prašyti laidojimo pašalpos, nuo: mirties_data, teiginys: mirtis-pasalpa-terminas, praleidus: "Paskambink savivaldybei ir paklausk, ar yra išimčių."}
 dokumentai:
   - id: laisvos-dienos
@@ -388,8 +439,29 @@ dokumentai:
       - "Jei manote kitaip, atsiųskite skolos dokumentus ir nurodykite, kokiu teisės aktu remiatės."
     priedai: [Atsisakymo priimti palikimą kopija]
     kaip_pateikti: ["Siųsk registruotu laišku arba el. paštu.", "Jei tai teismo ar antstolio raštas, atsakymui yra trumpas laikas. Tą pačią dieną skambink teisininkui."]
+  - id: rastas-skolos-ginco
+    kai: {pabaiga: [teismo_pabaiga], gincas: [skola]}
+    pavadinimas: Raštas tam, kas reikalavo skolos
+    paaiskinimas: "Raštas kartu su teismo sprendimu."
+    laukai:
+      - {id: kita, etikete: Kas reikalavo pinigų, pvz: "UAB „Greitas kreditas“"}
+      - {id: mirusysis, etikete: Mirusio žmogaus vardas ir pavardė, pvz: Vardenis Pavardenis}
+      - {id: bylos_nr, etikete: Teismo bylos numeris, pvz: "e2-0000-000/2027"}
+      - {id: atsakas_data, etikete: Kada priimtas sprendimas, tipas: data, is: atsakas_data}
+      - {id: esme, etikete: Ką teismas nusprendė, tipas: ilgas, pvz: "Reikalavimą dėl skolos atmetė."}
+    gavejas: ["{{kita}}"]
+    antraste: PRAŠYMAS
+    paantraste: DĖL MIRUSIO ŽMOGAUS SKOLOS
+    pastraipos:
+      - "Iš manęs reikalavote mirusio žmogaus skolos. Jo vardas ir pavardė: {{mirusysis}}."
+      - "Teismas priėmė sprendimą {{atsakas_data}}. Bylos numeris: {{bylos_nr}}."
+      - "Teismas nusprendė: {{esme}}"
+      - "Prašau šios skolos iš manęs nebereikalauti. Jei perdavėte ją antstoliui ar kitai įmonei, praneškite ir jiems."
+      - "Prašau raštu patvirtinti, kad gavote šį raštą ir reikalavimą nutraukėte."
+    priedai: [Teismo sprendimo kopija]
+    kaip_pateikti: ["Siųsk registruotu laišku arba el. paštu.", "Pasilik išsiuntimo įrodymą."]
   - id: rastas-notarui
-    kai: {pabaiga: [teismo_pabaiga]}
+    kai: {pabaiga: [teismo_pabaiga], ne: {gincas: [skola]}}
     pavadinimas: Prašymas notarui tęsti palikimo bylą
     paaiskinimas: "Raštas kartu su teismo sprendimu."
     laukai:

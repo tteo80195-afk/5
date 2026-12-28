@@ -4,7 +4,7 @@
 - {is: atleido, i: nesumokejo, kai: {tikslas: [gincyti], paskutine_jau: [taip]}, tekstas: Darbdavys nesumokėjo visų pinigų, irasyk: {padetis: isejau, diena: =paskutine}, laukai: [darbdavys, darbdavio_kodas, darbdavio_adresas, pareigos, pradzia, saskaita]}
 - {is: atleido, i: nedarbas, kai: {ne: {pabaiga: [nepasirasyk]}}, tekstas: "Liksi be darbo, reikės išmokos", irasyk: {kaip: {is: kaip, reiksmes: {nera_darbo: darbdavys, valia: darbdavys, kalte: kalte, pats: pats}}}, laukai: [darbdavys, saskaita]}
 - {is: nesumokejo, i: atleido, kai: {padetis: [isejau]}, tekstas: Atleido neteisingai, laukai: [darbdavys, darbdavio_kodas, darbdavio_adresas, pareigos, pradzia, saskaita]}
-- {is: nesumokejo, i: nedarbas, kai: {padetis: [isejau, bankrotas]}, tekstas: "Neturi darbo, reikia išmokos", laukai: [darbdavys, saskaita]}
+- {is: nesumokejo, i: nedarbas, kai: {padetis: [isejau, bankrotas, be_sutarties]}, tekstas: "Neturi darbo, reikia išmokos", laukai: [darbdavys, saskaita]}
 - {is: nedarbas, i: atleido, kai: {kaip: [darbdavys, kalte]}, tekstas: Atleido neteisingai, irasyk: {kaip: {is: kaip, reiksmes: {kalte: kalte}}}, laukai: [darbdavys, saskaita]}
 - {is: nedarbas, i: nesumokejo, kai: {kaip: [darbdavys, pats, baigesi, kalte]}, tekstas: Darbdavys liko skolingas pinigų, irasyk: {padetis: isejau}, laukai: [darbdavys, saskaita]}
 - {is: gime, i: atleido, kai: {ar_gime: [ne], kas_tu_l: [mama]}, tekstas: Atleidžia iš darbo, laukai: [darbdavys, saskaita]}
@@ -20,8 +20,12 @@
 - {is: sukciai, i: dokumentai, kai: {ne: {kas: [parduotuve]}}, tekstas: Dingo ir dokumentai ar piniginė, irasyk: {kaip: pavoge}}
 - {is: dokumentai, i: sukciai, kai: {ka: [pinigine]}, tekstas: Dingo ir pinigai iš sąskaitos, irasyk: {kas: ne_as}}
 - {is: pardavejas, i: sukciai, kai: {pabaiga: [dingo, toli]}, tekstas: Parduotuvė buvo netikra, irasyk: {kas: parduotuve}, laukai: [bankas]}
+- {is: pardavejas, i: sukciai, kai: {pabaiga: [privatus]}, tekstas: Pardavėjas paėmė pinigus ir dingo, irasyk: {kas: parduotuve}, laukai: [bankas]}
 - {is: depozitas, i: kaimynas, kai: {priezastis: [zala]}, tekstas: Žala atsirado kaimynui užliejus butą, irasyk: {kas: uzliejo}, laukai: [butas]}
 - {is: depozitas, i: saskaita, kai: {priezastis: [mokesciai]}, tekstas: Sąskaita už šildymą ar elektrą atrodo neteisinga, irasyk: {beda: klaida}}
 - {is: kaimynas, i: depozitas, kai: {kas: [uzliejo]}, tekstas: Butą nuomojiesi ir dėl žalos negrąžina depozito, irasyk: {priezastis: zala}, laukai: [butas, saskaita]}
 - {is: saskaita, i: antstolis, kai: {beda: [pinigai, atjungs, vanduo, atjunge]}, tekstas: Dėl skolos jau rašo antstolis}
 - {is: antstolis, i: saskaita, kai: {sutinki: [taip]}, tekstas: Neturi iš ko mokėti už šildymą ar elektrą, irasyk: {beda: pinigai}}
+- {is: islaikymas, i: nedarbas, kai: {kas: [moku]}, tekstas: "Neturi darbo, reikia išmokos"}
+- {is: islaikymas, i: atleido, kai: {kas: [moku]}, tekstas: Tave ką tik atleido iš darbo}
+- {is: saskaita, i: nedarbas, kai: {beda: [pinigai, atjungs]}, tekstas: "Neturi darbo, reikia išmokos"}
