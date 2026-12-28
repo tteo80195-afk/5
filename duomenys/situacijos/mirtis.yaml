@@ -57,6 +57,7 @@ pabaigos:
   laidotuves:
     antraste: Pasiimk laidojimo pašalpą ir paprašyk laisvų dienų
     pirmas: pasalpa
+    skubu_pirmas: pasalpa
     terminas: [pasalpa]
     skubu: "Prašyk laidojimo pašalpos dabar, laikas baigiasi"
     praejo: "Pašalpos laikas praėjo, bet paklausk savivaldybės"
@@ -130,7 +131,7 @@ eiga:
     klausimas: Ką nusprendė komisija?
     atsakymai:
       - {id: laimejau, tekstas: Mano naudai, diena: "Kurią dieną gavai sprendimą?", i: pasalpa_laimeta, dokumentas: patvirtinimas-pasalpai}
-      - {id: pralaimejau, tekstas: Skundą atmetė, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Skundą atmetė, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau_komisija, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [paveldejau]}
     klausimas: Ar viskas pavyko sutvarkyti?
     atsakymai:
@@ -143,7 +144,7 @@ eiga:
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: Teismas mano pusėje, diena: "Kurią dieną priimtas sprendimas?", i: teismo_pabaiga, dokumentas: rastas-notarui}
-      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Pralaimėjau, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
 sablonai:
   teismas:
     laukas: &kita {id: kita, etikete: "Kas kita pusė (įpėdinis, kreditorius ar įstaiga)", pvz: Vardenis Pavardenis}
@@ -161,13 +162,26 @@ sablonai:
     kodel_pvz: "Mama mirė rugsėjo 10 d. Gulėjau ligoninėje ir pas notarą laiku nenuėjau."
     atsake_pvz: "Notaras sako, kad trys mėnesiai jau praėjo."
     prasau_pvz: "Priimti palikimą arba žinoti, kad skolų mokėti neturiu."
+  pralaimejau_komisija:
+    sablonas: pralaimejau
+    antraste: "Komisija atmetė? Šiandien sužinok, iki kada gali eiti į teismą"
+    skundo_terminas: []
+    skusti_sakinys: "Laikas čia gali būti kitoks nei įprastoje byloje. Jei kas neaišku, paklausk teisininko šiandien."
+    kainos: ["Paklausk, ar už skundą reikia mokėti ir ar gali to nemokėti.", "Paklausk, kiek reikėtų sumokėti kitai pusei, jei pralaimėtum dar kartą.", "Palygink su suma, dėl kurios ginčijiesi."]
+    kainos_teiginiai: []
+    laukas: {id: istaiga, etikete: Savivaldybė, pvz: Šiaulių miesto savivaldybė}
+    lauko_id: istaiga
+    prasau_pvz: "Skirti laidojimo pašalpą."
+    atsake_pvz: "Komisija nusprendė, kad trūksta dokumento."
+    kodel_pvz: "Dokumentą pridėjau kartu su prašymu."
+    kiti_keliai: "Jei trūko tik dokumento, gauk jį ir pateik savivaldybei naują prašymą."
   pralaimejau:
     laukas: *kita
     lauko_id: kita
-    prasau_pvz: "Skirti laidojimo pašalpą arba atnaujinti laiką palikimui priimti."
+    prasau_pvz: "Atnaujinti laiką palikimui priimti."
     atsake_pvz: "Nusprendė, kad priežastis nesvarbi."
     kodel_pvz: "Neatsižvelgė į ligoninės pažymą."
-    kiti_keliai: "Jei skųsti neverta, paklausk notaro ar savivaldybės, ar liko kitas kelias: įpėdinių sutikimas arba kita parama."
+    kiti_keliai: "Jei skųsti neverta, paklausk notaro, ar liko kitas kelias, pavyzdžiui, kitų įpėdinių sutikimas."
   skundas_lagk:
     inst: savivaldybe
     istaiga_pvz: Šiaulių miesto savivaldybė

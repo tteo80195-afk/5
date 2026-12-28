@@ -203,15 +203,15 @@ eiga:
   - kai: {pabaiga: [ieskinys]}
     klausimas: Kuo baigėsi teismas?
     atsakymai:
-      - {id: laimejau, tekstas: Teismas priteisė išlaikymą, diena: "Kurią dieną priimtas sprendimas?", irasyk: {priteista: taip}, i: antstoliui, antraste: "Išlaikymas priteistas. Dabar pasirūpink, kad pinigai ateitų", santrauka: "Pats teismas pinigų neperveda. Jei įmoka neateina laiku, nelauk ir eik pas antstolį.", dokumentas: prasymas-antstoliui}
+      - {id: laimejau, tekstas: Teismas priteisė išlaikymą, diena: "Kurią dieną priimtas sprendimas?", irasyk: {priteista: taip}, i: antstoliui, antraste: "Išlaikymas priteistas. Dabar pasirūpink, kad pinigai ateitų", pirmas: antstolis, santrauka: "Pats teismas pinigų neperveda. Jei įmoka neateina laiku, nelauk ir eik pas antstolį.", dokumentas: prasymas-antstoliui}
       - {id: atsisake, tekstas: "Kita pusė prieštarauja, byla dar vyksta", diena: "Kurią dieną gavai atsiliepimą?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: pralaimejau, tekstas: Teismas atsisakė arba priteisė per mažai, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Teismas atsisakė arba priteisė per mažai, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [tevyste], saugu: [ne]}
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: Nustatė tėvystę ir priteisė išlaikymą, diena: "Kurią dieną priimtas sprendimas?", irasyk: {priteista: taip}, i: antstoliui, dokumentas: prasymas-antstoliui}
       - {id: atsisake, tekstas: "Kita pusė prieštarauja, byla dar vyksta", diena: "Kurią dieną tai sužinojai?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: pralaimejau, tekstas: Teismas atsisakė, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Teismas atsisakė, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [tevyste]}
     klausimas: Ką atsakė į pasiūlymą pripažinti tėvystę?
     atsakymai:
@@ -224,7 +224,7 @@ eiga:
       - {id: laimejau, tekstas: Teismas sumą sumažino, diena: "Kurią dieną priimtas sprendimas?", i: sumazinta, dokumentas: pranesimas-suma}
       - {id: puse, tekstas: Kitas tėvas ar mama sutinka su mažesne suma, diena: "Kurią dieną sutiko?", i: susitarta, dokumentas: susitarimas-islaikymui}
       - {id: atsisake, tekstas: Kitas tėvas ar mama nesutinka, diena: "Kurią dieną atsakė?", i: teismas, dokumentas: santrauka-teisininkui}
-      - {id: pralaimejau, tekstas: Teismas sumažinti nesutiko, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Teismas sumažinti nesutiko, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [antstolis_ne]}
     klausimas: Ką davė skundas?
     atsakymai:
@@ -249,17 +249,17 @@ eiga:
     klausimas: Kuo baigėsi teismas?
     atsakymai:
       - {id: laimejau, tekstas: Teismas sumą sumažino, diena: "Kurią dieną priimtas sprendimas?", i: sumazinta, dokumentas: pranesimas-suma}
-      - {id: pralaimejau, tekstas: Teismas sumažinti nesutiko, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Teismas sumažinti nesutiko, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [teismas], priteista: [taip]}
     klausimas: Ką teismas nusprendė dėl antstolio?
     atsakymai:
       - {id: laimejau, tekstas: Įpareigojo antstolį vykdyti, diena: "Kurią dieną kreipeisi į antstolį pirmą kartą?", dienai: antstolio_data, irasyk: {ratas: antras}, i: sodra, dokumentas: prasymas-sodrai}
-      - {id: pralaimejau, tekstas: Mano skundą atmetė, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: pralaimejau, tekstas: Mano skundą atmetė, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau_antstolis, dokumentas: santrauka-skundui}
   - kai: {pabaiga: [teismas]}
     klausimas: Kuo baigėsi teismas?
     atsakymai:
-      - {id: laimejau, tekstas: Teismas priteisė išlaikymą, diena: "Kurią dieną priimtas sprendimas?", irasyk: {priteista: taip}, i: antstoliui, antraste: "Išlaikymas priteistas. Dabar pasirūpink, kad pinigai ateitų", santrauka: "Pats teismas pinigų neperveda. Jei įmoka neateina laiku, nelauk ir eik pas antstolį.", dokumentas: prasymas-antstoliui}
-      - {id: pralaimejau, tekstas: Teismas atsisakė arba priteisė per mažai, diena: "Kurią dieną gavai sprendimą?", i: pralaimejau, dokumentas: santrauka-skundui}
+      - {id: laimejau, tekstas: Teismas priteisė išlaikymą, diena: "Kurią dieną priimtas sprendimas?", irasyk: {priteista: taip}, i: antstoliui, antraste: "Išlaikymas priteistas. Dabar pasirūpink, kad pinigai ateitų", pirmas: antstolis, santrauka: "Pats teismas pinigų neperveda. Jei įmoka neateina laiku, nelauk ir eik pas antstolį.", dokumentas: prasymas-antstoliui}
+      - {id: pralaimejau, tekstas: Teismas atsisakė arba priteisė per mažai, diena: "Kurią dieną priimtas sprendimas?", i: pralaimejau, dokumentas: santrauka-skundui}
 sablonai:
   antstolis_tyli:
     sablonas: istaiga
@@ -339,8 +339,25 @@ sablonai:
     atsake_pvz: "Teismas priteisė 100 eurų, nes tėvo pajamos mažos."
     kodel_pvz: "Teismas neatsižvelgė į vaiko gydymo išlaidas ir į tai, kad tėvas turi verslą."
     kiti_keliai: "Skųsti neverta? Jei vėliau pasikeis pajamos ar vaiko poreikiai, galėsi vėl prašyti teismo kitos sumos."
+  pralaimejau_antstolis:
+    sablonas: pralaimejau
+    antraste: "Skundą dėl antstolio atmetė? Šiandien sužinok, iki kada gali skųsti"
+    skundo_terminas: []
+    skusti_sakinys: "Laikas čia gali būti kitoks nei įprastoje byloje. Jei kas neaišku, paklausk teisininko šiandien."
+    kainos: ["Paklausk, ar už skundą reikia mokėti ir ar gali to nemokėti.", "Paklausk, kiek reikėtų sumokėti kitai pusei, jei pralaimėtum dar kartą.", "Palygink su suma, dėl kurios ginčijiesi."]
+    kainos_teiginiai: []
+    laukas: {id: antstolis, etikete: Antstolio vardas ir pavardė, pvz: Vardenis Pavardenis}
+    lauko_id: antstolis
+    prasau_pvz: "Įpareigoti antstolį pradėti išlaikymo išieškojimą."
+    atsake_pvz: "Teismas nusprendė, kad antstolis pagrįstai prašė kito dokumento."
+    kodel_pvz: "Vykdomąjį dokumentą pateikiau kartu su prašymu."
+    kiti_keliai: "Jei trūko tik dokumento, gauk jį ir antstoliui pateik naują prašymą. Taip dažnai greičiau nei skųsti."
   pralaimejau_sodra:
     sablonas: pralaimejau
+    skundo_terminas: []
+    skusti_sakinys: "Laikas čia gali būti kitoks nei įprastoje byloje. Jei kas neaišku, paklausk teisininko šiandien."
+    kainos: ["Paklausk, ar už skundą reikia mokėti ir ar gali to nemokėti.", "Paklausk, kiek reikėtų sumokėti kitai pusei, jei pralaimėtum dar kartą.", "Palygink su suma, dėl kurios ginčijiesi."]
+    kainos_teiginiai: []
     antraste: "Valdyba paliko atsisakymą? Šiandien sužinok, iki kada gali eiti į teismą"
     laukas: {id: istaiga, etikete: "„Sodros“ skyrius", pvz: "„Sodros“ Šiaulių skyrius"}
     lauko_id: istaiga
@@ -354,7 +371,7 @@ irodymai:
   - {id: zinutes, tekstas: "Išsaugok žinutes, kuriose prašei pinigų arba žadėjo mokėti.", kodel: "Jos parodo, kad prašei ir kada."}
   - {id: pajamos, tekstas: "Pasižymėk, ką žinai apie kito tėvo darbą, automobilį ar keliones. Rink tik tai, kas viešai matoma."}
 veiksmai:
-  - {id: b-centras, kai: {pabaiga: [ieskinys, tevyste, teismas, antstoliui, antstolis_ne, antstolis_tyli, sodra, moka, sodra_moka, skundas_sodra, istaiga, pralaimejau, pralaimejau_sodra], saugu: [ne]}, kada: dabar, tekstas: "Paskambink specializuotos pagalbos centrui. Padės nemokamai ir niekam nepasakys.", kaip: ["Skambink, kai kitas žmogus negirdi, geriausia ne iš bendro telefono.", "Kai kalbėti negali, 112 gali parašyti žinutę."], kur: spc, teiginiai: [bendra-krize-skpc, bendra-112-negali-kalbeti]}
+  - {id: b-centras, kai: {pabaiga: [ieskinys, tevyste, teismas, antstoliui, antstolis_ne, antstolis_tyli, sodra, moka, sodra_moka, skundas_sodra, istaiga, pralaimejau, pralaimejau_sodra, pralaimejau_antstolis], saugu: [ne]}, kada: dabar, tekstas: "Paskambink specializuotos pagalbos centrui. Padės nemokamai ir niekam nepasakys.", kaip: ["Skambink, kai kitas žmogus negirdi, geriausia ne iš bendro telefono.", "Kai kalbėti negali, 112 gali parašyti žinutę."], kur: spc, teiginiai: [bendra-krize-skpc, bendra-112-negali-kalbeti]}
   - {id: b-nesusitik, kai: {pabaiga: [ieskinys, tevyste, teismas], saugu: [ne]}, kada: siandien, tekstas: "Dėl pinigų pats ar pati nerašyk ir nesusitik. Teisininkui iškart pasakyk, kad bijai.", kaip: ["Mediacijos nereikia, jei turi orderį, bylą ar pagalbos centro pažymą.", "Paklausk, kaip teisme neatskleisti savo naujo adreso."], kur: teisine-pagalba, teiginiai: [bendra-tp-pirmine-kas, mediacija-smurtas]}
   - {id: suma, kai: {pabaiga: [prasyk, mediacija, ieskinys, tevyste]}, kada: siandien, tekstas: "Suskaičiuok, kiek vaikui išleidi per mėnesį: maistas, būstas, drabužiai, gydymas, būreliai.", kaip: ["Paimk paskutinius 3 mėnesius ir padalyk iš trijų.", "Atskirai parašyk, kiek gali skirti pats ar pati."], teiginiai: [islaikymas-dydis]}
   - {id: reikalavimas, kai: {pabaiga: [prasyk]}, kada: siandien, tekstas: "Raštu paprašyk mokėti kas mėnesį. Nurodyk sumą, dieną ir sąskaitą.", kaip: ["Pasilik įrodymą, kad išsiuntei: jo prireiks teisme."], dokumentas: prasymas-moketi, kur: kitas-tevas, teiginiai: [skyrybos-isl-vaikui]}
