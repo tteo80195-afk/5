@@ -57,7 +57,7 @@ export function PlanoLapas({ bylosId }: { bylosId: string }) {
           {vardas?.trim() && <p class="kam">{vardas.trim()}</p>}
           <h2>{p.antraste}</h2>
           {p.pavojus && <p class="langas"><strong>Gresia pavojus? Skambink 112.</strong></p>}
-          {t && <p class="langas"><strong>{t.rezultatas!.data < siandien() ? 'Buvo iki' : 'Iki'} {dataZodziais(t.rezultatas!.data)}</strong> ({dienosPavadinimas(t.rezultatas!.data)}). {t.aprasas.pavadinimas}.{terminoBukle(t.rezultatas!.data, siandien()).liko === 0 && ' Tai šiandien!'}</p>}
+          {t && <p class="langas"><strong>{t.rezultatas!.data < siandien() ? 'Buvo iki' : 'Iki'} {dataZodziais(t.rezultatas!.data)}</strong> ({dienosPavadinimas(t.rezultatas!.data)}). {t.aprasas.pavadinimas}.{terminoBukle(t.rezultatas!.data, siandien()).liko === 0 && ' Tai šiandien!'}{t.teiginys.teisininkas_siandien && ' Pasitikslink su teisininku šiandien.'}</p>}
           <ol>{darbai.map((v) => <li key={v.id}><i aria-hidden="true" /><span>{v.tekstas}</span></li>)}</ol>
           <p class="dar" />
           {(numeriai.length > 0 || padejejas || tel) && (

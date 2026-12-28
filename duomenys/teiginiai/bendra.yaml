@@ -321,3 +321,25 @@
   data: 2026-12-28
   citata: null
   pastaba: Numerį surinko projekto vadovas (DUOMENYS/04), matyta paieškos ištrauka. Pats numeris neskambintas.
+- id: bendra-prokuroras-terminas
+  teiginys: Jei policija atsisakė pradėti ikiteisminį tyrimą, jos nutarimą gali skųsti prokurorui per 7 dienas nuo gavimo.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.zmogausteisiugidas.lt/temos/prekyba-zmonemis/criminal-proceedings-in-cases-of-human-trafficking/initiating-criminal-proceedings
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: nukentėjusysis turi teisę apskųsti sprendimą per 7 dienas nuo jo gavimo
+  terminas: {kiek: 7, vienetas: dienos}
+  teisininkas_siandien: true
+  pastaba: 'Žmogaus teisių gido puslapis (atnaujintas 2024 m.) perskaitytas, bet jis neoficialus. 7 dienas mini ir LRT (2026-11-16), ir vieno 2025 m. skundo autorius: prokuroras pavėluoto skundo nenagrinėjo. Oficialūs puslapiai prokuraturos.lt ir e-tar.lt neatsidarė (403), matėme tik jų ištraukas, ten taip pat 7 dienos. 2024 m. buvo projektas kai kuriuos terminus ilginti, kad jis priimtas, neradome.'
+- id: bendra-prokuroras-teisejas
+  teiginys: Jei tirti atsisakė prokuroras, jo sprendimą gali skųsti ikiteisminio tyrimo teisėjui per 7 dienas.
+  aktas: null
+  straipsnis: null
+  nuoroda: https://www.lrt.lt/naujienos/lietuvoje/2/3116252/generaline-prokuratura-atsisake-pradeti-ikiteismini-tyrima-del-prokuroro-ivanausko
+  busena: is_istraukos
+  data: 2026-12-28
+  citata: Pagal įstatymą minėtas nutarimas per septynias dienas gali būti skundžiamas ikiteisminio tyrimo teisėjui.
+  terminas: {kiek: 7, vienetas: dienos}
+  teisininkas_siandien: true
+  pastaba: LRT straipsnis, 2026-11-16. Oficialaus puslapio atidaryti nepavyko.

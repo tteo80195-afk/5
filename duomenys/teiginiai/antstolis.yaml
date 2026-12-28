@@ -204,26 +204,26 @@
   teiginys: Skundą dėl antstolio veiksmų paduok per 20 dienų nuo tada, kai apie juos sužinojai.
   aktas: Civilinio proceso kodeksas
   straipsnis: 512 str.
-  nuoroda: https://tm.lrv.lt/lt/veiklos-sritys-1/teisines-institucijos/antstoliai/antstolio-procesiniu-veiksmu-ar-atsisakymo-juos-atlikti-apskundimo-tvarka/
-  busena: is_istraukos
+  nuoroda: "https://e-justice.europa.eu/topics/court-procedures/civil-cases/recognition-enforcement-court-decisions/how-enforce-court-decision/lt_lt"
+  busena: "patikrinta"
   data: *id001
-  citata: per dvidešimt dienų nuo tos dienos
+  citata: "Skundas dėl antstolių atliktų procesinių veiksmų gali būti paduodamas ne vėliau kaip per 20 dienų"
   terminas:
     kiek: 20
     vienetas: dienos
-  pastaba: Teisingumo ministerijos puslapis (ištrauka) ir 2017 m. teismo nutartis (perskaityta) sutampa. 2026 m. redakcijos neatsidariau.
+  pastaba: "Perskaityta 2026-12-28 ES e. teisingumo portale. Tą patį cituoja 2021-06-08 teismo nutartis (liteko, CPK 512 str.). Žr. brangios-klaidos.yaml."
 - id: antstolis-skundas-riba
   teiginys: Praėjus 90 dienų nuo antstolio veiksmo, skųsti jo nebegalima, net jei turėjai svarbią priežastį vėluoti.
   aktas: Civilinio proceso kodeksas
   straipsnis: 512 str.
-  nuoroda: https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=95e950c6-e50c-46df-adb2-b084c9e9b2cd
-  busena: is_istraukos
+  nuoroda: "https://e-justice.europa.eu/topics/court-procedures/civil-cases/recognition-enforcement-court-decisions/how-enforce-court-decision/lt_lt"
+  busena: "patikrinta"
   data: *id001
-  citata: bet ne vėliau kaip per devyniasdešimt dienų nuo skundžiamo veiksmo atlikimo
+  citata: "bet ne vėliau kaip per 90 dienų nuo skundžiamo veiksmo atlikimo"
   terminas:
     kiek: 90
     vienetas: dienos
-  pastaba: 2017 m. nutartis, tą patį rašo Teisingumo ministerija. Pačios nutarties tekstą atsidariau, bet ji cituoja to meto redakciją; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403).
+  pastaba: "Perskaityta 2026-12-28 ES e. teisingumo portale. Tą patį cituoja 2021-06-08 ir 2017 m. teismo nutartys (liteko). Kad šis terminas neatnaujinamas, rašo teismai."
 - id: antstolis-skundas-kam
   teiginys: Skundą pirmiausia paduok pačiam antstoliui. Jei jis nesutinka, pats persiunčia skundą apylinkės teismui.
   aktas: Civilinio proceso kodeksas
@@ -294,23 +294,23 @@
   teiginys: Gavus teismo įsakymą, su kuriuo nesutinki, per 20 dienų nuo įteikimo raštu pateik prieštaravimus teismui. Priežasčių rašyti nebūtina.
   aktas: Civilinio proceso kodeksas
   straipsnis: 439 str.
-  nuoroda: https://e-justice.europa.eu/pdf-export/1365_lt
-  busena: is_istraukos
+  nuoroda: "https://e-justice.europa.eu/topics/money-monetary-claims/european-payment-order/lt_lt"
+  busena: "patikrinta"
   data: *id001
   citata: 'Skolininko prieštaravimai dėl kreditoriaus pareiškimo turi būti pateikti raštu per dvidešimt dienų nuo pranešimo apie teismo įsakymo išdavimą įteikimo skolininkui dienos.'
   terminas:
     kiek: 20
     vienetas: dienos
-  pastaba: 'Perskaityta oficialiame ES e. teisingumo portale, bet puslapis atnaujintas 2019-10-21. Naujesnio pakeitimo paieškoje nerasta; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403). Ten pat: prieštaravimų pagrindo nurodyti nereikia. Viename LRT straipsnyje skolininkui nurodytos 14 dienų, bet portale tiek laiko turi kreditorius pateikti ieškinį.'
+  pastaba: "Perskaityta 2026-12-28 ES e. teisingumo portale. Tą patį cituoja 2020-07-07 teismo nutartis (liteko, CPK 439 str. 2 d.). Viename LRT straipsnyje skolininkui nurodytos 14 dienų: tai klaida, tiek laiko turi kreditorius."
 - id: antstolis-teismo-isakymas-pasekme
   teiginys: Nieko nedarant 20 dienų, teismo įsakymas įsigalioja ir skolą gali išieškoti antstolis. Pateikus prieštaravimus, kreditorius turi eiti į teismą su ieškiniu.
   aktas: Civilinio proceso kodeksas
   straipsnis: 439 str.
-  nuoroda: https://e-justice.europa.eu/pdf-export/1365_lt
-  busena: is_istraukos
+  nuoroda: "https://e-justice.europa.eu/topics/money-monetary-claims/european-payment-order/lt_lt"
+  busena: "patikrinta"
   data: *id001
   citata: 'Teismo įsakymas įsiteisėja, jeigu per dvidešimt dienų skolininkas nepareiškia prieštaravimų dėl kreditoriaus pareiškimo.'
-  pastaba: 'Perskaityta oficialiame ES e. teisingumo portale, bet puslapis atnaujintas 2019-10-21. Naujesnio pakeitimo paieškoje nerasta; dabartinės CPK redakcijos patikrinti negalėjau (e-seimas 403). Pavėlavus dėl svarbios priežasties, galima prašyti teismo atnaujinti terminą.'
+  pastaba: "Perskaityta 2026-12-28 ES e. teisingumo portale. Pavėlavus dėl svarbios priežasties, galima prašyti teismo atnaujinti terminą."
 - id: antstolis-senatis-bendra
   teiginys: Jei dėl skolos dar nebuvo teismo, bendras terminas kreiptis į teismą yra 10 metų.
   aktas: Civilinis kodeksas

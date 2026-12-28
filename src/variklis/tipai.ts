@@ -24,6 +24,8 @@ export interface Teiginys {
   citata?: string | null;
   terminas?: Trukme | null;
   pastaba?: string | null;
+  /** Klaida čia kainuotų daug, o dviem šaltiniais patvirtinti nepavyko (`duomenys/brangios-klaidos.yaml`). */
+  teisininkas_siandien?: true;
 }
 
 export interface Institucija {

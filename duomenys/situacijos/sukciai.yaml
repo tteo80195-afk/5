@@ -301,6 +301,14 @@ veiksmai:
     dokumentas: pareiskimas-policijai
     kur: policija
     teiginiai: [sukciai-policija]
+  - id: policija-atsisake
+    kai: {ne: {pabaiga: [duomenys]}}
+    kada: veliau
+    tekstas: "Jei policija atsisakys tirti, skųsk prokurorui {t:bendra-prokuroras-terminas} nuo tada, kai gavai jos nutarimą."
+    kaip: ["Jei atsisakė tik žodžiu, tą pačią dieną paprašyk nutarimo raštu.", "Nutarime turi būti parašyta, kuriai prokuratūrai ir iki kada skųsti. Laikykis tos datos.", "Prašymas policijai persigalvoti skundo nepakeičia."]
+    dokumentas: skundas-prokurorui
+    kur: prokuratura
+    teiginiai: [bendra-prokuroras-terminas]
   - id: policija-duomenys
     kai: {pabaiga: [duomenys]}
     kada: savaite
@@ -551,6 +559,37 @@ dokumentai:
       - {kai: {atsakas: [tyli]}, tekstas: "Prašau rekomenduoti bankui grąžinti man {{suma}}."}
     priedai: [Mano skundas bankui, {kai: {ne: {atsakas: [tyli]}}, tekstas: Banko atsakymas}, Sąskaitos išrašas]
     kaip_pateikti: ["Lietuvos banko puslapyje pasirink ginčų sprendimą ir užpildyk formą. Šį tekstą gali įklijuoti.", "Pridėk skundą bankui ir jo atsakymą, jei gavai."]
+  - id: skundas-prokurorui
+    kai: {ne: {pabaiga: [duomenys]}}
+    pavadinimas: Skundas prokurorui
+    paaiskinimas: "Raštas, kai policija atsisako tirti. Prašai panaikinti jos nutarimą ir pradėti tyrimą."
+    siuntejo_vaidmuo: Pareiškėjas (-a)
+    laukai:
+      - {id: prokuratura, etikete: Prokuratūra, pvz: Kauno apygardos prokuratūra, pagalba: "Kuriai prokuratūrai skųsti, turi būti parašyta policijos nutarime."}
+      - {id: komisariatas, etikete: Kas atsisakė tirti, pvz: Kauno apskrities vyriausiasis policijos komisariatas}
+      - {id: nutarimo_diena, etikete: Policijos nutarimo data, tipas: data}
+      - {id: numeris, etikete: Nutarimo numeris, pvz: "Nr. 10-1234", neprivalomas: true}
+      - {id: gavau, etikete: Kada gavai nutarimą, tipas: data}
+      - {id: priezastis, etikete: Kokią priežastį nurodė policija, tipas: ilgas, pvz: "Tai civilinis ginčas."}
+      - {id: kodel_nesutinku, etikete: Kodėl nesutinki, tipas: ilgas, pvz: "Pardavėjas naudojo svetimą vardą ir dingo gavęs pinigus. Jo sąskaitos policija netikrino."}
+      - {id: velavimas, etikete: "Jei vėluoji, kodėl nespėjai laiku", tipas: ilgas, pvz: "Gulėjau ligoninėje, pridedu išrašą.", neprivalomas: true}
+    gavejas: ["{{prokuratura}}"]
+    antraste: SKUNDAS
+    paantraste: DĖL ATSISAKYMO PRADĖTI IKITEISMINĮ TYRIMĄ
+    pastraipos:
+      - "Skundžiu {{nutarimo_diena}} nutarimą, kuriuo atsisakyta pradėti ikiteisminį tyrimą pagal mano pareiškimą. Nutarimą priėmė: {{komisariatas}}."
+      - {jei: numeris, tekstas: "Nutarimo numeris: {{numeris}}."}
+      - "Nutarimą gavau {{gavau}}."
+      - "Nurodyta priežastis: {{priezastis}}"
+      - "Su nutarimu nesutinku: {{kodel_nesutinku}}"
+      - {jei: velavimas, tekstas: "Prašau atnaujinti skundo terminą, nes jį praleidau dėl svarbios priežasties: {{velavimas}}"}
+      - "Prašau:"
+      - sarasas:
+          - "Panaikinti šį nutarimą."
+          - "Pradėti ikiteisminį tyrimą."
+          - "Sprendimą atsiųsti raštu ir nurodyti, kam ir iki kada jį galiu skųsti."
+    priedai: [Policijos nutarimo kopija, Mano pareiškimo policijai kopija, Įrodymai]
+    kaip_pateikti: ["Pateik taip, kaip parašyta policijos nutarime.", "Pasilik įrodymą, kurią dieną skundą išsiuntei ar atnešei.", "Laikas labai trumpas. Jei abejoji, šiandien paklausk teisininko."]
 telefonai:
   - {id: grazino, kai: {pabaiga: [grazino]}, kam: bankas, tikslas: Klausimas dėl grąžintų pinigų, sakyk: ["Laba diena. Gavau grąžintus pinigus po sukčių apgaulės. Noriu įsitikinti, kad tai galutinis sprendimas."], klausk: ["Ar pinigai grąžinti galutinai?", "Ar mano kortelė ir prisijungimas jau pakeisti?"], uzsirasyk: [Skambučio laikas, Darbuotojo vardas]}
   - id: bankui-laukiu

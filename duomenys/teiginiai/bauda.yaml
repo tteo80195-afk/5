@@ -107,15 +107,14 @@
   teiginys: 20 dienų skaičiuojamos nuo dienos, kai nutarimo kopija išsiųsta arba įteikta tau, o ne nuo tada, kai laišką perskaitei.
   aktas: Administracinių nusižengimų kodeksas (ANK)
   straipsnis: 623 str.
-  nuoroda: https://ltsa.lrv.lt/lt/teisine-informacija/administracinio-nusizengimo-bylos/
-  busena: is_istraukos
+  nuoroda: "https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=089f1126-b842-4984-87d4-f7a79686ac5b"
+  busena: "patikrinta"
   data: 2026-12-28
   citata: gali būti paduotas per 20 (dvidešimt) kalendorinių dienų nuo nutarimo kopijos (nuorašo) išsiuntimo ar išdavimo dienos
   terminas:
     kiek: 20
     vienetas: dienos
-  pastaba: null
-
+  pastaba: "Straipsnis perskaitytas cituojamas 2018-03-09 teismo nutartyje. Trukmę patvirtina VMI (paskelbta vmi.lt/evmi/5257)."
 - id: bauda-skundas-kam
   teiginys: Skundas skirtas apylinkės teismui, bet paduodamas per tą instituciją, kuri skyrė baudą.
   aktas: Administracinių nusižengimų kodeksas (ANK)
