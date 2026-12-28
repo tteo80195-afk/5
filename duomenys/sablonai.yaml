@@ -733,7 +733,7 @@ vykdyti:
 # Laimėjai: teismas ar kita institucija tavo pusėje, reikia realiai gauti pinigus.
 laimejau:
   numatyta:
-    antraste: "Laimėjai. Dabar pinigus turi padėti gauti antstolis"
+    antraste: "Laimėjai. Pirma gauk dokumentą antstoliui"
     santrauka: "Jei kita pusė nemoka pati, sprendimą vykdo antstolis. Tam reikia įsigaliojusio dokumento."
     sprendimas: Teismo sprendimas
     sprendimo_ko: teismo sprendimą
@@ -794,7 +794,7 @@ laimejau:
         - {jei: zinai, tekstas: "Man žinoma apie skolininko turtą ir pajamas: {{zinai}}"}
         - "Prašau:"
         - sarasas: ["Pradėti išieškojimą ir išieškoti {{liko}}.", "Išieškoti ir palūkanas ar išlaidas, jei jos priteistos.", "Pinigus pervesti į sąskaitą {{saskaita}}.", "Raštu pranešti, kada pradėta byla ir koks jos numeris."]
-      priedai: ["[[sprendimas]] ir vykdomasis dokumentas"]
+      priedai: ["[[sprendimas]]", "Vykdomasis dokumentas, jei jį davė teismas"]
       kaip_pateikti: ["Pirma įsitikink, kad sprendimas jau įsigaliojo.", "Pasilik prašymo kopiją ir gavimo įrodymą."]
   telefonai:
     - id: "[[id]]"

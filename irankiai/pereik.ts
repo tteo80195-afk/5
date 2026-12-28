@@ -1,14 +1,14 @@
 // Pereina situaciją tekstu, be naršyklės: node irankiai/pereik.ts <situacija> [klausimas=atsakymas ...] [siandien=2026-12-28] [rastas=<dokumento id> laukas:<id>=<reikšmė> ...]
 // Parodo, kas dabar matoma ekrane: klausimą su atsakymais arba planą, bylos eigos klausimą ir raštą.
-import { sudarykDokumenta } from '../src/variklis/dokumentas.ts';
+import { kaipTekstas, SIUNTEJAS, uzpildyk } from '../src/variklis/dokumentas.ts';
 import { eik } from '../src/variklis/medis.ts';
 import { pirmiDarbai, sudarykPlana } from '../src/variklis/planas.ts';
 import { ikelkDuomenis } from './duomenys.ts';
 
-const [id, ...likę] = process.argv.slice(2);
+const [id, ...like] = process.argv.slice(2);
 const d = ikelkDuomenis(), s = d.situacijos.find((x) => x.id === id);
 if (!s) { console.log(`Situacijos: ${d.situacijos.map((x) => x.id).join(', ')}`); process.exit(1); }
-const visi = Object.fromEntries(likę.map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
+const visi = Object.fromEntries(like.map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
 const { siandien = '2026-12-28', rastas, ...kiti } = visi;
 const atsakymai = Object.fromEntries(Object.entries(kiti).filter(([k]) => !k.startsWith('laukas:')));
 const laukai = Object.fromEntries(Object.entries(kiti).filter(([k]) => k.startsWith('laukas:')).map(([k, v]) => [k.slice(7), v]));
@@ -34,8 +34,8 @@ if (e) { console.log(`\nKAI GRĮŠI: ${e.klausimas}`); for (const a of e.atsakym
 if (rastas) {
   const x = p.dokumentai.find((y) => y.id === rastas);
   if (!x) throw new Error(`Šiame plane rašto „${rastas}“ nėra`);
-  const pvz = Object.fromEntries(x.laukai.map((l) => [l.id, (l.is && p.atsakymai[l.is]) ?? (l.tipas === 'data' ? '2026-12-20' : l.tipas === 'pasirinkimas' ? l.variantai![0]!.id : l.pvz ?? '')]));
-  const r = sudarykDokumenta(x, { vardas: 'Vardenė Pavardenytė', adresas: 'Gatvės g. 1-2, Miestas', telefonas: '+370 600 00000', pastas: 'vardas@pastas.lt', ...pvz, ...laukai }, d.teiginiai, p.atsakymai, siandien, p.pabaigosId);
-  console.log(`\n===== RAŠTAS ${x.pavadinimas} =====\nLAUKAI: ${x.laukai.map((l) => `${l.id}${l.neprivalomas ? '?' : ''}${l.variantai ? `(${l.variantai.map((v) => v.id).join('|')})` : ''}`).join(', ')}\n`);
-  console.log(JSON.stringify(r, null, 1).replace(/^\s*"?|",?$/gm, ''));
+  const pvz = Object.fromEntries([...SIUNTEJAS, ...x.laukai].map((l) => [l.id, (l.is && p.atsakymai[l.is]) ?? (l.tipas === 'data' ? '2026-12-20' : l.tipas === 'suma' ? '850' : l.tipas === 'pasirinkimas' ? l.variantai![0]!.id : l.pvz ?? l.etikete)]));
+  console.log(`\n===== RAŠTAS ${x.pavadinimas} =====\nLAUKAI (keisk: laukas:<id>=...): ${x.laukai.map((l) => `${l.id}${l.neprivalomas ? '?' : ''}${l.variantai ? `(${l.variantai.map((v) => v.id).join('|')})` : ''}`).join(', ')}\n`);
+  console.log(kaipTekstas(uzpildyk(x, { ...pvz, ...laukai }, p.atsakymai, p.pabaigosId, d.teiginiai, siandien)));
+  console.log(`KAIP PATEIKTI\n${x.kaip_pateikti.map((y) => `- ${typeof y === 'string' ? y : y.tekstas}`).join('\n')}`);
 }
